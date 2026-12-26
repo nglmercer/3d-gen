@@ -19,6 +19,8 @@ export interface Material {
   unlit?: boolean;
   /** A short hem whose weights already share the legs' swing. Ease the additional runtime correction on it. */
   sharedHem?: boolean;
+  /** The maker requested an animated hem on supported rigs. */
+  swingHem?: boolean;
   /** Double-sided cloth with an inside (sewn garments): back faces drawn at this share of their colour, as the
    * inside of the cloth lies in its own shade. */
   inside?: number;

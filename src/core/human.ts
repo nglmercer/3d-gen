@@ -13,6 +13,7 @@ import { shareShortHem } from './garments/short-hem';
 import type { Vec3 } from './math';
 import { applyTPose, baseSkin, placeBones, skeletonDefs, skinFromRefs, skinPart, VertexGrid, type Rig } from './rig/rig';
 import { socketBone, type HandJoints } from './rig/socket';
+import { bindHem } from './garments/hem-rig';
 import type { JointBlend } from './rig/blends';
 import { bindSleeves } from './garments/sleeves';
 import type { WeaponId, WeaponPart } from './props/weapons';
@@ -680,6 +681,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     }
     const mat = toMaterial(outfit.material!);
     if (sharedHem) mat.sharedHem = true;
+    if (sharedHem && outfit.swingHem) mat.swingHem = true;
     if (slot === 'bottom') {
       under = Float32Array.from(m.positions);
       underMesh = m;
@@ -876,6 +878,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     }
     rig = { type: p.rig, restPose: p.restPose, bones };
     if (blends.length) rig.blends = blends;
+    for (const [mesh, mat] of out) if (mat.swingHem) bindHem(rig, mesh);
     // Carried items and the held weapon (see props/equip). Its code (with the animations a weapon is fitted to) loads
     // only for characters that carry something.
     if ((p.weapon && p.weapon !== 'none') || (p.carry && p.carry !== 'none') || p.accessories.some((a) => a.includes('/') && packHandBag(a))) {

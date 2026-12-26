@@ -41,7 +41,8 @@ function entry(lib: AssetLibrary, g: LoadedGarment): CatalogItem {
   }
   const slot = g.garment.slot;
   return { id: g.id, name: g.garment.name, tags: [...(g.garment.tags ?? [])], file, material, ...(isPiece(slot) ? { slot } : {}),
-    ...(g.garment.skirt ? { skirt: true } : {}), ...(g.garment.flared ? { flared: true } : {}) };
+    ...(g.garment.skirt ? { skirt: true } : {}), ...(g.garment.flared ? { flared: true } : {}),
+    ...(g.garment.swingHem ? { swingHem: true } : {}) };
 }
 
 /**

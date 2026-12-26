@@ -79,6 +79,8 @@ export interface PackGarment {
   skirt?: boolean;
   /** Use shared hip and thigh weights on a closed, flared hem above the knees. */
   flared?: boolean;
+  /** Animate a flared hem with ordinary joints in the game rigs. */
+  swingHem?: boolean;
   /** A bag's carry (default `hand`). */
   hold?: (typeof BAG_HOLDS)[number];
   /**
@@ -322,6 +324,9 @@ export function parsePack(source: string | unknown): Pack {
           if (out.slot !== 'dress' && !out.skirt) fail(`${at}: flared needs a dress or a skirt.`);
           out.flared = true;
         }
+        if (g.swingHem !== undefined && typeof g.swingHem !== 'boolean') fail(`${at}: swingHem must be true or false.`);
+        if (g.swingHem && !out.flared) fail(`${at}: swingHem requires flared.`);
+        if (g.swingHem) out.swingHem = true;
         if (g.heel !== undefined) {
           if (typeof g.heel !== 'number' || !(g.heel >= HEEL_RANGE[0] && g.heel <= HEEL_RANGE[1])) fail(`${at}: heel is a height in metres, ${HEEL_RANGE[0]} to ${HEEL_RANGE[1]}.`);
           if (out.slot !== 'feet') fail(`${at}: only shoes have a heel.`);
