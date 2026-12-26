@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster v1 · Caída de la ropa</title>
+<style>
+  :root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; color:#f4f1f9; background:#111116 }
+  * { box-sizing:border-box }
+  body { max-width:1540px; padding:32px 4%; margin:auto }
+  h1 { font-size:clamp(24px,4vw,36px); line-height:1.2; margin:0 0 8px }
+  p { margin:0; color:#c6c4cd }
+  a { color:#d3c3ff; text-underline-offset:4px }
+  form { display:flex; flex-wrap:wrap; gap:16px 36px; margin:26px 0 }
+  fieldset { padding:0; margin:0; border:0 }
+  legend { padding:0; font-size:13px; color:#b8b4c9; margin-bottom:6px }
+  label { position:relative; display:inline-block; margin:0 1px 2px 0 }
+  input { position:absolute; opacity:0 }
+  span { display:inline-block; background:#27262f; padding:8px 13px; border-radius:6px; cursor:pointer }
+  input:checked + span { color:#171022; background:#d6c5ff }
+  input:focus-visible + span { outline:2px solid #fff; outline-offset:3px }
+  section { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(22%,250px),1fr)); gap:12px }
+  figure { margin:0; min-width:0 }
+  figcaption { font-weight:600; margin-bottom:8px; font-size:15px }
+  img { display:block; width:100%; height:auto; background:#18181b }
+  footer { margin-top:20px; font-size:14px }
+  nav { display:flex; flex-wrap:wrap; gap:24px; margin-top:10px }
+  @media (max-width:880px) {section{grid-template-columns:1fr 1fr} form{gap:13px} body{padding:22px 3%} figcaption{font-size:14px}}
+</style>
+<h1>Aster v1 · Cómo cambia la ropa al correr</h1>
+<p>Control original de cuatro clips. Misma pose y cámara en los tres reproductores. Abre cualquier imagen para verla a tamaño real.</p>
+<form id="filters">
+  <fieldset>
+    <legend>Prenda</legend>
+    <label><input type="radio" name="piece" value="dress" checked><span>Camelia</span></label>
+    <label><input type="radio" name="piece" value="skirt"><span>Falda corta</span></label>
+    <label><input type="radio" name="piece" value="trousers"><span>Pantalón</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Cuerpo</legend>
+    <label><input type="radio" name="body" value="A" checked><span>A · Original</span></label>
+    <label><input type="radio" name="body" value="B"><span>B · Más alto</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Tiempo de Run</legend>
+    <label><input type="radio" name="frame" value="12" checked><span>0,40 s</span></label>
+    <label><input type="radio" name="frame" value="21"><span>0,70 s</span></label>
+  </fieldset>
+</form>
+<section aria-label="Comparativa de reproductores"></section>
+<footer>
+  <p id="note" aria-live="polite"></p>
+  <p>La iluminación y el tratamiento del color varían entre reproductores. El archivo GLB contiene el esqueleto, los pesos y los clips.</p>
+  <nav>
+    <a id="editor">Ver el editor completo</a>
+    <a href="samples.csv" download>Mediciones por pose</a>
+    <a href="report.json">Informe y sumas SHA-256</a>
+  </nav>
+</footer>
+<script>
+  const filters = document.querySelector('#filters');
+  const grid = document.querySelector('section');
+  const editor = document.querySelector('#editor');
+  const titles = { builder: 'Editor de Ara', three: 'Three · GLB', blender: 'Blender · GLB', adjusted: 'Three · Ajuste de Ara' };
+  function refresh() {
+    const { piece, body, frame } = Object.fromEntries(new FormData(filters));
+    grid.replaceChildren();
+    for (const [player, title] of Object.entries(titles)) {
+      if (player === 'adjusted' && piece === 'trousers') continue;
+      const figure = document.createElement('figure');
+      const label = document.createElement('figcaption');
+      label.textContent = title;
+      const link = document.createElement('a');
+      const img = new Image(400,560);
+      const garment = { dress:'Vestido Camelia', skirt:'Falda corta', trousers:'Pantalón' }[piece];
+      img.alt = [garment, 'cuerpo ' + body, 'Run, fotograma ' + frame, title].join(' · ');
+      link.href = img.src = 'shots/' + piece + body + '-' + player + '-' + frame + '.png';
+      link.append(img);
+      figure.append(label, link);
+      grid.append(figure);
+    }
+    editor.href = 'shots/' + piece + 'A-editor.png';
+    editor.textContent = 'Editor completo · A · 0,70 s';
+    document.querySelector('#note').textContent = piece === 'trousers'
+      ? 'El pantalón sigue el esqueleto en los tres reproductores. Ara no activa el ajuste de falda.'
+      : 'El editor y Three con ajuste separan la tela de las piernas mediante SkirtLegs. Las dos vistas centrales usan solo los datos del GLB.';
+  }
+  filters.addEventListener('change', refresh);
+  refresh();
+</script>
+</html>

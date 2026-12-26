@@ -1,0 +1,2547 @@
+{
+  "camera": {
+    "width": 400,
+    "height": 560,
+    "span": 2.17,
+    "centerY": 1.05,
+    "yaw": -48,
+    "distance": 4
+  },
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Wave"
+  ],
+  "targets": [
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "jawOpen",
+    "mouthSmile",
+    "mouthFrown",
+    "mouthPucker",
+    "mouthPress",
+    "mouthStretch",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "mouthUpperUp",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+  ],
+  "packSHA256": "4820b5769419b3896bffeef4819dfdb46d0ff6d14b82242a0199ac38f9261eaa",
+  "fps": 30,
+  "framesPerCase": 56,
+  "toleranceMM": 0.01,
+  "motion": {
+    "node": "v26.15.0",
+    "adapter": {
+      "esmBytes": 14434,
+      "gzipBytes": 5895
+    },
+    "proxy": {
+      "esmBytes": 2442,
+      "gzipBytes": 1141
+    },
+    "cases": {
+      "skirtA": {
+        "sha256": "fdd22ad10cbd935b330e0161fbf1b8473a0f8ae65954f6ddf1d4145bcc3e74bc",
+        "nodes": 96,
+        "pinnedVertexIds": [
+          47525,
+          47541,
+          47557,
+          47571,
+          47585,
+          47599,
+          47611,
+          47625,
+          47639,
+          47651,
+          47663,
+          47675,
+          47367,
+          47375,
+          47387,
+          47399,
+          47411,
+          47425,
+          47439,
+          47451,
+          47465,
+          47479,
+          47493,
+          47509
+        ],
+        "setupMs": 14.5733,
+        "bindingBytes": 77664,
+        "samples": 132,
+        "solver": {
+          "medianMs": 0.0497,
+          "p95Ms": 0.0614
+        },
+        "transfer": {
+          "medianMs": 0.1149,
+          "p95Ms": 0.1459
+        },
+        "total": {
+          "medianMs": 0.1664,
+          "p95Ms": 0.2286
+        },
+        "loop": {
+          "firstFrameDriftMm": 0,
+          "seamMm": 48.3371,
+          "interiorP95Mm": 67.3032,
+          "withoutProxySeamMm": 47.0622,
+          "withoutProxyInteriorP95Mm": 62.5942
+        },
+        "stops": [
+          {
+            "frame": 12,
+            "firstStepMm": 11.4596,
+            "sixthStepMm": 0.9592,
+            "finalStepMm": 0,
+            "travelAt1sMm": 14.4235
+          },
+          {
+            "frame": 21,
+            "firstStepMm": 11.9125,
+            "sixthStepMm": 1.0599,
+            "finalStepMm": 0,
+            "travelAt1sMm": 12.3118
+          }
+        ]
+      },
+      "dressA": {
+        "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+        "nodes": 96,
+        "pinnedVertexIds": [
+          113948,
+          113150,
+          113188,
+          113254,
+          113298,
+          113336,
+          113372,
+          113410,
+          113452,
+          113486,
+          113504,
+          113524,
+          113528,
+          113556,
+          113562,
+          113596,
+          113632,
+          113670,
+          113708,
+          113744,
+          113786,
+          113830,
+          113872,
+          113910
+        ],
+        "setupMs": 32.743,
+        "bindingBytes": 518704,
+        "samples": 132,
+        "solver": {
+          "medianMs": 0.0485,
+          "p95Ms": 0.1111
+        },
+        "transfer": {
+          "medianMs": 1.0397,
+          "p95Ms": 6.7862
+        },
+        "total": {
+          "medianMs": 1.094,
+          "p95Ms": 7.3447
+        },
+        "loop": {
+          "firstFrameDriftMm": 0,
+          "seamMm": 50.5912,
+          "interiorP95Mm": 63.7101,
+          "withoutProxySeamMm": 51.4788,
+          "withoutProxyInteriorP95Mm": 62.0075
+        },
+        "stops": [
+          {
+            "frame": 12,
+            "firstStepMm": 7.7649,
+            "sixthStepMm": 0.7347,
+            "finalStepMm": 0,
+            "travelAt1sMm": 15.6754
+          },
+          {
+            "frame": 21,
+            "firstStepMm": 9.8453,
+            "sixthStepMm": 0.5842,
+            "finalStepMm": 0,
+            "travelAt1sMm": 9.3054
+          }
+        ]
+      },
+      "skirtB": {
+        "sha256": "91c8d513c517abf08798a4bd10a1911b174d247991e1b8c77e29e2fedab7f0e7",
+        "nodes": 96,
+        "pinnedVertexIds": [
+          47523,
+          47537,
+          47553,
+          47567,
+          47581,
+          47595,
+          47607,
+          47621,
+          47635,
+          47647,
+          47659,
+          47671,
+          47365,
+          47375,
+          47387,
+          47399,
+          47411,
+          47425,
+          47439,
+          47451,
+          47465,
+          47479,
+          47493,
+          47509
+        ],
+        "setupMs": 11.3838,
+        "bindingBytes": 90544,
+        "samples": 132,
+        "solver": {
+          "medianMs": 0.0338,
+          "p95Ms": 0.0487
+        },
+        "transfer": {
+          "medianMs": 0.108,
+          "p95Ms": 0.2312
+        },
+        "total": {
+          "medianMs": 0.1417,
+          "p95Ms": 0.2979
+        },
+        "loop": {
+          "firstFrameDriftMm": 0,
+          "seamMm": 57.2076,
+          "interiorP95Mm": 75.9553,
+          "withoutProxySeamMm": 56.2576,
+          "withoutProxyInteriorP95Mm": 74.2162
+        },
+        "stops": [
+          {
+            "frame": 12,
+            "firstStepMm": 12.9553,
+            "sixthStepMm": 1.1356,
+            "finalStepMm": 0,
+            "travelAt1sMm": 17.4601
+          },
+          {
+            "frame": 21,
+            "firstStepMm": 10.5274,
+            "sixthStepMm": 1.0957,
+            "finalStepMm": 0,
+            "travelAt1sMm": 14.3606
+          }
+        ]
+      },
+      "dressB": {
+        "sha256": "7f3d648bd0e5366502153ab451596bee128e2cdefc6909772cbaaaccc43e60dc",
+        "nodes": 96,
+        "pinnedVertexIds": [
+          113940,
+          113140,
+          113178,
+          113246,
+          113288,
+          113326,
+          113364,
+          113402,
+          113444,
+          113478,
+          113508,
+          113516,
+          113520,
+          113548,
+          113554,
+          113588,
+          113624,
+          113662,
+          113700,
+          113738,
+          113778,
+          113822,
+          113866,
+          113902
+        ],
+        "setupMs": 17.783,
+        "bindingBytes": 518704,
+        "samples": 132,
+        "solver": {
+          "medianMs": 0.0473,
+          "p95Ms": 0.0924
+        },
+        "transfer": {
+          "medianMs": 0.9746,
+          "p95Ms": 2.9277
+        },
+        "total": {
+          "medianMs": 1.0512,
+          "p95Ms": 3.1275
+        },
+        "loop": {
+          "firstFrameDriftMm": 0,
+          "seamMm": 57.2859,
+          "interiorP95Mm": 72.6707,
+          "withoutProxySeamMm": 59.0689,
+          "withoutProxyInteriorP95Mm": 70.8813
+        },
+        "stops": [
+          {
+            "frame": 12,
+            "firstStepMm": 9.4396,
+            "sixthStepMm": 0.8649,
+            "finalStepMm": 0,
+            "travelAt1sMm": 17.8172
+          },
+          {
+            "frame": 21,
+            "firstStepMm": 9.4326,
+            "sixthStepMm": 0.6951,
+            "finalStepMm": 0,
+            "travelAt1sMm": 10.7333
+          }
+        ]
+      }
+    }
+  },
+  "cases": {
+    "skirtA": {
+      "sha256": "fdd22ad10cbd935b330e0161fbf1b8473a0f8ae65954f6ddf1d4145bcc3e74bc",
+      "glbBytes": 8111748,
+      "sidecarBytes": 7106,
+      "hangBytes": 270924,
+      "bones": 69,
+      "material": "Fitted mini skirt",
+      "heightM": 1.6626,
+      "vertices": 3864,
+      "triangles": 7360,
+      "thighVertices": 2415,
+      "hemEdges": 3046,
+      "hemCeilingM": 0.731377,
+      "radii": {
+        "L": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ],
+        "R": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -37.6259,
+        "gapP05Mm": -30.9474,
+        "insidePct": 42.4017
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000125,
+          "jointsMaxMm": 9.7e-05
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000303,
+          "jointsMaxMm": 0.000474
+        },
+        "adjustedVsBuilder": {
+          "panelMaxMm": 0.000125,
+          "jointsMaxMm": 9.7e-05
+        }
+      },
+      "maxCorrectionMm": 114.588638,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.03528,
+            "stretchP99": 1.03306,
+            "verticalDeltaMm": 1.2718,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.2677,
+            "insidePct": 40.911
+          },
+          "Walk": {
+            "stretchMax": 4.49377,
+            "stretchP99": 3.77966,
+            "verticalDeltaMm": 14.2393,
+            "gapMinMm": -39.4074,
+            "gapP05Mm": -30.1054,
+            "insidePct": 42.1118
+          },
+          "Run": {
+            "stretchMax": 4.78972,
+            "stretchP99": 4.09091,
+            "verticalDeltaMm": 19.1077,
+            "gapMinMm": -46.379,
+            "gapP05Mm": -29.6067,
+            "insidePct": 34.5342
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.9474,
+            "insidePct": 42.4017
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.03528,
+            "stretchP99": 1.03306,
+            "verticalDeltaMm": 1.2717,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.2677,
+            "insidePct": 40.911
+          },
+          "Walk": {
+            "stretchMax": 4.93031,
+            "stretchP99": 4.20407,
+            "verticalDeltaMm": 13.2507,
+            "gapMinMm": -68.3454,
+            "gapP05Mm": -44.4814,
+            "insidePct": 51.47
+          },
+          "Run": {
+            "stretchMax": 5.37336,
+            "stretchP99": 4.66001,
+            "verticalDeltaMm": 20.2178,
+            "gapMinMm": -83.1975,
+            "gapP05Mm": -45.2335,
+            "insidePct": 54.2443
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.9474,
+            "insidePct": 42.4017
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.03527,
+            "stretchP99": 1.03306,
+            "verticalDeltaMm": 1.2718,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.2677,
+            "insidePct": 40.911
+          },
+          "Walk": {
+            "stretchMax": 4.93032,
+            "stretchP99": 4.20406,
+            "verticalDeltaMm": 13.2506,
+            "gapMinMm": -68.3454,
+            "gapP05Mm": -44.4814,
+            "insidePct": 51.47
+          },
+          "Run": {
+            "stretchMax": 5.37335,
+            "stretchP99": 4.66001,
+            "verticalDeltaMm": 20.2177,
+            "gapMinMm": -83.1975,
+            "gapP05Mm": -45.2335,
+            "insidePct": 54.2443
+          },
+          "Wave": {
+            "stretchMax": 1.00001,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.9474,
+            "insidePct": 42.4017
+          }
+        },
+        "adjusted": {
+          "Idle": {
+            "stretchMax": 1.03528,
+            "stretchP99": 1.03306,
+            "verticalDeltaMm": 1.2717,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.2677,
+            "insidePct": 40.911
+          },
+          "Walk": {
+            "stretchMax": 4.49378,
+            "stretchP99": 3.77967,
+            "verticalDeltaMm": 14.2393,
+            "gapMinMm": -39.4074,
+            "gapP05Mm": -30.1054,
+            "insidePct": 42.1118
+          },
+          "Run": {
+            "stretchMax": 4.78973,
+            "stretchP99": 4.09091,
+            "verticalDeltaMm": 19.1077,
+            "gapMinMm": -46.3791,
+            "gapP05Mm": -29.6067,
+            "insidePct": 34.5342
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -37.6259,
+            "gapP05Mm": -30.9474,
+            "insidePct": 42.4017
+          }
+        },
+        "proxy": {
+          "Run": {
+            "stretchMax": 4.9575,
+            "stretchP99": 4.15897,
+            "verticalDeltaMm": 19.3675,
+            "gapMinMm": -46.5261,
+            "gapP05Mm": -28.4544,
+            "insidePct": 32.6708
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 10069.4,
+          "firstFrameMs": 5662.5,
+          "frameMs": [
+            1994.1,
+            1831.9,
+            1799.4,
+            1900.4,
+            1855.2,
+            1842.3,
+            1616.7,
+            1654.9,
+            1514.2,
+            1853.3,
+            1563,
+            1565.5,
+            1650.8,
+            1662.3,
+            1396.9,
+            1396.3,
+            1379,
+            1169.2,
+            1223.7,
+            1530.5,
+            1413.6,
+            1410.8
+          ],
+          "runMedianMs": 1591.1,
+          "runP95Ms": 1898.14,
+          "runFps": 0.6246
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 11713.1,
+          "downloadMs": 266.8,
+          "firstFrameMs": 4299.6,
+          "frameMs": [
+            959.4,
+            855.6,
+            719.3,
+            767.6,
+            810.7,
+            766.3,
+            818.9,
+            982.4,
+            969.5,
+            1158.3,
+            1038,
+            844.6,
+            904,
+            794.8,
+            781.4,
+            735.1,
+            757.2,
+            773,
+            772.1,
+            832.8,
+            773.3,
+            767.1
+          ],
+          "runMedianMs": 802.75,
+          "runP95Ms": 1035.22,
+          "runFps": 1.184
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 1056.8,
+          "restErrorMm": 0.00018128284136764705,
+          "frameMs": [
+            10.304,
+            11.568,
+            10.585,
+            4.686,
+            4.7,
+            4.661,
+            4.678,
+            4.778,
+            4.735,
+            4.873,
+            4.829,
+            4.653,
+            4.744,
+            4.703,
+            4.934,
+            5.04,
+            5.251,
+            4.838,
+            4.66,
+            4.697,
+            4.621,
+            4.792,
+            4.697,
+            4.619,
+            4.723,
+            4.715,
+            4.628,
+            5.626,
+            5.75,
+            4.821,
+            4.707,
+            4.808,
+            4.845,
+            4.658,
+            9.889,
+            4.875,
+            4.854,
+            4.662,
+            4.738,
+            4.654,
+            4.8,
+            4.617,
+            4.799,
+            4.645,
+            5.107,
+            4.662,
+            4.645,
+            5.753,
+            6.219,
+            6.058,
+            4.869,
+            5.649,
+            6.451,
+            6.8,
+            5.878,
+            6.289
+          ],
+          "rendersMs": {
+            "12": 11047.84,
+            "21": 11443.87
+          },
+          "renderFps": 0.0889,
+          "runMedianMs": 4.872,
+          "runP95Ms": 6.7825,
+          "runFps": 181.949
+        },
+        "adjusted": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 677.2,
+          "downloadMs": 423.7,
+          "correctionMs": 121.4,
+          "firstFrameMs": 19377.3,
+          "frameMs": [
+            1047.4,
+            1466.2,
+            1604.5,
+            1099.9,
+            888.1,
+            881.1,
+            1190.6,
+            1405.4,
+            1619.6,
+            947.6,
+            1133.9,
+            1319.3,
+            1558.5,
+            1388.2,
+            919.7,
+            905.6,
+            1001.6,
+            1525.3,
+            1641.2,
+            1110.1,
+            931.5,
+            1085.7
+          ],
+          "runMedianMs": 1122.0,
+          "runP95Ms": 1618.845,
+          "runFps": 0.8249
+        }
+      },
+      "screenshots": {
+        "skirtA-builder-12.png": "3f7efcc6659ab33bf9abb4e60a7d288d563851e96cb6ece091dd923bdb8cea01",
+        "skirtA-builder-21.png": "69b1fbb69c7abc43d1f585128dec671df69abafc3bb3b76db0f890cf68ecbc99",
+        "skirtA-three-12.png": "7c0db5f9e960c677527e6a02dfcd81df90f31e166e157e2b074777b9996e4e01",
+        "skirtA-three-21.png": "eb893c6aa25cc2f74c96e33cead615ae5cc9472c4f797ce87ab608c32c08b1a0",
+        "skirtA-blender-12.png": "133c57492bfc0cb4f532b20c5312a76180da6801cd077cb666bea8be49c7b5d8",
+        "skirtA-blender-21.png": "53ac320ce51b998716e06de8c3f818e9e8859f7292dbb013b2e191f5c2ad87d5",
+        "skirtA-adjusted-12.png": "eae9be3e1131a98d5f295118a89aef9ecad720ff7de60d78616bcac18708bc59",
+        "skirtA-adjusted-21.png": "c088ada1667df129f9fea5f36cce91619d3c32de69f7ff06aa7e3bd827e1ffcf",
+        "skirtA-editor.png": "280c5d223b76db3b6c138ab2d901906fdddfb8f2aeecde4db87cec6320624da4"
+      }
+    },
+    "trousersA": {
+      "sha256": "9149eb5c38393705c61518f45ee964e7423990619206aa1bafd9e8a59f9edeb3",
+      "glbBytes": 7103616,
+      "sidecarBytes": 0,
+      "hangBytes": 0,
+      "bones": 69,
+      "material": "Uniform trousers",
+      "heightM": 1.6626,
+      "vertices": 1633,
+      "triangles": 2972,
+      "thighVertices": 764,
+      "hemEdges": 406,
+      "hemCeilingM": 0.231345,
+      "radii": {
+        "L": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ],
+        "R": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -39.4036,
+        "gapP05Mm": -34.5041,
+        "insidePct": 71.9895
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000134,
+          "jointsMaxMm": 9.7e-05
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000415,
+          "jointsMaxMm": 0.000474
+        },
+        "noCorrection": {
+          "panelMaxMm": 0.0,
+          "jointsMaxMm": 0.0
+        }
+      },
+      "maxCorrectionMm": 0.0,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.0229,
+            "gapMinMm": -39.3519,
+            "gapP05Mm": -34.4998,
+            "insidePct": 73.2984
+          },
+          "Walk": {
+            "stretchMax": 1.50468,
+            "stretchP99": 1.3066,
+            "verticalDeltaMm": 31.2349,
+            "gapMinMm": -46.2626,
+            "gapP05Mm": -34.8518,
+            "insidePct": 78.1414
+          },
+          "Run": {
+            "stretchMax": 1.60128,
+            "stretchP99": 1.34636,
+            "verticalDeltaMm": 57.6552,
+            "gapMinMm": -55.2036,
+            "gapP05Mm": -35.6366,
+            "insidePct": 78.2723
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -39.4036,
+            "gapP05Mm": -34.5041,
+            "insidePct": 71.9895
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.0229,
+            "gapMinMm": -39.3519,
+            "gapP05Mm": -34.4998,
+            "insidePct": 73.2984
+          },
+          "Walk": {
+            "stretchMax": 1.50468,
+            "stretchP99": 1.3066,
+            "verticalDeltaMm": 31.2349,
+            "gapMinMm": -46.2626,
+            "gapP05Mm": -34.8518,
+            "insidePct": 78.1414
+          },
+          "Run": {
+            "stretchMax": 1.60129,
+            "stretchP99": 1.34635,
+            "verticalDeltaMm": 57.6552,
+            "gapMinMm": -55.2036,
+            "gapP05Mm": -35.6366,
+            "insidePct": 78.2723
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -39.4036,
+            "gapP05Mm": -34.5041,
+            "insidePct": 71.9895
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.00001,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.0229,
+            "gapMinMm": -39.3519,
+            "gapP05Mm": -34.4999,
+            "insidePct": 73.2984
+          },
+          "Walk": {
+            "stretchMax": 1.50469,
+            "stretchP99": 1.3066,
+            "verticalDeltaMm": 31.2349,
+            "gapMinMm": -46.2626,
+            "gapP05Mm": -34.8518,
+            "insidePct": 78.1414
+          },
+          "Run": {
+            "stretchMax": 1.60128,
+            "stretchP99": 1.34635,
+            "verticalDeltaMm": 57.6552,
+            "gapMinMm": -55.2035,
+            "gapP05Mm": -35.6366,
+            "insidePct": 78.2723
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -39.4036,
+            "gapP05Mm": -34.5041,
+            "insidePct": 71.9895
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 3073.2,
+          "firstFrameMs": 1960.2,
+          "frameMs": [
+            1127.1,
+            1096.3,
+            1339.1,
+            1414,
+            1382.4,
+            1368.9,
+            1433.6,
+            1548.2,
+            1399,
+            1337.7,
+            1416.4,
+            1300.5,
+            1312.5,
+            1544.9,
+            1492.2,
+            1251.6,
+            1222.8,
+            1102.9,
+            1183.2,
+            1191.6,
+            1416.4,
+            1443.7
+          ],
+          "runMedianMs": 1354.0,
+          "runP95Ms": 1542.265,
+          "runFps": 0.7502
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 408.1,
+          "downloadMs": 161.5,
+          "firstFrameMs": 2811,
+          "frameMs": [
+            648.4,
+            660.9,
+            727,
+            748.5,
+            684.8,
+            688.6,
+            648.5,
+            665.7,
+            622.4,
+            618.7,
+            656.8,
+            726.1,
+            634.6,
+            634.5,
+            630.5,
+            613.3,
+            614,
+            627.8,
+            597.4,
+            591.8,
+            610.4,
+            626.9
+          ],
+          "runMedianMs": 634.55,
+          "runP95Ms": 726.955,
+          "runFps": 1.5409
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 1253.65,
+          "restErrorMm": 0.00017916284559760243,
+          "frameMs": [
+            11.248,
+            11.893,
+            10.429,
+            4.73,
+            4.444,
+            5.895,
+            5.0,
+            4.375,
+            4.669,
+            4.421,
+            4.49,
+            4.536,
+            4.484,
+            4.765,
+            5.058,
+            4.356,
+            4.52,
+            5.214,
+            5.082,
+            4.744,
+            5.019,
+            4.483,
+            4.754,
+            4.613,
+            4.412,
+            4.321,
+            4.718,
+            4.91,
+            5.272,
+            4.93,
+            4.609,
+            4.933,
+            4.33,
+            4.327,
+            9.525,
+            4.308,
+            4.657,
+            4.368,
+            4.803,
+            4.274,
+            5.035,
+            5.067,
+            4.32,
+            4.969,
+            4.988,
+            4.298,
+            4.805,
+            5.908,
+            5.599,
+            5.218,
+            5.76,
+            6.199,
+            4.664,
+            5.379,
+            6.082,
+            5.267
+          ],
+          "rendersMs": {
+            "12": 12050.84,
+            "21": 10752.85
+          },
+          "renderFps": 0.0877,
+          "runMedianMs": 5.0115,
+          "runP95Ms": 6.1932,
+          "runFps": 190.4877
+        }
+      },
+      "screenshots": {
+        "trousersA-builder-12.png": "61a0e7418bc66783bbf78fd000765bfeb820ece4a43bdb10902aaceb48a8482c",
+        "trousersA-builder-21.png": "b993c9f0ab2e0abb6742a8476351c03061af793f21a717ade6e75c8c43a2e649",
+        "trousersA-three-12.png": "78400f96b031e6621d62e2072859b885247bc2dba7897ca3787ce9f2a3076ee5",
+        "trousersA-three-21.png": "ae5fa1763410dbccf1fc45a5da847f976d5fd687a592d8931777cbb30cecbc6c",
+        "trousersA-blender-12.png": "cd76c95f7ca72ca43e2c629ca72de3f25fcf91511902a18a01f0442b2c441bdb",
+        "trousersA-blender-21.png": "5d74efef1e50a9f25da1592587982698f89d55279a2a96cdd9f8b92e824982da",
+        "trousersA-editor.png": "532d8bb993521a60951d68c7813c7b8f2fa854447c10391c0522ebb4e145fb95"
+      }
+    },
+    "dressA": {
+      "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+      "glbBytes": 17361028,
+      "sidecarBytes": 41144,
+      "hangBytes": 746388,
+      "bones": 69,
+      "material": "Dress",
+      "heightM": 1.6816,
+      "vertices": 25916,
+      "triangles": 50996,
+      "thighVertices": 16917,
+      "hemEdges": 28363,
+      "hemCeilingM": 0.76,
+      "radii": {
+        "L": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ],
+        "R": [
+          0.09929228463959949,
+          0.10431366852551932,
+          0.09514328993871524,
+          0.0683517983314799,
+          0.07705720733163529,
+          0.059323758299320975,
+          0.04070089525810094
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": 6.4223,
+        "gapP05Mm": 28.5899,
+        "insidePct": 0.0
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000124,
+          "jointsMaxMm": 0.000107
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000477,
+          "jointsMaxMm": 0.000534
+        },
+        "adjustedVsBuilder": {
+          "panelMaxMm": 0.000123,
+          "jointsMaxMm": 0.000107
+        }
+      },
+      "maxCorrectionMm": 41.546925,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.00399,
+            "stretchP99": 1.00244,
+            "verticalDeltaMm": 1.3783,
+            "gapMinMm": 6.9303,
+            "gapP05Mm": 28.8522,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 1.78894,
+            "stretchP99": 1.56694,
+            "verticalDeltaMm": 28.7395,
+            "gapMinMm": 5.036,
+            "gapP05Mm": 19.7687,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 1.9015,
+            "stretchP99": 1.66816,
+            "verticalDeltaMm": 32.3861,
+            "gapMinMm": 4.9118,
+            "gapP05Mm": 14.6464,
+            "insidePct": 0.0
+          },
+          "Wave": {
+            "stretchMax": 1.00001,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": 6.4223,
+            "gapP05Mm": 28.5899,
+            "insidePct": 0.0
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.00399,
+            "stretchP99": 1.00244,
+            "verticalDeltaMm": 1.3783,
+            "gapMinMm": 6.9303,
+            "gapP05Mm": 28.8522,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 2.04746,
+            "stretchP99": 1.7888,
+            "verticalDeltaMm": 35.0957,
+            "gapMinMm": 4.3001,
+            "gapP05Mm": 21.445,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 2.29311,
+            "stretchP99": 1.98647,
+            "verticalDeltaMm": 39.818,
+            "gapMinMm": -8.3559,
+            "gapP05Mm": 10.2463,
+            "insidePct": 1.2177
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": 6.4223,
+            "gapP05Mm": 28.5899,
+            "insidePct": 0.0
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.00399,
+            "stretchP99": 1.00245,
+            "verticalDeltaMm": 1.3784,
+            "gapMinMm": 6.9303,
+            "gapP05Mm": 28.8522,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 2.04749,
+            "stretchP99": 1.7888,
+            "verticalDeltaMm": 35.0957,
+            "gapMinMm": 4.3001,
+            "gapP05Mm": 21.445,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 2.29311,
+            "stretchP99": 1.98647,
+            "verticalDeltaMm": 39.8181,
+            "gapMinMm": -8.3559,
+            "gapP05Mm": 10.2463,
+            "insidePct": 1.2177
+          },
+          "Wave": {
+            "stretchMax": 1.00002,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": 6.4223,
+            "gapP05Mm": 28.5899,
+            "insidePct": 0.0
+          }
+        },
+        "adjusted": {
+          "Idle": {
+            "stretchMax": 1.00399,
+            "stretchP99": 1.00244,
+            "verticalDeltaMm": 1.3783,
+            "gapMinMm": 6.9303,
+            "gapP05Mm": 28.8522,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 1.78894,
+            "stretchP99": 1.56694,
+            "verticalDeltaMm": 28.7395,
+            "gapMinMm": 5.036,
+            "gapP05Mm": 19.7687,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 1.9015,
+            "stretchP99": 1.66816,
+            "verticalDeltaMm": 32.3861,
+            "gapMinMm": 4.9118,
+            "gapP05Mm": 14.6464,
+            "insidePct": 0.0
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00002,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": 6.4223,
+            "gapP05Mm": 28.5899,
+            "insidePct": 0.0
+          }
+        },
+        "proxy": {
+          "Run": {
+            "stretchMax": 1.96768,
+            "stretchP99": 1.71827,
+            "verticalDeltaMm": 34.3704,
+            "gapMinMm": 4.7273,
+            "gapP05Mm": 16.7734,
+            "insidePct": 0.0
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 15124.7,
+          "firstFrameMs": 5942.5,
+          "frameMs": [
+            5023.6,
+            3953.5,
+            3875.5,
+            4188.4,
+            4228.1,
+            3628.9,
+            3540.2,
+            3886.9,
+            3723.3,
+            3354.9,
+            3414,
+            3592.7,
+            3871.3,
+            3972.2,
+            3566.1,
+            3878.4,
+            3806.1,
+            4016.6,
+            4363.6,
+            4185.9,
+            3885.1,
+            4471.3
+          ],
+          "runMedianMs": 3881.75,
+          "runP95Ms": 4465.915,
+          "runFps": 0.2546
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 586.6,
+          "downloadMs": 368.4,
+          "firstFrameMs": 5245.5,
+          "frameMs": [
+            1890.3,
+            1730,
+            2024.7,
+            1849.9,
+            1660.1,
+            1825.6,
+            1767.4,
+            1847.3,
+            1827.7,
+            1762.5,
+            1784.8,
+            1825.3,
+            1616.4,
+            1723,
+            1756.5,
+            1806.8,
+            1697.6,
+            1670.3,
+            1584,
+            1677.1,
+            1954.4,
+            1908.7
+          ],
+          "runMedianMs": 1776.1,
+          "runP95Ms": 1952.115,
+          "runFps": 0.5614
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 3418.54,
+          "restErrorMm": 0.0002402740065008402,
+          "frameMs": [
+            28.914,
+            33.683,
+            30.318,
+            16.654,
+            15.756,
+            18.741,
+            15.977,
+            17.002,
+            19.014,
+            17.48,
+            18.623,
+            22.367,
+            18.913,
+            18.877,
+            19.371,
+            16.435,
+            17.325,
+            16.85,
+            16.998,
+            16.711,
+            15.224,
+            15.099,
+            15.126,
+            15.046,
+            14.908,
+            15.535,
+            15.34,
+            16.394,
+            17.091,
+            14.646,
+            14.486,
+            15.31,
+            15.238,
+            15.556,
+            28.112,
+            17.177,
+            15.906,
+            16.481,
+            16.408,
+            16.936,
+            16.347,
+            15.13,
+            18.119,
+            16.601,
+            15.557,
+            14.868,
+            13.818,
+            15.497,
+            16.329,
+            17.173,
+            17.151,
+            17.613,
+            14.674,
+            18.03,
+            18.59,
+            16.7
+          ],
+          "rendersMs": {
+            "12": 13694.71,
+            "21": 13773.24
+          },
+          "renderFps": 0.0728,
+          "runMedianMs": 16.541,
+          "runP95Ms": 18.5664,
+          "runFps": 58.9469
+        },
+        "adjusted": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 643.3,
+          "downloadMs": 388,
+          "correctionMs": 133.9,
+          "firstFrameMs": 9894.9,
+          "frameMs": [
+            3408.2,
+            3117.4,
+            3692.1,
+            2522.6,
+            2718.5,
+            2804,
+            2608.5,
+            2564,
+            2573.6,
+            2634.9,
+            2271.8,
+            2237.3,
+            2325.6,
+            2399.7,
+            2481.9,
+            2356.2,
+            2239,
+            2229.9,
+            2314,
+            2892.5,
+            3081.8,
+            2585.3
+          ],
+          "runMedianMs": 2568.8,
+          "runP95Ms": 3393.66,
+          "runFps": 0.3789
+        }
+      },
+      "screenshots": {
+        "dressA-builder-12.png": "b6f38d2c63c7ce66b0d5f52fbad93b6858680ba0d0c64ccecf300fc542b9d3ae",
+        "dressA-builder-21.png": "0a74c80f368dadf4e1da1211407965f7db3f1f8052d543208f967265b354a4fc",
+        "dressA-three-12.png": "812fe9ae590802ba1fe76713fff37ec95f6c1763b27169792f834793fef3503c",
+        "dressA-three-21.png": "1dec6f609120dbbade2e3b194aaa3e62b15bb7f81b771f0dae1f3d95fbdc4c39",
+        "dressA-blender-12.png": "829cfebd5a98c4fefffdd6e0df62e96288a201eeb12ea29783a2eb5e27a7d0d3",
+        "dressA-blender-21.png": "9a4568009c964c05355042cdc21860ff4be3b64891ff02780cdf8cf21612cb59",
+        "dressA-adjusted-12.png": "0a7b2dbe0db6cf53a302d3ad7ee731b5c3d9e9ecff8667cd415040bfbb11cd82",
+        "dressA-adjusted-21.png": "eafc04a5683ac3dfccf2361ee91211983b936eed45b433d3036fe59028238420",
+        "dressA-editor.png": "4c4be0f94971f90c5711c91810f95c46f6c64e66fa3c505c9c9dd5b755e2e3a5"
+      }
+    },
+    "skirtB": {
+      "sha256": "91c8d513c517abf08798a4bd10a1911b174d247991e1b8c77e29e2fedab7f0e7",
+      "glbBytes": 8165816,
+      "sidecarBytes": 7095,
+      "hangBytes": 273432,
+      "bones": 69,
+      "material": "Fitted mini skirt",
+      "heightM": 1.9571,
+      "vertices": 4508,
+      "triangles": 8640,
+      "thighVertices": 2898,
+      "hemEdges": 3527,
+      "hemCeilingM": 0.889674,
+      "radii": {
+        "L": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ],
+        "R": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -46.9899,
+        "gapP05Mm": -40.3212,
+        "insidePct": 47.343
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000127,
+          "jointsMaxMm": 0.000163
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000495,
+          "jointsMaxMm": 0.000939
+        },
+        "adjustedVsBuilder": {
+          "panelMaxMm": 0.000133,
+          "jointsMaxMm": 0.000163
+        }
+      },
+      "maxCorrectionMm": 141.840088,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.03389,
+            "stretchP99": 1.03142,
+            "verticalDeltaMm": 0.8639,
+            "gapMinMm": -46.5845,
+            "gapP05Mm": -40.0275,
+            "insidePct": 46.7909
+          },
+          "Walk": {
+            "stretchMax": 5.19936,
+            "stretchP99": 4.32987,
+            "verticalDeltaMm": 11.8573,
+            "gapMinMm": -49.9316,
+            "gapP05Mm": -38.1892,
+            "insidePct": 48.2057
+          },
+          "Run": {
+            "stretchMax": 5.63826,
+            "stretchP99": 4.58245,
+            "verticalDeltaMm": 13.3889,
+            "gapMinMm": -52.5498,
+            "gapP05Mm": -37.6351,
+            "insidePct": 43.4092
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -46.9899,
+            "gapP05Mm": -40.3212,
+            "insidePct": 47.343
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.03389,
+            "stretchP99": 1.03142,
+            "verticalDeltaMm": 0.8639,
+            "gapMinMm": -46.5845,
+            "gapP05Mm": -40.0275,
+            "insidePct": 46.8944
+          },
+          "Walk": {
+            "stretchMax": 5.78648,
+            "stretchP99": 4.79352,
+            "verticalDeltaMm": 13.2164,
+            "gapMinMm": -83.0658,
+            "gapP05Mm": -51.5979,
+            "insidePct": 59.0407
+          },
+          "Run": {
+            "stretchMax": 6.35221,
+            "stretchP99": 5.38866,
+            "verticalDeltaMm": 17.3738,
+            "gapMinMm": -82.2152,
+            "gapP05Mm": -55.8488,
+            "insidePct": 60.0414
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -46.9899,
+            "gapP05Mm": -40.3212,
+            "insidePct": 47.343
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.0339,
+            "stretchP99": 1.03141,
+            "verticalDeltaMm": 0.8639,
+            "gapMinMm": -46.5845,
+            "gapP05Mm": -40.0275,
+            "insidePct": 46.8944
+          },
+          "Walk": {
+            "stretchMax": 5.78649,
+            "stretchP99": 4.79352,
+            "verticalDeltaMm": 13.2164,
+            "gapMinMm": -83.0658,
+            "gapP05Mm": -51.5979,
+            "insidePct": 59.0407
+          },
+          "Run": {
+            "stretchMax": 6.35221,
+            "stretchP99": 5.38868,
+            "verticalDeltaMm": 17.3739,
+            "gapMinMm": -82.2152,
+            "gapP05Mm": -55.8488,
+            "insidePct": 60.0414
+          },
+          "Wave": {
+            "stretchMax": 1.00001,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0002,
+            "gapMinMm": -46.9899,
+            "gapP05Mm": -40.3212,
+            "insidePct": 47.343
+          }
+        },
+        "adjusted": {
+          "Idle": {
+            "stretchMax": 1.03389,
+            "stretchP99": 1.03142,
+            "verticalDeltaMm": 0.8639,
+            "gapMinMm": -46.5845,
+            "gapP05Mm": -40.0275,
+            "insidePct": 46.7909
+          },
+          "Walk": {
+            "stretchMax": 5.19936,
+            "stretchP99": 4.32987,
+            "verticalDeltaMm": 11.8573,
+            "gapMinMm": -49.9316,
+            "gapP05Mm": -38.1892,
+            "insidePct": 48.2057
+          },
+          "Run": {
+            "stretchMax": 5.63826,
+            "stretchP99": 4.58245,
+            "verticalDeltaMm": 13.3889,
+            "gapMinMm": -52.5498,
+            "gapP05Mm": -37.6351,
+            "insidePct": 43.4092
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -46.9899,
+            "gapP05Mm": -40.3212,
+            "insidePct": 47.343
+          }
+        },
+        "proxy": {
+          "Run": {
+            "stretchMax": 5.91785,
+            "stretchP99": 4.75806,
+            "verticalDeltaMm": 13.8687,
+            "gapMinMm": -55.0406,
+            "gapP05Mm": -35.6154,
+            "insidePct": 39.579
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 4207,
+          "firstFrameMs": 3523,
+          "frameMs": [
+            1798.5,
+            1433.6,
+            1663.2,
+            1989.6,
+            1778.8,
+            1614.6,
+            1789,
+            1682.7,
+            1544.5,
+            1361.9,
+            1410.3,
+            1363.6,
+            1432.9,
+            1408.3,
+            1206.8,
+            1188.8,
+            1139.3,
+            1166.7,
+            1279.1,
+            1191.5,
+            1248.3,
+            1214
+          ],
+          "runMedianMs": 1409.3,
+          "runP95Ms": 1798.025,
+          "runFps": 0.6895
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 593,
+          "downloadMs": 295.5,
+          "firstFrameMs": 3424.4,
+          "frameMs": [
+            787.5,
+            837.5,
+            853.4,
+            821.9,
+            752.5,
+            785,
+            773.4,
+            811.6,
+            818.4,
+            823.3,
+            842.4,
+            812.7,
+            799.2,
+            811.5,
+            817.5,
+            759.2,
+            760.2,
+            795.8,
+            782.3,
+            779.5,
+            788.6,
+            796.4
+          ],
+          "runMedianMs": 797.8,
+          "runP95Ms": 842.155,
+          "runFps": 1.2493
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 1104.35,
+          "restErrorMm": 0.00018005141464527696,
+          "frameMs": [
+            10.519,
+            12.139,
+            10.636,
+            5.039,
+            5.171,
+            4.889,
+            4.858,
+            4.925,
+            5.008,
+            5.229,
+            5.136,
+            5.009,
+            4.856,
+            5.754,
+            5.162,
+            5.495,
+            4.835,
+            6.301,
+            5.419,
+            4.882,
+            4.918,
+            4.944,
+            4.962,
+            4.873,
+            5.044,
+            4.911,
+            4.866,
+            5.16,
+            4.913,
+            4.88,
+            6.549,
+            5.577,
+            5.07,
+            5.085,
+            10.989,
+            5.61,
+            5.029,
+            4.971,
+            4.892,
+            5.628,
+            5.468,
+            5.165,
+            5.389,
+            5.771,
+            5.01,
+            5.127,
+            6.59,
+            7.122,
+            8.413,
+            7.527,
+            6.449,
+            6.572,
+            6.947,
+            6.54,
+            5.361,
+            5.833
+          ],
+          "rendersMs": {
+            "12": 11701.11,
+            "21": 11478.43
+          },
+          "renderFps": 0.0863,
+          "runMedianMs": 5.6995,
+          "runP95Ms": 8.3687,
+          "runFps": 161.2868
+        },
+        "adjusted": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 699.6,
+          "downloadMs": 443,
+          "correctionMs": 40.3,
+          "firstFrameMs": 7782.6,
+          "frameMs": [
+            1186.1,
+            1638.2,
+            1721.2,
+            2009.5,
+            2169.6,
+            1917.8,
+            2059,
+            1400.3,
+            1803.9,
+            1748.9,
+            1789.3,
+            1887.7,
+            1749.8,
+            2113.9,
+            1699.6,
+            1758.8,
+            1770.1,
+            1920.5,
+            1833.1,
+            2040.9,
+            1913.5,
+            1646.8
+          ],
+          "runMedianMs": 1796.6,
+          "runP95Ms": 2111.155,
+          "runFps": 0.5531
+        }
+      },
+      "screenshots": {
+        "skirtB-builder-12.png": "61c4150e3a89418001698752540032e8ac32478bf59cd8fb2310fd8a45bc0c9e",
+        "skirtB-builder-21.png": "7523f631bf871816a3fd9cf99ad4f5e9968165aebcd5023513ff69ee070401b8",
+        "skirtB-three-12.png": "a614558a69287c2119de8f7d1651f115087afd3c79fed189a6c556d0bb7e79b3",
+        "skirtB-three-21.png": "b22413f5b8c481f6f0aaa9e642238803096f05166b9d2d15845c17e8f33b78c0",
+        "skirtB-blender-12.png": "975284b5617b6f5f31c54da70dcced7178fc7f186763321289bd8c5e5e43a6d1",
+        "skirtB-blender-21.png": "fc104a1d61168524fdf8bc0756c4c8d276556e5cd5eb05f106fe8cb12a9eefe8",
+        "skirtB-adjusted-12.png": "cb28b10f7c4fd005f3ce051ae732795c43a5dc1b7b6ba3e9a4b7afc99df67324",
+        "skirtB-adjusted-21.png": "466d454f71065cff47aa992ff76fa133cdd6b24fa19b16f67021cc5b8c98a9f3"
+      }
+    },
+    "trousersB": {
+      "sha256": "e92ed89665b4e0a54d042cae20ebd334ad619d4feb41c5b22d0835461e80dbaf",
+      "glbBytes": 7108188,
+      "sidecarBytes": 0,
+      "hangBytes": 0,
+      "bones": 69,
+      "material": "Uniform trousers",
+      "heightM": 1.9571,
+      "vertices": 1623,
+      "triangles": 2952,
+      "thighVertices": 760,
+      "hemEdges": 384,
+      "hemCeilingM": 0.268428,
+      "radii": {
+        "L": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ],
+        "R": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -51.8909,
+        "gapP05Mm": -43.5432,
+        "insidePct": 77.7632
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000188,
+          "jointsMaxMm": 0.000163
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000862,
+          "jointsMaxMm": 0.000939
+        },
+        "noCorrection": {
+          "panelMaxMm": 0.0,
+          "jointsMaxMm": 0.0
+        }
+      },
+      "maxCorrectionMm": 0.0,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.3784,
+            "gapMinMm": -51.9853,
+            "gapP05Mm": -43.5425,
+            "insidePct": 78.4211
+          },
+          "Walk": {
+            "stretchMax": 1.45301,
+            "stretchP99": 1.32055,
+            "verticalDeltaMm": 43.0189,
+            "gapMinMm": -58.7499,
+            "gapP05Mm": -43.5367,
+            "insidePct": 82.6316
+          },
+          "Run": {
+            "stretchMax": 1.54273,
+            "stretchP99": 1.36483,
+            "verticalDeltaMm": 81.5671,
+            "gapMinMm": -60.7165,
+            "gapP05Mm": -43.7292,
+            "insidePct": 83.2895
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -51.8909,
+            "gapP05Mm": -43.5432,
+            "insidePct": 77.7632
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.3784,
+            "gapMinMm": -51.9852,
+            "gapP05Mm": -43.5425,
+            "insidePct": 78.4211
+          },
+          "Walk": {
+            "stretchMax": 1.45301,
+            "stretchP99": 1.32056,
+            "verticalDeltaMm": 43.0189,
+            "gapMinMm": -58.7499,
+            "gapP05Mm": -43.5366,
+            "insidePct": 82.6316
+          },
+          "Run": {
+            "stretchMax": 1.54273,
+            "stretchP99": 1.36483,
+            "verticalDeltaMm": 81.5671,
+            "gapMinMm": -60.7165,
+            "gapP05Mm": -43.7292,
+            "insidePct": 83.2895
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -51.8909,
+            "gapP05Mm": -43.5432,
+            "insidePct": 77.7632
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.00001,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 2.3783,
+            "gapMinMm": -51.9853,
+            "gapP05Mm": -43.5426,
+            "insidePct": 78.4211
+          },
+          "Walk": {
+            "stretchMax": 1.45301,
+            "stretchP99": 1.32054,
+            "verticalDeltaMm": 43.0189,
+            "gapMinMm": -58.7499,
+            "gapP05Mm": -43.5366,
+            "insidePct": 82.6316
+          },
+          "Run": {
+            "stretchMax": 1.54272,
+            "stretchP99": 1.36483,
+            "verticalDeltaMm": 81.5671,
+            "gapMinMm": -60.7164,
+            "gapP05Mm": -43.7292,
+            "insidePct": 83.2895
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -51.8909,
+            "gapP05Mm": -43.5432,
+            "insidePct": 77.7632
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 2826.4,
+          "firstFrameMs": 1838.9,
+          "frameMs": [
+            1353.6,
+            1224.3,
+            1147.2,
+            1121,
+            1113.3,
+            1224.8,
+            1087.1,
+            1049.1,
+            1247.3,
+            1232.5,
+            1060.7,
+            1307.6,
+            1351,
+            1418.9,
+            1304.8,
+            1429.3,
+            1467,
+            1102.4,
+            1239.8,
+            1164.1,
+            1122,
+            1288.4
+          ],
+          "runMedianMs": 1228.65,
+          "runP95Ms": 1428.78,
+          "runFps": 0.8131
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 370.9,
+          "downloadMs": 139.3,
+          "firstFrameMs": 2880.4,
+          "frameMs": [
+            671.8,
+            909.3,
+            643.7,
+            665,
+            648.8,
+            709.6,
+            651.9,
+            646.3,
+            662.6,
+            641.9,
+            661.6,
+            681.4,
+            683,
+            696.5,
+            684.5,
+            673.8,
+            655.3,
+            657.6,
+            913.3,
+            813.4,
+            811.5,
+            792
+          ],
+          "runMedianMs": 672.8,
+          "runP95Ms": 904.505,
+          "runFps": 1.4125
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 936.32,
+          "restErrorMm": 0.00024269487767014652,
+          "frameMs": [
+            11.318,
+            12.644,
+            11.525,
+            4.877,
+            5.417,
+            5.971,
+            4.829,
+            4.954,
+            4.701,
+            4.855,
+            4.445,
+            5.058,
+            4.555,
+            4.467,
+            5.345,
+            4.558,
+            5.132,
+            5.517,
+            6.142,
+            5.35,
+            4.776,
+            5.305,
+            5.869,
+            6.012,
+            5.43,
+            4.933,
+            5.076,
+            4.864,
+            5.579,
+            5.163,
+            5.417,
+            4.828,
+            5.234,
+            4.768,
+            11.667,
+            4.595,
+            5.796,
+            6.021,
+            6.102,
+            4.841,
+            4.934,
+            5.161,
+            4.873,
+            4.892,
+            4.893,
+            4.684,
+            5.16,
+            5.052,
+            5.437,
+            5.075,
+            5.401,
+            5.895,
+            5.458,
+            4.753,
+            4.619,
+            4.679
+          ],
+          "rendersMs": {
+            "12": 11502.24,
+            "21": 13799.51
+          },
+          "renderFps": 0.079,
+          "runMedianMs": 5.0635,
+          "runP95Ms": 6.0979,
+          "runFps": 183.3517
+        }
+      },
+      "screenshots": {
+        "trousersB-builder-12.png": "6f5395f457a54cae528219d2a2d525c7bc65b14da53336ced03bd97f4e673bbd",
+        "trousersB-builder-21.png": "43781b5eddeabc75d6b2127c7b99259994dd75189fcd5106630828ee83e5257d",
+        "trousersB-three-12.png": "e0f39326be96f3b91e7cf0b44b6bd48ef6886a5be9cdc48f4a3cdc03c679da1e",
+        "trousersB-three-21.png": "8c75afd78b29fa195fea75fbfa09f2c013e08f7e84a635463fa9519dddbd5706",
+        "trousersB-blender-12.png": "c76707c410c6f470fe3aeb370a8d5ac6265726a2d66eae8b5d98ac3add5ac8bd",
+        "trousersB-blender-21.png": "a1d55f2bfa2cbea1b2a145da735d659adf2a7e7fac9cae1391939000f1f2c745"
+      }
+    },
+    "dressB": {
+      "sha256": "7f3d648bd0e5366502153ab451596bee128e2cdefc6909772cbaaaccc43e60dc",
+      "glbBytes": 17364156,
+      "sidecarBytes": 36993,
+      "hangBytes": 746344,
+      "bones": 69,
+      "material": "Dress",
+      "heightM": 1.9826,
+      "vertices": 25916,
+      "triangles": 50996,
+      "thighVertices": 16880,
+      "hemEdges": 32639,
+      "hemCeilingM": 0.94722,
+      "radii": {
+        "L": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ],
+        "R": [
+          0.11773242924557109,
+          0.12149551048536883,
+          0.10701762843732364,
+          0.07577867348950101,
+          0.08430188402162822,
+          0.07409893150029838,
+          0.04860838232951322
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": 6.2964,
+        "gapP05Mm": 29.7104,
+        "insidePct": 0.0
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000128,
+          "jointsMaxMm": 0.000141
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000596,
+          "jointsMaxMm": 0.00067
+        },
+        "adjustedVsBuilder": {
+          "panelMaxMm": 0.000182,
+          "jointsMaxMm": 0.000141
+        }
+      },
+      "maxCorrectionMm": 47.792271,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.00452,
+            "stretchP99": 1.00247,
+            "verticalDeltaMm": 1.462,
+            "gapMinMm": 6.8867,
+            "gapP05Mm": 30.0361,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 1.79579,
+            "stretchP99": 1.56783,
+            "verticalDeltaMm": 30.7988,
+            "gapMinMm": 4.6829,
+            "gapP05Mm": 19.6111,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 1.89338,
+            "stretchP99": 1.6684,
+            "verticalDeltaMm": 34.1516,
+            "gapMinMm": 4.2682,
+            "gapP05Mm": 13.7962,
+            "insidePct": 0.0
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": 6.2964,
+            "gapP05Mm": 29.7104,
+            "insidePct": 0.0
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.00452,
+            "stretchP99": 1.00247,
+            "verticalDeltaMm": 1.4621,
+            "gapMinMm": 6.8867,
+            "gapP05Mm": 30.0361,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 2.0683,
+            "stretchP99": 1.78731,
+            "verticalDeltaMm": 37.5339,
+            "gapMinMm": 3.3502,
+            "gapP05Mm": 20.6964,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 2.27695,
+            "stretchP99": 1.95926,
+            "verticalDeltaMm": 42.5202,
+            "gapMinMm": -12.4368,
+            "gapP05Mm": 6.6138,
+            "insidePct": 2.4882
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": 6.2963,
+            "gapP05Mm": 29.7103,
+            "insidePct": 0.0
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.00452,
+            "stretchP99": 1.00247,
+            "verticalDeltaMm": 1.462,
+            "gapMinMm": 6.8867,
+            "gapP05Mm": 30.0361,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 2.0683,
+            "stretchP99": 1.78731,
+            "verticalDeltaMm": 37.5339,
+            "gapMinMm": 3.3501,
+            "gapP05Mm": 20.6963,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 2.27695,
+            "stretchP99": 1.95926,
+            "verticalDeltaMm": 42.5202,
+            "gapMinMm": -12.4368,
+            "gapP05Mm": 6.6138,
+            "insidePct": 2.4882
+          },
+          "Wave": {
+            "stretchMax": 1.00009,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0002,
+            "gapMinMm": 6.2963,
+            "gapP05Mm": 29.7103,
+            "insidePct": 0.0
+          }
+        },
+        "adjusted": {
+          "Idle": {
+            "stretchMax": 1.00452,
+            "stretchP99": 1.00247,
+            "verticalDeltaMm": 1.4621,
+            "gapMinMm": 6.8867,
+            "gapP05Mm": 30.0361,
+            "insidePct": 0.0
+          },
+          "Walk": {
+            "stretchMax": 1.79579,
+            "stretchP99": 1.56783,
+            "verticalDeltaMm": 30.7989,
+            "gapMinMm": 4.6829,
+            "gapP05Mm": 19.6111,
+            "insidePct": 0.0
+          },
+          "Run": {
+            "stretchMax": 1.89338,
+            "stretchP99": 1.6684,
+            "verticalDeltaMm": 34.1515,
+            "gapMinMm": 4.2681,
+            "gapP05Mm": 13.7962,
+            "insidePct": 0.0
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00001,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": 6.2963,
+            "gapP05Mm": 29.7103,
+            "insidePct": 0.0
+          }
+        },
+        "proxy": {
+          "Run": {
+            "stretchMax": 1.96994,
+            "stretchP99": 1.7148,
+            "verticalDeltaMm": 36.5517,
+            "gapMinMm": 4.1008,
+            "gapP05Mm": 16.0948,
+            "insidePct": 0.0
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1466.1,
+          "browser": "161.0.8219.4",
+          "loadMs": 12777.6,
+          "firstFrameMs": 5751.7,
+          "frameMs": [
+            4369.6,
+            4604.5,
+            4286.9,
+            3836.4,
+            3621.2,
+            3376.2,
+            3472,
+            4102.4,
+            4067.5,
+            4101.1,
+            4468.3,
+            4207.5,
+            4790.2,
+            5269.9,
+            5019.5,
+            4886,
+            5751.9,
+            5885.5,
+            4280.5,
+            4284.6,
+            4195.7,
+            3736.4
+          ],
+          "runMedianMs": 4282.55,
+          "runP95Ms": 5727.8,
+          "runFps": 0.2277
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 621.1,
+          "downloadMs": 393.1,
+          "firstFrameMs": 6333.2,
+          "frameMs": [
+            1990.2,
+            1837,
+            1793.2,
+            1679.5,
+            1781.1,
+            1648.5,
+            1702.1,
+            1619.9,
+            1629.2,
+            1674.5,
+            1699.9,
+            1788.2,
+            1796.5,
+            1908.6,
+            1992.3,
+            2135.2,
+            2105.3,
+            1879.6,
+            1734.9,
+            1894.1,
+            1686.3,
+            1779.5
+          ],
+          "runMedianMs": 1784.65,
+          "runP95Ms": 2099.65,
+          "runFps": 0.5534
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 5329.67,
+          "restErrorMm": 0.0002463273413013667,
+          "frameMs": [
+            31.201,
+            36.581,
+            31.972,
+            15.272,
+            16.015,
+            15.573,
+            17.646,
+            16.885,
+            17.273,
+            17.728,
+            19.055,
+            18.759,
+            17.822,
+            17.067,
+            16.884,
+            16.673,
+            17.029,
+            19.391,
+            23.297,
+            18.99,
+            18.556,
+            18.827,
+            17.81,
+            19.908,
+            16.12,
+            14.542,
+            15.467,
+            16.261,
+            15.134,
+            18.006,
+            15.3,
+            15.484,
+            18.733,
+            19.704,
+            35.607,
+            38.696,
+            69.17,
+            50.512,
+            17.987,
+            32.678,
+            28.903,
+            18.408,
+            19.46,
+            33.068,
+            17.866,
+            17.602,
+            19.031,
+            29.436,
+            23.764,
+            20.27,
+            30.332,
+            20.651,
+            15.719,
+            18.025,
+            18.396,
+            18.229
+          ],
+          "rendersMs": {
+            "12": 16433.38,
+            "21": 16459.38
+          },
+          "renderFps": 0.0608,
+          "runMedianMs": 20.4605,
+          "runP95Ms": 49.9212,
+          "runFps": 37.0489
+        },
+        "adjusted": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 722.1,
+          "downloadMs": 472.9,
+          "correctionMs": 135,
+          "firstFrameMs": 8010.2,
+          "frameMs": [
+            3196.2,
+            3681.5,
+            3538.8,
+            3545.9,
+            3026.3,
+            3281.2,
+            3578.4,
+            3661.3,
+            3339.5,
+            3311,
+            3736.5,
+            3536.7,
+            2993.4,
+            2816.6,
+            2766.6,
+            2875.6,
+            2520.6,
+            2475.7,
+            2647.2,
+            2441.1,
+            2696.8,
+            2299
+          ],
+          "runMedianMs": 3111.25,
+          "runP95Ms": 3680.49,
+          "runFps": 0.3237
+        }
+      },
+      "screenshots": {
+        "dressB-builder-12.png": "6db205a508768cccc4551fd60cfddacfbe07325c7392ecde199b87df801dc932",
+        "dressB-builder-21.png": "98e75edf985641bd12e03f9ab04c30904a7235274be91f916a8f3376ed3b965a",
+        "dressB-three-12.png": "1effcb65ecd49bc7dba07cabe0604509e982d991ae35b281690d46b5227e5795",
+        "dressB-three-21.png": "698ddefc5d4625331bfe13685076d937e4b18fe842f212016492f8334efd2bef",
+        "dressB-blender-12.png": "b80d228fc1f6016e3d5633584d1d77cc4526d673a5b835776c7beb95896f21cd",
+        "dressB-blender-21.png": "e470f281ab81468dd646d9fc5a7f8906dfd851843441350d20fac42048dad84e",
+        "dressB-adjusted-12.png": "6a36e49c9493aa30f9f1021ecd08f7bcafeeb89ae06c4f3ba7ca711aeab023db",
+        "dressB-adjusted-21.png": "7de22194aa4a5d3efcb69063334289044241495518cb90140c76912aebc8ddf0"
+      }
+    }
+  },
+  "samplesSHA256": "a9f830fcf8a8e2a6af1d89813028d87384ef6c6d44d4d4398349595cbd464856"
+}
