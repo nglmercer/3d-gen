@@ -187,6 +187,8 @@ Read the source's terms before sharing a pack: some services let you use their a
 
 ### In the builder, Studio and Play
 
+For clothes, open **Detailed → Clothing → Add clothing pack…** in the builder. Use **Choose files…** to select a `.ara-pack.json` file. Close the window when the new pack appears in the list.
+
 **Add animations…** (at the top of the builder's animation browser, and under Studio's performance picker) opens the Packs window. Drop animation files or pack files into it, or open **Add a pack by its address** and paste one. Its animations then appear under the pack's name in the builder's animation browser and Export panel, and in Studio's performance picker and category menu. Its outfits appear in the builder's **Clothing** section, under "From" and the pack's name; **Outfit colour** tints them. Its tops, outer layers, bottoms and dresses join the **Top**, **Jacket** and **Bottom** lists, its shoes and hats follow Ara's own under **Footwear** and **Hat**, and its glasses, belts and bags are ticked on under **Accessories**, "From packs".
 
 Packs stay in the browser, shared by the builder, Studio and Play, and work offline. Importing asks the browser to keep them when space runs low; clearing the site's data removes them, so **Download** keeps a copy of an imported pack. The Packs window lists each pack's author, licence and source, and removes packs. A pack that your Studio film uses can't be removed until its animations and outfits are taken out of the film. Adding a pack again, or a new version of it, replaces the one there.

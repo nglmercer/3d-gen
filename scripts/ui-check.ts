@@ -353,6 +353,11 @@ try {
     await evaluate("[...document.querySelectorAll('.mode-switch button')].find((b) => b.textContent.includes('Detailed')).click()");
     await waitFor("document.body.dataset.mode === 'detailed' && getComputedStyle(document.querySelector('#controls')).display !== 'none' && getComputedStyle(document.querySelector('#quick')).display === 'none'", 'Detailed', 3000);
   });
+  await step('Clothing opens the same pack importer as animations', async () => {
+    await evaluate("document.querySelector('#controls .clothing-packs').click()");
+    await waitFor("!!document.querySelector('#packs-dialog[open] input[type=file][accept*=json]')", 'clothing pack chooser', 3000);
+    await evaluate("document.querySelector('#packs-dialog [data-r=close]').click()");
+  });
   await step('slider rebuilds the character', async () => {
     const before = await statsNow();
     await evaluate(`(() => { const s = [...document.querySelectorAll('#controls .ctl')].find((c) => c.querySelector('span')?.textContent === 'Muscle').querySelector('input'); s.value = '0.9'; s.dispatchEvent(new Event('input')); })()`);
