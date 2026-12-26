@@ -45,7 +45,7 @@ export function bindSleeves(
         continue;
       }
       if (cape < 0) {
-        cape = addJointBlend(blends, defs, side + 'Mantle', arm, 0.42, true);
+        cape = addJointBlend(blends, defs, side + 'Mantle', arm, 0.63, true);
         elbow = addJointBlend(blends, defs, side + 'Sleeve', fore, 0.5);
       }
       j.fill(0, k, k + 4);
