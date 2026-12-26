@@ -1,4 +1,5 @@
 import {checkMobileBuilder} from './mobile-builder-check';
+const animeOnly = process.argv.includes('--anime');
 const mobileOnly=process.argv.includes('--mobile');
 const presetsOnly=process.argv.includes('--presets-only');
 const singletReview=process.argv.includes('--singlet-review');
@@ -33,7 +34,7 @@ const CHROME = process.env.CHROME ?? [
 if (!CHROME) throw new Error('No Chrome, Chromium or Edge found: set CHROME=/path/to/browser');
 
 const DIST = join(import.meta.dirname, '../dist');
-await build({ logLevel: 'error' });
+await build({ logLevel: 'error', ...(animeOnly ? { configLoader: 'runner', cacheDir: 'out/ui-cache' } : {}) });
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.pack': 'application/octet-stream', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json',
@@ -105,6 +106,7 @@ async function waitFor(js: string, what: string, ms = 120000): Promise<void> {
 // --- The checks -------------------------------------------------------------------------------
 const results: [string, boolean, string?][] = [];
 async function step(name: string, fn: () => Promise<void>) {
+  if (animeOnly && !/loads and builds|^Quick build switches to the anime/.test(name)) return;
   if(mobileOnly&&!/loads and builds|^Mobile /.test(name))return;
   if(gownsOnly&&!/loads and builds|^Gown /.test(name))return;
   if(presetsOnly&&!/loads and builds|^Preset expansion/.test(name))return;
@@ -275,14 +277,34 @@ try {
   });
   await step('Quick build switches to the anime head and restores the human hairstyle', async () => {
     let before = await statsNow();
+    if (animeOnly) {
+      await tap('hair:afro01');
+      await builtAfter(before, 'setting the human cut');
+      before = await statsNow();
+    }
     await tap('headStyle:anime'); await builtAfter(before, 'anime head');
     if (!/anime/.test(await sentence()) || await evaluate(`!!${quick('hair:afro01')}`)) throw Error('human hairstyle still shown');
+    const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
+    for (const [key, value] of [['animeHair', 'windswept'], ['animeHairDetail', 'light'], ['animeFace', 'soft'], ['animeHair', 'crop']]) {
+      await tap(key + ':' + value);
+      await waitFor(`${saved(key)} === '${value}' && ${quick(key + ':' + value)}.ariaPressed === 'true'`, key + ' saved');
+      // Let the history debounce settle before making a separate edit.
+      await new Promise((r) => setTimeout(r, 550));
+    }
+    if (!/short crop/.test(await sentence())) throw Error('Quick summary does not reflect the cut');
+    await evaluate("[...document.querySelectorAll('.qb-act')].find(b => b.textContent.includes('Undo')).click()");
+    await waitFor(`${saved('animeHair')} === 'windswept' && ${saved('animeHairDetail')} === 'light' && ${saved('animeFace')} === 'soft'`, 'undo only the cut');
+    const cutSelect = "[...document.querySelectorAll('#controls .ctl')].find(row => row.firstChild.textContent === 'Anime cut').querySelector('select')";
+    if (await evaluate(`${cutSelect}.value !== 'windswept'`)) throw Error('Detailed cut is out of sync');
+    await evaluate(`(() => { const sel = ${cutSelect}; sel.value = 'crop'; sel.dispatchEvent(new Event('change')); })()`);
+    await waitFor(`${saved('animeHair')} === 'crop' && ${quick('animeHair:crop')}.ariaPressed === 'true'`, 'Detailed selection in Quick');
     before = await statsNow();
     await tap('ornaments:off'); await builtAfter(before, 'removing the camellia');
     if ((await evaluate<string>(`${quick('ornaments:off')}.ariaPressed`)) !== 'true') throw Error('jewellery still shown');
     before = await statsNow();
     await tap('headStyle:human'); await builtAfter(before, 'human head');
     if ((await evaluate<string>(`${quick('hair:afro01')}.ariaPressed`)) !== 'true') throw Error('hairstyle was lost');
+    if (await evaluate(`!!${quick('animeHair:crop')} || ${saved('animeHair')} !== 'crop'`)) throw Error('human mode must hide and retain the anime cut');
   });
   await step('Quick build New face changes only the face, Surprise me keeps it, and Undo brings the last face back', async () => {
     type Saved = { gender: number; african: number; outfit: string; hair: string; modifiers: Record<string, number>; eyebrows: string; eyelashes: string };
