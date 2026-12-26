@@ -12,7 +12,7 @@
  */
 import { clipById } from '../../core/anim/clips';
 import { DEFAULT_PARAMS, PRESETS, newFace, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
-import { fitsAnime } from '../../core/looks/anime/options';
+import { animeControls, fitsAnime } from '../../core/looks/anime/options';
 import type { Ctx } from './context';
 import { $, el } from './dom';
 import type { History } from './history';
@@ -41,7 +41,7 @@ const ROWS: Record<StepId, string[]> = {
   heritage: ['heritage'],
   outfit: ['style'],
   colours: ['colours'],
-  hair: ['headStyle', 'ornaments', 'hair', 'sides', 'hairline', 'hairColour', 'beard', 'eyes', 'expression'],
+  hair: ['headStyle', ...animeControls.map((c) => c.key), 'ornaments', 'hair', 'sides', 'hairline', 'hairColour', 'beard', 'eyes', 'expression'],
   extras: ['glasses', 'jewellery', 'earrings', 'hat', 'tattoos', 'bag', 'held'],
   vehicle: ['vehicle', 'vehicleColour', 'vehicleDesign', 'vehicleFinish', 'vehicleVariant'],
   action: ['action'],
@@ -288,6 +288,9 @@ export function quickBuild(ctx: Ctx, hist: History): void {
       row('headStyle', 'Head style', [
         { id: 'human', label: 'Human', on: !anime }, { id: 'anime', label: 'Anime', on: anime },
       ], (id) => apply('headStyle', { headStyle: id as HumanParams['headStyle'] })),
+      ...(anime ? animeControls.map(({ key, label, values, labels }) =>
+        row(key, label, values.map((id, i) => ({ id, label: labels[i], on: id === (q[key] ?? values[0]) })),
+          (id) => apply(key, { [key]: id }), 'pills', key === 'animeHairDetail' ? 'Light uses fewer triangles for hair. Auto follows body detail.' : undefined)) : []),
       anime ? row('ornaments', 'Jewellery', [
         { id: 'on', label: 'Camellia', on: q.animeOrnaments !== false }, { id: 'off', label: 'None', on: q.animeOrnaments === false },
       ], (id) => apply('ornaments', { animeOrnaments: id === 'on' }), 'pills', 'Use New face for a variation or Detailed → Anime face to adjust individual features.')

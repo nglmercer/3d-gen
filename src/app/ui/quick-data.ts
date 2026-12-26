@@ -418,7 +418,8 @@ export function summary(p: HumanParams): { text: string; step?: string }[] {
   const style = styleById.get(styleOf(p) ?? '');
   const anime = p.headStyle === 'anime';
   const beard = !anime && g === 'man' ? beardPhrase[p.facialHair] : undefined;
-  const hair = anime ? 'with an anime face and a layered bob' : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
+  const cut = p.animeHair === 'crop' ? 'short crop' : p.animeHair === 'windswept' ? 'windswept bob' : 'layered bob';
+  const hair = anime ? `with an anime face and a ${cut}` : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
   // "An" before a vowel sound: "an athletic", "an 18-year-old", "an 80-year-old".
   const first = build || String(years);
   const parts: { text: string; step?: string }[] = [{ text: /^[aeiou]/i.test(first) || /^(8|11$|18$)/.test(first) ? 'An' : 'A' }];

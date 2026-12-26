@@ -2,7 +2,7 @@
 import { EYE_MAKEUP, EYE_MAKEUP_LABELS, LIPSTICKS, LIPSTICK_LABELS, type EyeMakeup, type Lipstick } from '../../core/looks/makeup';
 import { BROW_SHAVES, BROW_SHAVE_LABELS, type BrowShave } from '../../core/looks/brows';
 import { EXPRESSIONS, EXPRESSION_LABELS, type ExpressionId } from '../../core/face';
-import { animeSliders } from '../../core/looks/anime/options';
+import { animeControls, animeSliders } from '../../core/looks/anime/options';
 import { FACIAL_HAIR, FACIAL_HAIR_LABELS, type FacialHairId } from '../../core/looks';
 import { ageToYears, DETAILS, OUTFIT_PATTERN_LABELS, OUTFIT_PATTERNS, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
 import type { Ctx } from './context';
@@ -31,6 +31,7 @@ export function sidebar(ctx: Ctx): void {
       slider(ctx, 'Gender', () => p().gender, (v) => store.set({ gender: v }), 0, 1, 0.01, (v) => (v < 0.35 ? 'female' : v > 0.65 ? 'male' : 'mixed')),
       slider(ctx, 'Age', () => ageToYears(p().age), (v) => store.set({ age: yearsToAge(v) }), 12, 90, 1, (v) => `${v.toFixed(0)} y`),
       macro(ctx, 'Muscle', 'muscle'), macro(ctx, 'Weight', 'weight'), macro(ctx, 'Height', 'height'), macro(ctx, 'Proportions', 'proportions'), macro(ctx, 'Attractiveness', 'attractiveness'),
+      ...forHead('anime', slider(ctx, 'Illustrated proportions', () => p().animeProportions ?? 0, (v) => store.set({ animeProportions: v }), 0, 1)),
       macro(ctx, 'Breast size', 'breastSize'), macro(ctx, 'Breast firmness', 'breastFirmness'),
     ),
     section('Ethnicity', false,
@@ -50,7 +51,10 @@ export function sidebar(ctx: Ctx): void {
       el('div', { className: 'sub', textContent: 'Eyelashes' }), picker(ctx, cat.eyelashes, 'eyelashes', none('picker-thumbs/eyelashes-none.png'))),
     ),
     section('Hair', true, ...human(hairPanel(ctx)),
-      ...forHead('anime', color(ctx, 'Hair colour', 'hairColor', false),
+      ...forHead('anime',
+        ...animeControls.map(({ key, label, values, labels }) =>
+          selectRow(ctx, label, values.map((v, i): [string, string] => [v, labels[i]]), () => p()[key] ?? values[0], (v) => store.set({ [key]: v }))),
+        color(ctx, 'Hair colour', 'hairColor', false),
         selectRow(ctx, 'Jewellery', [['on', 'Camellia'], ['off', 'None']], () => p().animeOrnaments === false ? 'off' : 'on', (v) => store.set({ animeOrnaments: v === 'on' }))),
     ),
     section('Expression', true,

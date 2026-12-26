@@ -1,15 +1,21 @@
 import { add, clamp, cross, normalize, scale, sub, type Vec3 } from '../../math';
+import type { AnimeHair } from './options';
+import { drawCrop, drawWindswept } from './cuts';
 import { strandUV, swatch } from './paint';
 import { curve, type Surface } from './surface';
 
 const { sin, cos, PI, abs } = Math;
 // x, y, z, half-width, and bearing about the head, in radians.
-type Knot = [number, number, number, number, number];
+export type Knot = [number, number, number, number, number];
 
-export function drawHair(s: Surface, low: boolean) {
+export type Lock = (knots: Knot[], deep?: boolean, thin?: boolean) => void;
+
+export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
+  let count = 0;
   // A lock follows a space curve. Its two arched faces meet along the edges and the tip.
   function lock(knots: Knot[], deep = false, thin = false) {
     const path = curve(knots);
+    const phase = sin((count++ + 1) * 5.71);
     const center = (t: number) => path(t).slice(0, 3) as Vec3;
     for (const under of [false, true]) {
       const w = under || low || thin ? 4 : 8;
@@ -25,12 +31,17 @@ export function drawHair(s: Surface, low: boolean) {
           const radius = Math.max(0.07, r);
           const lift = (under ? -0.14 : 0.275) * Math.min(35, radius) * sin(PI * u) ** 0.78;
           const p = add(add([x, y, z], scale(side, radius * (2 * u - 1))), scale(normal, lift));
-          return { p, uv: strandUV(u, t, deep || under) };
+          // The new cuts catch the same light at the same height, even on locks of different lengths.
+          const v = cut === 'bob' ? t : clamp((y + 21 * phase) / 405 + 0.072 * phase * (2 * u - 1), 0, 1);
+          return { p, uv: strandUV(u, v, deep || under) };
         },
         under
       );
     }
   }
+
+  if (cut === 'crop') return drawCrop(s, low, lock);
+  if (cut === 'windswept') return drawWindswept(s, low, lock);
 
   // The violet lining shows through gaps left by the longer, brighter locks.
   s.grid(low ? 40 : 72, low ? 16 : 30, (u, t) => {
