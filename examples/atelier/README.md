@@ -70,7 +70,7 @@ The two exported files differ only in the `JOINTS_0` and `WEIGHTS_0` streams. On
 
 ## Inspect body fit, cloth motion and texture coordinates
 
-From this checkout open [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagnostico/Cortes.html) or the illustrated [report](diagnostico/Informe.html) in a browser. These three Spanish-language pages work offline without building the character. The [Markdown report](diagnostico/LIMITES.md) also renders on GitHub.
+From this checkout open [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagnostico/Cortes.html) or the illustrated [report](diagnostico/Informe.html) in a browser. These three Spanish-language pages work offline without building the character. Once you build the 3D viewer, they are also linked from **Comparación → Del dibujo al uniforme**. The [Markdown report](diagnostico/LIMITES.md) also renders on GitHub.
 
 [![Front elevation with belt and hem guides](diagnostico/silueta.png)](diagnostico/LIMITES.md)
 

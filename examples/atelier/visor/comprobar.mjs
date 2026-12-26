@@ -14,7 +14,7 @@ const {chromium}=req(req.resolve('playwright',{paths:[base]}))
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio']})
 const quick=process.argv.includes('--rapido')
 const temp=await mkdtemp(join(tmpdir(),'aster-ver-'))
-const evidence=join(root,'vistas')
+const evidence=process.env.ASTER_SHOTS ? resolve(process.env.ASTER_SHOTS) : join(root,'vistas')
 await mkdir(evidence,{recursive:true})
 const log=[]
 const ext=[]

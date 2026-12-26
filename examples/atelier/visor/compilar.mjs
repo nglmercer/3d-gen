@@ -37,6 +37,8 @@ const {outputFiles}=await build({
   plugins:[{name:'three-unico',setup(build){
     build.onResolve({filter:/^three$/},()=>({path:join(three,'build/three.module.js')}))
   }}],
+  // Keep this IIFE identical inside the TypeScript repository and in the external kit.
+  tsconfigRaw:{compilerOptions:{alwaysStrict:true}},
   write:false,target:'es2022',platform:'browser',format:'iife',minify:true,charset:'utf8'
 })
 const bundle='/*! '+license+'\n'+notice+' */\n'+outputFiles[0].text
