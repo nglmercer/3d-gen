@@ -6,6 +6,7 @@
 import type { AssetLibrary } from '../assets';
 import { blendInfluences, type PolyMesh, type Skin } from '../geometry';
 import type { Vec3 } from '../math';
+import type { JointBlend } from './blends';
 import { fullSkeleton, gameSkeleton, type BoneDef, type RigType } from './skeletons';
 
 /** 3x3 rotation, column-major: [x axis, y axis, z axis]. */
@@ -24,6 +25,8 @@ export interface Rig {
   type: RigType;
   restPose: 'A' | 'T';
   bones: RigBone[];
+  /** Optional local-rotation drivers for garment joints. */
+  blends?: JointBlend[];
   /** Hands holding something by a handle (a carried bag): their fingers stay closed in every clip. */
   holds?: ('Left' | 'Right')[];
   /** Hands holding something long and rigid that is part of the model (a sword): they keep the angle they were
@@ -303,15 +306,20 @@ function tposeSide(name: string): number {
  * Re-pose the bind pose into a T-pose with linear blend skinning. Mutates the
  * parts' positions and returns the re-posed bones.
  */
-export function applyTPose(bones: RigBone[], parts: PolyMesh[]): { bones: RigBone[]; move: (bone: number, p: Vec3) => Vec3 } {
+export function applyTPose(bones: RigBone[], parts: PolyMesh[], blends?: JointBlend[]): { bones: RigBone[]; move: (bone: number, p: Vec3) => Vec3 } {
   const X: Xform[] = [];
   bones.forEach((b, i) => {
     let x: Xform = b.parent >= 0 ? X[b.parent] : { R: IDENT, t: [0, 0, 0] };
-    const side = tposeSide(b.name);
+    const blend = blends?.find(driver => driver.bone === i);
+    const side = tposeSide(blend ? bones[blend.source].name : b.name);
     if (side) {
       const h = add(mulMV(x.R, b.head), x.t);
       const d = norm(mulMV(x.R, sub(b.tail, b.head)));
-      const q = fromTo(d, [side, 0, 0]);
+      // A sibling follows just its fraction of this swing when changing the bind pose, too.
+      const axis = cross(d, [side, 0, 0]);
+      const q = blend && len(axis) > 1e-7
+        ? axisAngle(norm(axis), blend.amount * Math.atan2(len(axis), d[0] * side))
+        : fromTo(d, [side, 0, 0]);
       // p' = q (R p + t - h) + h
       x = { R: mulMM(q, x.R), t: add(mulMV(q, sub(x.t, h)), h) };
     }
