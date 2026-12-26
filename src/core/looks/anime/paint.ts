@@ -63,10 +63,13 @@ function face(x: number, y: number, soft: boolean): RGB {
   c = lerpV(c, [247, 113, 108], 0.45 * bell(x / 23) * bell((y - 362) / 7));
   c = lerpV(c, [198, 119, 103], 0.5 * smooth(112, 100, y + 0.14 * x) + 0.38 * smooth(125, 145, a));
   if (soft) {
+    // The upper lid casts a warm shadow across the socket.
+    c = lerpV(c, [199, 91, 88], 0.22 * bell((a - 77) / 36) * bell((y - 246 + 0.08 * (a - 63)) / 10));
     const freckle = bell((a - 78) / 22) * bell((y - 299) / 13);
     c = lerpV(c, [255, 206, 193], 0.12 + 0.18 * freckle);
     c = lerpV(c, [221, 98, 94], 0.22 * freckle * smooth(0.74, 0.97, Math.cos((a + y * 0.7) * 1.56)));
-    c = lerpV(c, [245, 98, 98], 0.35 * bell((y - 359) / 4) * bell(x / 21));
+    c = lerpV(c, [250, 118, 126], 0.46 * bell((y - 359) / 5) * bell(x / 21));
+    c = lerpV(c, [241, 144, 129], 0.33 * bell((y - 367) / 3.4) * bell(x / 15));
   }
   return c;
 }
