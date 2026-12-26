@@ -7,14 +7,16 @@ const check = (ok, reason) => { if (!ok) throw Error(reason); };
 const now = () => performance.now();
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const ms = (t) => Math.round(100 * (now() - t)) / 100;
+let directory = 'work/';
 const get = async (file) => {
-  const response = await fetch(new URL('work/' + file, import.meta.url));
+  const response = await fetch(new URL(directory + file, import.meta.url), { cache: 'no-store' });
   check(response.ok, file);
   return response.arrayBuffer();
 };
 let player, renderer, scene, viewer;
 
-export async function prepare(mode) {
+export async function prepare(mode, v2, historical) {
+  if (v2) directory = 'work/v2/';
   player = mode;
   let packMs;
   if (mode === 'builder') {
@@ -27,8 +29,10 @@ export async function prepare(mode) {
     const { registerPack } = await import('../../../src/core/packs/index.ts');
     const { loadMocap } = await import('../../../src/core/anim/clips/mocap-store.ts');
     await loadMocap();
+    if (v2) await import(/* @vite-ignore */ ['..', 'src', 'referencia.mts'].join('/'));
     const t = now();
-    const pack = await fetch(new URL('../pack/Aster.ara-pack.json', import.meta.url));
+    const file = historical ? 'work/v2/control.ara-pack.json' : '../pack/Aster.ara-pack.json';
+    const pack = await fetch(new URL(file, import.meta.url));
     registerPack(await pack.text());
     packMs = ms(t);
     ({ renderer, scene } = viewer);
@@ -73,7 +77,7 @@ async function openBuilder(item) {
     await delay(10);
   }
   const loadMs = ms(t);
-  check(!!viewer.skirtLegs === !!item.sidecarBytes, 'Unexpected SkirtLegs state');
+  check(!!viewer.skirtLegs === !!(item.sidecarBytes || item.hasHang), 'Unexpected SkirtLegs state');
   const pose = (name, frame) => {
     const id = name.toLowerCase();
     if (viewer.playing?.id !== id) play(id);
@@ -158,9 +162,9 @@ export async function measure(spec, item, path) {
 
   const gl = renderer.getContext();
   const pixel = new Uint8Array(4);
-  function draw(frame) {
+  function draw(frame, name = 'Run') {
     const t = now();
-    run.pose('Run', frame);
+    run.pose(name, frame);
     renderer.render(scene, camera);
     // Include completion of the GPU work. Timing gl.draw calls alone mostly measures queue submission.
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
@@ -170,11 +174,16 @@ export async function measure(spec, item, path) {
   draw(1);
   const frameMs = [];
   for (let frame = 0; frame < 22; frame++) {
+    if (spec.draft && ![12, 21].includes(frame)) continue;
     frameMs.push(draw(frame));
     if (frame === 12 || frame === 21) {
       const blob = await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png'));
       await submit(frame, blob);
     }
+  }
+  if (spec.v2) {
+    draw(0, 'Reference');
+    await submit('reference', await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png')));
   }
   check(!gl.isContextLost() && gl.getError() === gl.NO_ERROR, 'WebGL failure');
   // vertexPosition is Viewer's CPU counterpart to the enabled shader. Also sample raw LBS from
@@ -205,4 +214,23 @@ export async function measure(spec, item, path) {
   await submit(player, points);
   if (raw) await submit('raw', raw);
   return { loadMs: run.loadMs, downloadMs: run.downloadMs, correctionMs: run.correctionMs, firstFrameMs, frameMs };
+}
+
+// One warm-up per GLB, then a balanced Latin square. Every file occupies every ordinal once,
+// and each other candidate is its immediate predecessor exactly once within the measured rows.
+export async function loadCosts(files) {
+  check(player === 'cost' && files.length === 4, 'Expected four inputs');
+  const results = [];
+  const order = [[0, 1, 2, 3], [0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 0, 2, 1]];
+  for (const [pass, row] of order.entries()) {
+    for (const i of row) {
+      const { key, sha256, clips, glbBytes } = files[i];
+      const run = await openThree({ key, sha256, material: 'Dress' }, clips);
+      check(run.mesh.morphTargetInfluences.length === 34, 'Target count ' + key);
+      const { loadMs, downloadMs } = run;
+      results.push({ key, pass, sha256, glbBytes, loadMs, downloadMs, parseMs: +(loadMs - downloadMs).toFixed(2) });
+      run.close();
+    }
+  }
+  return results;
 }

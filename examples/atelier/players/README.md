@@ -2,7 +2,7 @@
 
 [Open the offline comparison](gallery.html) after downloading this folder. Switch the body, garment or instant of the run. Each view is an actual capture. The gallery also links to the complete editor windows for [Camelia](shots/dressA-editor.png), [the procedural mini](shots/skirtA-editor.png) and [uniform trousers](shots/trousersA-editor.png).
 
-This is the original **v1 control with four clips** for [issue #2](https://github.com/nglmercer/3d-gen/issues/2), using Ara and the pack at [a7d6edf](https://github.com/nglmercer/3d-gen/tree/a7d6edf/examples/atelier). The dress A export and its sidecar matched the v1 example byte for byte. The figures describe that revision. The same scripts can test a revised pack. They leave the example model and the builder unchanged.
+This is the original **v1 control with four clips** for [issue #2](https://github.com/nglmercer/3d-gen/issues/2), using Ara and the pack at [a7d6edf](https://github.com/nglmercer/3d-gen/tree/a7d6edf/examples/atelier). The dress A export and its sidecar matched the v1 example byte for byte. The figures describe that revision. See the [separate v2 study](v2/README.md) for the revised pack and its load comparison. The two studies use separate output folders. They leave the example model and the builder unchanged.
 
 | Run at 0.40 s | Editor | Three.js, GLB alone | Blender | Three.js with Ara |
 | --- | --- | --- | --- | --- |
@@ -78,11 +78,12 @@ npm ci --prefix examples/atelier/visor --ignore-scripts --no-audit --no-fund
 node examples/atelier/players/verify.mjs
 ```
 
-The last command verifies the saved evidence offline, including all 12 gallery states at phone and desktop widths. For the v1 baseline, check out a7d6edf separately and copy this players folder into that snapshot under examples/atelier. To regenerate the evidence with the current sources, run the following from the repository root. This replaces the study's captures, CSV and JSON. Intermediate GLBs and traces stayed under 300 MiB in the ignored `work/` directory here.
+The last command verifies the saved evidence offline, including all 12 gallery states at phone and desktop widths. To replay v1 with the current Ara source, use the commands below. The control script reads the two original inputs with `git show`. It needs commit `a7d6edf` available locally and checks the original four-clip GLB hash. This replaces the study's captures, CSV and JSON. Intermediate GLBs and traces stayed under 300 MiB in the ignored `work/` directory here.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 GOMAXPROCS=1
-node --import tsx examples/atelier/players/cases.mts
+bash examples/atelier/players/control.sh
+node --import tsx examples/atelier/players/cases.mts --v1
 blender -b --factory-startup --offline-mode --disable-autoexec -t 1 --python-exit-code 1 --python examples/atelier/players/blender.py
 node examples/atelier/players/web.mjs
 node examples/atelier/players/motion.mjs

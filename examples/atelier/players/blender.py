@@ -12,8 +12,10 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 
 HERE = Path(__file__).resolve().parent
-WORK = HERE / 'work'
-SHOTS = HERE / 'shots'
+args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+v2 = '--v2' in args
+WORK = HERE / ('work/v2' if v2 else 'work')
+SHOTS = (WORK if v2 else HERE) / 'shots'
 SHOTS.mkdir(exist_ok=True)
 spec = json.loads((WORK / 'cases.json').read_text())
 
@@ -69,9 +71,9 @@ def camera_and_lights(scene, camera):
     scene.render.threads_mode = 'FIXED'
     scene.render.threads = 1
     scene.cycles.device = 'CPU'
-    scene.cycles.samples = 6
+    scene.cycles.samples = 1 if spec.get('draft') else 6
     scene.cycles.max_bounces = 1
-    scene.cycles.use_denoising = True
+    scene.cycles.use_denoising = not spec.get('draft')
     scene.view_settings.view_transform = 'Standard'
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGB'
@@ -123,19 +125,42 @@ def run(case):
             assert np.allclose(np.array(posed.matrix_world), np.eye(4))
             positions(posed.data)[ids].astype('<f4').tofile(fp)
             xyz([rig.matrix_world @ rig.pose.bones[j].head for j in case['joints']]).astype('<f4').tofile(fp)
-            if name == 'Run' and frame in (12, 21):
-                scene.render.filepath = str(SHOTS / f'{key}-blender-{frame}.png')
+            if (name == 'Run' and frame in (12, 21)) or name == 'Reference':
+                tag = 'reference' if name == 'Reference' else frame
+                scene.render.filepath = str(SHOTS / f'{key}-blender-{tag}.png')
                 t0 = perf_counter()
                 bpy.ops.render.render(write_still=True)
-                renders[frame] = round((perf_counter() - t0) * 1000, 2)
+                renders[tag] = round((perf_counter() - t0) * 1000, 2)
     result = dict(version=bpy.app.version_string, loadMs=round(imported, 2), restErrorMm=error,
                   frameMs=[round(t, 3) for t in timings], rendersMs=renders, sha256=case['sha256'])
     (WORK / (key + '.blender.json')).write_text(json.dumps(result))
     print('OK', key, imported, renders, flush=True)
 
 
+def compare_loads():
+    # Same order as GLTFLoader. Clear all Blender data blocks between imports.
+    order = [[0, 1, 2, 3], [0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 0, 2, 1]]
+    loads = []
+    for i, row in enumerate(order):
+        for index in row:
+            item = spec['files'][index]
+            key = item['key']
+            path = WORK / (key + '.glb')
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256']
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            bpy.context.scene.render.fps = 30
+            start = perf_counter()
+            bpy.ops.import_scene.gltf(filepath=str(path))
+            duration = round((perf_counter() - start) * 1000, 2)
+            assert sorted(bpy.data.actions.keys()) == sorted(item['clips'])
+            loads.append(dict(key=key, sha256=item['sha256'], passIndex=i, loadMs=duration))
+    (WORK / 'blender-cost.json').write_text(json.dumps(dict(loads=loads)))
+
+
 if __name__ == '__main__':
-    selected = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    selected = [arg for arg in args if not arg.startswith('--')]
+    if v2 and not selected:
+        compare_loads()
     for item in spec['cases']:
         if not selected or item['key'] in selected:
             run(item)

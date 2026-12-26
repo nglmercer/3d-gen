@@ -6,16 +6,17 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const here = import.meta.dirname;
+const v2 = process.argv.includes('--v2');
+const draft = v2 && process.argv.includes('--draft');
+const here = resolve(import.meta.dirname, draft ? 'work/v2' : v2 ? 'v2' : '.');
 const file = (name) => readFile(resolve(here, name));
 const digest = async (name) => createHash('sha256').update(await file(name)).digest('hex');
-const { chromium } = createRequire(resolve(here, '../visor/package.json'))('playwright');
 const report = JSON.parse(await file('report.json'));
 assert.equal(await digest('samples.csv'), report.samplesSHA256);
 assert.equal(report.targets.length, 34);
-assert.deepEqual(report.clips, ['Idle', 'Walk', 'Run', 'Wave']);
+assert.deepEqual(report.clips, ['Idle', 'Walk', 'Run', 'Wave', ...(v2 ? ['Reference'] : [])]);
 const rows = (await file('samples.csv')).toString().trimEnd().split('\n').slice(1);
-assert.equal(rows.length, 6 * 3 * 56 + 4 * (56 + 22));
+assert.equal(rows.length, v2 ? 2 * 3 * 57 : 6 * 3 * 56 + 4 * (56 + 22));
 const shots = new Set();
 for (const result of Object.values(report.cases)) {
   for (const error of Object.values(result.parity)) {
@@ -26,7 +27,38 @@ for (const result of Object.values(report.cases)) {
     shots.add(name);
   }
 }
+if (v2) {
+  const original = JSON.parse(await file(resolve(import.meta.dirname, 'report.json')));
+  const source = (path) => resolve(import.meta.dirname, '..', path);
+  assert.equal(shots.size, 18);
+  assert.equal(report.inventory.v1.packSHA256, original.packSHA256);
+  assert.deepEqual(report.targets, original.targets);
+  const [control, matched, ...releases] = report.files;
+  assert.equal(control.sha256, original.cases.dressA.sha256);
+  assert.equal(control.recipeSHA256, matched.recipeSHA256);
+  assert.deepEqual(control.clips, matched.clips);
+  for (const model of releases) {
+    assert.equal(model.sha256, report.cases[model.key].sha256);
+    assert.equal(model.recipeSHA256, await digest(source('modelo/' + model.key + '.params.json')));
+    assert.deepEqual(model.clips, report.clips);
+    assert.equal(model.skinJoints, report.cases[model.key].bones);
+  }
+  assert.equal(report.inventory.v2.packSHA256, await digest(source('pack/Aster.ara-pack.json')));
+  assert(report.inventory.v2.remaining >= 0);
+  for (const player of ['three', 'blender']) {
+    const { loads } = report.imports[player];
+    assert.equal(loads.length, 20);
+    for (const model of report.files) {
+      const subset = loads.filter((s) => s.key === model.key);
+      assert.equal(subset.length, 5);
+      assert(subset.every((s) => s.sha256 === model.sha256 && s.loadMs > 0));
+    }
+  }
+  console.log(shots.size, 'images,', rows.length, 'pose records, 40 timed imports');
+  process.exit(0);
+}
 assert.equal(shots.size, 47);
+const { chromium } = createRequire(resolve(here, '../visor/package.json'))('playwright');
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();

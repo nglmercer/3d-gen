@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
+import { savePanel } from './panel.mts';
 import { nodeLibrary } from '../../../scripts/node-assets';
 import { readCharacterSettings } from '../../../src/app/character-file';
 import { buildHuman, type Character } from '../../../src/core/human';
@@ -17,9 +18,13 @@ const get = (name: string) => readFile(resolve(here, '..', name));
 const save = (name: string, data: Uint8Array | string) => writeFile(resolve(work, name), data);
 const hash = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
 const lib = await nodeLibrary();
-const pack = await get('pack/Aster.ara-pack.json');
+const historical = process.argv.includes('--v1');
+const pack = historical ? await readFile(resolve(work, 'v2/control.ara-pack.json')) : await get('pack/Aster.ara-pack.json');
+assert.equal(hash(pack), JSON.parse((await readFile(resolve(here, 'report.json'))).toString()).packSHA256,
+  'This is the v1 comparison. Run bash examples/atelier/players/control.sh and use cases.mts --v1 on a v2 checkout.');
 registerPack(pack.toString());
-const original = JSON.parse((await get('modelo/Atelier.params.json')).toString());
+const original = JSON.parse((historical ? await readFile(resolve(work, 'v2/control.params.json')) :
+  await get('modelo/Atelier.params.json')).toString());
 const camera = { width: 400, height: 560, span: 2.17, centerY: 1.05, yaw: -48, distance: 4 };
 const clips = ['Idle', 'Walk', 'Run', 'Wave'];
 const frames = [
@@ -58,24 +63,7 @@ for (const [body, shape] of Object.entries(bodies)) {
     if (id === 'trousers') assert.deepEqual(restJoints, bareLegs!.restJoints);
     const radii = ch.legs ?? bareLegs?.radii;
     assert(radii && (!!mesh.hang === (id !== 'trousers')));
-    const group = mesh.groups.find((g) => mesh.materials[g.material].name === material);
-    assert(group, key + ' ' + mesh.materials.map((m) => m.name).join(','));
-    const tri = [];
-    for (let i = 0; i < group.indices.length; i += 3) {
-      const k = group.indices[i] * 2;
-      // The original Camelia atlas uses tile 82. The expanded panel also occupies the lower left band.
-      const cell = Math.floor(mesh.uvs[k] * 16) + 16 * Math.floor((1 - mesh.uvs[k + 1]) * 16);
-      if (id === 'dress' && !(cell === 82 || (cell >= 192 && cell % 16 < 8))) continue;
-      tri.push(group.indices[i], group.indices[i + 1], group.indices[i + 2]);
-    }
-    const ids = Array.from(new Set(tri)).sort((a, b) => a - b);
-    assert(ids.length > (id === 'dress' ? 5000 : 300));
-    const offsets = new Map(ids.map((index, i) => [index, i]));
-    const rest = Float32Array.from(ids.flatMap((i) => [...mesh.positions.subarray(3 * i, 3 * i + 3)]));
-    await save(key + '.rest', Buffer.from(rest.buffer));
-    await save(key + '.ids', Buffer.from(Uint32Array.from(ids).buffer));
-    await save(key + '.tri', Buffer.from(Uint32Array.from(tri, (i) => offsets.get(i)!).buffer));
-
+    const { group, ids, tri } = await savePanel(ch, { key, id, material }, work);
     const plan = planExport(ch, { ...DEFAULT_EXPORT, format: 'glb', clips: clips.map((c) => c.toLowerCase()) });
     const glb = Buffer.from((await runExport(lib, ch, plan)).data);
     const doc = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString());
@@ -99,4 +87,4 @@ for (const [body, shape] of Object.entries(bodies)) {
     cases.push(details);
   }
 }
-await save('cases.json', JSON.stringify({ packSHA256: hash(pack), camera, clips, frames, cases }, null, 2) + '\n');
+await save('cases.json', JSON.stringify({ historical, packSHA256: hash(pack), camera, clips, frames, cases }, null, 2) + '\n');

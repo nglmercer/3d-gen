@@ -5,13 +5,15 @@ import { resolve } from 'node:path';
 import { createServer } from 'vite';
 
 const here = import.meta.dirname;
-const work = resolve(here, 'work');
-const shots = resolve(here, 'shots');
+const v2 = process.argv.includes('--v2');
+const work = resolve(here, v2 ? 'work/v2' : 'work');
+const shots = resolve(v2 ? work : here, 'shots');
 const { chromium } = createRequire(resolve(here, '../visor/package.json'))('playwright');
 const spec = JSON.parse(await readFile(resolve(work, 'cases.json'), 'utf8'));
-const modes = process.env.PLAYERS?.split(',') ?? ['builder', 'three', 'adjusted'];
-if (modes.some((m) => !['builder', 'three', 'adjusted'].includes(m))) throw Error('Unknown player');
-const selected = process.argv.slice(2);
+const defaults = v2 ? ['builder', 'three', 'cost'] : ['builder', 'three', 'adjusted'];
+const modes = process.env.PLAYERS?.split(',') ?? defaults;
+if (modes.some((m) => !defaults.includes(m))) throw Error('Unknown player');
+const selected = process.argv.slice(2).filter((arg) => arg !== '--v2');
 const cases = spec.cases.filter((item) => !selected.length || selected.includes(item.key));
 if (!cases.length) throw Error('Expected a case key, e.g. dressA');
 await mkdir(shots, { recursive: true });
@@ -44,11 +46,18 @@ try {
     const url = origin + (player === 'builder' ? '/app/#demo' : base + 'independent.html');
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
     if (player === 'builder') await page.waitForFunction(() => window.ara?.store.current, null, { timeout: 120000 });
-    const info = await page.evaluate(async ({ base, player }) => {
+    const info = await page.evaluate(async ({ base, player, v2, historical }) => {
       window.study = await import(base + 'playback.js');
-      return window.study.prepare(player);
-    }, { base, player });
+      return window.study.prepare(player, v2, historical);
+    }, { base, player, v2, historical: spec.historical });
     console.log(player, info);
+    if (player === 'cost') {
+      const loads = await page.evaluate((files) => window.study.loadCosts(files), spec.files);
+      if (errors.length) throw Error(errors.join('\n'));
+      await writeFile(resolve(work, 'three-cost.json'), JSON.stringify({ ...info, browser: browser.version(), loads }));
+      await page.close();
+      continue;
+    }
     for (const item of cases) {
       if (player === 'adjusted' && !item.sidecarBytes) continue;
       const { key } = item;
@@ -62,9 +71,10 @@ try {
       });
       const result = await page.evaluate(async ({ spec, item, path }) =>
         window.study.measure(spec, item, path), { spec, item, path });
-      for (const kind of [player, '12', '21', ...(player === 'builder' ? ['raw'] : [])]) {
+      const captures = v2 ? ['12', '21', 'reference'] : ['12', '21'];
+      for (const kind of [player, ...captures, ...(player === 'builder' ? ['raw'] : [])]) {
         if (!payloads.get(kind)?.length) throw Error('Missing ' + kind);
-        const file = ['12', '21'].includes(kind) ? resolve(shots, [key, player, kind].join('-') + '.png') :
+        const file = captures.includes(kind) ? resolve(shots, [key, player, kind].join('-') + '.png') :
           resolve(work, key + '.' + kind);
         await writeFile(file, payloads.get(kind));
       }
