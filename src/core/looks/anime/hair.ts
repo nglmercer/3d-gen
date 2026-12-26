@@ -31,6 +31,15 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
           const radius = Math.max(0.07, r);
           const lift = (under ? -0.14 : 0.275) * Math.min(35, radius) * sin(PI * u) ** 0.78;
           const p = add(add([x, y, z], scale(side, radius * (2 * u - 1))), scale(normal, lift));
+          // A curved part opens between two raised roots. Warp after profiling
+          // so both faces of each lock still meet all the way up to the crown.
+          if (cut === 'windswept' && p[1] < 80) {
+            const offset = p[0] - 21 + 0.00028 * (p[2] - 45) ** 2;
+            const crease = 15 * Math.exp(-((offset / 17) ** 2));
+            const left = 19 * Math.exp(-(((offset + 42) / 41) ** 2));
+            const right = 11 * Math.exp(-(((offset - 32) / 34) ** 2));
+            p[1] += (crease - left - right) * (1 - p[1] / 80) ** 2;
+          }
           // The new cuts catch the same light at the same height, even on locks of different lengths.
           const v = cut === 'bob' ? t : clamp((y + 21 * phase) / 405 + 0.072 * phase * (2 * u - 1), 0, 1);
           return { p, uv: strandUV(u, v, deep || under) };

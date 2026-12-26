@@ -1,5 +1,5 @@
 import { clamp, lerp, pchip, smoothstep, type Vec3 } from '../../math';
-import { irisUV, skinUV, swatch } from './paint';
+import { browUV, irisUV, skinUV, swatch } from './paint';
 import type { Surface, UV } from './surface';
 import { animeSliders } from './options';
 
@@ -191,10 +191,10 @@ function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
   const upper = (u: number) => base(u) - (soft ? 19 : 16.4) * open(u);
   const lower = (u: number) => base(u) + (soft ? 21.6 : 22.4) * open(u);
   const columns = low ? 16 : 32;
-  const point = (u: number, v: number, dx: number, dy: number, offset: number, uv: UV) => {
+  const point = (u: number, v: number, dx: number, dy: number, offset: number, uv: UV, closedShift = dy) => {
     const x = sign * (xAt(u) + dx),
       y = lerp(upper(u), lower(u), v) + dy;
-    const closed = base(u) + 9 * open(u) + dy;
+    const closed = base(u) + 9 * open(u) + closedShift;
     const z = front(x, y) + offset + 3.3 * open(u) * Math.max(0, 4 * v * (1 - v));
     const deflect = (dy: number): Vec3 => [0, dy, front(x, y + dy) + offset - z];
     return {
@@ -218,32 +218,46 @@ function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
     sign < 0
   );
   s.grid(columns, 2, (u, v) =>
-    point(u, 0, 0, lerp(-1, 1, v) * (1 + (soft ? 5.6 : 5) * open(u) * (0.55 + u)), 3.6, swatch('line', 0.05 + 0.2 * v + 0.3 * Math.abs(2 * u - 1)))
+    point(u, 0, 0, lerp(-1, 1, v) * (1 + (soft ? 4.9 : 5) * open(u) * (0.55 + u)), 3.6, swatch('line', 0.05 + 0.2 * v + 0.3 * Math.abs(2 * u - 1)))
   );
-  s.grid(columns, 1, (u, v) => point(u, 1, 0, (v - 0.5) * (1 + 2.4 * u ** 3), 2.8, swatch('rose', 0.63 * (1 - u))));
+  s.grid(columns, 1, (u, v) => point(u, 1, 0, (v - 0.5) * (1 + (soft ? 4.1 : 2.4) * u ** 3), 2.8, swatch('rose', 0.63 * (1 - u))));
   s.grid(columns, 1, (u, v) => point(u, 0, 0, -14 * open(u) - (v - 0.5) * 1.45 * open(u), 1.9, swatch('rose', 0.37 + 0.3 * u)));
-  // Eyeliner has its own silhouette when seen in profile.
-  for (const [root, run, lift, width] of [
+  // The wing joins the upper rim, fans out, then flicks up at the temple.
+  // Its base tracks the blink while the outer tip stays on the cheekbone.
+  if (soft) s.grid(7, 1, (t, v) => {
+    const x = 86 + 37 * t;
+    const u = Math.min(1, (x - 30) / 76);
+    const top = 242 + 3.7 * sin(PI * t) + 1.7 * t;
+    const bottom = 253 + 11.2 * sin(PI * t) - 9.3 * t;
+    const closed = (v - 0.5) * 10 * (1 - t) - 12 * smoothstep(0.28, 1, t);
+    return point(u, 0, x - xAt(u), lerp(top, bottom, v) - upper(u), 5 + 12 * t, swatch('line', 0.07 + 0.26 * v), closed);
+  });
+  const lashes = soft ? [
+    [0.8, 16, 11, 5.4],
+    [0.64, 10, 13.3, 4.3],
+    [0.45, 5.5, 11.8, 3.1],
+  ] : [
     [0.85, 23, 10, 8.4],
     [0.73, 12, 14, 4.5],
     [0.53, 8, 13, 3.2],
     [0.39, 4, 10, 2.2],
-  ]) {
+  ];
+  for (const [root, run, lift, width] of lashes) {
     s.grid(7, 1, (t, v) => {
       const y = (v - 0.5) * width * (1 - t) - 3 - lift * t * t;
       // Curve up and out to keep a tapered silhouette beside the nose in profile.
-      return point(root, 0, t * run, soft ? y - 3.6 * t ** 3 : y, 5.5 + t * (soft ? 12.5 : 2.9), swatch('line', 0.1 + 0.37 * t));
+      return point(root, 0, t * run, y, 5.5 + t * (soft ? 14 : 2.9), swatch('line', 0.1 + 0.37 * t));
     });
   }
   for (const u of [0.74, 0.85, 0.93])
-    s.grid(3, 1, (t, v) => point(u, 1, t * 4, (v - 0.5) * (1 - t) * 1.6 + 3.3 * t, 3.4, swatch('rose', 0.2)));
+    s.grid(3, 1, (t, v) => point(u, 1, t * (soft ? 6 : 4), (v - 0.5) * (1 - t) * (soft ? 2.1 : 1.6) + 3.3 * t, 3.4, swatch('rose', 0.2)));
   s.grid(22, 2, (u, v) => {
     const x = sign * (24 + 78 * u),
       y = 230 - 10 * sin(PI * u * 0.76) - 1.5 * u + (v - 0.5) * (2.3 + 5 * open(u)) * (1 - u ** 4);
     const lift = (h: number): Vec3 => [0, h, front(x, y + h) - front(x, y)];
     return {
       p: [x, y, front(x, y) + 2.2],
-      uv: swatch('violet', 0.39 + 0.28 * v),
+      uv: soft ? browUV(u, v) : swatch('violet', 0.39 + 0.28 * v),
       moves: {
         ['browDown' + side]: lift(13 * (1 - u)),
         ['browOuterUp' + side]: lift(-15 * u),
