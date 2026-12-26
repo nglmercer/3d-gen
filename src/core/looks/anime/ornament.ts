@@ -53,8 +53,12 @@ export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
   if (cut !== 'bob') s.stroke(3, (t) => [centre[0] - 67 * t, centre[1], centre[2] - 43 * t], () => 3.4, swatch('gold', 0.09));
   flower(s, low, centre);
   for (const sign of [-1, 1]) {
-    const chain = (t: number): Vec3 => cut === 'bob' ? [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4]
-      : [187 + sign * 7 + sin(t * PI) * 12, 200 + 191 * t, 94 - sign * 10 + 8 * sin(t * PI)];
+    const chain = (t: number): Vec3 => {
+      if (cut === 'bob') return [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4];
+      // The swept lock turns back over the ear. Let the beads clear its outer arc.
+      if (cut === 'windswept') return [195 + sign * 7 + 18 * sin(t * PI), 200 + 191 * t, 55 - sign * 7 + 28 * (1 - t) ** 2];
+      return [187 + sign * 7 + sin(t * PI) * 12, 200 + 191 * t, 94 - sign * 10 + 8 * sin(t * PI)];
+    };
     s.stroke(12, chain, () => 2.4, swatch('gold', 0.16));
     const n = sign < 0 ? 17 : 18;
     for (let i = 0; i <= n; i++) {

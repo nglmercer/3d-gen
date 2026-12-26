@@ -69,10 +69,10 @@ function checkBlinks(m: MeshData) {
   ] as const) {
     const d = deltas[names.indexOf('eyeBlink' + side)];
     const columns = new Map<number, number[]>();
-    // The aperture is the part of the face painted from the eye patch of the atlas.
+    // Check just the eye patch. The brow strip begins at y = 786 in the soft atlas.
     for (const i of vertices(m, 'Camellia face')) {
       const v = 1 - m.uvs[2 * i + 1];
-      if (v < 0.5 || v > 0.81 || m.uvs[2 * i] > 0.5) continue;
+      if (v < 0.5 || v >= 779 / 1024 || m.uvs[2 * i] > 0.5) continue;
       const x = m.positions[3 * i];
       if (x * sign < 0) {
         assert.equal(Math.abs(d[i * 3 + 1]), 0, 'a wink leaves the other eye open');
@@ -171,6 +171,18 @@ for (const cut of animeHair) {
     checkBlinks(variant.mesh);
     const { names, deltas } = variant.mesh.morphs!;
     assert.deepEqual(names, faceShapeNames(true));
+    if (params.animeFace === 'soft') {
+      const brow = [...vertices(variant.mesh, 'Camellia face')].filter((i) => {
+        const v = 1 - variant.mesh.uvs[2 * i + 1];
+        return v >= 779 / 1024 && v < 832 / 1024 && variant.mesh.uvs[2 * i] <= 0.5;
+      });
+      const lift = deltas[names.indexOf('browInnerUp')];
+      assert.ok(brow.some((i) => lift[3 * i + 1] > 0.005), 'the painted brows follow the expression');
+      for (const name of ['eyeBlinkLeft', 'eyeBlinkRight']) {
+        const blink = deltas[names.indexOf(name)];
+        assert.ok(brow.every((i) => !blink[3 * i + 1]), 'blinking leaves the brows in place');
+      }
+    }
     for (const i of vertices(variant.mesh, 'Camellia hair')) {
       assert.ok(deltas.every((d) => !d[3 * i] && !d[3 * i + 1] && !d[3 * i + 2]), 'expressions leave the hair stationary');
     }
