@@ -6,7 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { AssetLibrary } from '../src/core/assets';
 import { buildHuman } from '../src/core/human';
@@ -16,6 +16,12 @@ import { DEFAULT_PARAMS, PRESETS, randomParams, type HumanParams } from '../src/
 const assets = resolve(import.meta.dirname, '../public/assets');
 if (!existsSync(join(assets, 'web/index.json'))) throw Error('Build the web data first: npx tsx scripts/build-web-assets.ts');
 const source = { read: async (p: string) => new Uint8Array(await readFile(join(assets, p))) };
+// The web index can have all targets but no textures if the two asset builds overlap.
+const index = JSON.parse(await readFile(join(assets, 'web/index.json'), 'utf8'));
+const available = new Set([...index.full, ...await readdir(join(assets, 'web/textures'))]);
+const textures = await readdir(join(assets, 'textures'));
+assert.ok(textures.length, 'expected a populated texture directory');
+for (const file of textures) assert.ok(available.has(file), `missing web texture: ${file}`);
 const full = await new AssetLibrary(source).init(), web = await new AssetLibrary(source).initWeb();
 const cases: HumanParams[] = [...['The Bride', 'The Soldier', 'The Covert Spy', 'The Zulu Warrior', 'Teen'].map((n) => ({ ...DEFAULT_PARAMS, ...PRESETS[n], name: n })), ...[7, 42, 99, 1234].map((s) => randomParams(s, full.catalog))];
 for (const p of cases) {
