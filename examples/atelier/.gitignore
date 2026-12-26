@@ -17,5 +17,7 @@ modelo/movimiento.png
 vistas/visor-*.png
 !vistas/visor-ara-040.png
 !vistas/visor-carrera-040.png
+!vistas/visor-inicial-040.png
+!vistas/visor-inicial-ara-040.png
 renders/
 visor/node_modules/

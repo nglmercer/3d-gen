@@ -100,25 +100,40 @@ async function main() {
   const mesh=new THREE.MeshBasicMaterial({color:0x3f394d,wireframe:true,side:THREE.DoubleSide})
   const painted=new Map()
   model.scene.traverse(o=>{if(o.isMesh)painted.set(o,o.material)})
-  let cloth='glb',currentMode='painted',adjusted=null
+  let cloth='glb',skin='shared',currentMode='painted',variants=null
   const dress=[...painted.keys()].find(ob=>ob.material.name==='Dress')
   if(dress && typeof DecompressionStream!=='undefined') {
     try {
-      adjusted=await materialesDeAra(dress,[dress.material,clay,mesh])
+      variants=await materialesDeAra(dress,[dress.material,clay,mesh])
       q('#drape-control').hidden=false
+      q('#skin-control').hidden=!variants.original
     } catch(e) {console.warn('Solo GLB disponible',e)}
   }
   function surface(mode) {
     currentMode=mode
     for (const [o,original] of painted) {
       const basic=mode==='mesh'?mesh:mode==='clay'?clay:original
-      o.material=o===dress && cloth==='ara' && adjusted?adjusted.get(basic):basic
+      if(o===dress && variants) {
+        const option=variants[skin]
+        o.geometry=option.geometry
+        o.material=cloth==='ara'?option.adjusted.get(basic):basic
+      } else o.material=basic
     }
     activate('mode',mode)
     render()
   }
+  function changeSkin(value) {
+    skin=value
+    activate('skin',value)
+    q('#save span').textContent=value==='original'?'Guardar corregido':'Guardar GLB'
+  }
+  each('skin',value=>{
+    if(!variants?.[value])return
+    changeSkin(value)
+    surface(currentMode)
+  })
   each('cloth',value=>{
-    if(!adjusted) return
+    if(!variants) return
     cloth=value
     activate('cloth',cloth)
     surface(currentMode)
@@ -241,6 +256,7 @@ async function main() {
   })
   each('clip',name=>switchClip(name))
   q('#reset').onclick=()=>{
+    changeSkin('shared')
     cloth='glb'
     activate('cloth',cloth)
     mood='base'
@@ -258,6 +274,7 @@ async function main() {
   poseDeCarrera=()=>{
     const tiempo = {'#carrera-040':.4,'#carrera-070':.7}[location.hash]
     if(tiempo===undefined) return
+    changeSkin('shared')
     cloth='glb'
     activate('cloth',cloth)
     mood='base'

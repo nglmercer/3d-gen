@@ -21,7 +21,7 @@
 <header>
 <a class="brand" href="#modelo"><svg aria-hidden="true"><use href="#flower"/></svg><span>Ara <i>3D Gen</i></span></a>
 <nav aria-label="Secciones"><a href="#modelo">Modelo 3D</a><a href="#comparar">Comparación</a><a href="#guia">Paso a paso</a></nav>
-<a class="download" id="save" href="modelo/Atelier.glb" download="Aster.glb"><svg aria-hidden="true"><use href="#down"/></svg>Guardar GLB</a>
+<a class="download" id="save" href="modelo/Atelier.glb" download="Aster.glb"><svg aria-hidden="true"><use href="#down"/></svg><span>Guardar GLB</span></a>
 </header>
 <main>
 <section id="modelo" class="page lab" aria-label="Prueba del modelo en 3D">
@@ -49,7 +49,8 @@
 <button data-clip="Idle" aria-pressed="true">Reposo</button><button data-clip="Walk" aria-pressed="false">Caminar</button><button data-clip="Run" aria-pressed="false">Correr</button><button data-clip="Wave" aria-pressed="false">Saludar</button>
 </div>
 <div class="timebar"><button id="playback" aria-label="Reproducir" title="Reproducir"><svg><use href="#play"/></svg></button><input type="range" id="time" aria-label="Posición en la animación" min="0" max="4" step=".001" value=".333"><span id="stamp">0,33 s</span></div>
-<div class="drape-line" id="drape-control" hidden><span title="El GLB trae los pesos de la falda. El ajuste de Ara añade separación de las piernas en el visor.">Falda</span><div class="options" role="group" aria-label="Movimiento de la falda"><button data-cloth="glb" aria-pressed="true" title="Pesos guardados en el archivo">Solo GLB</button><button data-cloth="ara" aria-pressed="false" title="Añade la corrección del editor sobre la misma pose">Ajuste de Ara</button></div></div>
+<div class="drape-line" id="skin-control" hidden><span title="Cuánto mueve cada hueso los vértices de la prenda">Pesos</span><div class="options" role="group" aria-label="Pesos de la falda"><button data-skin="original" aria-pressed="false" title="Ajuste automático que seguía cada muslo">Originales</button><button data-skin="shared" aria-pressed="true" title="Movimiento repartido entre ambos muslos y la pelvis">Compartidos</button></div></div>
+<div class="drape-line" id="drape-control" hidden><span title="El GLB trae los pesos de la falda. El ajuste de Ara añade separación de las piernas en el visor.">Visor</span><div class="options" role="group" aria-label="Movimiento de la falda"><button data-cloth="glb" aria-pressed="true" title="Pesos guardados en el archivo">Solo GLB</button><button data-cloth="ara" aria-pressed="false" title="Añade la corrección del editor sobre la misma pose">Ajuste de Ara</button></div></div>
 </div>
 <div class="group"><h2>Expresión</h2>
 <div class="options" role="group" aria-label="Expresión">
@@ -65,7 +66,7 @@
 <figure><figcaption><b>Human</b><span>Generador original</span><a href="modelo/Humano.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/humano.png"><img src="vistas/humano.png" alt="Rostro original renderizado en cuatro vistas"></a></figure>
 <figure><figcaption><b>Anime</b><span>Ropa incluida en Ara</span><a href="../anime/aster.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/anime.png"><img src="vistas/anime.png" alt="Rostro generado con el parámetro anime"></a></figure>
 <div class="lead"><h2>La falda en carrera</h2>
-<p>El borde formaba un escalón al cambiar de pierna. El ajuste <code>flared</code> reparte el movimiento entre ambos muslos y la pelvis. Estos renders de Blender usan el mismo clip de Ara y las mismas cámaras. El GLB conserva los pesos al abrirlo en otro visor.</p><p class="drape-note">Pausa en uno de los instantes y cambia entre <b>Solo GLB</b> y <b>Ajuste de Ara</b>. El segundo añade la corrección del editor que aparta la tela de las piernas. La descarga siempre conserva el GLB estándar.</p></div>
+<p>El borde formaba un escalón al cambiar de pierna. El ajuste <code>flared</code> reparte el movimiento entre ambos muslos y la pelvis. Estos renders de Blender usan el mismo clip de Ara y las mismas cámaras. El GLB conserva los pesos al abrirlo en otro visor.</p><p class="drape-note">Pausa en uno de los instantes. Con <b>Solo GLB</b> activo, alterna entre <b>Originales</b> y <b>Compartidos</b> para ver qué cambia en el modelo. Luego activa <b>Ajuste de Ara</b> para ver la separación que añade el editor. La descarga siempre entrega el GLB corregido.</p></div>
 <div class="jump"><a href="#carrera-040">Ver en 3D a 0,40 s <svg><use href="#go"/></svg></a><a href="#carrera-070">Ver en 3D a 0,70 s <svg><use href="#go"/></svg></a><a href="https://github.com/nglmercer/3d-gen/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 <svg><use href="#go"/></svg></a></div>
 <figure><figcaption><b>Antes</b><span>Pesos de ajuste automático</span></figcaption><a href="vistas/falda-antes.png"><img src="vistas/falda-antes.png" alt="Escalón en la falda en dos momentos de la carrera y vistas lateral y posterior"></a></figure>
 <figure><figcaption><b>Ahora</b><span>Pesos compartidos en el dobladillo</span></figcaption><a href="vistas/falda-despues.png"><img src="vistas/falda-despues.png" alt="Dobladillo continuo en los mismos cuatro encuadres"></a></figure>

@@ -86,6 +86,7 @@ try{
       if(Math.abs(p[k]-q[k])+Math.abs(p[k+1]-q[k+1])+Math.abs(p[k+2]-q[k+2])>18) n++
     return n/(p.length/4)
   },[first.toString('base64'),second.toString('base64')])
+  const compareWeights=await access(join(root,'comprobaciones/Control.glb')).then(()=>true,()=>false)
   for (const [id,stamp] of [['040','0,40 s'],['070','0,70 s']]) {
     await page.click('nav a[href="#comparar"]')
     await page.click('a[href="#carrera-'+id+'"]')
@@ -94,6 +95,26 @@ try{
     assert.equal(await page.getAttribute('#playback','aria-label'),'Reproducir')
     await shot('carrera-'+id)
     const before=await sampleSkirt()
+    if(compareWeights) {
+      assert.equal(await page.getAttribute('[data-skin=shared]','aria-pressed'),'true')
+      await pressed('[data-skin=original]')
+      assert.equal(await page.innerText('#stamp'),stamp)
+      const control=await sampleSkirt()
+      await shot('inicial-'+id)
+      assert.ok(await changedPixels(before,control)>.05,'los pesos originales deben cambiar el dobladillo')
+      await pressed('[data-cloth=ara]')
+      const full=await sampleSkirt()
+      assert.ok(await changedPixels(control,full)>.01,'la corrección también debe aplicarse al original')
+      await shot('inicial-ara-'+id)
+      await pressed('[data-skin=shared]')
+      const revised=await sampleSkirt()
+      assert.ok(await changedPixels(full,revised)>.03,'los dos juegos de pesos difieren en Ara')
+      assert.equal(await page.innerText('#stamp'),stamp)
+      await pressed('[data-cloth=glb]')
+      const again=await changedPixels(before,await sampleSkirt())
+      assert.ok(again<.001,'la comparación debe ser reversible')
+      console.log(stamp,'pesos',await changedPixels(before,control),'con Ara',await changedPixels(full,revised),'al restaurar',again)
+    }
     await pressed('[data-cloth="ara"]')
     assert.equal(await page.innerText('#stamp'),stamp)
     const after=await sampleSkirt()
@@ -112,6 +133,7 @@ try{
     assert.ok(back<.001,'volver al GLB debe restaurar la misma pose')
   }
   await page.click('#reset')
+  if(compareWeights)await pressed('[data-skin=original]')
   const download=page.waitForEvent('download')
   await page.click('#save')
   const file=await download
@@ -120,6 +142,7 @@ try{
   assert.ok((await readFile(save)).equals(await readFile(join(root,'modelo/Atelier.glb'))),'archivo de descarga diferente')
   for(const [w,h] of [[1280,720],[819,1060],[390,844],[320,710]]){
     await size(w,h)
+    if(compareWeights)await pressed('[data-skin=shared]')
     if(w===390)await shot('movil')
     for(const section of ['comparar','guia','modelo']){
       await page.click('nav [href="#'+section+'"]')

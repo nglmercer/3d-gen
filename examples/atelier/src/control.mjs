@@ -1,26 +1,14 @@
 /** Regressions for the supplied Camelia recipe, exported from examples/atelier/src/ara.mts. */
 import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
+import {controlSkin} from './pareja.mjs'
 import assert from 'node:assert/strict'
 
 const project=resolve(import.meta.dirname,'..')
 const file=name=>readFile(resolve(project,name))
-const parse=b=>JSON.parse(b.subarray(20,20+b.readUInt32LE(12)))
 const base=await file('comprobaciones/Control.glb')
 const model=await file('modelo/Atelier.glb')
-const doc=parse(model)
-
-assert.equal(model.length,base.length)
-assert.deepEqual(doc,parse(base),'The pair must have exactly the same glTF descriptions')
-const start=28+model.readUInt32LE(12)
-const attrs=doc.meshes[0].primitives[0].attributes
-const skin=['JOINTS_0','WEIGHTS_0'].map(k=>doc.accessors[attrs[k]].bufferView)
-const all=doc.bufferViews.map((view,i)=>({i,start:start+(view.byteOffset || 0),size:view.byteLength}))
-const changed=all.filter(({start:p,size})=>!base.subarray(p,p+size).equals(model.subarray(p,p+size)))
-assert.deepEqual(changed.map(v=>v.i),skin)
-const restored=Buffer.from(model)
-for(const v of changed)base.copy(restored,v.start,v.start,v.start+v.size)
-assert(restored.equals(base),'Only JOINTS_0 and WEIGHTS_0 can change')
+controlSkin(base,model)
 console.log('GLB pair differs only in joint indices and weights')
 
 const reports=async name=>JSON.parse(await file('comprobaciones/'+name+'.json'))

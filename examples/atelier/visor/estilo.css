@@ -65,6 +65,7 @@ p{color:var(--muted);line-height:1.57}
 #playback:hover{background:var(--berry)}
 #time{width:100%;min-width:40px;flex:1;margin:0;cursor:pointer;height:22px;accent-color:var(--berry)}
 .drape-line{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;font-weight:600}
+.drape-line + .drape-line{margin-top:7px}
 .drape-line .options{flex:1;max-width:270px;margin-left:auto}
 .drape-line button{font-weight:400;font-size:12px;line-height:30px}
 .drape-note{margin-top:11px}

@@ -2,6 +2,8 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
+import {deflateSync} from 'node:zlib'
+import {controlSkin} from '../src/pareja.mjs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -15,8 +17,19 @@ const license=await readFile(join(three,'LICENSE'),'utf8')
 const glb=await readFile(join(root,'modelo/Atelier.glb'))
 const ara=resolve(root,'../..')
 const notice=await readFile(join(ara,'LICENSE'),'utf8')
-const cloth=await readFile(join(root,'modelo/Atelier.ara-cloth.json'),'utf8')
-if(JSON.parse(cloth).sha256!==createHash('sha256').update(glb).digest('hex')) throw Error('El GLB ha cambiado. Vuelve a generar el modelo con src/ara.mts.')
+const metadata=JSON.parse(await readFile(join(root,'modelo/Atelier.ara-cloth.json'),'utf8'))
+if(metadata.sha256!==createHash('sha256').update(glb).digest('hex')) throw Error('El GLB ha cambiado. Vuelve a generar el modelo con src/ara.mts.')
+// Only the control's two skin attributes travel alongside the corrected GLB.
+const reference=await readFile(join(root,'comprobaciones/Control.glb')).catch(e=>{
+  if(e.code==='ENOENT')return null
+  throw e
+})
+if(reference) {
+  const [joints,weights]=controlSkin(reference,glb)
+  const packed=b=>deflateSync(b,{level:9}).toString('base64')
+  metadata.control={joints:packed(joints),weights:packed(weights)}
+}
+const cloth=JSON.stringify(metadata)
 const info=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
 const {outputFiles}=await build({
   entryPoints:[join(base,'modelo.js')],nodePaths:[resolve(three,'..')],bundle:true,

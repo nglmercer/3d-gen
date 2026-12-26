@@ -29,11 +29,19 @@ Open `examples/atelier/modelo/Atelier.glb` in a glTF 2.0 viewer with [unlit mate
 ### Try both playback paths
 
 ```sh
+node --import tsx examples/atelier/src/ara.mts --control
 npm ci --prefix examples/atelier/visor --ignore-scripts --no-audit --no-fund
 npm run build --prefix examples/atelier/visor
 ```
 
-Open `examples/atelier/Ver.html` locally with WebGL 2. The page has Spanish controls. Under **Comparación**, open the links for 0.40 s and 0.70 s. With the pose paused, alternate **Solo GLB** (standard skinning) and **Ajuste de Ara** (the same file plus Ara's cloth shader). The download button always returns the original GLB. The compiler checks the matching hash of a small, separate `.ara-cloth.json` file before embedding the leg data. The player makes no network requests. Keep the images and documentation beside the HTML file.
+Open `examples/atelier/Ver.html` locally with WebGL 2. The page has Spanish controls. Under **Comparación**, open the links for 0.40 s and 0.70 s. With the pose paused, try four combinations. Both switches preserve the skeleton, camera, clip time and rest geometry.
+
+| **Pesos** (skin weights) | **Solo GLB** (standard skinning) | **Ajuste de Ara** (pose correction) |
+| --- | --- | --- |
+| **Originales** | [Reproduce the step in the skirt](vistas/visor-inicial-040.png) | [Check the original automatic fit with the full correction](vistas/visor-inicial-ara-040.png) |
+| **Compartidos** | [Inspect the weights saved in the corrected GLB](vistas/visor-carrera-040.png) | [Inspect the revised editor result](vistas/visor-ara-040.png) |
+
+[The compiler checks the two files](src/pareja.mjs) and includes only the two influence streams from the control. Without a control file the player offers the two revised modes. Re-export both files whenever the recipe or pattern changes. The download button always returns the corrected GLB. The compiler checks the matching hash of a small, separate `.ara-cloth.json` file before embedding the leg data. The player makes no network requests. Keep the images and documentation beside the HTML file.
 
 To run the browser checks, install Chromium for Playwright in `examples/atelier/visor` with `npx playwright install chromium`, then run `npm test` there. To rerun the validator, use `node examples/atelier/visor/validar.mjs` from the repository root.
 
