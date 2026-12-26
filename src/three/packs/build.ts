@@ -69,6 +69,8 @@ export interface GarmentSource {
   skirt?: boolean;
   /** A dress or skirt with a closed, flared short hem. */
   flared?: boolean;
+  /** Use ordinary joints for secondary motion of a flared hem (game rigs). */
+  swingHem?: boolean;
   /** A bag's carry: `hand` (default; made on its own, its handle at the origin) or `body` (made on the body). */
   hold?: PackGarment['hold'];
   /** Shoes with a heel: its height in metres, made on `ara3d pack body --heel` with the same height. */
@@ -315,6 +317,8 @@ export function parsePackSource(raw: unknown): PackSource {
     if (g.slot !== undefined && !(GARMENT_SLOTS as readonly string[]).includes(g.slot)) throw Error(`Garment ${i + 1} (${g.file}): "slot" is one of ${GARMENT_SLOTS.join(', ')}.`);
     if (g.skirt !== undefined && (typeof g.skirt !== 'boolean' || (g.skirt && g.slot !== 'bottom'))) throw Error(`Garment ${i + 1} (${g.file}): "skirt" is true for a garment with "slot": "bottom".`);
     if (g.skirt && g.legs) throw Error(`Garment ${i + 1} (${g.file}): a skirt has no "legs".`);
+    if (g.swingHem !== undefined && (typeof g.swingHem !== 'boolean' || (g.swingHem && !g.flared)))
+      throw Error(`Garment ${i + 1} (${g.file}): "swingHem" is a boolean and requires "flared".`);
     if (g.flared !== undefined && (typeof g.flared !== 'boolean' || (g.flared && (g.legs || (g.slot !== 'dress' && !g.skirt)))))
       throw Error(`Garment ${i + 1} (${g.file}): "flared" is true for a dress or a skirt without trouser legs.`);
     if (g.unlit !== undefined && typeof g.unlit !== 'boolean') throw Error(`Garment ${i + 1} (${g.file}): "unlit" must be true or false.`);
@@ -353,6 +357,7 @@ export async function buildPack(source: PackSource, read: (file: string) => Prom
     if (g.slot && g.slot !== 'outfit') out.slot = g.slot;
     if (g.skirt) out.skirt = true;
     if (g.flared) out.flared = true;
+    if (g.swingHem) out.swingHem = true;
     if (g.unlit) out.unlit = true;
     if (g.hold === 'body') out.hold = 'body';
     if (g.heel) out.heel = g.heel;

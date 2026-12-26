@@ -98,6 +98,8 @@ export interface CatalogItem {
   skirt?: boolean;
   /** The maker allows a closed, flared short hem to share the motion of both thighs. */
   flared?: boolean;
+  /** Add secondary motion to a closed short skirt on the game rigs. */
+  swingHem?: boolean;
 }
 
 export interface Slider {

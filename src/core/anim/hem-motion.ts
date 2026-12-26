@@ -1,0 +1,100 @@
+import { HEM_RIBS as N, type HemRig } from '../garments/hem-rig';
+import { clamp, type Vec3 } from '../math';
+import type { RigBone } from '../rig/rig';
+import type { Clip } from './clips/types';
+import { qaxis, qconj, qmul, qrot, type Q } from './quat';
+
+const ring = Array.from({ length: N }, (_, i) => {
+  const a = i * (2 * Math.PI / N);
+  return { x: Math.sin(a), z: Math.cos(a), prev: (i + N - 1) % N, next: (i + 1) % N };
+});
+const pitch = (a: Vec3) => Math.atan2(a[2], -a[1]);
+const splay = (a: Vec3) => Math.atan2(a[0], -a[1]);
+
+/**
+ * A low resolution support envelope, not a collision solver. Each sector is pushed out by
+ * the higher of the two thighs. Neighbours can raise a low sector but never pull it through
+ * a moving leg. A damped return keeps the cloth moving briefly after the leg recedes.
+ * Everything is baked as regular local rotations, with no player, GPU or format dependency.
+ */
+export class HemMotion {
+  private readonly legs: Vec3[];
+  private clip?: Clip;
+  private readonly history = new Map<number, number[]>();
+
+  constructor(private readonly hem: HemRig, bones: RigBone[], private readonly rest: Q[]) {
+    this.legs = hem.thighs.map((j, i) => {
+      const head = bones[j].head;
+      const knee = bones.find(b => b.name === (i ? 'RightLeg' : 'LeftLeg'))?.head ?? bones[j].tail;
+      return [knee[0] - head[0], knee[1] - head[1], knee[2] - head[2]];
+    });
+  }
+
+  private support(rot: Q[]) {
+    const pelvis = this.rest[this.hem.pelvis];
+    const legs = this.hem.thighs.map((j, i) => {
+      const leg = this.legs[i];
+      const p = qrot(qmul(qmul(pelvis, rot[j]), qconj(this.rest[j])), leg);
+      return { front: pitch(p) - pitch(leg), side: splay(p) - splay(leg) };
+    });
+    let angles = ring.map(({ x, z }) => {
+      const weight = 0.27 * clamp(1.4 * x, -1, 1);
+      const left = (z * legs[0].front + x * legs[0].side - 0.021) * (0.73 + weight);
+      const right = (z * legs[1].front + x * legs[1].side - 0.021) * (0.73 - weight);
+      return Math.min(1.18, Math.max(0, left, right) * (z >= 0 ? 1.03 : 0.67));
+    });
+    for (let pass = 0; pass < 2; pass++) {
+      angles = ring.map(({ prev, next }, i) =>
+        Math.max(angles[i], 0.35 * angles[i] + 0.325 * (angles[prev] + angles[next])));
+    }
+    return angles;
+  }
+
+  drive(clip: Clip, time: number, rot: Q[], pose: (t: number) => Q[]) {
+    const { duration, loop } = clip;
+    if (this.clip !== clip) {
+      this.history.clear();
+      this.clip = clip;
+    }
+    // Replay a short, fixed window on the clip clock. A jump, an export and a loop give the
+    // same result without storing simulation state between frames. Cap memory for long clips.
+    const steps = Math.max(1, Math.ceil(duration * 60));
+    const dt = duration / steps;
+    const at = (tick: number) => {
+      const k = loop ? ((tick % steps) + steps) % steps : clamp(tick, 0, steps);
+      const known = this.history.get(k);
+      if (known) return known;
+      const angles = this.support(pose(k * dt));
+      if (this.history.size >= 256) this.history.clear();
+      this.history.set(k, angles);
+      return angles;
+    };
+    const goal = this.support(rot);
+    let angles = goal;
+    if (dt > 0 && !clip.vehicleTransition) {
+      const tick = Math.floor(time / dt + 1e-9);
+      angles = at(tick - 20);
+      const speed = Array<number>(N).fill(0);
+      const step = (target: number[], h: number) => {
+        angles = ring.map(({ prev, next }, i) => {
+          const a = angles[i], v = speed[i];
+          const acc = 625 * (target[i] - a) - 38 * v + 40 * (angles[prev] + angles[next] - 2 * a);
+          const nextAngle = a + h * (v + h * acc);
+          const out = clamp(nextAngle, target[i], target[i] + 0.08);
+          // Transmit part of the outward impulse; lose energy at impact.
+          speed[i] = nextAngle < target[i] ? 0.3 * (out - a) / h : Math.min(0, v + h * acc);
+          return out;
+        });
+      };
+      for (let k = tick - 19; k <= tick; k++) step(at(k), dt);
+      const tail = time - tick * dt;
+      if (tail > 1e-8) step(goal, tail);
+    }
+    const { first, pelvis } = this.hem;
+    const inv = qconj(this.rest[pelvis]);
+    ring.forEach(({ x, z }, i) => {
+      const turn = qaxis([z, 0, -x], -Math.max(goal[i], angles[i]) * (180 / Math.PI));
+      rot[first + i] = qmul(qmul(inv, turn), this.rest[first + i]);
+    });
+  }
+}

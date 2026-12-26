@@ -13,6 +13,7 @@ import {isFirearm} from '../props/weapons';
 import type { Vec3 } from '../math';
 import { boneFor } from '../rig/poses';
 import { boneFrame, quatOf, type Rig } from '../rig/rig';
+import { HemMotion } from './hem-motion';
 import { driveJointBlends } from '../rig/blends';
 import { clipById, type Ch, type Clip, type HandTarget, type Sample } from './clips';
 import { fist,grip } from './clips/helpers';
@@ -152,6 +153,7 @@ export class Animator {
   private recoveryFeet:number[];
   private recoveryFloor:number;
   private restWorld: Q[];
+  private hemMotion?: HemMotion;
   private animRest: Q[];
   private names: (string | null)[];
   private scale: number;
@@ -396,6 +398,10 @@ export class Animator {
     else{const drift=bailoutDrift(clip.id,time);if(drift)for(const [i,p]of frame.rootPos)frame.rootPos.set(i,[p[0],p[1],p[2]-drift]);}
     this.placeParachute(frame,clip,time);
     if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
+    if (this.rig.hem) {
+      this.hemMotion ??= new HemMotion(this.rig.hem, this.rig.bones, this.restWorld);
+      this.hemMotion.drive(clip, time, frame.rot, t => this.frameOf(clip.sample(t), clip, t, {}).rot);
+    }
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }
     return frame;
   }

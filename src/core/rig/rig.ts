@@ -27,6 +27,8 @@ export interface Rig {
   bones: RigBone[];
   /** Optional local-rotation drivers for garment joints. */
   blends?: JointBlend[];
+  /** Optional ring of auxiliary joints on a closed short hem. */
+  hem?: import('../garments/hem-rig').HemRig;
   /** Hands holding something by a handle (a carried bag): their fingers stay closed in every clip. */
   holds?: ('Left' | 'Right')[];
   /** Hands holding something long and rigid that is part of the model (a sword): they keep the angle they were
