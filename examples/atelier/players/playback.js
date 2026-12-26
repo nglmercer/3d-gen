@@ -137,7 +137,7 @@ async function openThree(item, clips) {
   return { mesh, loadMs, downloadMs, correction, correctionMs, pose, close };
 }
 
-export async function measure(spec, item, path) {
+export async function measure(spec, item, path, captureFeedback = false) {
   const submit = (name, body) => fetch(path + '/' + name, { method: 'POST', body });
   const ids = new Uint32Array(await get(item.key + '.ids'));
   const rest = new Float32Array(await get(item.key + '.rest'));
@@ -161,6 +161,10 @@ export async function measure(spec, item, path) {
   }
 
   const gl = renderer.getContext();
+  if (captureFeedback) {
+    const { feedback } = await import('./feedback.js');
+    return feedback({ run, viewer, scene, camera, renderer, spec, submit, ids });
+  }
   const pixel = new Uint8Array(4);
   function draw(frame, name = 'Run') {
     const t = now();

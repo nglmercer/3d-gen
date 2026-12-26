@@ -37,11 +37,41 @@ if (v2) {
   assert.equal(control.sha256, original.cases.dressA.sha256);
   assert.equal(control.recipeSHA256, matched.recipeSHA256);
   assert.deepEqual(control.clips, matched.clips);
+  assert.equal(control.loops.Walk.samples, 33);
+  const feedback = JSON.parse(await file('feedback.json'));
+  assert.deepEqual(Object.keys(feedback).sort(), releases.map(m => m.key).sort());
+  for (const model of [matched, ...releases]) {
+    assert.equal(model.loops.Walk.samples, 34);
+    assert.equal(model.loops.Walk.endSeconds, Math.fround(1.075));
+    assert.equal(model.loops.Run.samples, 23);
+    for (const { hemJoints, maxDegrees, maxHemDegrees } of Object.values(model.loops)) {
+      assert.equal(hemJoints, 16);
+      assert(maxDegrees < 0.001 && maxHemDegrees < 0.001);
+    }
+  }
   for (const model of releases) {
     assert.equal(model.sha256, report.cases[model.key].sha256);
     assert.equal(model.recipeSHA256, await digest(source('modelo/' + model.key + '.params.json')));
     assert.deepEqual(model.clips, report.clips);
     assert.equal(model.skinJoints, report.cases[model.key].bones);
+    const probe = feedback[model.key];
+    assert.equal(probe.sha256, model.sha256);
+    assert.equal(probe.method, 'WebGL2 transform feedback');
+    assert.equal(probe.panelVertices, model.panelVertices);
+    assert.equal(probe.outerTriangles, report.cases[model.key].triangles);
+    assert(probe.testedTriangles >= probe.outerTriangles);
+    assert.deepEqual(probe.traces.map(row => row.frame), draft ? [12, 21] : Array.from({length: 22}, (_, i) => i));
+    for (const row of probe.traces) {
+      const errors = [row.skinMaxMm, row.clothMaxMm];
+      if (!draft) errors.push(row.rawTraceMaxMm, row.builderTraceMaxMm, row.threeTraceMaxMm,
+        Math.abs(row.threeFinalTraceMaxMm - row.movementMaxMm));
+      assert(errors.every(mm => mm >= 0 && mm < report.toleranceMM), model.key + ' shader readback at ' + row.frame);
+      assert(row.maxAllMm + 0.0001 >= row.movementMaxMm);
+      for (const part of Object.values(row.contacts)) {
+        assert.equal(part.before + part.new - part.removed, part.after);
+        assert(part.outerAfter <= part.after);
+      }
+    }
   }
   assert.equal(report.inventory.v2.packSHA256, await digest(source('pack/Aster.ara-pack.json')));
   assert(report.inventory.v2.remaining >= 0);

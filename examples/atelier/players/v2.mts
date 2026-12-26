@@ -61,6 +61,44 @@ for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
   assert.deepEqual(model.extras.targetNames, old.targets);
   assert.deepEqual(doc.animations.map((a: { name: string }) => a.name), names);
   assert.deepEqual(doc.skins[0].joints.map((n: number) => doc.nodes[n].name), rig.bones.map((b) => b.name));
+  // Check rotations directly in the GLB. A looping mixer maps the duration
+  // back to time zero and can hide a missing or mismatched final key.
+  function floatTrack(i: number, width: number) {
+    const a = doc.accessors[i], view = doc.bufferViews[a.bufferView];
+    assert.equal(a.componentType, 5126);
+    assert.equal(a.type, width === 1 ? 'SCALAR' : 'VEC4');
+    assert.equal(view.byteStride ?? 4 * width, 4 * width);
+    const start = headerBytes + 28 + (view.byteOffset ?? 0) + (a.byteOffset ?? 0);
+    return Array.from({ length: a.count * width }, (_, k) => glb.readFloatLE(start + 4 * k));
+  }
+  const loops = Object.fromEntries(['Walk', 'Run'].map((name) => {
+    const animation = doc.animations.find((a: { name: string }) => a.name === name);
+    const input = animation.samplers[0].input, times = floatTrack(input, 1);
+    const expectedEnd = name === 'Walk' ? (control ? 32 / 30 : 1.075) : 0.7333;
+    assert.equal(times.at(-1), Math.fround(expectedEnd));
+    assert.equal(times.length, name === 'Run' ? 23 : control ? 33 : 34);
+    times.slice(0, -1).forEach((t, i) => assert.equal(t, Math.fround(i / 30)));
+    let maxDegrees = 0, maxHemDegrees = 0, hemJoints = 0;
+    for (const { target, sampler } of animation.channels) {
+      if (target.path !== 'rotation') continue;
+      const s = animation.samplers[sampler];
+      assert.equal(s.input, input);
+      const values = floatTrack(s.output, 4);
+      assert.equal(values.length, times.length * 4);
+      const a = values.slice(0, 4), b = values.slice(-4);
+      const dot = Math.abs(a.reduce((sum, v, i) => sum + v * b[i], 0)) / (Math.hypot(...a) * Math.hypot(...b));
+      const deg = 360 / Math.PI * Math.acos(Math.min(1, dot));
+      maxDegrees = Math.max(maxDegrees, deg);
+      if (/^Hem\d+$/.test(doc.nodes[target.node].name)) {
+        maxHemDegrees = Math.max(maxHemDegrees, deg);
+        hemJoints++;
+      }
+    }
+    assert.equal(hemJoints, control ? 0 : 16);
+    if (!control) assert(maxDegrees < 0.001, key + ' ' + name + ' loop seam');
+    return [name, { samples: times.length, endSeconds: times.at(-1), hemJoints, maxDegrees,
+      maxHemDegrees: hemJoints ? maxHemDegrees : null }];
+  }));
   const m = doc.materials.find((entry: {name: string}) => entry.name === 'Dress');
   const texture = doc.textures[m.pbrMetallicRoughness.baseColorTexture.index];
   const view = doc.bufferViews[doc.images[texture.source].bufferView];
@@ -75,7 +113,7 @@ for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
     key, sha256, glbBytes: glb.length, vertices, triangles, skinJoints: rig.bones.length,
     garmentVertices: new Set(group.indices).size, garmentTriangles: group.indices.length / 3,
     panelVertices: ids.length, clips: names, recipeSHA256: hash(Buffer.from(recipe)),
-    atlasVerified: true, whiteBaseColorFactor: true, unlit: true,
+    atlasVerified: true, whiteBaseColorFactor: true, unlit: true, loops,
   };
   if (control) {
     assert.equal(sha256, old.cases.dressA.sha256, 'Original four-clip GLB changed');

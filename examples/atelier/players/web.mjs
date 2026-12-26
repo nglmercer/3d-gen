@@ -6,14 +6,16 @@ import { createServer } from 'vite';
 
 const here = import.meta.dirname;
 const v2 = process.argv.includes('--v2');
+const feedback = process.argv.includes('--feedback');
+if (feedback && !v2) throw Error('Use --v2 --feedback');
 const work = resolve(here, v2 ? 'work/v2' : 'work');
 const shots = resolve(v2 ? work : here, 'shots');
 const { chromium } = createRequire(resolve(here, '../visor/package.json'))('playwright');
 const spec = JSON.parse(await readFile(resolve(work, 'cases.json'), 'utf8'));
 const defaults = v2 ? ['builder', 'three', 'cost'] : ['builder', 'three', 'adjusted'];
-const modes = process.env.PLAYERS?.split(',') ?? defaults;
+const modes = feedback ? ['builder'] : process.env.PLAYERS?.split(',') ?? defaults;
 if (modes.some((m) => !defaults.includes(m))) throw Error('Unknown player');
-const selected = process.argv.slice(2).filter((arg) => arg !== '--v2');
+const selected = process.argv.slice(2).filter((arg) => !['--v2', '--feedback'].includes(arg));
 const cases = spec.cases.filter((item) => !selected.length || selected.includes(item.key));
 if (!cases.length) throw Error('Expected a case key, e.g. dressA');
 await mkdir(shots, { recursive: true });
@@ -69,8 +71,20 @@ try {
         payloads.set(kind, route.request().postDataBuffer());
         await route.fulfill({ status: 200, body: 'ok' });
       });
-      const result = await page.evaluate(async ({ spec, item, path }) =>
-        window.study.measure(spec, item, path), { spec, item, path });
+      const result = await page.evaluate(async ({ spec, item, path, feedback }) =>
+        window.study.measure(spec, item, path, feedback), { spec, item, path, feedback });
+      if (feedback) {
+        const prefix = resolve(work, key + '.feedback.');
+        for (const kind of ['indices', 'hang', ...result.traces.map(row => 'frame' + row.frame)]) {
+          if (!payloads.get(kind)?.length) throw Error('Missing ' + kind);
+          await writeFile(prefix + kind, payloads.get(kind));
+        }
+        await writeFile(prefix + 'json', JSON.stringify({ ...info, browser: browser.version(), sha256: item.sha256, ...result }));
+        await page.unroute(path + '/*');
+        console.log(key, result.traces);
+        if (errors.length) throw Error(errors.join('\n'));
+        continue;
+      }
       const captures = v2 ? ['12', '21', 'reference'] : ['12', '21'];
       for (const kind of [player, ...captures, ...(player === 'builder' ? ['raw'] : [])]) {
         if (!payloads.get(kind)?.length) throw Error('Missing ' + kind);
