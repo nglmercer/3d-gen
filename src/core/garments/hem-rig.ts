@@ -10,6 +10,7 @@ export interface HemRig {
   first: number;
   pelvis: number;
   thighs: [number, number];
+  radius: number;
 }
 
 export function bindHem(rig: Rig, cloth: PolyMesh) {
@@ -24,7 +25,7 @@ export function bindHem(rig: Rig, cloth: PolyMesh) {
   const base = rig.hem?.first ?? rig.bones.length;
   const lower = new Set([pelvis, l, r, find('LeftLeg'), find('RightLeg')]);
   const acc = new Map<number,number>();
-  let used = false;
+  let used = false, radius = 0;
   for (let i = 0; i < p.length / 3; i++) {
     const h = (p[i * 3 + 1] - center[1]) / span;
     if (h >= 0.66) continue;
@@ -33,6 +34,7 @@ export function bindHem(rig: Rig, cloth: PolyMesh) {
     for (let k = j; k < j+4; k++) if (lower.has(skin.j[k])) amount += skin.w[k];
     if (amount < 0.01) continue; // Cuffs, bags and other ornaments can hang past the hip.
     const t = smoothstep(0.66, -0.30, h) * smoothstep(0.01, 0.55, amount);
+    if (amount > 0.5) radius = Math.max(radius, Math.abs(p[i * 3] - center[0]));
     const phi = Math.atan2(p[i*3] - center[0], 1.12 * (p[i*3+2] - center[2]));
     const arc = (phi / (2*Math.PI) + 1) * HEM_RIBS;
     const sector = Math.floor(arc), u = arc - sector;
@@ -50,7 +52,7 @@ export function bindHem(rig: Rig, cloth: PolyMesh) {
     used = true;
   }
   if (!used || rig.hem) return;
-  rig.hem = { first: base, pelvis, thighs: [l,r] };
+  rig.hem = { first: base, pelvis, thighs: [l,r], radius };
   for (let k=0; k<HEM_RIBS; k++) {
     const a = k * (2*Math.PI/HEM_RIBS);
     const head: Vec3 = [center[0], center[1] + 0.36*span, center[2]];
