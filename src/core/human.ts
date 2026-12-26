@@ -15,7 +15,7 @@ import { applyTPose, baseSkin, placeBones, skeletonDefs, skinFromRefs, skinPart,
 import { socketBone, type HandJoints } from './rig/socket';
 import { bindHem } from './garments/hem-rig';
 import type { JointBlend } from './rig/blends';
-import { bindSleeves } from './garments/sleeves';
+import { bindSleeves, SLEEVE } from './garments/sleeves';
 import type { WeaponId, WeaponPart } from './props/weapons';
 import { qrot, type Q } from './anim/quat';
 import type { Skin } from './geometry';
@@ -588,7 +588,10 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
       // A marked cape and sleeve crown nest inside one another. Projecting both
       // onto an already removed shoulder destroys the authored space between them.
       // Keep clearance at exposed edges, including the neck and wrist.
-      if (!(marks && marks[i / 3] && assetDel[v])) short[i / 3] = Math.max(0, clear - d);
+      // The crown starts inside the lined bodice. Its nearest point can lie on
+      // exposed skin near the neck, outside the garment that the crown joins.
+      const mark = marks?.[i / 3];
+      if (mark !== SLEEVE.crown && !(mark && assetDel[v])) short[i / 3] = Math.max(0, clear - d);
     }
     liftLayers(P, short, near, bodyNormals);
     // A sewn skirt hangs over the dips round the crotch rather than sinking into them.

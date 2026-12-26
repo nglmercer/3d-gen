@@ -400,8 +400,9 @@ export class Animator {
     if (this.rig.hem) {
       this.hemMotion ??= new HemMotion(this.rig.hem, this.rig.bones, this.restWorld);
       this.hemMotion.drive(clip, time, frame.rot, t => this.frameOf(clip.sample(t), clip, t, {}).rot);
-      if ((clip.id === 'run' || clip.id === 'walk') && !s.ik && !this.rig.holds?.length && weapon === 'none' && !opts.reach)
-        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones);
+      const stride = clip.id === 'run' || clip.id === 'walk';
+      if ((stride || clip.id === 'idle') && !s.ik && !this.rig.holds?.length && weapon === 'none' && !opts.reach)
+        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones, stride);
     }
     if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }

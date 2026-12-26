@@ -147,7 +147,7 @@ export function head(
   const face = surface(origin, unit, bone, names, weights, p.faceShapes, faceShape(p.modifiers, soft));
   const hair = surface(origin, unit, bone, [], [], false);
   drawFace(face, p.detail === 'low', soft, p.animeHair === 'crop' || p.animeHair === 'windswept');
-  drawHair(hair, p.detail === 'low' || p.animeHairDetail === 'light', p.animeHair);
+  drawHair(hair, p.detail === 'low' || p.animeHairDetail === 'light', p.animeHair, p.animeOrnaments !== false);
   if (p.animeOrnaments !== false) drawOrnament(hair, p.detail === 'low', p.animeHair);
   const map = atlas(lib, p);
   const parts: Part[] = [

@@ -65,10 +65,19 @@ export function faceShape(modifiers: Record<string, number>, soft = false) {
     const lipCurve = soft ? 12 * mouth * smoothstep(7, 40, a) * gauss((y - 359) / 20) : 0;
     // A shallower orbital plane keeps the far eye visible at three-quarter angles.
     const socket = soft ? 31 * smoothstep(31, 111, a) * smoothstep(15, 73, z) * gauss((y - 260) / 70) : 0;
+    // Keep the iris round in profile. The inner corner recedes and the arc
+    // turns more quickly towards the temple above the cheek.
+    const orbit = soft ? forward * (
+      4.0 * gauss((a - 52) / 18) * gauss((y - 261) / 16)
+      - 5.2 * gauss((a - 77) / 19) * gauss((y - 246) / 17)
+      - 4.8 * gauss((a - 33) / 13) * gauss((y - 266) / 13)
+      - 4.7 * gauss((a - 62) / 19) * gauss((y - 283) / 12)
+    ) : 0;
+    const jawTip = soft ? 3.9 * gauss((y - 408) / 22) * gauss(x / 39) * forward : 0;
     return [
       x + dx + x * (0.32 * lips * mouth + 0.26 * jaw * chin),
       y + dy - 7 * (smile + (soft ? 0.19 : 0)) * mouth * smoothstep(0, 32, a) + 16 * length * jaw,
-      z + 11 * depth * tip + socket - lipCurve - (soft ? 3.4 * tip : 0),
+      z + 11 * depth * tip + socket - lipCurve - (soft ? 3.4 * tip : 0) + orbit + jawTip,
     ];
   };
 }
@@ -107,7 +116,7 @@ function jawDrop(y: number) {
   return moves;
 }
 
-function skull(s: Surface, low: boolean, exposed: boolean) {
+function skull(s: Surface, low: boolean, exposed: boolean, soft: boolean) {
   const sample = (u: number, v: number, face?: boolean) => {
     const a = (u - 0.5) * PI * 2,
       y = 32 + 390 * (1 - (1 - v) ** 1.44),
@@ -127,19 +136,20 @@ function skull(s: Surface, low: boolean, exposed: boolean) {
   } else s.grid(w, h, sample);
 
   // A tapered line along the jaw keeps the chin distinct from the neck.
+  const jawY = (t: number) => 318 + 104 * (soft ? 1 - (1 - t) ** 1.38 : t);
   for (const d of [-1, 1])
     s.stroke(
       25,
       (t) => {
-        const y = 318 + 104 * t,
-          k = 1 - 0.012 * (1 - t) ** 1.5,
+        const y = jawY(t),
+          k = 1 - 0.012 * (1 - t) ** 1.5 - (soft ? smoothstep(0.956, 1, t) : 0),
           x = width(y) * k;
-        return [d * x, y, front(x, y) + 0.7];
+        return [d * x, y, front(x, y) + 0.7 + (soft ? 4.1 * smoothstep(0.92, 1, t) : 0)];
       },
-      (t) => 0.2 + 1.42 * smoothstep(0, 0.42, t),
+      (t) => 0.2 + 1.42 * smoothstep(0, 0.42, t) - (soft ? 0.85 * smoothstep(0.966, 1, t) : 0),
       swatch('rose', 0.06),
       5,
-      (t) => jawDrop(318 + 104 * t)
+      (t) => jawDrop(jawY(t))
     );
 
   // Two short strokes follow the actual raised bridge. Both disappear into the skin at their ends.
@@ -233,20 +243,22 @@ function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
     return point(u, 0, x - xAt(u), lerp(top, bottom, v) - upper(u), 5 + 12 * t, swatch('line', 0.07 + 0.26 * v), closed);
   });
   const lashes = soft ? [
-    [0.8, 16, 11, 5.4],
-    [0.64, 10, 13.3, 4.3],
-    [0.45, 5.5, 11.8, 3.1],
+    [0.81, 16, 11.2, 5.3, 4],
+    [0.701, 12, 10.6, 3.1, 4],
+    [0.595, 10, 13.4, 4.4, 5],
+    [0.445, 5.1, 12.4, 3.9, 4],
+    [0.315, 3.4, 8.8, 2.5, 4],
   ] : [
     [0.85, 23, 10, 8.4],
     [0.73, 12, 14, 4.5],
     [0.53, 8, 13, 3.2],
     [0.39, 4, 10, 2.2],
   ];
-  for (const [root, run, lift, width] of lashes) {
-    s.grid(7, 1, (t, v) => {
-      const y = (v - 0.5) * width * (1 - t) - 3 - lift * t * t;
+  for (const [root, run, lift, width, segments = 7] of lashes) {
+    s.grid(segments, 1, (t, v) => {
+      const y = (v - 0.5) * width * (soft ? 1 - t ** 1.5 : 1 - t) - 3 - lift * t * t;
       // Curve up and out to keep a tapered silhouette beside the nose in profile.
-      return point(root, 0, t * run, y, 5.5 + t * (soft ? 14 : 2.9), swatch('line', 0.1 + 0.37 * t));
+      return point(root, 0, t * run, y, 5.5 + t * (soft ? 7 + root * 8 : 2.9), swatch('line', 0.1 + 0.37 * t));
     });
   }
   for (const u of [0.74, 0.85, 0.93])
@@ -320,7 +332,7 @@ function mouth(s: Surface, soft: boolean) {
 }
 
 export function drawFace(s: Surface, low: boolean, soft = false, exposed = false) {
-  skull(s, low, exposed || soft);
+  skull(s, low, exposed || soft, soft);
   for (const side of [-1, 1]) eye(s, side, low, soft);
   mouth(s, soft);
 }
