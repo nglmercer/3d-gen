@@ -32,16 +32,41 @@ function neck(m: PolyMesh, joint: Joint, bone: number): PolyMesh {
     base = joint('neck01____head'),
     n = m.positions.length / 3;
   const cut = base[1] + 0.1 * (anchor[1] - base[1]);
+  const floor = base[1] - 0.35 * (anchor[1] - base[1]);
   const boundary = new Map<number, [number, number]>();
   for (let f = 0, offset = 0; f < m.faceSizes.length; offset += m.faceSizes[f++]) {
     const count = m.faceSizes[f];
     for (let j = 0; j < count; j++) {
       const a = m.faceVerts[offset + j],
         b = m.faceVerts[offset + ((j + 1) % count)];
-      if (m.positions[a * 3 + 1] <= cut || m.positions[b * 3 + 1] <= cut) continue;
+      if (m.positions[a * 3 + 1] <= floor || m.positions[b * 3 + 1] <= floor) continue;
       const edge = Math.min(a, b) * n + Math.max(a, b);
       if (!boundary.delete(edge)) boundary.set(edge, [a, b]);
     }
+  }
+  // On some builds the front of the ring dips below the neck joint. Trace from
+  // an upper edge back to another upper edge, leaving lower clothing cuts alone.
+  const starts = new Set<number>();
+  const lower = new Map<number, number>();
+  for (const [id, [a, b]] of boundary) {
+    if (m.positions[a * 3 + 1] > cut && m.positions[b * 3 + 1] > cut) starts.add(a);
+    else {
+      boundary.delete(id);
+      lower.set(a, b);
+    }
+  }
+  const rim = [...boundary.values()];
+  for (const [, end] of boundary.values()) {
+    if (starts.has(end)) continue;
+    const path: [number, number][] = [];
+    let v = end;
+    while (lower.has(v) && !starts.has(v)) {
+      const next = lower.get(v)!;
+      lower.delete(v);
+      path.push([v, next]);
+      v = next;
+    }
+    if (starts.has(v)) rim.push(...path);
   }
   const positions = [...m.positions],
     sizes = [...m.faceSizes],
@@ -63,7 +88,7 @@ function neck(m: PolyMesh, joint: Joint, bone: number): PolyMesh {
     }
     return end.get(a)!;
   };
-  for (const [a, b] of boundary.values()) {
+  for (const [a, b] of rim) {
     sizes.push(4);
     indices.push(b, a, extend(a), extend(b));
   }
