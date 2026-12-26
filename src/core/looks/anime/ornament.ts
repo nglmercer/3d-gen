@@ -1,4 +1,5 @@
 import { add, scale, type Vec3 } from '../../math';
+import type { AnimeHair } from './options';
 import { swatch } from './paint';
 import type { Surface } from './surface';
 
@@ -11,8 +12,7 @@ function metal(x: number, y: number, z: number) {
 }
 
 /** A camellia built on a tilted plane tangent to the left temple. The cups share a centre, not a silhouette. */
-function flower(s: Surface, low: boolean) {
-  const centre: Vec3 = [174, 151, 91];
+function flower(s: Surface, low: boolean, centre: Vec3) {
   const out: Vec3 = [0.698, -0.11, 0.706],
     right: Vec3 = [0.711, 0, -0.703],
     down: Vec3 = [0.077, 0.994, 0.078];
@@ -47,10 +47,14 @@ function flower(s: Surface, low: boolean) {
 }
 
 /** Two articulated-looking strings of beads and a faceted turquoise drop. All are rigid to the skull. */
-export function drawOrnament(s: Surface, low: boolean) {
-  flower(s, low);
+export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
+  const centre: Vec3 = cut === 'bob' ? [174, 151, 91] : [175, 154, 102];
+  // The short cut has less volume at the temple. Anchor the pin all the way into its cap.
+  if (cut !== 'bob') s.stroke(3, (t) => [centre[0] - 67 * t, centre[1], centre[2] - 43 * t], () => 3.4, swatch('gold', 0.09));
+  flower(s, low, centre);
   for (const sign of [-1, 1]) {
-    const chain = (t: number): Vec3 => [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4];
+    const chain = (t: number): Vec3 => cut === 'bob' ? [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4]
+      : [187 + sign * 7 + sin(t * PI) * 12, 200 + 191 * t, 94 - sign * 10 + 8 * sin(t * PI)];
     s.stroke(12, chain, () => 2.4, swatch('gold', 0.16));
     const n = sign < 0 ? 17 : 18;
     for (let i = 0; i <= n; i++) {
@@ -77,6 +81,7 @@ export function drawOrnament(s: Surface, low: boolean) {
     }
   }
   for (const d of [-1, 1]) {
+    if (cut !== 'bob') s.stroke(3, (t) => [120 * d, 319, 31 + 21 * t], () => 1.8, swatch('gold', 0.34));
     s.bead([120 * d, 319, 52], [4.5, 7, 5], metal, 9);
     s.stroke(
       3,

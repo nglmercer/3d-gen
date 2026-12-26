@@ -2,7 +2,7 @@
 import { EYE_MAKEUP, EYE_MAKEUP_LABELS, LIPSTICKS, LIPSTICK_LABELS, type EyeMakeup, type Lipstick } from '../../core/looks/makeup';
 import { BROW_SHAVES, BROW_SHAVE_LABELS, type BrowShave } from '../../core/looks/brows';
 import { EXPRESSIONS, EXPRESSION_LABELS, type ExpressionId } from '../../core/face';
-import { animeSliders } from '../../core/looks/anime/options';
+import { animeControls, animeSliders } from '../../core/looks/anime/options';
 import { FACIAL_HAIR, FACIAL_HAIR_LABELS, type FacialHairId } from '../../core/looks';
 import { ageToYears, DETAILS, OUTFIT_PATTERN_LABELS, OUTFIT_PATTERNS, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
 import type { Ctx } from './context';
@@ -51,7 +51,10 @@ export function sidebar(ctx: Ctx): void {
       el('div', { className: 'sub', textContent: 'Eyelashes' }), picker(ctx, cat.eyelashes, 'eyelashes', none('picker-thumbs/eyelashes-none.png'))),
     ),
     section('Hair', true, ...human(hairPanel(ctx)),
-      ...forHead('anime', color(ctx, 'Hair colour', 'hairColor', false),
+      ...forHead('anime',
+        ...animeControls.map(({ key, label, values, labels }) =>
+          selectRow(ctx, label, values.map((v, i): [string, string] => [v, labels[i]]), () => p()[key] ?? values[0], (v) => store.set({ [key]: v }))),
+        color(ctx, 'Hair colour', 'hairColor', false),
         selectRow(ctx, 'Jewellery', [['on', 'Camellia'], ['off', 'None']], () => p().animeOrnaments === false ? 'off' : 'on', (v) => store.set({ animeOrnaments: v === 'on' }))),
     ),
     section('Expression', true,

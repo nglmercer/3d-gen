@@ -52,7 +52,7 @@ const mul = (a: RGB, b: RGB): RGB => [(a[0] * b[0]) / 255, (a[1] * b[1]) / 255, 
 const warm: RGB = [255, 247, 227],
   white: RGB = [255, 255, 253];
 
-function face(x: number, y: number): RGB {
+function face(x: number, y: number, soft: boolean): RGB {
   const a = Math.abs(x);
   let c = lerpV([255, 231, 216], [246, 183, 158], 0.55 * smooth(60, 142, a));
   const blush = bell((a - 75) / 37) * bell((y - 298) / 23);
@@ -62,10 +62,17 @@ function face(x: number, y: number): RGB {
   c = lerpV(c, [246, 104, 91], 0.23 * bell(x / 12) * bell((y - 316) / 14));
   c = lerpV(c, [247, 113, 108], 0.45 * bell(x / 23) * bell((y - 362) / 7));
   c = lerpV(c, [198, 119, 103], 0.5 * smooth(112, 100, y + 0.14 * x) + 0.38 * smooth(125, 145, a));
+  if (soft) {
+    const freckle = bell((a - 78) / 22) * bell((y - 299) / 13);
+    c = lerpV(c, [255, 206, 193], 0.12 + 0.18 * freckle);
+    c = lerpV(c, [221, 98, 94], 0.22 * freckle * smooth(0.74, 0.97, Math.cos((a + y * 0.7) * 1.56)));
+    c = lerpV(c, [245, 98, 98], 0.35 * bell((y - 359) / 4) * bell(x / 21));
+  }
   return c;
 }
 
-function eye(x: number, y: number, base: RGB): RGB {
+function eye(x: number, y: number, base: RGB, soft: boolean): RGB {
+  if (soft) y = (y - 0.65) * 0.95;
   const r = Math.hypot(x / 17.7, y / 19),
     theta = Math.atan2(y, x);
   if (r > 1) return lerpV([255, 248, 237], [165, 126, 141], 0.8 * smooth(2, -10, y));
@@ -76,8 +83,13 @@ function eye(x: number, y: number, base: RGB): RGB {
   c = lerpV(c, [26, 20, 55], 0.98 * smooth(1.16, 0.9, Math.hypot(x / 6.15, (y + 2.4) / 9.3)));
   c = lerpV(c, [194, 255, 238], 0.46 * bell((r - 0.72) / 0.065) * smooth(-5, 11, y) * (0.82 + 0.36 * ray));
   c = lerpV(c, [255, 231, 129], smooth(12, 17, y) * 0.8);
+  if (soft) {
+    const edge = smooth(0.92, 0.78, r);
+    c = lerpV(c, base, 0.36 * edge * bell((y - 2) / 9) * smooth(0.32, 0.62, r));
+    c = lerpV(c, [254, 204, 75], 0.38 * edge * (1 + 0.55 * ray) * smooth(3, 13, y));
+  }
   for (const [a, b, size] of [
-    [-6, -6, 3.6],
+    [soft ? -4 : -6, -6, soft ? 3.35 : 3.6],
     [7, 6, 1.85],
     [1, -9, 1],
     [-9, 7, 1.2],
@@ -108,11 +120,42 @@ function hair(u: number, v: number, deep: boolean, base: RGB, shade: RGB): RGB {
   return lerpV(c, [54, 34, 71], 0.96 * smooth(0.042, 0.011, edge));
 }
 
+// The highlight is a cluster of tapered brushstrokes broken by a few long
+// ribbons of reflected light. Keep dark hair dark, even under the highlights.
+function silk(u: number, v: number, deep: boolean, base: RGB, shade: RGB): RGB {
+  const edge = Math.min(u, 1 - u);
+  const x = u + 0.043 * Math.sin(5.6 * v + 2 * u);
+  const ridge = Math.sin(Math.PI * u);
+  const value = (base[0] + base[1] + base[2]) / 765;
+  const plane = smooth(0.03, 0.58, ridge) * (0.89 + 0.11 * Math.sin(9 * x + 2 * v));
+  const rim = smooth(0.78, 0.81, x + 0.09 * Math.cos(8 * v));
+  const core = 0.34 + 0.56 * plane - 0.17 * rim - 0.19 * smooth(0.64, 0.96, v);
+  let c = lerpV(shade, base, core);
+  if (deep) {
+    const blue = mul(shade, [104, 122, 206]);
+    c = lerpV(blue, c, 0.04 + (1 - smooth(0.26, 0.74, v)) * 0.39 + 0.13 * ridge);
+  } else {
+    const h = v - 0.287 + 0.046 * (u - 0.45);
+    const sweep = bell(h / 0.138);
+    const slash = (centre: number, width: number, offset: number, length: number) =>
+      smooth(1, 0.61, Math.abs(x - centre - h * 0.8) / width + Math.abs(h - offset) / length);
+    const flare = slash(0.38, 0.14, -0.014, 0.101) + slash(0.52, 0.16, 0.008, 0.049)
+      + slash(0.635, 0.073, -0.013, 0.068) + slash(0.21, 0.052, 0.03, 0.067);
+    const ribbons = bell((x - 0.24) / 0.022) + 0.74 * bell((x - 0.685) / 0.014) + 0.54 * bell((x - 0.306) / 0.008);
+    const glint = (0.22 * sweep + 0.68 * flare + ribbons * (0.48 * sweep + 0.58) + 0.19 * bell((x - 0.45) / 0.095)) * ridge;
+    c = lerpV(c, [255, 248, 234], Math.min(0.88, glint * (0.21 + 0.88 * value)));
+    c = lerpV(c, shade, 0.19 * bell((x - 0.76) / 0.012) + 0.27 * smooth(0.123, 0.116, x));
+  }
+  return lerpV(c, [49, 32, 69], 0.9 * smooth(0.045, 0.012, edge));
+}
+
 export function atlas(lib: AssetLibrary, p: HumanParams): string {
   const base = rgb(p.hairColor),
     tint = rgb(p.skinTint),
     iris = rgb(eyeTones[p.eyes] ?? '497277');
-  const name = 'anime-' + [base, tint, iris].flat().join('-') + '.png';
+  const soft = p.animeFace === 'soft';
+  const hairPaint = p.animeHair === 'crop' || p.animeHair === 'windswept' ? silk : hair;
+  const name = 'anime-' + (soft ? 'soft-' : '') + (hairPaint === silk ? 'silk-' : '') + [base, tint, iris].flat().join('-') + '.png';
   if (lib.hasTexture(name)) return name;
   const ramp = ids.map((id) => ramps[id].map(rgb));
   const shade = lerpV([23, 19, 43], [88, 73, 117], (base[0] + base[1]) / 510);
@@ -126,10 +169,10 @@ export function atlas(lib: AssetLibrary, p: HumanParams): string {
         c = t < 0.5 ? lerpV(stops[0], stops[1], t * 2) : lerpV(stops[1], stops[2], t * 2 - 1);
         if (i >> 7 === 3 && j < 928) c = mul(c, tint);
       } else if (i < 512) {
-        c = j < 512 ? mul(face((i - 256) / 1.55, 85 + (j - 20) / 1.35), tint) : eye((i - 256) / 4.35, (j - 670) / 4.45, iris);
+        c = j < 512 ? mul(face((i - 256) / 1.55, 85 + (j - 20) / 1.35, soft), tint) : eye((i - 256) / 4.35, (j - 670) / 4.45, iris, soft);
       } else {
         const dark = j >= 512;
-        c = hair(clamp((i - 526) / 484, 0, 1), dark ? (j - 524) / 294 : (j - 10) / 492, dark, base, shade);
+        c = hairPaint(clamp((i - 526) / 484, 0, 1), dark ? (j - 524) / 294 : (j - 10) / 492, dark, base, shade);
       }
       for (let a = 0; a < 3; a++) pixels[k + a] = clamp(Math.round(c[a]), 0, 255);
       pixels[k + 3] = 255;

@@ -1,3 +1,15 @@
+// Keep the first entry as the implicit choice for saved characters predating these controls.
+export const animeHair = ['bob', 'windswept', 'crop'] as const;
+export const animeFace = ['classic', 'soft'] as const;
+export const animeHairDetail = ['auto', 'light'] as const;
+export type AnimeHair = (typeof animeHair)[number];
+
+export const animeControls = [
+  { key: 'animeHair', label: 'Anime cut', values: animeHair, labels: ['Layered bob', 'Windswept', 'Short crop'] },
+  { key: 'animeHairDetail', label: 'Hair detail', values: animeHairDetail, labels: ['Auto', 'Light'] },
+  { key: 'animeFace', label: 'Face style', values: animeFace, labels: ['Classic', 'Soft'] },
+] as const;
+
 // These accessories are fitted to the human skull. Keep selections intact across head changes.
 const headwear = new Set([
   'sunglasses',

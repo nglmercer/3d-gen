@@ -37,9 +37,9 @@ const gauss = (t: number) => Math.exp(-t * t);
 const { cos, sin, PI, abs } = Math;
 
 /** Shape the skull, skin and drawn details in the same space. Taper changes to zero at the hairline and neck. */
-export function faceShape(modifiers: Record<string, number>) {
+export function faceShape(modifiers: Record<string, number>, soft = false) {
   const value = (key: keyof typeof animeSliders) => clamp(modifiers[key] ?? 0, -1, 1);
-  if (!Object.keys(animeSliders).some((key) => modifiers[key])) return undefined;
+  if (!soft && !Object.keys(animeSliders).some((key) => modifiers[key])) return undefined;
   const size = value('eyes/eye-scale'),
     height = value('eyes/eye-height2'),
     spacing = value('eyes/eye-trans');
@@ -61,10 +61,12 @@ export function faceShape(modifiers: Record<string, number>) {
     const dx = eye * Math.sign(x) * (7.5 * spacing + 0.19 * size * (a - 65));
     const dy = eye * ((y - 265) * (0.15 * size + 0.2 * height) - 12 * lerp(inner, outer, u));
     const tip = gauss(x / 17) * gauss((y - 305) / 23) * forward;
+    // A shallower orbital plane keeps the far eye visible at three-quarter angles.
+    const socket = soft ? 31 * smoothstep(31, 111, a) * smoothstep(15, 73, z) * gauss((y - 260) / 70) : 0;
     return [
       x + dx + x * (0.32 * lips * mouth + 0.26 * jaw * chin),
-      y + dy - 7 * smile * mouth * smoothstep(0, 32, a) + 16 * length * jaw,
-      z + 11 * depth * tip,
+      y + dy - 7 * (smile + (soft ? 0.19 : 0)) * mouth * smoothstep(0, 32, a) + 16 * length * jaw,
+      z + 11 * depth * tip + socket - (soft ? 3.4 * tip : 0),
     ];
   };
 }
@@ -103,18 +105,24 @@ function jawDrop(y: number) {
   return moves;
 }
 
-function skull(s: Surface, low: boolean) {
-  s.grid(low ? 56 : 108, low ? 42 : 78, (u, v) => {
+function skull(s: Surface, low: boolean, exposed: boolean) {
+  const sample = (u: number, v: number, face?: boolean) => {
     const a = (u - 0.5) * PI * 2,
       y = 32 + 390 * (1 - (1 - v) ** 1.44),
       x = sin(a) * width(y);
     const z = cos(a) >= 0 ? front(x, y) : side(y) + (side(y) - back(y)) * cos(a);
-    const uv = cos(a) > 0 ? skinUV(x, y) : swatch('skin', 0.54 + 0.14 * cos(a));
+    const uv = (face ?? cos(a) > 0) ? skinUV(x, y) : swatch('skin', 0.54 + 0.14 * cos(a));
     const moves = jawDrop(y);
     const sneer = 5 * gauss((y - 326) / 20) * gauss((abs(x) - 22) / 14);
     if (sneer > 0.01 && z > 98) moves[x > 0 ? 'noseSneerLeft' : 'noseSneerRight'] = [0, -sneer, sneer * 0.18];
-    return { p: [x, y, z], uv, moves };
-  });
+    return { p: [x, y, z] as Vec3, uv, moves };
+  };
+  const w = low ? 56 : 108, h = low ? 42 : 78;
+  if (exposed) {
+    // Split the two patches at the temple so UV interpolation never crosses the eye atlas.
+    s.grid(w / 2, h, (u, v) => sample(0.25 + u / 2, v, true));
+    s.grid(w / 2, h, (u, v) => sample(0.75 + u / 2, v, false));
+  } else s.grid(w, h, sample);
 
   // A tapered line along the jaw keeps the chin distinct from the neck.
   for (const d of [-1, 1])
@@ -141,6 +149,20 @@ function skull(s: Surface, low: boolean) {
     });
 
   for (const d of [-1, 1]) {
+    if (exposed) {
+      // Model the rim and hollow in the same surface. Its opening faces diagonally outwards.
+      s.grid(low ? 20 : 32, low ? 14 : 22, (u, v) => {
+        const a = 2 * PI * u, b = PI * (0.001 + 0.998 * v);
+        const x = sin(a) * sin(b), y = -cos(b), z = cos(a) * sin(b);
+        const r = Math.hypot((x + 0.13) / 0.68, (y + 0.1) / 0.78);
+        const hollow = z > 0 ? 1 - smoothstep(0.66, 1, r) : 0;
+        const w = 23 * x - y * 6, depth = 19 * z - 6 * hollow;
+        const light = 0.62 + 0.14 * z - 0.41 * hollow - 0.12 * x - 0.28 * gauss((r - 0.74) / 0.1);
+        return { p: [d * (124 + w * 0.72 + depth * 0.69), 293 + 41 * y, 23 - w * 0.69 + depth * 0.72], uv: swatch('skin', light) };
+      }, d < 0);
+      s.stroke(15, (t) => [d * (128 + 12 * sin(PI * t)), 273 + 37 * t, 41 - 11 * sin(PI * t)], (t) => 2.9 * sin(PI * t), swatch('skin', 0.63));
+      continue;
+    }
     s.bead([d * 121, 293, 17], [22, 42, 25], (x, y, z) => swatch('skin', 0.6 + 0.2 * z + 0.12 * y + 0.12 * x * d), 20);
     s.bead([d * 129, 291, 22], [17, 30, 21], (x, y, z) => swatch('skin', 0.24 + 0.2 * y - 0.1 * z + 0.11 * x * d), 16);
     s.stroke(
@@ -159,13 +181,13 @@ function skull(s: Surface, low: boolean) {
 }
 
 /** One curved aperture for the whites and iris. The two rims and all lashes share its closure curve. */
-function eye(s: Surface, sign: number, low: boolean) {
+function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
   const side = sign > 0 ? 'Left' : 'Right';
   const open = (u: number) => Math.max(0.01, sin(PI * u)) ** 0.72;
-  const xAt = (u: number) => 29 + 73 * u;
-  const base = (u: number) => 270 - u * 15;
-  const upper = (u: number) => base(u) - 16.4 * open(u);
-  const lower = (u: number) => base(u) + 22.4 * open(u);
+  const xAt = (u: number) => (soft ? 30 + 76 * u : 29 + 73 * u);
+  const base = (u: number) => (soft ? 269 - u * 9 : 270 - u * 15);
+  const upper = (u: number) => base(u) - (soft ? 19 : 16.4) * open(u);
+  const lower = (u: number) => base(u) + (soft ? 21.6 : 22.4) * open(u);
   const columns = low ? 16 : 32;
   const point = (u: number, v: number, dx: number, dy: number, offset: number, uv: UV) => {
     const x = sign * (xAt(u) + dx),
@@ -187,7 +209,7 @@ function eye(s: Surface, sign: number, low: boolean) {
     columns,
     low ? 5 : 10,
     (u, v) => {
-      const x = sign * (xAt(u) - 62.5),
+      const x = sign * (xAt(u) - (soft ? 65 : 62.5)),
         y = lerp(upper(u), lower(u), v);
       return point(u, v, 0, 0, 1.85, irisUV(x, y));
     },
@@ -275,8 +297,8 @@ function mouth(s: Surface) {
   });
 }
 
-export function drawFace(s: Surface, low: boolean) {
-  skull(s, low);
-  for (const side of [-1, 1]) eye(s, side, low);
+export function drawFace(s: Surface, low: boolean, soft = false, exposed = false) {
+  skull(s, low, exposed || soft);
+  for (const side of [-1, 1]) eye(s, side, low, soft);
   mouth(s);
 }
