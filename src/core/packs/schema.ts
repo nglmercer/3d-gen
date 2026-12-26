@@ -18,6 +18,7 @@ const tags = { type: 'array', items: { enum: [...GARMENT_TAGS] }, uniqueItems: t
 const slot = { enum: [...GARMENT_SLOTS], description: 'Where it is worn (default outfit): outfit, top, bottom, outer (over the top and bottom), dress (in place of both), feet (shoes), hat, glasses, bag or belt.' };
 const skirt = { type: 'boolean', description: 'A bottom that is a skirt: it hangs free of the shoes and, past the knees, moves as one round both legs.' };
 const unlit = { type: 'boolean', description: 'Use the painted colour on both sides, unaffected by lighting. Ignores normal maps.' };
+const flared = { type: 'boolean', description: 'Share thigh motion across a flared, closed short hem. Only for a dress or a skirt.' };
 const hold = { enum: [...BAG_HOLDS], description: 'A bag\'s carry: hand (default; held in the left hand, made on its own with its handle at the origin) or body (worn on the body as made).' };
 const heel = { type: 'number', minimum: HEEL_RANGE[0], maximum: HEEL_RANGE[1], description: 'Shoes with a heel: how high the underside of the heel stands above the toes\' (metres). The wearer\'s feet are arched to stand on it; make the shoe on ara3d pack body --heel with the same height.' };
 const image = { type: 'string', contentEncoding: 'base64', description: 'A PNG or JPEG image, base64.' };
@@ -34,7 +35,7 @@ export function packSchema() {
       garments: { type: 'array', minItems: 1, maxItems: MAX_PACK_GARMENTS, description: 'Garments (outfits, separate pieces, shoes and accessories), fitted to Ara\'s bodies by ara3d pack build.', items: {
         type: 'object', additionalProperties: false, required: ['id', 'name', 'mesh', 'texture'],
         properties: {
-          id: { type: 'string', pattern: ITEM_ID.source }, name: { type: 'string', minLength: 1, maxLength: 60 }, tags, slot, skirt, hold, heel,
+          id: { type: 'string', pattern: ITEM_ID.source }, name: { type: 'string', minLength: 1, maxLength: 60 }, tags, slot, skirt, flared, hold, heel,
           mesh: { type: 'string', contentEncoding: 'base64', description: 'The fitted garment: each point follows the body by three weights and an offset, as MakeHuman\'s clothes do (Ara\'s proxy format), base64.' },
           texture: image, unlit, normal: { ...image, description: 'Its normal map: a PNG or JPEG image, base64.' },
         } } },
@@ -74,7 +75,7 @@ export function packSourceSchema() {
           name: { type: 'string', minLength: 1, maxLength: 60 }, tags,
           legs: { type: 'boolean', description: 'Trousers or shorts: two leg tubes, and a crotch that follows the groin.' },
           body: { enum: ['male', 'female'], description: 'The body it was made on (default male).' },
-          slot, skirt, hold, heel, unlit,
+          slot, skirt, flared, hold, heel, unlit,
         } } },
       animations: { type: 'array', maxItems: MAX_PACK_ANIMATIONS, items: {
         type: 'object', additionalProperties: false, required: ['file'],

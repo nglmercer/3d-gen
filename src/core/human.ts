@@ -9,6 +9,7 @@ import { browSlitFaces, greyBrows } from './looks/brows';
 import { archFeet, buildGarments, dressing, outfitHang, outfitSkirt, outfitsUsed, sewnSlot, skirtBridge } from './garments';
 import { legRadii, type LegRadii } from './legs';
 import { REGION } from './garments/body';
+import { shareShortHem } from './garments/short-hem';
 import type { Vec3 } from './math';
 import { applyTPose, baseSkin, placeBones, skeletonDefs, skinFromRefs, skinPart, VertexGrid, type Rig } from './rig/rig';
 import { socketBone, type HandJoints } from './rig/socket';
@@ -652,6 +653,9 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     // Its skirt is kept off the legs as they move (a short one keeps its own skin, and is kept off them too).
     const hang = m.skin && slot !== 'top' && !pOutfit.meta.legs ? outfitHang(lib, coords, bodyNormals, m.positions, mix, !!skirtArray || (slot === 'bottom' && !!outfit.skirt)) : undefined;
     if (hang) {
+      if (outfit.flared && !skirt && m.skin && !skirtArray) {
+        shareShortHem(m.positions, m.skin, p.rig, defs, bodyJoint('upperleg01.L____head'), bodyJoint('upperleg01.R____head'), bodyJoint('lowerleg01.L____head')[1]);
+      }
       if (skirtArray && !mix && skirtArray.length === hang.length) hang.forEach((x, i) => (hang[i] = x * (skirtArray[i] / 255)));
       if (pOutfit.meta.sewn) {
         // A sewn piece drapes with the pose (three/skirt-legs.ts) all the way round below the hips, its edges that keep

@@ -67,6 +67,8 @@ export interface GarmentSource {
   slot?: PackGarment['slot'];
   /** A bottom that is a skirt. */
   skirt?: boolean;
+  /** A dress or skirt with a closed, flared short hem. */
+  flared?: boolean;
   /** A bag's carry: `hand` (default; made on its own, its handle at the origin) or `body` (made on the body). */
   hold?: PackGarment['hold'];
   /** Shoes with a heel: its height in metres, made on `ara3d pack body --heel` with the same height. */
@@ -313,6 +315,8 @@ export function parsePackSource(raw: unknown): PackSource {
     if (g.slot !== undefined && !(GARMENT_SLOTS as readonly string[]).includes(g.slot)) throw Error(`Garment ${i + 1} (${g.file}): "slot" is one of ${GARMENT_SLOTS.join(', ')}.`);
     if (g.skirt !== undefined && (typeof g.skirt !== 'boolean' || (g.skirt && g.slot !== 'bottom'))) throw Error(`Garment ${i + 1} (${g.file}): "skirt" is true for a garment with "slot": "bottom".`);
     if (g.skirt && g.legs) throw Error(`Garment ${i + 1} (${g.file}): a skirt has no "legs".`);
+    if (g.flared !== undefined && (typeof g.flared !== 'boolean' || (g.flared && (g.legs || (g.slot !== 'dress' && !g.skirt)))))
+      throw Error(`Garment ${i + 1} (${g.file}): "flared" is true for a dress or a skirt without trouser legs.`);
     if (g.unlit !== undefined && typeof g.unlit !== 'boolean') throw Error(`Garment ${i + 1} (${g.file}): "unlit" must be true or false.`);
     if (g.hold !== undefined && (!(BAG_HOLDS as readonly string[]).includes(g.hold) || g.slot !== 'bag')) throw Error(`Garment ${i + 1} (${g.file}): "hold" is ${BAG_HOLDS.map((h) => `"${h}"`).join(' or ')}, for a garment with "slot": "bag".`);
     if (g.heel !== undefined && (typeof g.heel !== 'number' || !(g.heel >= HEEL_RANGE[0] && g.heel <= HEEL_RANGE[1]) || g.slot !== 'feet')) throw Error(`Garment ${i + 1} (${g.file}): "heel" is a height in metres, ${HEEL_RANGE[0]} to ${HEEL_RANGE[1]}, for a garment with "slot": "feet".`);
@@ -348,6 +352,7 @@ export async function buildPack(source: PackSource, read: (file: string) => Prom
     if (g.tags?.length) out.tags = g.tags;
     if (g.slot && g.slot !== 'outfit') out.slot = g.slot;
     if (g.skirt) out.skirt = true;
+    if (g.flared) out.flared = true;
     if (g.unlit) out.unlit = true;
     if (g.hold === 'body') out.hold = 'body';
     if (g.heel) out.heel = g.heel;

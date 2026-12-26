@@ -96,6 +96,8 @@ export interface CatalogItem {
   states?: SewnStates;
   /** A sewn bottom that is a skirt (see garments/sewn). */
   skirt?: boolean;
+  /** The maker allows a closed, flared short hem to share the motion of both thighs. */
+  flared?: boolean;
 }
 
 export interface Slider {

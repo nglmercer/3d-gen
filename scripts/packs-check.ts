@@ -511,9 +511,9 @@ for (let i = 0; i < body.positions.length; i += 3) {
   if (y > 0.88 && y < 1.0 && Math.abs(x) < 0.2) { hips.x = Math.max(hips.x, Math.abs(x)); hips.z0 = Math.min(hips.z0, z); hips.z1 = Math.max(hips.z1, z); }
   if (Math.abs(y - eyeY) < 0.02 && Math.abs(x) < 0.05) faceZ = Math.max(faceZ, z);
 }
-/** A midi skirt: an open tube round both legs from the hips to below the knees, flaring a little. */
-const skirtObj = (() => {
-  const rings = 14, around = 48, top = 0.98, hem = 0.38, zc = (hips.z0 + hips.z1) / 2, lines: string[] = [];
+/** One open tube round both legs from the hips down, flaring a little. */
+const skirtTube = (hem: number) => {
+  const rings = 14, around = 48, top = 0.98, zc = (hips.z0 + hips.z1) / 2, lines: string[] = [];
   for (let r = 0; r <= rings; r++) for (let a = 0; a < around; a++) {
     const t = a / around * Math.PI * 2, y = top + (hem - top) * r / rings, flare = 1.06 + 0.12 * r / rings;
     lines.push(`v ${Math.sin(t) * hips.x * flare} ${y} ${zc + Math.cos(t) * (hips.z1 - hips.z0) / 2 * flare}`);
@@ -524,7 +524,8 @@ const skirtObj = (() => {
     lines.push(`f ${q.map((v) => `${v}/${v}`).join(' ')}`);
   }
   return lines.join('\n');
-})();
+};
+const skirtObj = skirtTube(0.38);
 const slotFiles: Record<string, string> = {
   'tee.obj': shellObj(1.0, 1.45, 0.17, 0.01), 'hoodie.obj': shellObj(0.95, 1.45, 0.2, 0.035), 'trousers.obj': shellObj(0.12, 1.02, 0.3, 0.012),
   'skirt.obj': skirtObj, 'gown.obj': shellObj(0.5, 1.45, 0.3, 0.015), 'shoes.obj': shellObj(-0.01, 0.1, 0.5, 0.008), 'hat.obj': shellObj(crown - 0.09, crown + 0.1, 0.2, 0.012),
@@ -638,6 +639,48 @@ await check('painted garments keep their colours on both sides in GLB, with ordi
   for (const material of json.materials) {
     if (material.name !== 'Dress') assert.equal(material.extensions, undefined);
     else assert.deepEqual(material.extensions, { KHR_materials_unlit: {} });
+  }
+});
+await check('flared is opt-in on a short skirt or dress and shares its hem between the thighs', async () => {
+  const source = { id: 'test-flare', name: 'Short hem', garments: [
+    { file: 'short.obj', texture: 'short.png', slot: 'bottom', skirt: true, flared: true },
+  ] };
+  const fitted = new TextEncoder().encode(skirtTube(0.70));
+  const pack = await buildPack(parsePackSource(source), async (f) => f === 'short.obj' ? fitted : PNG, undefined, lib);
+  const g = pack.garments![0];
+  assert.equal(g.flared, true);
+  const src = source.garments[0];
+  for (const bad of [{ flared: 1 }, { skirt: false }, { skirt: false, slot: 'top' }]) {
+    assert.throws(() => parsePackSource({ ...source, garments: [{ ...src, ...bad }] }), /flared/);
+    assert.throws(() => parsePack({ ...pack, garments: [{ ...g, ...bad }] }), /flared/);
+  }
+  assert.throws(() => parsePackSource({ ...source, garments: [{ ...src, slot: 'dress', skirt: false, legs: true }] }), /flared/);
+  const trouser = slotPack.garments!.find((t) => t.id === 'trousers')!;
+  assert.throws(() => parsePack({ ...pack, garments: [{ ...trouser, skirt: true, flared: true }] }), /flared/);
+  registerPack(JSON.stringify({ ...pack, garments: [g, { ...g, id: 'dress', slot: 'dress', skirt: false }] }));
+  try {
+    for (const rig of ['game', 'game_lite', 'full'] as const) {
+      const dress = rig === 'game_lite';
+      const ch = await buildHuman(lib, { ...DEFAULT_PARAMS, gender: 1, rig, detail: 'low', outfit: 'none',
+        ...(dress ? { top: 'test-flare/dress', bottom: 'none' } : { top: 'test-slots/tee', bottom: 'test-flare/short' }) });
+      const m = ch.mesh, points = partBones(ch, dress ? 'Dress' : 'Bottom').points;
+      let checked = 0;
+      for (const v of points) {
+        if (Math.abs(m.positions[v * 3]) > 0.014 || m.positions[v * 3 + 1] > 0.75) continue;
+        const weights = new Map<string, number>();
+        for (let k = v * 4; k < v * 4 + 4; k++) {
+          const bone = ch.rig!.bones[m.joints![k]].name;
+          weights.set(bone, (weights.get(bone) ?? 0) + m.weights![k]);
+        }
+        assert.ok(Math.abs([...weights.values()].reduce((a, b) => a + b, 0) - 1) < 1e-5);
+        for (const side of rig === 'full' ? ['upperleg01.L', 'upperleg01.R'] : ['LeftUpLeg', 'RightUpLeg'])
+          assert.ok((weights.get(side) ?? 0) > 0.3, `${rig} centre hem follows ${side} (${JSON.stringify([...weights])})`);
+        checked++;
+      }
+      assert.ok(checked >= 2, `${rig} has centre points in front and behind`);
+    }
+  } finally {
+    unregisterPack('test-flare');
   }
 });
 await check('a pack skirt moves as one round both legs, and hangs free of the shoes', async () => {

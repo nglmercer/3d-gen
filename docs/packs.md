@@ -124,6 +124,7 @@ Each garment in `pack.json`:
 | `slot` | Where it is worn: `outfit` (the default), `top`, `bottom`, `outer`, `dress`, `feet`, `hat`, `glasses`, `bag` or `belt` (see [Garments by slot](#garments-by-slot)) |
 | `legs` | `true` for trousers and shorts: the crotch follows the groin as the legs part, and the legs are never held together like a skirt |
 | `skirt` | `true` for a bottom that is a skirt |
+| `flared` | Optional. A dress or skirt with a closed, flared hem above the knees can share motion across both thighs. |
 | `hold` | For a bag: `"hand"` (the default) or `"body"` |
 | `heel` | For shoes with a heel: its height in metres (0.01 to 0.15), as made on `ara3d pack body --heel` |
 | `body` | `"female"` for a garment made on the female body (the default is `"male"`) |
@@ -147,6 +148,8 @@ An outfit dresses the whole character, as Ara's full outfits do. The other slots
 | `bag` | with the accessories | `"hold": "hand"`: held in the left hand as Ara's own bags are, in place of a carried bag the character came with; `"hold": "body"` (a backpack, a shoulder bag): rigid on the trunk, over everything |
 
 Make every garment on the reference body where it is worn, except a bag held in the hand: make that on its own, in metres, with the grip of its handle at the origin, hanging down (−y) and its front toward +z.
+
+For a short flared dress, try `"slot": "dress", "flared": true`. For a separate skirt use `"slot": "bottom", "skirt": true, "flared": true`. The fitter blends the thighs across the front and back so a pleat at the centre can follow both legs during a stride. The same weights travel with a rigged GLB. Leave this off for a tight skirt, a slit, or separate trouser legs. Keep enough room for the front thigh and test both sides of a full Run cycle in an independent viewer. Skin weights alone cannot guarantee clearance in every pose.
 
 A skirt (`"slot": "bottom", "skirt": true`) hangs free of the shoes, and past the knees it moves as one round both legs, shared between the hips and the thighs, so it never splits between the legs as they stride. In the apps its cloth is kept off the legs as they move: a knee stepping forward or a calf kicking back carries the cloth with it instead of coming through (exported files carry the skin weights, not this). A top tucked into it goes inside its waistband.
 

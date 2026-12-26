@@ -77,6 +77,8 @@ export interface PackGarment {
   slot?: GarmentSlot;
   /** A bottom that is a skirt: it hangs free of the shoes and, past the knees, moves as one round both legs. */
   skirt?: boolean;
+  /** Use shared hip and thigh weights on a closed, flared hem above the knees. */
+  flared?: boolean;
   /** A bag's carry (default `hand`). */
   hold?: (typeof BAG_HOLDS)[number];
   /**
@@ -313,6 +315,11 @@ export function parsePack(source: string | unknown): Pack {
           if (g.skirt && out.slot !== 'bottom') fail(`${at}: only a bottom can be a skirt.`);
           if (g.skirt) out.skirt = true;
         }
+        if (g.flared !== undefined && typeof g.flared !== 'boolean') fail(`${at}: flared must be true or false.`);
+        if (g.flared) {
+          if (out.slot !== 'dress' && !out.skirt) fail(`${at}: flared needs a dress or a skirt.`);
+          out.flared = true;
+        }
         if (g.heel !== undefined) {
           if (typeof g.heel !== 'number' || !(g.heel >= HEEL_RANGE[0] && g.heel <= HEEL_RANGE[1])) fail(`${at}: heel is a height in metres, ${HEEL_RANGE[0]} to ${HEEL_RANGE[1]}.`);
           if (out.slot !== 'feet') fail(`${at}: only shoes have a heel.`);
@@ -324,7 +331,9 @@ export function parsePack(source: string | unknown): Pack {
           if (g.hold !== 'hand') out.hold = g.hold as PackGarment['hold'];
         }
         out.mesh = garmentMeshText(g.mesh, at);
-        if ((readGarmentMesh(out.mesh, at).meta.kind === 'carry') !== (out.slot === 'bag' && out.hold !== 'body')) fail(`${at}: ${out.slot === 'bag' && out.hold !== 'body' ? 'a bag carried in the hand is made on its own' : 'only a bag carried in the hand is made on its own'}. Build the pack again with ara3d pack build.`);
+        const meta = readGarmentMesh(out.mesh, at).meta;
+        if (meta.legs && out.flared) fail(`${at}: a flared skirt cannot have trouser legs.`);
+        if ((meta.kind === 'carry') !== (out.slot === 'bag' && out.hold !== 'body')) fail(`${at}: ${out.slot === 'bag' && out.hold !== 'body' ? 'a bag carried in the hand is made on its own' : 'only a bag carried in the hand is made on its own'}. Build the pack again with ara3d pack build.`);
         out.texture = imageText(g.texture, `${at} texture`);
         if (g.normal !== undefined) out.normal = imageText(g.normal, `${at} normal`);
         return out;

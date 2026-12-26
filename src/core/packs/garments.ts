@@ -40,7 +40,8 @@ function entry(lib: AssetLibrary, g: LoadedGarment): CatalogItem {
     if (!lib.hasTexture(material.normal)) lib.registerTexture(material.normal, fromBase64(g.garment.normal));
   }
   const slot = g.garment.slot;
-  return { id: g.id, name: g.garment.name, tags: [...(g.garment.tags ?? [])], file, material, ...(isPiece(slot) ? { slot } : {}), ...(g.garment.skirt ? { skirt: true } : {}) };
+  return { id: g.id, name: g.garment.name, tags: [...(g.garment.tags ?? [])], file, material, ...(isPiece(slot) ? { slot } : {}),
+    ...(g.garment.skirt ? { skirt: true } : {}), ...(g.garment.flared ? { flared: true } : {}) };
 }
 
 /**
