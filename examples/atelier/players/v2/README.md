@@ -2,6 +2,8 @@
 
 This study compares Ara's live editor, an independent Three.js GLTFLoader and Blender. The [v1 control and gallery](../README.md) remain separate. This directory is for the newer pack, including the five named clips and the portable hem joints.
 
+[Pack, GLB and import cost comparison](comparison.md) · [Run across the four GLBs](run.csv) · [All three players](samples.csv) · [WebGL2 and surface checks](feedback.json)
+
 ## What the comparison holds constant
 
 The [fixture generator](../v2.mts) exports four complete characters using the same Ara checkout. It checks the 34 facial targets and the names and order of the clips. Each dress uses a white base-colour factor, `KHR_materials_unlit` and the exact PNG stored in the corresponding pack. The code verifies those texture bytes in each GLB. The comparison uses the file alone in both external players.
@@ -14,6 +16,8 @@ The [fixture generator](../v2.mts) exports four complete characters using the sa
 | Lirio | v2 | Current Lirio | 5 | Test another body, face and haircut |
 
 Only **Control → Matched** isolates the pack change. The difference includes all garment changes. The PNG and total file sizes are measured separately. The garment point limit applies before UV seam splitting. The GLB stores split vertices, and its total also includes the rest of the character.
+
+The independent Three.js player also loads both four-clip controls after its release captures. This extra pass records all 22 Run poses from each GLB without rendering them. The [comparison](comparison.md) applies the same 117 mm band to all four cases. To rerun just these two traces, use `node examples/atelier/players/web.mjs --v2 --controls` after generating the fixtures.
 
 Both release recipes use the same 400 × 560 orthographic camera and frame indices in all three players. The 57 poses comprise Idle 10, Wave 15, Walk 0–31, Run 0–21 and Reference 0 at 30 Hz. The browser renders the editor shader and records its CPU equivalent. Plain editor skinning is also measured on the same joints, so the report can attribute displacements to the shader. A maximum disagreement of 0.01 mm is allowed between equivalent paths. The 117 mm band above the bottom of the outer panel matches the [v2 hem measurement](../../src/motores.mts). The v1 gallery used a different band. Clearance is signed against Ara's tapered thigh envelopes. A negative result alone cannot establish a visible intersection.
 

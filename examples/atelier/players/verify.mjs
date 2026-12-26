@@ -34,6 +34,18 @@ if (v2) {
   assert.equal(report.inventory.v1.packSHA256, original.packSHA256);
   assert.deepEqual(report.targets, original.targets);
   const [control, matched, ...releases] = report.files;
+  assert.equal(await digest('comparison.md'), report.comparisonSHA256);
+  assert.equal(await digest('run.csv'), report.runSHA256);
+  const run = (await file('run.csv')).toString().trimEnd().split('\n').slice(1);
+  assert.equal(run.length, 88);
+  for (const model of report.files) {
+    const inventory = model.key === 'Control' ? report.inventory.v1 : report.inventory.v2;
+    assert.equal(Object.values(model.bytesByType).reduce((a, b) => a + b, 0), model.glbBytes);
+    assert.equal(model.bytesByType.atlas, inventory.atlasBytes);
+    const items = run.filter(r => r.startsWith(model.key + ',three,Run,'));
+    assert.deepEqual(items.map(r => Number(r.split(',')[3])), Array.from({ length: 22 }, (_, i) => i));
+    if (releases.includes(model)) assert(items.every(row => rows.includes(row)));
+  }
   assert.equal(control.sha256, original.cases.dressA.sha256);
   assert.equal(control.recipeSHA256, matched.recipeSHA256);
   assert.deepEqual(control.clips, matched.clips);

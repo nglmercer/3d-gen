@@ -187,6 +187,33 @@ def paired_loads(player):
     return data
 
 
+def controls():
+    """Both four-clip GLBs get the same 117 mm lower panel band as the two releases."""
+    rows = []
+    for case in SPEC['controls']:
+        panel = Panel(case)
+        key = case['key']
+        actual = json.loads(panel.file('three.json').read_text())
+        assert actual['sha256'] == case['sha256'] == digest(panel.file('glb'))
+        assert case['hemBand'] == 0.117
+        poses = panel.array('three', '<f4').reshape(len(RUN), panel.count + 6, 3)
+        assert np.isfinite(poses).all()
+        for i, pose in zip(RUN, poses):
+            clip, frame = SPEC['frames'][i]
+            rows.append(dict(case=key, player='three', clip=clip, frame=frame, timeS=rounded(frame / 30, 6),
+                             **panel.metrics(pose.astype(float)), fromPlainMaxMm=0.0))
+    assert len(rows) == 44
+    return rows
+
+
+def write_rows(path, rows):
+    with path.open('w', newline='') as fp:
+        writer = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    return digest(path)
+
+
 def main():
     assert bool(SPEC.get('v2')) == V2
     motion = {} if V2 else json.loads((WORK / 'motion.json').read_text())
@@ -203,6 +230,7 @@ def main():
                   motion=motion, cases={c['key']: analyze(c, motion, samples) for c in cases})
     dest = HERE
     if V2:
+        from comparison import breakdown, table
         result.pop('motion')
         result.update(inventory=SPEC['inventory'], files=SPEC['files'],
                       imports={player: paired_loads(player) for player in ('three', 'blender')})
@@ -212,11 +240,16 @@ def main():
             for case in result['cases'].values():
                 for image in case['screenshots']:
                     shutil.copyfile(SHOTS / image, dest / 'shots' / image)
-    with (dest / 'samples.csv').open('w', newline='') as fp:
-        writer = csv.DictWriter(fp, fieldnames=list(samples[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(samples)
-    result['samplesSHA256'] = digest(dest / 'samples.csv')
+        for file in result['files']:
+            inventory = result['inventory']['v1' if file['key'] == 'Control' else 'v2']
+            file['bytesByType'] = breakdown(WORK / (file['key'] + '.glb'), inventory)
+            assert sum(file['bytesByType'].values()) == file['glbBytes']
+        rows = controls() + [r for r in samples if r['player'] == 'three' and r['clip'] == 'Run']
+        assert len(rows) == 88
+        result['runSHA256'] = write_rows(dest / 'run.csv', rows)
+        (dest / 'comparison.md').write_text(table(result, rows))
+        result['comparisonSHA256'] = digest(dest / 'comparison.md')
+    result['samplesSHA256'] = write_rows(dest / 'samples.csv', samples)
     (dest / 'report.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     print(len(samples), 'pose records')
 

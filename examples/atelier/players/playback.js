@@ -174,20 +174,23 @@ export async function measure(spec, item, path, captureFeedback = false) {
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
     return ms(t);
   }
-  const firstFrameMs = draw(0);
-  draw(1);
+  let firstFrameMs;
   const frameMs = [];
-  for (let frame = 0; frame < 22; frame++) {
-    if (spec.draft && ![12, 21].includes(frame)) continue;
-    frameMs.push(draw(frame));
-    if (frame === 12 || frame === 21) {
-      const blob = await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png'));
-      await submit(frame, blob);
+  if (!spec.traceOnly) {
+    firstFrameMs = draw(0);
+    draw(1);
+    for (let frame = 0; frame < 22; frame++) {
+      if (spec.draft && ![12, 21].includes(frame)) continue;
+      frameMs.push(draw(frame));
+      if (frame === 12 || frame === 21) {
+        const blob = await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png'));
+        await submit(frame, blob);
+      }
     }
-  }
-  if (spec.v2) {
-    draw(0, 'Reference');
-    await submit('reference', await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png')));
+    if (spec.v2) {
+      draw(0, 'Reference');
+      await submit('reference', await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/png')));
+    }
   }
   check(!gl.isContextLost() && gl.getError() === gl.NO_ERROR, 'WebGL failure');
   // vertexPosition is Viewer's CPU counterpart to the enabled shader. Also sample raw LBS from

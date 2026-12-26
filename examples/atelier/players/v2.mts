@@ -42,6 +42,7 @@ const inventory = {
 };
 const clips = [...old.clips, 'Reference'];
 const cases = [];
+const controls = [];
 const files = [];
 for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
   const release = ['Atelier', 'Lirio'].includes(key);
@@ -115,20 +116,21 @@ for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
     panelVertices: ids.length, clips: names, recipeSHA256: hash(Buffer.from(recipe)),
     atlasVerified: true, whiteBaseColorFactor: true, unlit: true, loops,
   };
+  const joints = ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
+  const panel = {
+    key, id: 'dress', material: 'Dress', params, height: ch.height, joints, sha256,
+    restJoints: joints.map((name) => rig.bones.find((b) => b.name === name)!.head),
+    radii: ch.legs, bones: rig.bones.map((b) => b.name), targets: mesh.morphs!.names,
+    vertices: ids.length, triangles: tri.length / 3, hasHang: true, hemBand: 0.117,
+  };
   if (control) {
     assert.equal(sha256, old.cases.dressA.sha256, 'Original four-clip GLB changed');
-    await save('control.json', { inventory, file });
+    await save('control.json', { inventory, file, panel });
   } else if (release) {
     const path = resolve(here, '../modelo', key + '.glb');
     if (!draft && existsSync(path)) assert.equal(hash(await readFile(path)), sha256, 'Refresh ' + key + '.glb');
-    const joints = ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
-    cases.push({
-      key, id: 'dress', material: 'Dress', params, height: ch.height, joints, sha256,
-      restJoints: joints.map((name) => rig.bones.find((b) => b.name === name)!.head),
-      radii: ch.legs, bones: rig.bones.map((b) => b.name), targets: mesh.morphs!.names,
-      vertices: ids.length, triangles: tri.length / 3, hasHang: true, hemBand: 0.117,
-    });
-  }
+    cases.push(panel);
+  } else controls.push(panel);
   files.push(file);
   await writeFile(resolve(work, key + '.glb'), glb);
   console.log(key, file, inventory);
@@ -143,6 +145,7 @@ if (!control) {
       Array.from({ length: name === 'Run' ? 22 : 32 }, (_, i) => [name, i])),
     ['Reference', 0],
   ];
-  await save('cases.json', { v2: true, draft, camera: old.camera, clips, frames, cases,
+  assert(previous.panel, 'Refresh controls with bash examples/atelier/players/control.sh');
+  await save('cases.json', { v2: true, draft, camera: old.camera, clips, frames, cases, controls: [previous.panel, ...controls],
     files: [previous.file, ...files], inventory: { v1: previous.inventory, v2: inventory } });
 }

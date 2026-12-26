@@ -7,15 +7,17 @@ import { createServer } from 'vite';
 const here = import.meta.dirname;
 const v2 = process.argv.includes('--v2');
 const feedback = process.argv.includes('--feedback');
+const controls = process.argv.includes('--controls');
+if (controls && (!v2 || feedback)) throw Error('Use --v2 --controls');
 if (feedback && !v2) throw Error('Use --v2 --feedback');
 const work = resolve(here, v2 ? 'work/v2' : 'work');
 const shots = resolve(v2 ? work : here, 'shots');
 const { chromium } = createRequire(resolve(here, '../visor/package.json'))('playwright');
 const spec = JSON.parse(await readFile(resolve(work, 'cases.json'), 'utf8'));
 const defaults = v2 ? ['builder', 'three', 'cost'] : ['builder', 'three', 'adjusted'];
-const modes = feedback ? ['builder'] : process.env.PLAYERS?.split(',') ?? defaults;
+const modes = controls ? ['three'] : feedback ? ['builder'] : process.env.PLAYERS?.split(',') ?? defaults;
 if (modes.some((m) => !defaults.includes(m))) throw Error('Unknown player');
-const selected = process.argv.slice(2).filter((arg) => !['--v2', '--feedback'].includes(arg));
+const selected = process.argv.slice(2).filter((arg) => !['--v2', '--feedback', '--controls'].includes(arg));
 const cases = spec.cases.filter((item) => !selected.length || selected.includes(item.key));
 if (!cases.length) throw Error('Expected a case key, e.g. dressA');
 await mkdir(shots, { recursive: true });
@@ -60,7 +62,8 @@ try {
       await page.close();
       continue;
     }
-    for (const item of cases) {
+    const compare = v2 && player === 'three' ? spec.controls : [];
+    for (const item of [...(controls ? [] : cases), ...compare]) {
       if (player === 'adjusted' && !item.sidecarBytes) continue;
       const { key } = item;
       // Send binary arrays by intercepted POST. There is no server-side write endpoint.
@@ -71,8 +74,11 @@ try {
         payloads.set(kind, route.request().postDataBuffer());
         await route.fulfill({ status: 200, body: 'ok' });
       });
+      // After the main captures replay both four-clip controls on the same loader.
+      const test = compare.includes(item) ? { ...spec, traceOnly: true,
+        clips: spec.files.find(f => f.key === key).clips, frames: spec.frames.filter(([name]) => name === 'Run') } : spec;
       const result = await page.evaluate(async ({ spec, item, path, feedback }) =>
-        window.study.measure(spec, item, path, feedback), { spec, item, path, feedback });
+        window.study.measure(spec, item, path, feedback), { spec: test, item, path, feedback });
       if (feedback) {
         const prefix = resolve(work, key + '.feedback.');
         for (const kind of ['indices', 'hang', ...result.traces.map(row => 'frame' + row.frame)]) {
@@ -85,7 +91,7 @@ try {
         if (errors.length) throw Error(errors.join('\n'));
         continue;
       }
-      const captures = v2 ? ['12', '21', 'reference'] : ['12', '21'];
+      const captures = test.traceOnly ? [] : v2 ? ['12', '21', 'reference'] : ['12', '21'];
       for (const kind of [player, ...captures, ...(player === 'builder' ? ['raw'] : [])]) {
         if (!payloads.get(kind)?.length) throw Error('Missing ' + kind);
         const file = captures.includes(kind) ? resolve(shots, [key, player, kind].join('-') + '.png') :
@@ -99,7 +105,7 @@ try {
       await writeFile(resolve(work, key + '.' + player + '.json'), JSON.stringify({
         ...info, browser: browser.version(), sha256: item.sha256, ...result,
       }));
-      console.log(player, key, result.loadMs, 'ms', result.frameMs.length, 'frames');
+      console.log(player, key, result.loadMs, 'ms', test.traceOnly ? '22 trace samples' : result.frameMs.length + ' frames');
       if (errors.length) throw Error(errors.join('\n'));
     }
     await page.close();
