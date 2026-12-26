@@ -31,6 +31,7 @@ export function sidebar(ctx: Ctx): void {
       slider(ctx, 'Gender', () => p().gender, (v) => store.set({ gender: v }), 0, 1, 0.01, (v) => (v < 0.35 ? 'female' : v > 0.65 ? 'male' : 'mixed')),
       slider(ctx, 'Age', () => ageToYears(p().age), (v) => store.set({ age: yearsToAge(v) }), 12, 90, 1, (v) => `${v.toFixed(0)} y`),
       macro(ctx, 'Muscle', 'muscle'), macro(ctx, 'Weight', 'weight'), macro(ctx, 'Height', 'height'), macro(ctx, 'Proportions', 'proportions'), macro(ctx, 'Attractiveness', 'attractiveness'),
+      ...forHead('anime', slider(ctx, 'Illustrated proportions', () => p().animeProportions ?? 0, (v) => store.set({ animeProportions: v }), 0, 1)),
       macro(ctx, 'Breast size', 'breastSize'), macro(ctx, 'Breast firmness', 'breastFirmness'),
     ),
     section('Ethnicity', false,

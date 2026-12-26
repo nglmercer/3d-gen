@@ -786,6 +786,13 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
   for (const [m, mat] of looks.jewelry) parts.push([skinTo(m, face), mat]);
   if (hatMesh && hat) parts.push([hatMesh, { ...toMaterial(hat.material!), name: 'Hat' }]);
 
+  if (illustrated && p.animeProportions) {
+    const { tailorFigure } = await import('./looks/anime/proportions');
+    const head = new Set(illustrated.parts.map(([m]) => m));
+    const fitted = parts.map(([m]) => m).filter((m) => !head.has(m));
+    tailorFigure(p.animeProportions, bodyJoint, coords, [...fitted, body, ...groundParts]);
+  }
+
   // --- To metres, feet on the ground ---
   let minY = Infinity, maxBodyY = -Infinity;
   for (const m of [body, ...groundParts]) for (let i = 1; i < m.positions.length; i += 3) minY = Math.min(minY, m.positions[i]);

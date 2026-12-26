@@ -24,6 +24,8 @@ export interface HumanParams {
   headStyle?: 'human' | 'anime';
   /** Camellia hair pin, chains and earrings. Defaults to on for the anime head. */
   animeOrnaments?: boolean;
+  /** Blend into the long-legged illustrated silhouette after fitting the clothing, 0..1. */
+  animeProportions?: number;
   // Macro body controls, 0..1 (MakeHuman conventions)
   gender: number; // 0 female .. 1 male
   age: number; // 0.1875 = 11y, 0.5 = 25y, 1 = 90y
@@ -936,6 +938,7 @@ export function sanitizeParams(raw: unknown, base: HumanParams = DEFAULT_PARAMS)
   out.teeth = str(src.teeth, base.teeth, 40);
   out.expression = oneOf(src.expression, EXPRESSIONS, base.expression);
   out.detail = oneOf(src.detail, DETAILS, base.detail);
+  if (typeof src.animeProportions === 'number') out.animeProportions = num(src.animeProportions, 0, 1, 0);
   out.rig = oneOf(src.rig, ['game', 'game_lite', 'full', 'none'] as const, base.rig);
   out.restPose = oneOf(src.restPose, ['A', 'T'] as const, base.restPose);
   if (src.headStyle === 'anime' || src.headStyle === 'human') out.headStyle = src.headStyle;

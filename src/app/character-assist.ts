@@ -37,6 +37,7 @@ const FIELD_NOTES:Record<string,string>={
 Object.assign(FIELD_NOTES,{
   headStyle:'Human by default. Anime uses a drawn face, bob and skin. Set hairColor, eyes, skinTint and expression to customise it.',
   animeOrnaments:'Show the camellia, chains and earrings on the anime head. On by default.',
+  animeProportions:'Illustrated silhouette for the anime head. From 0 (standard) to 1 (long legs and a fitted waist).',
   seed:'Picks the small random variations; the same seed always gives the same character.',
   modifiers:'Fine body sliders by ID, such as nose or jaw shapes: -1..1 for two-way sliders, 0..1 for one-way.',
   skin:'A skin texture ID, or auto to choose one from the ethnic mix.',
@@ -64,6 +65,7 @@ Object.assign(FIELD_NOTES,{
 export function characterRules(cat:Catalog){
   const rules:Record<string,Rule>={};
   for(const [key,value]of Object.entries(DEFAULT_PARAMS))rules[key]=typeof value==='number'?numeric(0,1):typeof value==='boolean'?{type:'boolean'}:typeof value==='string'?{type:'string',maxLength:80}:{type:'object'};
+  rules.animeProportions=numeric(0,1);
   rules.seed={type:'integer',minimum:0,maximum:1e9};rules.age=numeric(yearsToAge(12),1);rules.ageYears={...numeric(12,90),description:'Human years; use instead of normalized age, never both.'};
   for(const key of ['skinTint','hairTint','hairColor','outfitTint','beardColor','tattooInk'])rules[key]={type:'string',pattern:'^#[a-fA-F0-9]{6}$'};
   const items=(key:'skins'|'eyes'|'eyebrows'|'eyelashes'|'hair'|'outfits'|'shoes'|'hats'|'teeth')=>cat[key].map(i=>i.id);
