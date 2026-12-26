@@ -1,6 +1,7 @@
 import { add, clamp, cross, normalize, scale, sub, type Vec3 } from '../../math';
 import type { AnimeHair } from './options';
 import { drawCrop, drawWindswept } from './cuts';
+import { tuckUnderPin } from './ornament';
 import { strandUV, swatch } from './paint';
 import { curve, type Surface } from './surface';
 
@@ -10,7 +11,7 @@ export type Knot = [number, number, number, number, number];
 
 export type Lock = (knots: Knot[], deep?: boolean, thin?: boolean) => void;
 
-export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
+export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin = true) {
   let count = 0;
   // A lock follows a space curve. Its two arched faces meet along the edges and the tip.
   function lock(knots: Knot[], deep = false, thin = false) {
@@ -31,13 +32,18 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
           const radius = Math.max(0.07, r);
           const lift = (under ? -0.14 : 0.275) * Math.min(35, radius) * sin(PI * u) ** 0.78;
           const p = add(add([x, y, z], scale(side, radius * (2 * u - 1))), scale(normal, lift));
-          // A curved part opens between two raised roots. Warp after profiling
-          // so both faces of each lock still meet all the way up to the crown.
+          // Shape the two faces together so the edges stay joined.
+          if (pin && cut === 'windswept') tuckUnderPin(p);
+          // The long cut fans out behind the ear and curls back in at the nape.
+          if (cut === 'windswept' && p[2] < 0) {
+            const wave = Math.exp(-(((p[1] - 271) / 135) ** 2));
+            p[2] *= 1 + (0.045 + 0.155 * wave) * clamp(-p[2] / 135, 0, 1);
+          }
           if (cut === 'windswept' && p[1] < 80) {
             const offset = p[0] - 21 + 0.00028 * (p[2] - 45) ** 2;
-            const crease = 15 * Math.exp(-((offset / 17) ** 2));
-            const left = 19 * Math.exp(-(((offset + 42) / 41) ** 2));
-            const right = 11 * Math.exp(-(((offset - 32) / 34) ** 2));
+            const crease = 9 * Math.exp(-((offset / 15) ** 2));
+            const left = 22 * Math.exp(-(((offset + 42) / 41) ** 2));
+            const right = 14 * Math.exp(-(((offset - 32) / 34) ** 2));
             p[1] += (crease - left - right) * (1 - p[1] / 80) ** 2;
           }
           // The new cuts catch the same light at the same height, even on locks of different lengths.

@@ -1,4 +1,4 @@
-import { add, scale, type Vec3 } from '../../math';
+import { add, scale, smoothstep, type Vec3 } from '../../math';
 import type { AnimeHair } from './options';
 import { swatch } from './paint';
 import type { Surface } from './surface';
@@ -11,26 +11,40 @@ function metal(x: number, y: number, z: number) {
   return light > 0.7 ? swatch('shine', 0.86) : swatch('gold', 0.63 + 0.53 * light);
 }
 
+const sweptPin: Vec3 = [174, 147, 80];
+
+/** Seat the temple strands below the flower. Work in the tilted plane of the pin,
+ * fading out at the petal tips to keep the lateral contour and loose ends. */
+export function tuckUnderPin(p: Vec3) {
+  const x = p[0] - sweptPin[0], y = p[1] - sweptPin[1], z = p[2] - sweptPin[2];
+  const r = Math.hypot(0.661 * x - 0.75 * z, y);
+  const d = 0.746 * x - 0.11 * y + 0.657 * z;
+  const depth = smoothstep(91, 46, r) * Math.max(0, d + 10);
+  p[0] -= 0.746 * depth;
+  p[1] += 0.11 * depth;
+  p[2] -= 0.657 * depth;
+}
+
 /** A camellia built on a tilted plane tangent to the left temple. The cups share a centre, not a silhouette. */
-function flower(s: Surface, low: boolean, centre: Vec3) {
-  const out: Vec3 = [0.698, -0.11, 0.706],
-    right: Vec3 = [0.711, 0, -0.703],
-    down: Vec3 = [0.077, 0.994, 0.078];
+function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean) {
+  const out: Vec3 = swept ? [0.746, -0.11, 0.657] : [0.698, -0.11, 0.706],
+    right: Vec3 = swept ? [0.661, 0, -0.75] : [0.711, 0, -0.703],
+    down: Vec3 = swept ? [0.083, 0.994, 0.073] : [0.077, 0.994, 0.078];
   const point = (x: number, y: number, h: number) => add(centre, add(add(scale(right, x), scale(down, y)), scale(out, h)));
   for (let layer = 0; layer < 2; layer++) {
     const count = layer === 0 ? 6 : 5;
     for (let i = 0; i < count; i++) {
       const angle = ((i + 0.32 * layer) * tau) / count - 0.23;
-      const length = [69, 49][layer] + 3 * cos(i * 4.3);
+      const length = (swept ? [75, 52] : [69, 49])[layer] + 3 * cos(i * 4.3);
       s.grid(low ? 7 : 12, low ? 7 : 12, (u, v) => {
         const a = 2 * u - 1;
         const r = length * (0.096 + 0.923 * v) - v * v * (18 * a * a + 2 * cos(4 * a));
-        const w = (0.11 + 0.89 * sin(v * 1.89)) * (35 - 8 * layer) * a;
+        const w = (0.11 + 0.89 * sin(v * 1.89)) * ((swept ? 38 : 35) - 8 * layer) * a;
         const x = cos(angle) * r - sin(angle) * w,
           y = sin(angle) * r + cos(angle) * w;
         const lift = 8 * sin(PI * v) + 7 * abs(a) + 9 * a * v + layer * 14;
         const p = point(x, y, lift + 10 * v + 2 * cos(5 * a));
-        const t = 0.025 + 0.75 * v + 0.14 * cos(4 * a + angle) - 0.17 * a * a - 0.14 * sin(angle) + 0.05 * layer;
+        const t = (swept ? 0.06 : 0.025) + 0.75 * v + 0.14 * cos(4 * a + angle) - 0.17 * a * a - 0.14 * sin(angle) + 0.05 * layer;
         return { p, uv: swatch('petal', u === 0 || u === 1 || v === 1 ? 0.02 : t) };
       });
     }
@@ -48,15 +62,15 @@ function flower(s: Surface, low: boolean, centre: Vec3) {
 
 /** Two articulated-looking strings of beads and a faceted turquoise drop. All are rigid to the skull. */
 export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob') {
-  const centre: Vec3 = cut === 'bob' ? [174, 151, 91] : [175, 154, 102];
+  const centre: Vec3 = cut === 'bob' ? [174, 151, 91] : cut === 'windswept' ? sweptPin : [175, 154, 102];
   // The short cut has less volume at the temple. Anchor the pin all the way into its cap.
   if (cut !== 'bob') s.stroke(3, (t) => [centre[0] - 67 * t, centre[1], centre[2] - 43 * t], () => 3.4, swatch('gold', 0.09));
-  flower(s, low, centre);
+  flower(s, low, centre, cut === 'windswept');
   for (const sign of [-1, 1]) {
     const chain = (t: number): Vec3 => {
       if (cut === 'bob') return [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4];
       // The swept lock turns back over the ear. Let the beads clear its outer arc.
-      if (cut === 'windswept') return [195 + sign * 7 + 18 * sin(t * PI), 200 + 191 * t, 55 - sign * 7 + 28 * (1 - t) ** 2];
+      if (cut === 'windswept') return [183 + sign * 7 + 14 * sin(t * PI), 195 + 206 * t, 35 - sign * 8 + 28 * (1 - t) ** 2];
       return [187 + sign * 7 + sin(t * PI) * 12, 200 + 191 * t, 94 - sign * 10 + 8 * sin(t * PI)];
     };
     s.stroke(12, chain, () => 2.4, swatch('gold', 0.16));
