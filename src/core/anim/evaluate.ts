@@ -1160,10 +1160,15 @@ export class Animator {
 
   /** Frames sampled at `fps` over the clip (inclusive end), quaternion signs kept continuous. */
   bake(clip: Clip, fps = 30, opts: { rootMotion?: boolean;vehicleLift?:number;weaponPose?:WeaponPose;weaponYaw?:number;weaponPitch?:number;mirror?:boolean } = {}): { times: number[]; frames: Frame[] } {
-    const n = Math.max(2, Math.round(clip.duration * fps) + 1);
+    let n = Math.max(2, Math.round(clip.duration * fps) + 1);
+    // Preserve every regular sample and the legacy timing of unmodified rigs.
+    // A looping hem also needs the exact end for its history to wrap. Never
+    // append two times that would coincide in a glTF float32 accessor.
+    const closeHem = this.rig.hem && clip.loop;
+    if (closeHem && Math.fround((n - 1) / fps) < Math.fround(clip.duration)) n++;
     const times: number[] = [], frames: Frame[] = [];
     for (let f = 0; f < n; f++) {
-      const t = Math.min(clip.duration, f / fps);
+      const t = closeHem && f === n - 1 ? clip.duration : Math.min(clip.duration, f / fps);
       const fr = this.frame(clip, t, opts);
       if (frames.length) {
         const prev = frames[frames.length - 1];

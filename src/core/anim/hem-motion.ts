@@ -8,8 +8,18 @@ const ring = Array.from({ length: N }, (_, i) => {
   const a = i * (2 * Math.PI / N);
   return { x: Math.sin(a), z: Math.cos(a), prev: (i + N - 1) % N, next: (i + 1) % N };
 });
-const pitch = (a: Vec3) => Math.atan2(a[2], -a[1]);
-const splay = (a: Vec3) => Math.atan2(a[0], -a[1]);
+
+/** Project the shortest rotation from the resting thigh onto the forward and
+ * side swing axes. Two independent atan2s flip by π when a kick passes level. */
+function swing(a: Vec3, b: Vec3) {
+  const x = a[1] * b[2] - a[2] * b[1];
+  const y = a[2] * b[0] - a[0] * b[2];
+  const z = a[0] * b[1] - a[1] * b[0];
+  const length = Math.hypot(x, y, z);
+  const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const scale = length > 1e-12 ? Math.atan2(length, dot) / length : 0;
+  return { front: -x * scale, side: z * scale };
+}
 
 /**
  * A low resolution support envelope, not a collision solver. Each sector is pushed out by
@@ -35,7 +45,7 @@ export class HemMotion {
     const legs = this.hem.thighs.map((j, i) => {
       const leg = this.legs[i];
       const p = qrot(qmul(qmul(pelvis, rot[j]), qconj(this.rest[j])), leg);
-      return { front: pitch(p) - pitch(leg), side: splay(p) - splay(leg) };
+      return swing(leg, p);
     });
     let angles = ring.map(({ x, z }) => {
       const weight = 0.27 * clamp(1.4 * x, -1, 1);
