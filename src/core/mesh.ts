@@ -15,6 +15,8 @@ export interface Material {
   roughnessMap?: string;
   alpha: 'opaque' | 'mask' | 'blend';
   doubleSided: boolean;
+  /** The surface's light and shade are painted into its base colour. */
+  unlit?: boolean;
   /** Double-sided cloth with an inside (sewn garments): back faces drawn at this share of their colour, as the
    * inside of the cloth lies in its own shade. */
   inside?: number;

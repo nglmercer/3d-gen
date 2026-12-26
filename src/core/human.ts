@@ -257,7 +257,8 @@ const INSIDE_SHADE = 0.5;
 function toMaterial(m: AssetMaterial, overrides: Partial<Material> = {}): Material {
   return {
     name: m.name, color: m.color, roughness: m.roughness, metalness: m.metalness,
-    map: m.diffuse, normalMap: m.normal, alpha: m.alpha, doubleSided: m.doubleSided, ...overrides,
+    map: m.diffuse, normalMap: m.normal, alpha: m.alpha, doubleSided: m.doubleSided,
+    ...(m.unlit ? { unlit: true } : {}), ...overrides,
   };
 }
 
@@ -687,7 +688,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     // Separate pieces are worn as made, named for their slot.
     if (slot !== 'outer' && slot !== 'bottom') dressedParts.push(parts.length);
     // Sewn cloth's inside (seen through a hem, a cuff or a hood) is in its own shade.
-    const inside = pOutfit.meta.sewn && mat.doubleSided ? { inside: INSIDE_SHADE } : {};
+    const inside = pOutfit.meta.sewn && mat.doubleSided && !mat.unlit ? { inside: INSIDE_SHADE } : {};
     parts.push([outfitMesh, slot ? { ...mat, name: SLOT_NAMES[slot], ...inside } : { ...mat, name: 'Outfit', ...look, ...inside }]);
   }
   // Under an outer layer: the top it covers is hidden, and what is left (round its open edges) moves with it. A bottom

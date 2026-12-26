@@ -91,6 +91,8 @@ export interface PackGarment {
   mesh: string;
   /** Its colour texture: JPEG or PNG, base64. */
   texture: string;
+  /** The colour texture already contains the light and shade. */
+  unlit?: boolean;
   /** Its normal map (folds and weave): JPEG or PNG, base64. */
   normal?: string;
 }
@@ -304,6 +306,8 @@ export function parsePack(source: string | unknown): Pack {
           if (!(GARMENT_SLOTS as readonly unknown[]).includes(g.slot)) fail(`${at}: slot must be one of ${GARMENT_SLOTS.join(', ')}.`);
           if (g.slot !== 'outfit') out.slot = g.slot as GarmentSlot;
         }
+        if (g.unlit !== undefined && typeof g.unlit !== 'boolean') fail(`${at}: unlit must be true or false.`);
+        if (g.unlit) out.unlit = true;
         if (g.skirt !== undefined) {
           if (g.skirt !== true && g.skirt !== false) fail(`${at}: skirt must be true or false.`);
           if (g.skirt && out.slot !== 'bottom') fail(`${at}: only a bottom can be a skirt.`);

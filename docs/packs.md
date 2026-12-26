@@ -117,6 +117,7 @@ Each garment in `pack.json`:
 | `file` | The garment, next to `pack.json`: OBJ, GLB or glTF, with UVs |
 | `texture` | Its colour texture: PNG or JPEG |
 | `normal` | Its normal map: PNG or JPEG |
+| `unlit` | Set to `true` for painted light and shadow. The builder, Studio and GLB use the colour texture on both sides without scene lighting. A normal map has no effect in this mode. Omit for ordinary cloth. |
 | `id` | Its ID in the pack: lower-case letters, digits and underscores (the default comes from the file name) |
 | `name` | The name shown in the builder |
 | `tags` | Any of `Male`, `Female`, `Casual`, `Elegant`, `Sport`, `Work`, `Uniform`, `Historical`, `Dress`, `Swimwear`, `Sleepwear` |

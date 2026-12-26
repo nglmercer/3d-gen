@@ -29,6 +29,7 @@ import { fitGarment, heldGarment, referenceBodyObj } from '../src/core/packs/fit
 import { REGION } from '../src/core/garments/body';
 import { PLAIN_BOTTOM, PLAIN_BOTTOM_STYLE, PLAIN_TOP, wearSeparates } from '../src/core/garments/sets';
 import { WEAR_STATES } from '../src/core/garments/sewn';
+import { exportGLB } from '../src/export/glb';
 import { packOutfits, packSlot, wearPackGarment } from '../src/core/packs/garments';
 import { readGarmentFile, readObj } from '../src/three/packs/garment-file';
 import { decodePack, encodePack } from '../src/core/pack';
@@ -533,7 +534,7 @@ const slotFiles: Record<string, string> = {
 for (const [f, text] of Object.entries(slotFiles)) { files[f] = new TextEncoder().encode(text); files[f.replace('.obj', '.png')] = PNG; }
 const slotSource = { id: 'test-slots', name: 'Test slots', garments: [
   { file: 'tee.obj', texture: 'tee.png', slot: 'top' }, { file: 'hoodie.obj', texture: 'hoodie.png', slot: 'outer' }, { file: 'trousers.obj', texture: 'trousers.png', slot: 'bottom', legs: true },
-  { file: 'skirt.obj', texture: 'skirt.png', slot: 'bottom', skirt: true }, { file: 'gown.obj', texture: 'gown.png', slot: 'dress' }, { file: 'shoes.obj', texture: 'shoes.png', slot: 'feet' },
+  { file: 'skirt.obj', texture: 'skirt.png', slot: 'bottom', skirt: true }, { file: 'gown.obj', texture: 'gown.png', slot: 'dress', unlit: true }, { file: 'shoes.obj', texture: 'shoes.png', slot: 'feet' },
   { file: 'hat.obj', texture: 'hat.png', slot: 'hat' }, { file: 'glasses.obj', texture: 'glasses.png', slot: 'glasses' }, { file: 'belt.obj', texture: 'belt.png', slot: 'belt' },
   { file: 'tote.obj', texture: 'tote.png', slot: 'bag' }, { file: 'backpack.obj', texture: 'backpack.png', slot: 'bag', hold: 'body' },
 ] } as Parameters<typeof buildPack>[0];
@@ -622,6 +623,22 @@ await check('a pack top, bottom and outer layer are worn as separate pieces', as
   assert.ok(partBones(ch, 'Top').points.size < partBones(alone, 'Top').points.size, 'the tee under the hoodie is hidden');
   const dress = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/gown', bottom: 'test-slots/trousers' });
   assert.ok(dress.mesh.materials.some((m) => m.name === 'Dress') && !dress.mesh.materials.some((m) => m.name === 'Bottom'), 'a dress stands for the bottom');
+});
+await check('painted garments keep their colours on both sides in GLB, with ordinary materials unchanged', async () => {
+  const garment = slotPack.garments!.find((g) => g.id === 'gown')!;
+  assert.equal(garment.unlit, true);
+  assert.throws(() => parsePack({ ...slotPack, garments: [{ ...garment, unlit: 1 }] }), /unlit/);
+  assert.throws(() => parsePackSource({ ...slotSource, garments: [{ ...slotSource.garments![0], unlit: 'yes' }] }), /unlit/);
+  const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/gown' });
+  const dress = ch.mesh.materials.find((m) => m.name === 'Dress')!;
+  assert.ok(dress.unlit && dress.doubleSided && dress.inside === undefined);
+  const bytes = exportGLB(ch.mesh, 'Painted', new Map([[dress.map!, PNG]]), ch.rig);
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer).getUint32(12, true))));
+  assert.deepEqual(json.extensionsUsed, ['KHR_materials_unlit']);
+  for (const material of json.materials) {
+    if (material.name !== 'Dress') assert.equal(material.extensions, undefined);
+    else assert.deepEqual(material.extensions, { KHR_materials_unlit: {} });
+  }
 });
 await check('a pack skirt moves as one round both legs, and hangs free of the shoes', async () => {
   const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/tee', bottom: 'test-slots/skirt' });
