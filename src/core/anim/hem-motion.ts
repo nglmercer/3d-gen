@@ -1,5 +1,5 @@
 import { HEM_RIBS as N, type HemRig } from '../garments/hem-rig';
-import { clamp, type Vec3 } from '../math';
+import { clamp, smoothstep, type Vec3 } from '../math';
 import type { RigBone } from '../rig/rig';
 import type { Clip } from './clips/types';
 import { qaxis, qconj, qmul, qrot, type Q } from './quat';
@@ -48,6 +48,44 @@ export class HemMotion {
         Math.max(angles[i], 0.35 * angles[i] + 0.325 * (angles[prev] + angles[next])));
     }
     return angles;
+  }
+
+  /** Keep free hands outside the skirt while passing the hips. Test the knuckles and
+   * fingertips in the moving pelvis frame so character yaw and root motion do not matter.
+   * Rotate at the shoulder: this preserves forearm length, wrist pose and all finger curls. */
+  clearHands(rot: Q[], pos: Vec3[], world: Q[], bones: RigBone[]) {
+    const { pelvis, radius } = this.hem;
+    if (!(radius > 0)) return;
+    const local = qmul(this.rest[pelvis], qconj(world[pelvis]));
+    const point = (i: number): Vec3 => qrot(local, [pos[i][0] - pos[pelvis][0], pos[i][1] - pos[pelvis][1], pos[i][2] - pos[pelvis][2]]);
+    for (const side of ['Left', 'Right']) {
+      const arm = bones.findIndex(b => b.name === side + 'Arm');
+      const palm = bones.findIndex(b => b.name === side + 'Hand');
+      if (arm < 0 || palm < 0) continue;
+      const sign = side === 'Left' ? 1 : -1;
+      const shoulder = point(arm);
+      const wrist = point(palm);
+      const reach = shoulder[1] - wrist[1];
+      if (reach < 0.5 * radius) continue;
+      const z = clamp(wrist[2] / radius, -1, 1);
+      const axis = qrot(qconj(local), [-0.62 * z, 0, sign]);
+      let angle = 0;
+      for (let j = 0; j < bones.length; j++) {
+        if (!bones[j].name.startsWith(side + 'Hand')) continue;
+        const [x, y, depth] = point(j);
+        const low = smoothstep(0.54, -0.75, y / radius);
+        const clearance = radius * (0.75 + low * 0.47);
+        const r = Math.hypot(Math.max(0, x * sign), depth);
+        const lack = (clearance - r) * smoothstep(0.7, 0.24, y / radius);
+        const h = Math.max(radius, shoulder[1] - y);
+        angle = Math.max(angle, Math.atan2(lack, h));
+      }
+      if (angle > 0) {
+        const parent = world[bones[arm].parent];
+        const out = qaxis(axis, Math.min(21, angle * 180 / Math.PI));
+        rot[arm] = qmul(qconj(parent), qmul(out, world[arm]));
+      }
+    }
   }
 
   drive(clip: Clip, time: number, rot: Q[], pose: (t: number) => Q[]) {

@@ -397,11 +397,13 @@ export class Animator {
      if(m)this.rig.bones.forEach((bone,i)=>{if(bone.parent>=0)return;frame.rot[i]=qmul(m.rotation,frame.rot[i]);const p=qrot(m.rotation,frame.rootPos.get(i)??bone.head);frame.rootPos.set(i,p.map((v,d)=>v+m.translation[d])as Vec3);});}
     else{const drift=bailoutDrift(clip.id,time);if(drift)for(const [i,p]of frame.rootPos)frame.rootPos.set(i,[p[0],p[1],p[2]-drift]);}
     this.placeParachute(frame,clip,time);
-    if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.rig.hem) {
       this.hemMotion ??= new HemMotion(this.rig.hem, this.rig.bones, this.restWorld);
       this.hemMotion.drive(clip, time, frame.rot, t => this.frameOf(clip.sample(t), clip, t, {}).rot);
+      if ((clip.id === 'run' || clip.id === 'walk') && !s.ik && !this.rig.holds?.length && weapon === 'none' && !opts.reach)
+        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones);
     }
+    if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }
     return frame;
   }
