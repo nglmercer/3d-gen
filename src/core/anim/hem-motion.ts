@@ -68,21 +68,21 @@ export class HemMotion {
       const reach = shoulder[1] - wrist[1];
       if (reach < 0.5 * radius) continue;
       const z = clamp(wrist[2] / radius, -1, 1);
-      const axis = qrot(qconj(local), [-0.62 * z, 0, sign]);
+      const axis = qrot(qconj(local), [-0.8 * z, 0, sign]);
       let angle = 0;
       for (let j = 0; j < bones.length; j++) {
         if (!bones[j].name.startsWith(side + 'Hand')) continue;
         const [x, y, depth] = point(j);
-        const low = smoothstep(0.54, -0.75, y / radius);
-        const clearance = radius * (0.75 + low * 0.47);
+        const low = smoothstep(0.80, 0.02, y / radius);
+        const clearance = radius * (j === palm ? 1.465 : 1.27);
         const r = Math.hypot(Math.max(0, x * sign), depth);
-        const lack = (clearance - r) * smoothstep(0.7, 0.24, y / radius);
+        const lack = (clearance - r) * low;
         const h = Math.max(radius, shoulder[1] - y);
         angle = Math.max(angle, Math.atan2(lack, h));
       }
       if (angle > 0) {
         const parent = world[bones[arm].parent];
-        const out = qaxis(axis, Math.min(21, angle * 180 / Math.PI));
+        const out = qaxis(axis, Math.min(20.5, 1.08 * angle * 180 / Math.PI));
         rot[arm] = qmul(qconj(parent), qmul(out, world[arm]));
       }
     }

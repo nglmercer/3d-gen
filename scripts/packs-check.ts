@@ -726,6 +726,84 @@ await check('flared is opt-in on a short skirt or dress and shares its hem betwe
     unregisterPack('test-flare');
   }
 });
+await check('animated short hems are opt-in, seekable, cyclic and limited to compatible rigs and garments', async () => {
+  const joined = skirtTube(0.70);
+  // A separate test piece has a genuine opening at the bottom of its centre seam.
+  const slit = joined.split('\n').filter(line => !/^f (481|529|577|625)\//.test(line)).join('\n');
+  assert.notEqual(slit, joined);
+  const swing = { file: 'swing.obj', texture: 'swing.png', slot: 'bottom', skirt: true, flared: true, swingHem: true };
+  const source = { id: 'test-swing', name: 'Motion', garments: [
+    swing, { file: 'slit.obj', texture: 'slit.png', slot: 'bottom', skirt: true },
+  ] };
+  const pack = await buildPack(parsePackSource(source), async name => name.endsWith('.obj') ?
+    new TextEncoder().encode(name === 'slit.obj' ? slit : joined) : PNG, undefined, lib);
+  const [piece, open] = pack.garments!;
+  assert.equal(piece.swingHem, true);
+  assert.equal(open.swingHem, undefined);
+  for (const change of [{ swingHem: 1 }, { flared: false }, { legs: true }, { slot: 'top', skirt: false }]) {
+    assert.throws(() => parsePackSource({ ...source, garments: [{ ...swing, ...change }] }), /swingHem|flared|skirt/);
+    // In a built pack the trouser marker is inside the mesh header.
+    const altered = 'legs' in change ? { ...slotPack.garments!.find(g => g.id === 'trousers'), skirt: true,
+      flared: true, swingHem: true } : { ...piece, ...change };
+    assert.throws(() => parsePack({ ...pack, garments: [altered] }), /swingHem|flared|skirt/);
+  }
+  const gown = slotPack.garments!.find(g => g.id === 'gown')!;
+  registerPack({ ...pack, garments: [piece, open, { ...gown, flared: true, swingHem: true }] });
+  try {
+    const base: HumanParams = { ...DEFAULT_PARAMS, gender: 1, outfit: 'none', top: 'test-slots/tee', detail: 'low',
+      bottom: 'test-swing/swing', rig: 'game', faceShapes: true };
+    for (const alt of [{ bottom: 'test-swing/slit' }, { bottom: 'test-slots/trousers' },
+      { top: 'test-swing/gown', bottom: 'none' }, { rig: 'full' as const }, { rig: 'none' as const }]) {
+      const ordinary = await buildHuman(lib, { ...base, ...alt });
+      assert.equal(ordinary.rig?.hem, undefined);
+      assert.ok(!ordinary.rig?.bones.some(b => /^Hem\d+$/.test(b.name)));
+    }
+    for (const rig of ['game', 'game_lite'] as const) {
+      const hero = await buildHuman(lib, { ...base, rig, restPose: rig === 'game' ? 'A' : 'T' });
+      const skeleton = hero.rig!;
+      assert(skeleton.hem);
+      const { first, pelvis } = skeleton.hem;
+      assert.equal(skeleton.bones.length, first + 16);
+      assert.ok(skeleton.bones.slice(first).every(b => b.parent === pelvis));
+      const { mesh } = hero;
+      const points = partBones(hero, 'Bottom').points;
+      const used = new Set<number>();
+      for (const i of points) {
+        let w = 0;
+        for (let k = 4 * i; k < 4 * i + 4; k++) {
+          const j = mesh.joints![k];
+          assert(j < skeleton.bones.length);
+          if (j >= first && mesh.weights![k] > 0) used.add(j);
+          w += mesh.weights![k];
+        }
+        assert.ok(Math.abs(w - 1) < 1e-5);
+      }
+      assert.equal(used.size, 16);
+      const actor = new Animator(skeleton, hero.face);
+      const run = clipById.get('run')!, walk = clipById.get('walk')!;
+      const sample = (t: number) => actor.frame(run, t).rot.slice(first);
+      const a = sample(0.4);
+      sample(0.7);
+      actor.frame(walk, 0.2);
+      assert.deepEqual(a, sample(0.4));
+      assert.notDeepEqual(a, actor.bind().rot.slice(first));
+      for (const [i, q] of sample(0).entries()) {
+        const loop = sample(run.duration)[i];
+        assert.ok(Math.abs(Math.hypot(...q) - 1) < 1e-6);
+        assert.ok(Math.abs(q.reduce((v, n, j) => v + n * loop[j], 0)) > 0.99999, 'no snap at loop wrap');
+      }
+      // Both samples have the same leg pose. Only the immediately preceding swing should delay the return.
+      const step = { ...run, id: 'step', duration: 1, loop: false, sample: (time: number) =>
+        run.sample(time < 0.5 ? 0.4 : 0.23) };
+      const after = actor.frame(step, 0.51).rot.slice(first);
+      const settled = actor.frame(step, 0.99).rot.slice(first);
+      assert.ok(after.some((q, i) => Math.abs(q.reduce((v,n,j) => v + n * settled[i][j], 0)) < 0.99999));
+      assert.deepEqual(after, actor.frame(step, 0.51).rot.slice(first));
+    }
+  } finally {
+    unregisterPack('test-swing');
+  }
+});
 await check('a pack skirt moves as one round both legs, and hangs free of the shoes', async () => {
   const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/tee', bottom: 'test-slots/skirt' });
   const m = ch.mesh, at = m.materials.findIndex((x) => x.name === 'Bottom');
