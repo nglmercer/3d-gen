@@ -61,12 +61,14 @@ export function faceShape(modifiers: Record<string, number>, soft = false) {
     const dx = eye * Math.sign(x) * (7.5 * spacing + 0.19 * size * (a - 65));
     const dy = eye * ((y - 265) * (0.15 * size + 0.2 * height) - 12 * lerp(inner, outer, u));
     const tip = gauss(x / 17) * gauss((y - 305) / 23) * forward;
+    // Let the smile wrap around the cheeks in profile without detaching the ink from the lips.
+    const lipCurve = soft ? 12 * mouth * smoothstep(7, 40, a) * gauss((y - 359) / 20) : 0;
     // A shallower orbital plane keeps the far eye visible at three-quarter angles.
     const socket = soft ? 31 * smoothstep(31, 111, a) * smoothstep(15, 73, z) * gauss((y - 260) / 70) : 0;
     return [
       x + dx + x * (0.32 * lips * mouth + 0.26 * jaw * chin),
       y + dy - 7 * (smile + (soft ? 0.19 : 0)) * mouth * smoothstep(0, 32, a) + 16 * length * jaw,
-      z + 11 * depth * tip + socket - (soft ? 3.4 * tip : 0),
+      z + 11 * depth * tip + socket - lipCurve - (soft ? 3.4 * tip : 0),
     ];
   };
 }
@@ -216,7 +218,7 @@ function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
     sign < 0
   );
   s.grid(columns, 2, (u, v) =>
-    point(u, 0, 0, lerp(-1, 1, v) * (1 + 5 * open(u) * (0.55 + u)), 3.6, swatch('line', 0.05 + 0.2 * v + 0.3 * Math.abs(2 * u - 1)))
+    point(u, 0, 0, lerp(-1, 1, v) * (1 + (soft ? 5.6 : 5) * open(u) * (0.55 + u)), 3.6, swatch('line', 0.05 + 0.2 * v + 0.3 * Math.abs(2 * u - 1)))
   );
   s.grid(columns, 1, (u, v) => point(u, 1, 0, (v - 0.5) * (1 + 2.4 * u ** 3), 2.8, swatch('rose', 0.63 * (1 - u))));
   s.grid(columns, 1, (u, v) => point(u, 0, 0, -14 * open(u) - (v - 0.5) * 1.45 * open(u), 1.9, swatch('rose', 0.37 + 0.3 * u)));
@@ -227,9 +229,11 @@ function eye(s: Surface, sign: number, low: boolean, soft: boolean) {
     [0.53, 8, 13, 3.2],
     [0.39, 4, 10, 2.2],
   ]) {
-    s.grid(7, 1, (t, v) =>
-      point(root, 0, t * run, (v - 0.5) * width * (1 - t) - 3 - lift * t * t, 5.5 + t * 2.9, swatch('line', 0.1 + 0.37 * t))
-    );
+    s.grid(7, 1, (t, v) => {
+      const y = (v - 0.5) * width * (1 - t) - 3 - lift * t * t;
+      // Curve up and out to keep a tapered silhouette beside the nose in profile.
+      return point(root, 0, t * run, soft ? y - 3.6 * t ** 3 : y, 5.5 + t * (soft ? 12.5 : 2.9), swatch('line', 0.1 + 0.37 * t));
+    });
   }
   for (const u of [0.74, 0.85, 0.93])
     s.grid(3, 1, (t, v) => point(u, 1, t * 4, (v - 0.5) * (1 - t) * 1.6 + 3.3 * t, 3.4, swatch('rose', 0.2)));
@@ -267,7 +271,7 @@ const spread: Record<string, number> = {
   viseme_O: 0.68,
   viseme_U: 0.46,
 };
-function mouth(s: Surface) {
+function mouth(s: Surface, soft: boolean) {
   const shapes = new Set([...Object.keys(spread), ...Object.keys(jaw)]);
   const at = (u: number, v: number, name: string): Vec3 => {
     const t = 2 * u - 1,
@@ -275,8 +279,11 @@ function mouth(s: Surface) {
       gap = jaw[name] ?? 0;
     const x = t * 29.4 * (spread[name] ?? 1);
     const smile = name === 'mouthSmile' ? 12 : name === 'mouthFrown' ? -8 : name === 'mouthPucker' ? 0 : 3.5;
+    // A fine line through the middle with a short, dark accent at each corner.
+    // Keep the speech aperture tapered to zero at either end in every expression.
+    const line = soft ? (2.5 + 1.15 * gauss((abs(t) - 0.9) / 0.09)) * (1 - abs(t) ** 24) / mid ** 0.6 : 3.05;
     const y =
-      359.5 - smile * t * t + ((v - 0.5) * 3.05 + gap * (v * 30 - 4.5) - (name === 'mouthUpperUp' ? (1 - v) * 7 : 0)) * mid ** 0.6;
+      359.5 - smile * t * t + ((v - 0.5) * line + gap * (v * 30 - 4.5) - (name === 'mouthUpperUp' ? (1 - v) * 7 : 0)) * mid ** 0.6;
     return [x, y, front(x, Math.max(350, y - gap * 12)) + 2.2 + gap * 3];
   };
   s.grid(24, 6, (u, v) => {
@@ -286,7 +293,8 @@ function mouth(s: Surface) {
       const q = at(u, v, name);
       moves[name] = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
     }
-    return { p, uv: swatch('inside', 0.09 + 0.62 * v ** 2), moves };
+    const ink = soft ? 0.13 + 0.65 * v ** 2 + 0.31 * gauss((u - 0.5) / 0.27) : 0.09 + 0.62 * v ** 2;
+    return { p, uv: swatch('inside', ink), moves };
   });
   s.grid(10, 1, (u, v) => {
     const x = -5 + 12 * u,
@@ -300,5 +308,5 @@ function mouth(s: Surface) {
 export function drawFace(s: Surface, low: boolean, soft = false, exposed = false) {
   skull(s, low, exposed || soft);
   for (const side of [-1, 1]) eye(s, side, low, soft);
-  mouth(s);
+  mouth(s, soft);
 }
