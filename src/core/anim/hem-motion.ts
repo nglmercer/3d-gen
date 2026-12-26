@@ -63,7 +63,7 @@ export class HemMotion {
   /** Keep free hands outside the skirt while passing the hips. Test the knuckles and
    * fingertips in the moving pelvis frame so character yaw and root motion do not matter.
    * Rotate at the shoulder: this preserves forearm length, wrist pose and all finger curls. */
-  clearHands(rot: Q[], pos: Vec3[], world: Q[], bones: RigBone[]) {
+  clearHands(rot: Q[], pos: Vec3[], world: Q[], bones: RigBone[], stride: boolean) {
     const { pelvis, radius } = this.hem;
     if (!(radius > 0)) return;
     const local = qmul(this.rest[pelvis], qconj(world[pelvis]));
@@ -84,7 +84,9 @@ export class HemMotion {
         if (!bones[j].name.startsWith(side + 'Hand')) continue;
         const [x, y, depth] = point(j);
         const low = smoothstep(0.80, 0.02, y / radius);
-        const clearance = radius * (j === palm ? 1.465 : 1.27);
+        // At rest, keep the hand close to the side. Allow extra room for the
+        // advancing thigh and glove cuff while a free arm passes the moving hem.
+        const clearance = radius * (j === palm ? (stride ? 1.465 : 1.17) : (stride ? 1.27 : 1.12));
         const r = Math.hypot(Math.max(0, x * sign), depth);
         const lack = (clearance - r) * low;
         const h = Math.max(radius, shoulder[1] - y);

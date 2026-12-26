@@ -799,6 +799,22 @@ await check('animated short hems are opt-in, seekable, cyclic and limited to com
         assert.ok(Math.abs(Math.hypot(...q) - 1) < 1e-6);
         assert.ok(Math.abs(q.reduce((v, n, j) => v + n * loop[j], 0)) > 0.99999, 'no snap at loop wrap');
       }
+      // At rest the arm needs less space, but a broad, closed hem still needs
+      // clearance. Do not disturb a hand engaged with another object.
+      const idle = clipById.get('idle')!;
+      const free = { ...skeleton, hem: { ...skeleton.hem, radius: 0.31 } };
+      const wide = new Animator(free);
+      const arm = skeleton.bones.findIndex(b => b.name === 'LeftArm');
+      const palm = skeleton.bones.findIndex(b => b.name === 'LeftHand');
+      const narrow = new Animator({ ...skeleton, hem: { ...skeleton.hem, radius: 0 } });
+      const lifted = wide.frame(idle, 0), plain = narrow.frame(idle, 0);
+      assert.ok(wide.positions(lifted)[palm][0] > narrow.positions(plain)[palm][0], 'idle clears the hem');
+      assert.deepEqual(lifted.rot[palm], plain.rot[palm], 'wrist pose is unchanged');
+      const end = wide.frame(idle, idle.duration).rot[arm];
+      assert.ok(lifted.rot[arm].every((v, i) => Math.abs(v - end[i]) < 1e-10), 'idle closes without a snap');
+      const occupied = new Animator({ ...free, holds: ['Left'] });
+      const occupiedPlain = new Animator({ ...skeleton, holds: ['Left'], hem: undefined });
+      assert.deepEqual(occupied.frame(idle, 0).rot[arm], occupiedPlain.frame(idle, 0).rot[arm]);
       // Both samples have the same leg pose. Only the immediately preceding swing should delay the return.
       const step = { ...run, id: 'step', duration: 1, loop: false, sample: (time: number) =>
         run.sample(time < 0.5 ? 0.4 : 0.23) };
