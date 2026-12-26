@@ -20,6 +20,10 @@ export type Detail = (typeof DETAILS)[number];
 export interface HumanParams {
   name: string;
   seed: number;
+  /** The illustrated head has its own eyes, lids, hair and ornament. */
+  headStyle?: 'human' | 'anime';
+  /** Camellia hair pin, chains and earrings. Defaults to on for the anime head. */
+  animeOrnaments?: boolean;
   // Macro body controls, 0..1 (MakeHuman conventions)
   gender: number; // 0 female .. 1 male
   age: number; // 0.1875 = 11y, 0.5 = 25y, 1 = 90y
@@ -934,6 +938,8 @@ export function sanitizeParams(raw: unknown, base: HumanParams = DEFAULT_PARAMS)
   out.detail = oneOf(src.detail, DETAILS, base.detail);
   out.rig = oneOf(src.rig, ['game', 'game_lite', 'full', 'none'] as const, base.rig);
   out.restPose = oneOf(src.restPose, ['A', 'T'] as const, base.restPose);
+  if (src.headStyle === 'anime' || src.headStyle === 'human') out.headStyle = src.headStyle;
+  if (typeof src.animeOrnaments === 'boolean') out.animeOrnaments = src.animeOrnaments;
   if (typeof src.imported === 'string' && /^[a-z0-9]{1,24}$/.test(src.imported)) out.imported = src.imported;
   else delete out.imported;
   out.weapon = oneOf(src.weapon, WEAPONS, base.weapon);

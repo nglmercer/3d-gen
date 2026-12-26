@@ -2,6 +2,7 @@
 import { EYE_MAKEUP, EYE_MAKEUP_LABELS, LIPSTICKS, LIPSTICK_LABELS, type EyeMakeup, type Lipstick } from '../../core/looks/makeup';
 import { BROW_SHAVES, BROW_SHAVE_LABELS, type BrowShave } from '../../core/looks/brows';
 import { EXPRESSIONS, EXPRESSION_LABELS, type ExpressionId } from '../../core/face';
+import { animeSliders } from '../../core/looks/anime/options';
 import { FACIAL_HAIR, FACIAL_HAIR_LABELS, type FacialHairId } from '../../core/looks';
 import { ageToYears, DETAILS, OUTFIT_PATTERN_LABELS, OUTFIT_PATTERNS, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
 import type { Ctx } from './context';
@@ -14,6 +15,14 @@ export function sidebar(ctx: Ctx): void {
   const { store, cat } = ctx;
   const p = () => store.params;
   const controls = $('#controls');
+  // Keep the previous settings intact when changing heads. The illustrated head provides its own makeup and hair.
+  function forHead(style: 'human' | 'anime', ...items: HTMLElement[]) {
+    const show = () => { for (const item of items) item.style.display = (p().headStyle ?? 'human') === style ? '' : 'none'; };
+    store.on('sync', show);
+    show();
+    return items;
+  }
+  const human = (...items: HTMLElement[]) => forHead('human', ...items);
   controls.append(
     section('Body', true,
       slider(ctx, 'Gender', () => p().gender, (v) => store.set({ gender: v }), 0, 1, 0.01, (v) => (v < 0.35 ? 'female' : v > 0.65 ? 'male' : 'mixed')),
@@ -26,25 +35,31 @@ export function sidebar(ctx: Ctx): void {
       macro(ctx, 'African', 'african'), macro(ctx, 'Asian', 'asian'), macro(ctx, 'Caucasian', 'caucasian'),
     ),
     section('Skin & eyes', true,
-      picker(ctx, cat.skins, 'skin', [{ id: 'auto', name: 'Auto', src: thumb('picker-thumbs/skin-auto.png') }]), color(ctx, 'Skin tint', 'skinTint'), macro(ctx, 'Makeup', 'makeup'),
+      selectRow(ctx, 'Head style', [['human', 'Human'], ['anime', 'Anime']], () => p().headStyle ?? 'human', (v) => store.replaceAll({ ...p(), headStyle: v as HumanParams['headStyle'] })),
+      ...forHead('anime', el('div', { className: 'hint', textContent: 'Adjust the features under Anime face. Change the bob colour and jewellery under Hair. Switch back to Human to restore the other settings.' })),
+      ...human(picker(ctx, cat.skins, 'skin', [{ id: 'auto', name: 'Auto', src: thumb('picker-thumbs/skin-auto.png') }])), color(ctx, 'Skin tint', 'skinTint'),
+      ...human(macro(ctx, 'Makeup', 'makeup'),
       selectRow(ctx, 'Lipstick', LIPSTICKS.map((l) => [l, LIPSTICK_LABELS[l]]), () => ctx.store.params.lipstick, (v) => ctx.store.set({ lipstick: v as Lipstick })),
-      selectRow(ctx, 'Eye makeup', EYE_MAKEUP.map((l) => [l, EYE_MAKEUP_LABELS[l]]), () => ctx.store.params.eyeMakeup, (v) => ctx.store.set({ eyeMakeup: v as EyeMakeup })),
+      selectRow(ctx, 'Eye makeup', EYE_MAKEUP.map((l) => [l, EYE_MAKEUP_LABELS[l]]), () => ctx.store.params.eyeMakeup, (v) => ctx.store.set({ eyeMakeup: v as EyeMakeup }))),
       el('div', { className: 'sub', textContent: 'Eyes' }), picker(ctx, cat.eyes, 'eyes'),
-      el('div', { className: 'sub', textContent: 'Eyebrows' }), picker(ctx, cat.eyebrows, 'eyebrows', none('picker-thumbs/eyebrows-none.png')),
+      ...human(el('div', { className: 'sub', textContent: 'Eyebrows' }), picker(ctx, cat.eyebrows, 'eyebrows', none('picker-thumbs/eyebrows-none.png')),
       selectRow(ctx, 'Shaved', BROW_SHAVES.map((l) => [l, BROW_SHAVE_LABELS[l]]), () => ctx.store.params.browShave, (v) => ctx.store.set({ browShave: v as BrowShave })),
-      el('div', { className: 'sub', textContent: 'Eyelashes' }), picker(ctx, cat.eyelashes, 'eyelashes', none('picker-thumbs/eyelashes-none.png')),
+      el('div', { className: 'sub', textContent: 'Eyelashes' }), picker(ctx, cat.eyelashes, 'eyelashes', none('picker-thumbs/eyelashes-none.png'))),
     ),
-    section('Hair', true, hairPanel(ctx)),
+    section('Hair', true, ...human(hairPanel(ctx)),
+      ...forHead('anime', color(ctx, 'Hair colour', 'hairColor', false),
+        selectRow(ctx, 'Jewellery', [['on', 'Camellia'], ['off', 'None']], () => p().animeOrnaments === false ? 'off' : 'on', (v) => store.set({ animeOrnaments: v === 'on' }))),
+    ),
     section('Expression', true,
       selectRow(ctx, 'Expression', EXPRESSIONS.map((e) => [e, EXPRESSION_LABELS[e]]), () => p().expression, (v) => store.set({ expression: v as ExpressionId })),
-      el('div', { className: 'hint', textContent: 'The resting face in the viewer and in every exported animation. Characters also blink and glance around.' }),
-      selectRow(ctx, 'Teeth', [['none', 'None'], ...(cat.teeth ?? []).map((t): [string, string] => [t.id, t.id === 'teeth_base' ? 'Natural' : t.name.replace(/^Teeth shape /, 'Shape ')])], () => p().teeth, (v) => store.set({ teeth: v })),
+      ...human(el('div', { className: 'hint', textContent: 'The resting face in the viewer and in every exported animation. Characters also blink and glance around.' }),
+      selectRow(ctx, 'Teeth', [['none', 'None'], ...(cat.teeth ?? []).map((t): [string, string] => [t.id, t.id === 'teeth_base' ? 'Natural' : t.name.replace(/^Teeth shape /, 'Shape ')])], () => p().teeth, (v) => store.set({ teeth: v }))),
     ),
-    section('Facial hair', false,
+    ...human(section('Facial hair', false,
       selectRow(ctx, 'Style', FACIAL_HAIR.map((f) => [f, FACIAL_HAIR_LABELS[f]]), () => p().facialHair, (v) => store.set({ facialHair: v as FacialHairId })),
       color(ctx, 'Beard colour', 'beardColor', false),
     ),
-    section('Tattoos', false, tattooPanel(ctx)),
+    section('Tattoos', false, tattooPanel(ctx))),
     section('Clothing', true,
       el('div', { className: 'hint', textContent: 'Pick a full outfit, or "Separate pieces" to combine tops, bottoms, wrappers and accessories.' }),
       picker(ctx, cat.outfits.filter((o) => !o.slot), 'outfit', [{ id: 'none', name: 'Separate pieces', src: thumb('picker-thumbs/separate-pieces.png') }], outfitSetEntries(ctx)), packOutfitsPanel(ctx), outfitSetStyle(ctx), color(ctx, 'Outfit colour', 'outfitTint'),
@@ -54,11 +69,16 @@ export function sidebar(ctx: Ctx): void {
       picker(ctx, cat.shoes, 'shoes', ([['none', 'Barefoot'], ['sandals', 'Sandals'], ['combat_boots', 'Combat boots'], ['heels', 'High heels'], ['flipflops', 'Flip-flops'], ['sneakers', 'Sneakers'], ['loafers', 'Loafers'], ['oxfords', 'Oxfords'], ['slides', 'Slides']] as const)
         .map(([id, name]) => ({ id, name, src: thumb(`picker-thumbs/shoes-${id}.png`) }))),
       packSlotPicker(ctx, 'feet'), shoeStyle(ctx),
-      el('div', { className: 'sub', textContent: 'Hat' }), picker(ctx, cat.hats, 'hat', [...none('picker-thumbs/hat-none.png'), ...HAT_ENTRIES]), packSlotPicker(ctx, 'hat'), hatStyle(ctx),
+      ...human(el('div', { className: 'sub', textContent: 'Hat' }), picker(ctx, cat.hats, 'hat', [...none('picker-thumbs/hat-none.png'), ...HAT_ENTRIES]), packSlotPicker(ctx, 'hat'), hatStyle(ctx)),
     ),
-    section('Accessories', true, accessoriesPanel(ctx), packAccessoriesPanel(ctx), earringPanel(ctx)),
+    section('Accessories', true, accessoriesPanel(ctx), packAccessoriesPanel(ctx), ...human(earringPanel(ctx))),
     section('Props', false, weaponPanel(ctx), carryPanel(ctx), vehiclePanel(ctx)),
   );
+
+  controls.append(...forHead('anime', section('Anime face', false,
+    ...Object.entries(animeSliders).map(([id, label]) =>
+      slider(ctx, label, () => p().modifiers[id] ?? 0, (v) => store.set({ modifiers: { ...p().modifiers, [id]: v } }), -1, 1)),
+  )));
 
   // Detail sliders, grouped like MakeHuman: one section per category.
   const categories = new Map<string, Node[]>();
@@ -69,7 +89,11 @@ export function sidebar(ctx: Ctx): void {
       list.push(slider(ctx, s.label, () => p().modifiers[s.id] ?? 0, (v) => store.set({ modifiers: { ...p().modifiers, [s.id]: v } }), s.bipolar ? -1 : 0, 1));
     categories.set(g.category, list);
   }
-  for (const [name, kids] of categories) controls.append(section(`${name} details`, false, ...kids));
+  for (const [name, kids] of categories) {
+    const group = section(`${name} details`, false, ...kids);
+    if (name === 'Face') human(group);
+    controls.append(group);
+  }
 
   // Output: mesh detail level and resetting the detail sliders.
   const reset = el('button', { textContent: 'Reset detail sliders' });

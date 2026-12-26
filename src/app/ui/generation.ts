@@ -84,7 +84,7 @@ export function generation(ctx: Omit<Ctx, 'whenIdle' | 'playClip'>): { regenerat
       usageReady();
       void loadMocap();
       const ms = performance.now() - t0;
-      const skin = p.skin === 'auto' ? ` · skin: ${autoSkin(p, cat.skins).name}` : '';
+      const skin = p.headStyle === 'anime' ? ' · Anime' : p.skin === 'auto' ? ` · skin: ${autoSkin(p, cat.skins).name}` : '';
       $('#stats').textContent =
         `${(ch.height * 100).toFixed(0)} cm · ${ageToYears(p.age).toFixed(0)} yrs · ` +
         `${triangleCount(ch.mesh).toLocaleString()} tris · ${ch.mesh.materials.length} materials · ` +

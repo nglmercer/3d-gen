@@ -273,6 +273,17 @@ try {
     await tap('hairColour:natural');
     await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#ffffff'`, 'natural hair', 5000);
   });
+  await step('Quick build switches to the anime head and restores the human hairstyle', async () => {
+    let before = await statsNow();
+    await tap('headStyle:anime'); await builtAfter(before, 'anime head');
+    if (!/anime/.test(await sentence()) || await evaluate(`!!${quick('hair:afro01')}`)) throw Error('human hairstyle still shown');
+    before = await statsNow();
+    await tap('ornaments:off'); await builtAfter(before, 'removing the camellia');
+    if ((await evaluate<string>(`${quick('ornaments:off')}.ariaPressed`)) !== 'true') throw Error('jewellery still shown');
+    before = await statsNow();
+    await tap('headStyle:human'); await builtAfter(before, 'human head');
+    if ((await evaluate<string>(`${quick('hair:afro01')}.ariaPressed`)) !== 'true') throw Error('hairstyle was lost');
+  });
   await step('Quick build New face changes only the face, Surprise me keeps it, and Undo brings the last face back', async () => {
     type Saved = { gender: number; african: number; outfit: string; hair: string; modifiers: Record<string, number>; eyebrows: string; eyelashes: string };
     const raw = () => evaluate<string>("localStorage.getItem('3dgen.human')"), saved = async () => JSON.parse(await raw()) as Saved;

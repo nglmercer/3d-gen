@@ -12,6 +12,7 @@
  */
 import { clipById } from '../../core/anim/clips';
 import { DEFAULT_PARAMS, PRESETS, newFace, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
+import { fitsAnime } from '../../core/looks/anime/options';
 import type { Ctx } from './context';
 import { $, el } from './dom';
 import type { History } from './history';
@@ -40,7 +41,7 @@ const ROWS: Record<StepId, string[]> = {
   heritage: ['heritage'],
   outfit: ['style'],
   colours: ['colours'],
-  hair: ['hair', 'sides', 'hairline', 'hairColour', 'beard', 'eyes', 'expression'],
+  hair: ['headStyle', 'ornaments', 'hair', 'sides', 'hairline', 'hairColour', 'beard', 'eyes', 'expression'],
   extras: ['glasses', 'jewellery', 'earrings', 'hat', 'tattoos', 'bag', 'held'],
   vehicle: ['vehicle', 'vehicleColour', 'vehicleDesign', 'vehicleFinish', 'vehicleVariant'],
   action: ['action'],
@@ -282,26 +283,32 @@ export function quickBuild(ctx: Ctx, hist: History): void {
 
   function hairStep(q: HumanParams) {
     const man = Q.genderOf(q) === 'man';
-    const hc = Q.hairColourOf(q);
+    const hc = Q.hairColourOf(q), anime = q.headStyle === 'anime';
     return [
-      row('hair', 'Hairstyle', Q.HAIRS.map((h) => ({ ...h, thumb: `quick-thumbs/hair-${h.id}.png`, on: h.id === q.hair })), (id) => {
+      row('headStyle', 'Head style', [
+        { id: 'human', label: 'Human', on: !anime }, { id: 'anime', label: 'Anime', on: anime },
+      ], (id) => apply('headStyle', { headStyle: id as HumanParams['headStyle'] })),
+      anime ? row('ornaments', 'Jewellery', [
+        { id: 'on', label: 'Camellia', on: q.animeOrnaments !== false }, { id: 'off', label: 'None', on: q.animeOrnaments === false },
+      ], (id) => apply('ornaments', { animeOrnaments: id === 'on' }), 'pills', 'Use New face for a variation or Detailed → Anime face to adjust individual features.')
+        : row('hair', 'Hairstyle', Q.HAIRS.map((h) => ({ ...h, thumb: `quick-thumbs/hair-${h.id}.png`, on: h.id === q.hair })), (id) => {
         // Every hairstyle takes every colour, so the colour stays.
         apply('hair', { hair: id });
       }, 'thumbs'),
       // A short cut's sides and front hairline.
-      ...(Q.isShortCut(q.hair)
+      ...(!anime && Q.isShortCut(q.hair)
         ? [
           row('sides', 'Sides', Q.SIDES.map((s) => ({ ...s, on: s.id === Q.cutFor(q.hair, q.hairSides).sides })), (id) => apply('sides', { hairSides: id as HumanParams['hairSides'] })),
           row('hairline', 'Hairline', Q.HAIRLINE_OPTIONS.map((l) => ({ ...l, on: l.id === q.hairline })), (id) => apply('hairline', { hairline: id as HumanParams['hairline'] })),
         ]
         : []),
       // Bald or a skin cut: the colour row colours the beard, if there is one.
-      ...(q.hair !== 'none' && q.hair !== 'skin_cut'
+      ...(anime || q.hair !== 'none' && q.hair !== 'skin_cut'
         ? [row('hairColour', 'Hair colour', Q.HAIR_COLOURS.map((c) => ({ ...c, on: c.id === hc })), (id) => apply('hairColour', Q.applyHairColour(id)), 'swatches')]
         : man && q.facialHair !== 'none'
           ? [row('hairColour', 'Beard colour', Q.HAIR_COLOURS.map((c) => ({ ...c, on: c.id === Q.beardColourOf(q) })), (id) => apply('hairColour', Q.applyBeardColour(id)), 'swatches')]
           : []),
-      ...(man ? [row('beard', 'Facial hair', Q.BEARDS.map((b) => ({ ...b, on: b.id === q.facialHair })), (id) => apply('beard', { facialHair: id as HumanParams['facialHair'] }))] : []),
+      ...(!anime && man ? [row('beard', 'Facial hair', Q.BEARDS.map((b) => ({ ...b, on: b.id === q.facialHair })), (id) => apply('beard', { facialHair: id as HumanParams['facialHair'] }))] : []),
       row('eyes', 'Eyes', Q.EYES.map((e) => ({ ...e, on: e.id === q.eyes })), (id) => apply('eyes', { eyes: id }), 'swatches'),
       row('expression', 'Expression', Q.EXPRESSION_OPTIONS.map((e) => ({ ...e, on: e.id === q.expression })), (id) => apply('expression', { expression: id as HumanParams['expression'] })),
     ];
@@ -310,16 +317,16 @@ export function quickBuild(ctx: Ctx, hist: History): void {
   function extrasStep(q: HumanParams) {
     const headwear = Q.outfitHeadwear(q), hat = Q.hatOf(q);
     return [
-      row('glasses', 'Glasses', Q.GLASSES.map((o) => ({ ...o, on: o.id === Q.glassesOf(q) })), (id) => apply('glasses', Q.applyGlasses(p(), id))),
+      ...(q.headStyle === 'anime' ? [] : [row('glasses', 'Glasses', Q.GLASSES.map((o) => ({ ...o, on: o.id === Q.glassesOf(q) })), (id) => apply('glasses', Q.applyGlasses(p(), id))),
       row('hat', 'Hat', Q.HATS.map((o) => ({ ...o, on: o.id === hat })), (id) => apply('hat', Q.applyHat(p(), id), headwear && id !== 'outfit' ? [`The outfit's ${headwear.toLowerCase()} was taken off.`] : []),
-        'pills', headwear ? `Wearing the outfit's ${headwear.toLowerCase()}. Pick None to take it off.` : undefined),
-      row('jewellery', 'Jewellery & more', Q.JEWELLERY.map((o) => ({ ...o, on: q.accessories.includes(o.id) })), (id) => apply('jewellery', Q.toggleAccessory(p(), id)), 'pills', 'Tap to add or remove; pick as many as you like.'),
-      row('earrings', 'Earrings', Q.EARRING_OPTIONS.map((o) => ({ ...o, on: o.id === q.earrings })), (id) => apply('earrings', { earrings: id as HumanParams['earrings'] })),
+        'pills', headwear ? `Wearing the outfit's ${headwear.toLowerCase()}. Pick None to take it off.` : undefined)]),
+      row('jewellery', 'Jewellery & more', Q.JEWELLERY.filter((o) => q.headStyle !== 'anime' || fitsAnime(o.id)).map((o) => ({ ...o, on: q.accessories.includes(o.id) })), (id) => apply('jewellery', Q.toggleAccessory(p(), id)), 'pills', 'Tap to add or remove; pick as many as you like.'),
+      ...(q.headStyle === 'anime' ? [] : [row('earrings', 'Earrings', Q.EARRING_OPTIONS.map((o) => ({ ...o, on: o.id === q.earrings })), (id) => apply('earrings', { earrings: id as HumanParams['earrings'] })),
       ...(q.earrings !== 'none' ? [row('earrings', 'Metal', Q.METALS.map((o) => ({ ...o, on: o.id === q.earringMetal })), (id) => apply('earrings', { earringMetal: id as HumanParams['earringMetal'] }), 'swatches')] : []),
       row('tattoos', 'Tattoos', Q.tattooOptions(q).map((o) => ({ ...o, on: q.tattoos.includes(o.id as HumanParams['tattoos'][number]) })), (id) => {
         const t = id as HumanParams['tattoos'][number], now = p().tattoos;
         apply('tattoos', { tattoos: now.includes(t) ? now.filter((x) => x !== t) : [...now, t] });
-      }, 'pills', undefined, (id) => Q.tattooOptions(p()).find((o) => o.id === id)?.blocked),
+      }, 'pills', undefined, (id) => Q.tattooOptions(p()).find((o) => o.id === id)?.blocked)]),
       row('bag', 'Carry', Q.BAGS.map((o) => ({ ...o, on: o.id === q.carry })), (id) => apply('bag', { carry: id as HumanParams['carry'] })),
       row('held', 'In hand', Q.HELD.map((o) => ({ ...o, on: o.id === q.weapon })), (id) => {
         apply('held', { weapon: id as HumanParams['weapon'] }, id !== 'none' && id !== 'knife' ? ['New moves for it are in Action below.'] : []);
@@ -379,7 +386,7 @@ export function quickBuild(ctx: Ctx, hist: History): void {
     body: (q) => [Q.genderOf(q) === 'man' ? 'Man' : 'Woman', Q.AGES.find((a) => a.id === Q.ageOf(q))!.label, Q.BUILDS.find((b) => b.id === Q.buildOf(q))!.label].join(' · '),
     heritage: (q) => Q.HERITAGES.find((h) => h.id === Q.heritageOf(q))!.label,
     outfit: (q) => Q.styleById.get(Q.styleOf(q) ?? '')?.label ?? 'Their own',
-    hair: (q) => Q.HAIRS.find((h) => h.id === q.hair)?.label ?? 'Their own',
+    hair: (q) => q.headStyle === 'anime' ? 'Anime' : Q.HAIRS.find((h) => h.id === q.hair)?.label ?? 'Their own',
     vehicle:(q)=>{const id=Q.vehicleOf(q,clip);return id?vehicleName(id,q.vehicleStyle):'On foot';},
     action: () => clipById.get(clip)?.name ?? 'Bind pose',
   };

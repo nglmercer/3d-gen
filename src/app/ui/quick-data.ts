@@ -311,7 +311,7 @@ export function applyHairColour(id: string): Patch {
 }
 /** Which hair colour the character has (undefined: one picked elsewhere). */
 export function hairColourOf(p: HumanParams): string | undefined {
-  if (isProceduralHair(p.hair)) return p.hairColor === DEFAULT_PARAMS.hairColor ? 'natural' : HAIR_COLOURS.find((c) => c.swatch === p.hairColor)?.id;
+  if (p.headStyle === 'anime' || isProceduralHair(p.hair)) return p.hairColor === DEFAULT_PARAMS.hairColor ? 'natural' : HAIR_COLOURS.find((c) => c.swatch === p.hairColor)?.id;
   if (p.hairTint === '#ffffff') return 'natural';
   return HAIR_COLOURS.find((c) => c.swatch === p.hairTint)?.id;
 }
@@ -416,8 +416,9 @@ export function summary(p: HumanParams): { text: string; step?: string }[] {
   const heritage = HERITAGES.find((h) => h.id === heritageOf(p))!.adj;
   const noun = years < 18 ? (g === 'man' ? 'boy' : 'girl') : g;
   const style = styleById.get(styleOf(p) ?? '');
-  const beard = g === 'man' ? beardPhrase[p.facialHair] : undefined;
-  const hair = hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
+  const anime = p.headStyle === 'anime';
+  const beard = !anime && g === 'man' ? beardPhrase[p.facialHair] : undefined;
+  const hair = anime ? 'with an anime face and a layered bob' : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
   // "An" before a vowel sound: "an athletic", "an 18-year-old", "an 80-year-old".
   const first = build || String(years);
   const parts: { text: string; step?: string }[] = [{ text: /^[aeiou]/i.test(first) || /^(8|11$|18$)/.test(first) ? 'An' : 'A' }];
