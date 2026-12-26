@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aster · Cortes del vestuario</title>
+    <link rel="stylesheet" href="comparar.css" />
+    <link rel="stylesheet" href="cortes.css" />
+    <script defer src="secciones.js"></script>
+    <script defer src="cortes.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M20 0 22.2 15 31 9 25 17.8 40 20 25 22.2 31 31 22.2 25 20 40 17.8 25 9 31 15 22.2 0 20 15 17.8 9 9 17.8 15Z"
+          /></svg
+        >Aster <span>/</span> <small>Atelier</small>
+      </div>
+      <nav aria-label="Material del estudio">
+        <a href="Comparar.html">Silueta</a><a href="patron.json">Datos</a><a href="Informe.html">Informe ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="gallery" aria-label="Sección real vista desde arriba">
+        <div class="switch" id="zones" role="group" aria-label="Zona de corte">
+          <button data-zone="skirt" aria-pressed="true">Falda</button
+          ><button data-zone="waist" aria-pressed="false">Cintura</button
+          ><button data-zone="neck" aria-pressed="false">Cuello</button>
+        </div>
+        <div class="drawing">
+          <div class="viewInfo"><span id="orientation">Espalda</span><output id="zoom"></output></div>
+          <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+            <title id="plotTitle">Corte horizontal</title>
+            <desc id="plotDesc"></desc>
+            <path id="gridlines" />
+            <path id="midline" />
+            <path id="limit" />
+            <path id="outerPath" />
+            <path id="innerPath" />
+            <g id="hits"></g>
+          </svg>
+          <div class="scale"><span id="bar"></span><output id="units"></output></div>
+          <div class="orient">Frente</div>
+        </div>
+        <div class="legend">
+          <span id="outer"></span><span id="inner"></span><span id="cross">Cruces</span
+          ><span id="target" hidden>160 mm del dibujo</span>
+        </div>
+        <div class="lens" id="lens">
+          <button class="action" id="focus" aria-pressed="false">Ampliar cruce</button>
+          <div id="stepper" hidden>
+            <button id="prev" aria-label="Cruce anterior">←</button
+            ><output aria-live="polite" id="index"></output
+            ><button id="next" aria-label="Cruce siguiente">→</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <p class="kicker">Vestuario &nbsp; / &nbsp; Camelia</p>
+        <h1>Cortes del patrón</h1>
+        <p class="intro">
+          El plano horizontal revela dónde se tocan las piezas. Mira desde arriba con el frente del personaje
+          hacia abajo.
+        </p>
+        <div class="group">
+          <h2>Etapa</h2>
+          <div id="stages" class="switch" role="group" aria-label="Etapa">
+            <button data-stage="obj">Patrón</button><button data-stage="glb_reposo">GLB base</button
+            ><button data-stage="glb_idle_10">Idle 10</button>
+          </div>
+          <p class="helper" id="stageText"></p>
+        </div>
+        <section class="group" id="heights">
+          <h2>Altura sobre el suelo</h2>
+          <div id="levels" role="group" aria-label="Altura del corte en milímetros"></div>
+        </section>
+        <section class="group" id="dimensions" hidden>
+          <h2>Anchura en este plano</h2>
+          <div class="datum"><span id="outerName"></span><output id="outerWidth"></output></div>
+          <div class="datum"><span id="innerName"></span><output id="innerWidth"></output></div>
+        </section>
+        <section aria-live="polite" class="note">
+          <h2 id="title"></h2>
+          <p id="text"></p>
+        </section>
+        <details>
+          <summary>De dónde salen los cortes</summary>
+          <p>
+            Intersección de la malla con un plano horizontal. Las líneas se dibujan a partir de sus extremos,
+            redondeados a 0,01 mm. Los cruces se calculan antes de redondear. El contador incluye pares de
+            segmentos que se atraviesan. Se excluyen tangencias y extremos compartidos.
+          </p>
+          <p>
+            Los niveles de la falda siguen la altura central del cinturón. Pueden cortar partes distintas y
+            dejar tramos abiertos cerca del bajo. En el cuello se mantiene fija la altura del plano. El
+            sombreado y el ajuste opcional del visor están desactivados.
+          </p>
+          <p><a href="patron.py">Cálculo de los cortes</a> · <a href="patron.json">Datos de la prenda</a></p>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

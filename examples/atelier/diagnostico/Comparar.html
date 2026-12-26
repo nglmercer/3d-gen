@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aster · Estudio de silueta</title>
+    <link rel="stylesheet" href="comparar.css" />
+    <script defer src="medidas.js"></script>
+    <script defer src="comparar.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M20 0 22.2 15 31 9 25 17.8 40 20 25 22.2 31 31 22.2 25 20 40 17.8 25 9 31 15 22.2 0 20 15 17.8 9 9 17.8 15Z"
+          /></svg
+        >Aster <span>/</span> <small>Atelier</small>
+      </div>
+      <nav aria-label="Material del estudio">
+        <a href="Cortes.html">Cortes</a><a href="../referencias/Aster.png">Dibujo</a
+        ><a href="Informe.html">Informe ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="gallery" aria-label="Dos figuras a la misma escala">
+        <div id="views" class="switch" role="group" aria-label="Ángulo">
+          <button data-view="frente" aria-pressed="true">Frente</button>
+          <button data-view="tresCuartos" aria-pressed="false">Tres cuartos</button>
+          <button data-view="perfil" aria-pressed="false">Perfil</button>
+          <button data-view="espalda" aria-pressed="false">Espalda</button>
+        </div>
+        <div class="art" id="art">
+          <figure class="concept">
+            <figcaption><i></i>Referencia <output id="n0"></output></figcaption>
+            <div class="paper">
+              <div class="crop"><img alt="Dibujo de Aster" /></div>
+              <svg viewBox="0 0 416 1040" aria-hidden="true"></svg>
+            </div>
+          </figure>
+          <figure class="render">
+            <figcaption><i></i>Modelo <output id="n1"></output></figcaption>
+            <div class="paper">
+              <div class="crop"><img alt="Aster con el uniforme de Camelia en Blender" /></div>
+              <svg viewBox="0 0 416 1040" aria-hidden="true"></svg>
+            </div>
+          </figure>
+        </div>
+        <div class="tools">
+          <div class="switch" role="group" aria-label="Comparación">
+            <button id="pair" aria-pressed="true">En paralelo</button
+            ><button id="over" aria-pressed="false">Superponer</button>
+          </div>
+          <label class="guides"><input id="guides" type="checkbox" checked /> Guías</label>
+        </div>
+        <label id="blend" hidden
+          >Opacidad del modelo <input id="alpha" type="range" min="0" max="100" value="50" step="5" /><output
+            id="opacity"
+            for="alpha"
+            >50 %</output
+          ></label
+        >
+      </section>
+      <section class="panel" aria-label="Medidas de la proyección">
+        <p class="kicker">Vestuario &nbsp; / &nbsp; Camelia</p>
+        <h1>Estudio de silueta</h1>
+        <p class="intro">
+          Ambas figuras miden lo mismo de la coronilla a la suela. Elige una medida para marcarla en las dos
+          vistas.
+        </p>
+        <div class="table">
+          <div class="labels"><span>Medida</span><span>Dibujo</span><span>Modelo</span></div>
+          <div id="metrics" role="group" aria-label="Selecciona una medida"></div>
+        </div>
+        <section class="note" aria-live="polite" aria-atomic="true">
+          <h2 id="topic"></h2>
+          <p id="detail"></p>
+        </section>
+        <details>
+          <summary>Cómo se midió</summary>
+          <p>
+            Los porcentajes expresan distancias en la imagen divididas por la estatura visible. El vuelo es el
+            ancho del bajo dividido por el del cinturón. Las cotas verticales se miden desde arriba.
+          </p>
+          <p>
+            Se comparan el diseño original y una proyección ortográfica de Atelier.glb en el fotograma 10 de
+            Idle, a 30 Hz. Se alinean por altura y eje visual. Cambian la pose de brazos, los pies y el giro
+            de tres cuartos.
+          </p>
+          <p>
+            Los contornos se detectan por contraste dentro de zonas elegidas a mano. El final visible de la
+            falda se estima por la primera abertura central entre las piernas. En los ángulos con oclusiones
+            se omiten medidas. Una vista plana no determina el volumen interior.
+          </p>
+          <p>
+            <a href="../modelo/cuatro-vistas.png">Render original</a> ·
+            <a href="medidas.json">Medidas y sensibilidad</a> ·
+            <a href="controles.json">Pruebas del molde</a> · <a href="patron.json">Cortes del patrón</a> ·
+            <a href="manga.json">Manga en movimiento</a> · <a href="materiales.json">Materiales</a> ·
+            <a href="trayectoria.json">Trayectorias</a>
+          </p>
+        </details>
+      </section>
+    </main>
+    <noscript
+      >Activa JavaScript para ver las guías o abre el dibujo y el render desde el encabezado.</noscript
+    >
+  </body>
+</html>

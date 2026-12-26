@@ -1,0 +1,398 @@
+{
+  "unidades": "Milímetros. X lateral, Y altura, Z hacia delante. Pesos y razones adimensionales.",
+  "pose": {
+    "clip": "Idle",
+    "fotograma": 10,
+    "hz": 30,
+    "tiempo_s": 0.3333333,
+    "error_maximo_por_coordenada_en_reposo_mm": 8.17e-05
+  },
+  "sha256": {
+    "pack/origen/uniforme.obj": "25a1d77a8f14a05ab0c651af656f96e6318709e75d3a221c153f2af70aa836b9",
+    "pack/molde/mujer.obj": "aae8d2bab22110b82e1f7d6623df00adc74bf4c6ab62aba5a0458d8e5f7300f4",
+    "modelo/Atelier.glb": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c"
+  },
+  "piezas_obj_y_celdas_uv_16x16": {
+    "capa_con_ribete_y_forro": [
+      34,
+      35,
+      36,
+      42,
+      43,
+      44
+    ],
+    "gola": [
+      53,
+      59
+    ],
+    "borde_superior_cuello": [
+      57,
+      63
+    ],
+    "cinturon": [
+      133
+    ],
+    "falda_exterior": [
+      82
+    ],
+    "enagua": [
+      105
+    ],
+    "pechera": [
+      11
+    ],
+    "manga_derecha": [
+      157
+    ],
+    "manga_izquierda": [
+      163
+    ]
+  },
+  "dimensiones_mm": {
+    "obj": {
+      "capa_con_ribete_y_forro": {
+        "ancho": 641.44,
+        "alto": 207.77,
+        "fondo": 291.493,
+        "y_min": 1140.442,
+        "y_max": 1348.212
+      },
+      "gola": {
+        "ancho": 230.858,
+        "alto": 67.17,
+        "fondo": 156.22,
+        "y_min": 1314.722,
+        "y_max": 1381.892
+      },
+      "borde_superior_cuello": {
+        "ancho": 165.209,
+        "alto": 15.396,
+        "fondo": 125.424,
+        "y_min": 1366.717,
+        "y_max": 1382.113
+      },
+      "cinturon": {
+        "ancho": 283.624,
+        "alto": 46.948,
+        "fondo": 208.424,
+        "y_min": 990.137,
+        "y_max": 1037.085
+      },
+      "falda_exterior": {
+        "ancho": 545.504,
+        "alto": 390.316,
+        "fondo": 391.103,
+        "y_min": 619.804,
+        "y_max": 1010.12
+      },
+      "enagua": {
+        "ancho": 517.585,
+        "alto": 135.048,
+        "fondo": 360.893,
+        "y_min": 610.255,
+        "y_max": 745.303
+      },
+      "pechera": {
+        "ancho": 215.892,
+        "alto": 257.173,
+        "fondo": 77.869,
+        "y_min": 1047.667,
+        "y_max": 1304.84
+      },
+      "manga_derecha": {
+        "ancho": 322.615,
+        "alto": 348.624,
+        "fondo": 190.19,
+        "y_min": 976.556,
+        "y_max": 1325.18
+      },
+      "manga_izquierda": {
+        "ancho": 322.615,
+        "alto": 348.537,
+        "fondo": 190.19,
+        "y_min": 976.643,
+        "y_max": 1325.18
+      }
+    },
+    "glb_reposo": {
+      "capa_con_ribete_y_forro": {
+        "ancho": 641.636,
+        "alto": 210.348,
+        "fondo": 292.284,
+        "y_min": 1187.284,
+        "y_max": 1397.632
+      },
+      "gola": {
+        "ancho": 236.947,
+        "alto": 69.503,
+        "fondo": 156.709,
+        "y_min": 1361.655,
+        "y_max": 1431.158
+      },
+      "borde_superior_cuello": {
+        "ancho": 165.925,
+        "alto": 18.047,
+        "fondo": 128.053,
+        "y_min": 1413.441,
+        "y_max": 1431.488
+      },
+      "cinturon": {
+        "ancho": 288.245,
+        "alto": 48.402,
+        "fondo": 211.722,
+        "y_min": 1036.913,
+        "y_max": 1085.315
+      },
+      "falda_exterior": {
+        "ancho": 545.957,
+        "alto": 391.914,
+        "fondo": 394.622,
+        "y_min": 667.919,
+        "y_max": 1059.833
+      },
+      "enagua": {
+        "ancho": 518.601,
+        "alto": 145.498,
+        "fondo": 361.602,
+        "y_min": 656.141,
+        "y_max": 801.639
+      },
+      "pechera": {
+        "ancho": 216.843,
+        "alto": 257.996,
+        "fondo": 77.457,
+        "y_min": 1094.697,
+        "y_max": 1352.693
+      },
+      "manga_derecha": {
+        "ancho": 317.275,
+        "alto": 367.86,
+        "fondo": 214.881,
+        "y_min": 1023.831,
+        "y_max": 1391.691
+      },
+      "manga_izquierda": {
+        "ancho": 317.278,
+        "alto": 367.791,
+        "fondo": 214.881,
+        "y_min": 1023.898,
+        "y_max": 1391.689
+      }
+    },
+    "glb_idle_10": {
+      "capa_con_ribete_y_forro": {
+        "ancho": 548.896,
+        "alto": 234.392,
+        "fondo": 294.931,
+        "y_min": 1171.74,
+        "y_max": 1406.132
+      },
+      "gola": {
+        "ancho": 277.427,
+        "alto": 75.749,
+        "fondo": 156.616,
+        "y_min": 1362.508,
+        "y_max": 1438.257
+      },
+      "borde_superior_cuello": {
+        "ancho": 179.478,
+        "alto": 23.914,
+        "fondo": 127.242,
+        "y_min": 1414.687,
+        "y_max": 1438.601
+      },
+      "cinturon": {
+        "ancho": 288.488,
+        "alto": 51.588,
+        "fondo": 211.649,
+        "y_min": 1039.127,
+        "y_max": 1090.714
+      },
+      "falda_exterior": {
+        "ancho": 530.483,
+        "alto": 389.139,
+        "fondo": 394.5,
+        "y_min": 675.855,
+        "y_max": 1064.994
+      },
+      "enagua": {
+        "ancho": 502.092,
+        "alto": 146.619,
+        "fondo": 361.383,
+        "y_min": 662.103,
+        "y_max": 808.722
+      },
+      "pechera": {
+        "ancho": 216.799,
+        "alto": 261.201,
+        "fondo": 72.793,
+        "y_min": 1095.809,
+        "y_max": 1357.01
+      },
+      "manga_derecha": {
+        "ancho": 166.924,
+        "alto": 456.334,
+        "fondo": 199.252,
+        "y_min": 940.557,
+        "y_max": 1396.891
+      },
+      "manga_izquierda": {
+        "ancho": 170.349,
+        "alto": 456.09,
+        "fondo": 195.317,
+        "y_min": 942.741,
+        "y_max": 1398.831
+      }
+    }
+  },
+  "razon_ancho_falda_cinturon": {
+    "obj": 1.9233,
+    "glb_reposo": 1.8941,
+    "glb_idle_10": 1.8388
+  },
+  "seccion_cintura_mm": {
+    "y": 1014,
+    "molde": {
+      "ancho": 234.36,
+      "fondo": 154.596
+    },
+    "cinturon_obj": {
+      "ancho": 279.318,
+      "fondo": 200.929
+    }
+  },
+  "seccion_cuello_mm": {
+    "y": 1420,
+    "glb_reposo": {
+      "piel": {
+        "ancho": 85.82,
+        "fondo": 92.849
+      },
+      "gola": {
+        "ancho": 173.619,
+        "fondo": 124.876
+      }
+    },
+    "glb_idle_10": {
+      "piel": {
+        "ancho": 106.305,
+        "fondo": 93.957
+      },
+      "gola": {
+        "ancho": 215.3,
+        "fondo": 126.574
+      }
+    }
+  },
+  "pesos_medios_por_vertice": {
+    "capa_lateral": {
+      "vertices": 954,
+      "por_hueso": {
+        "Spine2": 0.029708,
+        "Neck": 7e-06,
+        "LeftShoulder": 0.012374,
+        "LeftArm": 0.472603,
+        "LeftForeArm": 0.000162,
+        "RightShoulder": 0.012371,
+        "RightArm": 0.472611,
+        "RightForeArm": 0.000162
+      },
+      "brazos": 0.945214,
+      "hombros": 0.024746
+    },
+    "borde_superior_cuello": {
+      "vertices": 490,
+      "por_hueso": {
+        "Spine2": 0.431467,
+        "Neck": 0.408167,
+        "Head": 0.000354,
+        "Jaw": 0.016532,
+        "LeftShoulder": 0.054893,
+        "LeftArm": 0.016912,
+        "RightShoulder": 0.054754,
+        "RightArm": 0.016921
+      },
+      "brazos": 0.033833,
+      "hombros": 0.109647
+    }
+  },
+  "cortes_falda_enagua": [
+    {
+      "etapa": "obj_diagonal_02",
+      "y": [
+        632.4,
+        644.4,
+        659.4,
+        681.4,
+        695.4
+      ],
+      "cruces": [
+        6,
+        28,
+        46,
+        44,
+        50
+      ]
+    },
+    {
+      "etapa": "obj_diagonal_13",
+      "y": [
+        632.4,
+        644.4,
+        659.4,
+        681.4,
+        695.4
+      ],
+      "cruces": [
+        6,
+        28,
+        46,
+        44,
+        50
+      ]
+    },
+    {
+      "etapa": "glb_reposo",
+      "y": [
+        679.903,
+        691.903,
+        706.903,
+        728.903,
+        742.903
+      ],
+      "cruces": [
+        8,
+        32,
+        56,
+        50,
+        52
+      ]
+    },
+    {
+      "etapa": "glb_idle_10",
+      "y": [
+        683.709,
+        695.709,
+        710.709,
+        732.709,
+        746.709
+      ],
+      "cruces": [
+        8,
+        34,
+        66,
+        50,
+        52
+      ]
+    }
+  ],
+  "metodo_y_limites": [
+    "Las dimensiones son extensiones de los vértices por eje. Incluyen partes ocultas.",
+    "El OBJ está sobre el molde sin tacón. El GLB lleva calzado y se mide sin la corrección opcional del visor.",
+    "La cintura y el cuello se miden en plano horizontal. Se excluyen brazos fuera de los 200 mm centrales por lado.",
+    "La capa lateral usa solo las piezas 34 y 42, con |X| mayor de 215 mm en reposo.",
+    "Los cortes cuentan pares de segmentos con cruce estricto. Se prueban ambas diagonales de los cuadriláteros del OBJ.",
+    "Los planos GLB siguen el desplazamiento del centro vertical del cinturón respecto al OBJ.",
+    "Los cortes no siguen los mismos puntos textiles al moverse. No miden visibilidad ni pares de triángulos en 3D."
+  ]
+}

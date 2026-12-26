@@ -1,0 +1,110 @@
+{
+  "recipeSHA256": "c8879257f7bd6b1862956bcd3547dcbc5c0f8bb0e8c1dc0e232aaaf53fe94b80",
+  "packSHA256": "4820b5769419b3896bffeef4819dfdb46d0ff6d14b82242a0199ac38f9261eaa",
+  "pose": "bind / A",
+  "samples": [
+    {
+      "name": "Atelier",
+      "changes": {},
+      "heightMm": 1677.627,
+      "torsoMm": 234.438,
+      "depthMm": 154.594,
+      "beltMm": 288.245,
+      "skirtMm": 545.957,
+      "capeMm": 641.636,
+      "beltPct": 17.182,
+      "beltFromTopPct": 36.749,
+      "skirtFromTopPct": 60.187,
+      "skirtToBelt": 1.894
+    },
+    {
+      "name": "Torso −1",
+      "changes": {
+        "modifiers": {
+          "torso/torso-scale-horiz": -1
+        }
+      },
+      "heightMm": 1677.627,
+      "torsoMm": 182.316,
+      "depthMm": 154.594,
+      "beltMm": 230.842,
+      "skirtMm": 545.957,
+      "capeMm": 574.036,
+      "beltPct": 13.76,
+      "beltFromTopPct": 36.749,
+      "skirtFromTopPct": 60.187,
+      "skirtToBelt": 2.365
+    },
+    {
+      "name": "Cintura +1",
+      "changes": {
+        "modifiers": {
+          "hip/hip-waist": 1
+        }
+      },
+      "heightMm": 1677.627,
+      "torsoMm": 234.764,
+      "depthMm": 155.736,
+      "beltMm": 288.245,
+      "skirtMm": 545.957,
+      "capeMm": 641.636,
+      "beltPct": 17.182,
+      "beltFromTopPct": 35.173,
+      "skirtFromTopPct": 60.187,
+      "skirtToBelt": 1.894
+    },
+    {
+      "name": "Proporciones 1",
+      "changes": {
+        "proportions": 1
+      },
+      "heightMm": 1683.077,
+      "torsoMm": 227.786,
+      "depthMm": 148.719,
+      "beltMm": 277.978,
+      "skirtMm": 542.945,
+      "capeMm": 647.756,
+      "beltPct": 16.516,
+      "beltFromTopPct": 36.577,
+      "skirtFromTopPct": 59.126,
+      "skirtToBelt": 1.953
+    },
+    {
+      "name": "Peso 0,25",
+      "changes": {
+        "weight": 0.25
+      },
+      "heightMm": 1679.188,
+      "torsoMm": 221.712,
+      "depthMm": 151.103,
+      "beltMm": 277.708,
+      "skirtMm": 534.478,
+      "capeMm": 637.959,
+      "beltPct": 16.538,
+      "beltFromTopPct": 36.819,
+      "skirtFromTopPct": 60.173,
+      "skirtToBelt": 1.925
+    },
+    {
+      "name": "Conjunto",
+      "changes": {
+        "modifiers": {
+          "torso/torso-scale-horiz": -1,
+          "hip/hip-waist": 1
+        },
+        "proportions": 1,
+        "weight": 0.25
+      },
+      "heightMm": 1684.612,
+      "torsoMm": 162.76,
+      "depthMm": 146.001,
+      "beltMm": 213.009,
+      "skirtMm": 531.461,
+      "capeMm": 574.874,
+      "beltPct": 12.644,
+      "beltFromTopPct": 35.14,
+      "skirtFromTopPct": 59.125,
+      "skirtToBelt": 2.495
+    }
+  ]
+}

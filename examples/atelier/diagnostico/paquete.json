@@ -1,0 +1,75 @@
+{
+  "sha256": "4820b5769419b3896bffeef4819dfdb46d0ff6d14b82242a0199ac38f9261eaa",
+  "packCodeUnits": 6173988,
+  "limits": {
+    "MAX_PACK_SIZE": 32000000,
+    "MAX_GARMENT_POINTS": 120000,
+    "MAX_GARMENT_BYTES": 12000000
+  },
+  "garments": [
+    {
+      "id": "uniforme",
+      "slot": "dress",
+      "points": 100393,
+      "pointsRemaining": 19607,
+      "unusedPoints": 0,
+      "faces": 97422,
+      "packedMeshBytes": 3072094,
+      "textureBytes": 450325,
+      "components": 268,
+      "largestComponentPoints": 25916,
+      "boundaryEdges": 6560,
+      "edgesWithMoreThanTwoFaces": 0,
+      "cells": 169,
+      "panels": {
+        "34": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "35": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "36": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "37": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "82": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "105": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "133": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        },
+        "157": {
+          "components": 1,
+          "sharesAComponentWithAmongSample": []
+        }
+      }
+    },
+    {
+      "id": "botines",
+      "slot": "feet",
+      "points": 33773,
+      "pointsRemaining": 86227,
+      "unusedPoints": 0,
+      "faces": 34004,
+      "packedMeshBytes": 991005,
+      "textureBytes": 116703,
+      "components": 193,
+      "largestComponentPoints": 9909,
+      "boundaryEdges": 432,
+      "edgesWithMoreThanTwoFaces": 0
+    }
+  ],
+  "method": "Connected components by shared position indices before UV splits. No welding of coincident positions. Disconnected panels can be intentional. Panel IDs refer to the uniform atlas only."
+}

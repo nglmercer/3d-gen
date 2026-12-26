@@ -68,6 +68,19 @@ The two exported files differ only in the `JOINTS_0` and `WEIGHTS_0` streams. On
 
 **Limits.** The samples cover this pattern and body. A discrete intersection check does not establish continuous clearance. This is skeletal deformation with optional pose-based clearance. There is no time-dependent cloth simulation or independent hair motion. Leave `flared` off for trousers, slits and close-fitting dresses. Review the [backlog](BACKLOG.md) before adapting the pack to other bodies or rendering budgets.
 
+## Inspect body fit, cloth motion and texture coordinates
+
+From this checkout open [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagnostico/Cortes.html) or the illustrated [report](diagnostico/Informe.html) in a browser. These three Spanish-language pages work offline without building the character. The [Markdown report](diagnostico/LIMITES.md) also renders on GitHub.
+
+[![Front elevation with belt and hem guides](diagnostico/silueta.png)](diagnostico/LIMITES.md)
+
+- **Fit.** At equal projected height the frontal belt spans 9.53% of the drawing and 17.12% of the render. The skirt is wider, yet its width relative to the belt falls from 2.62 to 1.84. The [pattern audit](diagnostico/patron.json) tracks this ratio from 1.92 in the authored OBJ to 1.89 in bind pose and 1.84 at Idle frame 10. The [six parameter samples](diagnostico/controles.json) measure what can change using the existing builder.
+- **Layering.** Five horizontal cuts of the source OBJ show 6, 28, 46, 44 and 50 strict segment crossings between the outer pleats and lining, before skinning. The [cross-section viewer](diagnostico/Cortes.html) lets you zoom in and compare the source, bind pose and Idle. These counts do not describe visibility or the total number of 3D triangle intersections.
+- **Deformation.** At Wave 0.60 s the [right elbow section](diagnostico/manga.json) retains 80.1% of its bind area. A numerical dual-quaternion experiment restores area but stretches the shoulder trim more. Only linear skinning ships in the GLB. [Different pose histories](diagnostico/trayectoria.json) ending on the same Run matrices give identical CPU results within each player. The Ara correction moves the skirt up to 41.55 mm from the GLB at 0.40 s.
+- **Paint.** The dress uses a colour palette. [Identical UV coordinates](diagnostico/materiales.json) can be shared across distant folds. Painting local shadows needs spatial UVs on the relevant panels. The [pack audit](diagnostico/paquete.json) checks the point budget and connectivity before splitting vertices at UV seams.
+
+Use the [diagnostic commands](diagnostico/LIMITES.md#repetir-el-diagnóstico) after the build below. The image comparison and HTML report use Ara's `sharp` and `marked`. The pattern and sleeve measurements need Python with NumPy, tested with Python 3.14 and NumPy 2.5.5. The browser check uses the same Playwright installation as the viewer. Mesh groups and measurement windows belong to this character.
+
 ## Rebuild and check the evidence
 
 The checked-in pack already contains the fitted data. To regenerate the original garment sources, use Blender with its glTF importer and NumPy (tested with 5.3.1). These commands regenerate the patterns, atlas, pack and export, replacing the corresponding outputs in this example. Save any manual edits elsewhere first.
