@@ -578,13 +578,17 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     const P = m.positions, grid = new VertexGrid(coords, (v) => regions[v] !== 255), clear = 0.06;
     const near = new Int32Array(P.length / 3).fill(-1);
     const short = new Float32Array(P.length / 3);
+    const marks = pOutfit.meta.sewn ? pOutfit.arrays.sleeves : undefined;
     for (let i = 0; i < P.length; i += 3) {
       const v = grid.nearest([P[i], P[i + 1], P[i + 2]], 1)[0]?.v;
       if (v === undefined) continue;
       near[i / 3] = v;
       let d = 0;
       for (let k = 0; k < 3; k++) d += (P[i + k] - coords[v * 3 + k]) * bodyNormals[v * 3 + k];
-      short[i / 3] = Math.max(0, clear - d);
+      // A marked cape and sleeve crown nest inside one another. Projecting both
+      // onto an already removed shoulder destroys the authored space between them.
+      // Keep clearance at exposed edges, including the neck and wrist.
+      if (!(marks && marks[i / 3] && assetDel[v])) short[i / 3] = Math.max(0, clear - d);
     }
     liftLayers(P, short, near, bodyNormals);
     // A sewn skirt hangs over the dips round the crotch rather than sinking into them.

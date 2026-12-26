@@ -12,11 +12,11 @@ const stations = [
   [0, 0, 0.90, 0.95, 0],
   [85, 0, 0.90, 0.95, 0],
   [180, 9, 0.87, 0.91, 0],
-  [320, 50, 0.85, 0.86, 0],
-  [462, 99, 0.84, 0.82, 0],
-  [545, 126, 0.82, 0.81, 0],
-  [608, 143, 0.79, 0.83, 0],
-  [660, 144, 0.76, 0.84, 0],
+  [320, 50, 0.845, 0.86, 0],
+  [462, 99, 0.768, 0.82, 0],
+  [545, 126, 0.79, 0.81, 0],
+  [608, 143, 0.80, 0.83, 0],
+  [660, 144, 0.782, 0.84, 0],
   [750, 138, 0.716, 0.84, 0],
   [828, 127, 0.67, 0.83, 0],
   [930, 110, 0.616, 0.76, 0],
@@ -25,9 +25,9 @@ const stations = [
   [1054, 85, 0.595, 0.73, -3],
   [1110, 75, 0.66, 0.79, -3],
   [1173, 61, 0.696, 0.84, -1],
-  [1230, 45, 0.707, 0.83, 0],
-  [1271, 32, 0.733, 0.81, 0],
-  [1317, 18, 0.69, 0.8, 0],
+  [1230, 44, 0.7, 0.83, 0],
+  [1271, 25, 0.715, 0.81, 0],
+  [1317, 12, 0.664, 0.8, 0],
   [1356, 10, 0.564, 0.79, 0],
   [1388, 7, 0.495, 0.78, 0],
   [1432, 0, 1, 1, 0],
@@ -41,7 +41,7 @@ export function tailorFigure(
 ) {
   const hip = joint('upperleg01.L____head')[1], knee = joint('lowerleg01.L____head')[1];
   const [shoulder, top] = joint('upperarm01.L____head');
-  const ankle = joint('foot.L____head')[1];
+  const [foot, ankle] = joint('foot.L____head');
   const trunk = (top - hip) / 443, thigh = (hip - knee) / 366, calf = (knee - ankle) / 395;
   if (!(trunk > 0 && calf > 0 && thigh > 0 && shoulder > 0)) return;
 
@@ -55,11 +55,14 @@ export function tailorFigure(
       if (h >= 1432) continue;
       const d = Math.abs(x) / shoulder;
       const arm = smoothstep(0.84, 1.2, d - 0.0026 * Math.max(0, 1271 - h)) * smoothstep(760, 890, h);
-      const xArm = Math.sign(x) * (0.725 * shoulder + (Math.abs(x) - shoulder) * 0.963);
-      const yArm = top + 32 * trunk + (y - top) * 0.973;
+      const xArm = Math.sign(x) * (0.682 * shoulder + (Math.abs(x) - shoulder) * 0.976);
+      const yArm = top + 25 * trunk + (y - top) * 0.974;
       // Ease the inner thigh inward while retaining the outside contour.
       const inset = 0.245 * smoothstep(450, 617, h) * smoothstep(786, 720, h) * Math.exp(-((d * 1.64) ** 2));
-      points[i] = lerp(x, lerp(x * (width(h) - inset), xArm, arm), amount);
+      // Taper the toe around the ankle, keeping the foot centred above the sole.
+      const toe = 0.178 * smoothstep(124, 22, h) * smoothstep(0.18, 0.48, d);
+      const fitted = x * (width(h) - inset) - toe * (x - Math.sign(x) * foot);
+      points[i] = lerp(x, lerp(fitted, xArm, arm), amount);
       points[i + 1] = lerp(y, lerp(y + lift(h) * trunk, yArm, arm), amount);
       points[i + 2] = lerp(z, lerp(z * depth(h) + forward(h) * trunk, z * 0.963, arm), amount);
     }
