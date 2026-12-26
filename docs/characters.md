@@ -12,7 +12,7 @@ The sidebar has two modes, switched at its top. The app remembers which one you 
   2. **Heritage:** African, Asian, Caucasian or mixed. This also sets the skin, face and eye colour.
   3. **Outfit:** 44 styles, from everyday wear and suits to uniforms (police, security, nurse scrubs, paramedic, doctor's white coat, lab coat, airline pilot, flight attendant, hard hat and hi-vis, army medic, racing jacket and clown among them), bridal/evening wear, traditional dress, warriors and beachwear. Each has a picture.
   4. **Colours:** fabric and colours for whatever the outfit lets you change, plus a custom colour.
-  5. **Hair & face:** head style, hairstyle, hair colour, facial hair, eyes and expression. Try the [anime example](../examples/anime/README.md) for a layered bob, a camellia and painted skin. In Detailed, the head switch is in Skin & eyes.
+  5. **Hair & face:** head style, hairstyle, hair colour, facial hair, eyes and expression. Try the [anime example](../examples/anime/README.md) for a layered bob, windswept hair or a short crop, optional camellia and painted skin. In Detailed, the head switch is in Skin & eyes.
   6. **Extras:** glasses, hats (a hard hat among them), jewellery, earrings, tattoos, a bag and something to hold.
   7. **Vehicle:** pick one of fourteen vehicles to preview its matching riding/driving action. Choose a body/coat colour, Standard/Sport style and finish; Detailed has trim/mane and seat/tack colours. On foot returns to idle without a vehicle. Vehicle selection follows the active animation, including choices made in the animation bar.
   8. **Action:** play an animation, including moves for what's in hand and boarding/riding/alighting for the current vehicle.

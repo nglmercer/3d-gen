@@ -10,12 +10,40 @@
 4. Try **New face**, **Undo**, another eye colour, **Laughing** and **Jewellery → None**. Use **Detailed → Anime face** for individual adjustments. **Detailed → Skin & eyes** has the same head switch and a skin tint. **Detailed → Hair** accepts a custom colour.
 5. Turn off the close-up and try **Idle**, **Walk** and **Run**. Use **Save character** for editable settings. In the download panel choose **GLB** with a rig and animations to take the character to another viewer.
 
+## Choose a cut and face
+
+Open **Quick build → Hair & face** or **Detailed → Hair** with the Anime head active. Each choice is independent. Switching back to Human restores the human hairstyle. Switching to Anime again restores the selected cut and face. Older Aster files still use the original layered bob, classic face and automatic detail.
+
+| Control | Recipe key | Choices |
+| --- | --- | --- |
+| Anime cut | `animeHair` | `bob` (default), `windswept` with a longer asymmetrical fringe, or `crop` with short sides and an exposed nape |
+| Hair detail | `animeHairDetail` | `auto` follows body detail. `light` always uses the lower sampling rate while keeping the body, face, jewellery and rig at their selected detail. |
+| Face style | `animeFace` | `classic` (default) or `soft` with a shallower eye socket, wider eyes and a slight smile |
+
+For the longer cut, merge these fields into a copy of the Aster recipe and open it as a character.
+
+```json
+{
+  "headStyle": "anime",
+  "animeHair": "windswept",
+  "animeFace": "soft",
+  "animeHairDetail": "auto",
+  "hairColor": "#e8ddec",
+  "eyes": "bluegreen",
+  "animeOrnaments": true
+}
+```
+
+Try `"animeHair": "crop"` and `"animeOrnaments": false` to inspect the temples and ears. For a comparison with fewer triangles, change just `animeHairDetail` to `"light"`. At medium and high body detail this reduces the sampling from five to three intervals per curve segment and from eight to four across the front of a broad lock. Fine locks and undersides already use four across. At low body detail both settings give the same result.
+
 ## Build and verify from the repository root
 
 ```sh
 npm run export -- --params examples/anime/aster.params.json --out out/aster --formats glb
 npm run test:anime
 npm run test:gltf
+CHROME=/path/to/chromium npm run test:ui -- --anime
+CHROME=/path/to/chromium node --import tsx scripts/anime-benchmark.ts
 ```
 
 Open `out/aster/Aster.glb` in a glTF viewer that supports [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_unlit). The illustrated materials carry their own shading. The regular wardrobe still responds to the viewer's lights. For an exact control, remove just `"headStyle": "anime"` from a copy of the JSON and export it to a different folder.
@@ -27,3 +55,9 @@ Open `out/aster/Aster.glb` in a glTF viewer that supports [KHR_materials_unlit](
 - Facial motion uses blend shapes. With `faceShapes` on, the head supports blinks, expressions and optional speech shapes. With it off the selected expression is baked into the mesh. The hair and jewellery follow the head bone rigidly.
 - Human hairstyles, eyebrows, eyelashes, teeth, beards, skin overlays, hats and fitted face accessories are specific to the original skull. Ara keeps those selections for the human style. There is no independent eye aim, hair simulation or cloth simulation in the exported GLB.
 - The [procedural geometry and texture code](../../src/core/looks/anime) runs in the core, including Node. The generator doesn't reconstruct a model from an image. An artist can add garments with painted shading through [content packs](../../docs/packs.md).
+
+## Compare hair costs
+
+The [benchmark](../../scripts/anime-benchmark.ts) writes six textured GLBs and `results.json` under `out/anime-benchmark/`. It keeps the stock Aster face, jewellery, game rig, clothing, body detail and four clips (Idle, Walk, Run and Wave) fixed. Compare these files with one another. An export with the full animation library or an added costume has different costs.
+
+The report records medians and individual samples from three passes in rotating order. Build time covers `buildHuman` after warming the asset and atlas caches. Load time covers Three.js parsing the GLB already in memory, including texture decoding. The [frame test](../../scripts/anime-frames.ts) plays Idle at 480 × 640 in headless Chromium with SwiftShader. After four warm-up frames per file it counts completed draws for at least 1.8 seconds. A one-pixel readback forces synchronization. Software rendering, synchronization and other work on the host all affect these numbers. Use the same machine and renderer to compare variants.
