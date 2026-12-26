@@ -13,6 +13,7 @@ import {isFirearm} from '../props/weapons';
 import type { Vec3 } from '../math';
 import { boneFor } from '../rig/poses';
 import { boneFrame, quatOf, type Rig } from '../rig/rig';
+import { driveJointBlends } from '../rig/blends';
 import { clipById, type Ch, type Clip, type HandTarget, type Sample } from './clips';
 import { fist,grip } from './clips/helpers';
 import { mirrored } from './clips/mirror';
@@ -394,6 +395,7 @@ export class Animator {
      if(m)this.rig.bones.forEach((bone,i)=>{if(bone.parent>=0)return;frame.rot[i]=qmul(m.rotation,frame.rot[i]);const p=qrot(m.rotation,frame.rootPos.get(i)??bone.head);frame.rootPos.set(i,p.map((v,d)=>v+m.translation[d])as Vec3);});}
     else{const drift=bailoutDrift(clip.id,time);if(drift)for(const [i,p]of frame.rootPos)frame.rootPos.set(i,[p[0],p[1],p[2]-drift]);}
     this.placeParachute(frame,clip,time);
+    if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }
     return frame;
   }

@@ -13,6 +13,8 @@ import { shareShortHem } from './garments/short-hem';
 import type { Vec3 } from './math';
 import { applyTPose, baseSkin, placeBones, skeletonDefs, skinFromRefs, skinPart, VertexGrid, type Rig } from './rig/rig';
 import { socketBone, type HandJoints } from './rig/socket';
+import type { JointBlend } from './rig/blends';
+import { bindSleeves } from './garments/sleeves';
 import type { WeaponId, WeaponPart } from './props/weapons';
 import { qrot, type Q } from './anim/quat';
 import type { Skin } from './geometry';
@@ -351,6 +353,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
   const rigged = p.rig !== 'none';
   const defs = rigged ? skeletonDefs(lib, { type: p.rig, face: p.faceBones }) : [];
   const bskin = rigged ? baseSkin(lib, defs) : undefined;
+  const blends: JointBlend[] = [];
   const regions = lib.base.arrays.regions as Uint8Array;
   let grid: VertexGrid | undefined;
   const skinOf = (m: PolyMesh, k = 6): PolyMesh => {
@@ -666,6 +669,8 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
       }
       m = { ...m, hang };
     }
+    if (m.skin && pOutfit.meta.sewn && pOutfit.arrays.sleeves instanceof Uint8Array)
+      bindSleeves(m.positions, m.skin, pOutfit.arrays.sleeves, p.rig, defs, blends, bodyJoint);
     if (tuck) {
       // Tucked in: round the waistband it moves with the bottom, and what lies well inside it is cut away, so nothing
       // comes through as the hips move.
@@ -839,13 +844,14 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
       return [(s[0] / idx.length) * DM, (s[1] / idx.length - minY) * DM, (s[2] / idx.length) * DM];
     };
     let bones = placeBones(defs, joint);
+    for (const { name, source } of blends) bones.push({ ...bones[source], name });
     const handIdx = bones.findIndex((b) => b.name === (p.rig === 'full' ? 'wrist.R' : 'RightHand'));
     let hand: HandJoints = {
       wrist: joint('wrist.R____head'), index: joint('finger2-1.R____head'), middle: joint('finger3-1.R____head'),
       pinky: joint('finger5-1.R____head'), thumbTip: joint('finger1-3.R____tail'),
     };
     if (p.restPose === 'T') {
-      const posed = applyTPose(bones, out.map(([m]) => m));
+      const posed = applyTPose(bones, out.map(([m]) => m), blends);
       bones = posed.bones;
       hand = Object.fromEntries(Object.entries(hand).map(([k, v]) => [k, posed.move(handIdx, v)])) as unknown as HandJoints;
     }
@@ -869,6 +875,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
       }
     }
     rig = { type: p.rig, restPose: p.restPose, bones };
+    if (blends.length) rig.blends = blends;
     // Carried items and the held weapon (see props/equip). Its code (with the animations a weapon is fitted to) loads
     // only for characters that carry something.
     if ((p.weapon && p.weapon !== 'none') || (p.carry && p.carry !== 'none') || p.accessories.some((a) => a.includes('/') && packHandBag(a))) {

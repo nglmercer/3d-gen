@@ -245,6 +245,8 @@ export function readGarmentMesh(mesh: string, where = 'The garment'): AssetPack<
   for (let i = 0; i < uvs!.length; i++) if (!Number.isFinite(uvs![i])) fail(`${where}: mesh uvs must be numbers.`);
   for (const v of Array.from(a.deleteVerts ?? [])) if (v >= BASE_POINTS) fail(`${where}: mesh hides a point Ara's body doesn't have.`);
   if (held) return px;
+  if (a.sleeves !== undefined && (!(a.sleeves instanceof Uint8Array) || a.sleeves.length !== n))
+    fail(`${where}: mesh sleeves needs one byte per garment point.`);
   // A cloth garment may carry its points as sewn (decimetres, on the body it was made on), which its fit is measured from.
   if (a.rest !== undefined) {
     if (a.rest.length !== n * 3) fail(`${where}: mesh rest doesn't match its ${n} points.`);
