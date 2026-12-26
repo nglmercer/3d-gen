@@ -1,0 +1,492 @@
+{
+  "triangles": [
+    33428,
+    4356,
+    13756
+  ],
+  "rows": [
+    {
+      "clip": "Run",
+      "frame": 0,
+      "time": 0.0,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 241,
+        "median_mm": 9.475,
+        "cloth_lining_pairs": 4931,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 10.575,
+        "cloth_lining_pairs": 1610,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 1,
+      "time": 0.03333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 294,
+        "median_mm": 8.331,
+        "cloth_lining_pairs": 4724,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 10.08,
+        "cloth_lining_pairs": 1607,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 2,
+      "time": 0.06667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 250,
+        "median_mm": 9.673,
+        "cloth_lining_pairs": 4239,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 10.645,
+        "cloth_lining_pairs": 1602,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 3,
+      "time": 0.1,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 120,
+        "median_mm": 11.331,
+        "cloth_lining_pairs": 1950,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 11.765,
+        "cloth_lining_pairs": 1595,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 4,
+      "time": 0.13333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 12.86,
+        "cloth_lining_pairs": 1611,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 13.0,
+        "cloth_lining_pairs": 1603,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 5,
+      "time": 0.16667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 13.642,
+        "cloth_lining_pairs": 1606,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 13,
+        "median_mm": 13.619,
+        "cloth_lining_pairs": 1602,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 6,
+      "time": 0.2,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 13,
+        "median_mm": 14.107,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 14.044,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 7,
+      "time": 0.23333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 14.308,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 14.304,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 8,
+      "time": 0.26667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 14.0,
+        "cloth_lining_pairs": 1612,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 13.982,
+        "cloth_lining_pairs": 1612,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 9,
+      "time": 0.3,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 20,
+        "median_mm": 12.559,
+        "cloth_lining_pairs": 1753,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 12.887,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 10,
+      "time": 0.33333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 95,
+        "median_mm": 10.759,
+        "cloth_lining_pairs": 2895,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 11.168,
+        "cloth_lining_pairs": 1603,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 11,
+      "time": 0.36667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 179,
+        "median_mm": 8.762,
+        "cloth_lining_pairs": 4225,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 19,
+        "median_mm": 10.464,
+        "cloth_lining_pairs": 1607,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 12,
+      "time": 0.4,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 275,
+        "median_mm": 8.133,
+        "cloth_lining_pairs": 3821,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 19,
+        "median_mm": 10.406,
+        "cloth_lining_pairs": 1600,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 13,
+      "time": 0.43333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 261,
+        "median_mm": 9.751,
+        "cloth_lining_pairs": 3028,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 17,
+        "median_mm": 10.902,
+        "cloth_lining_pairs": 1594,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 14,
+      "time": 0.46667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 65,
+        "median_mm": 11.325,
+        "cloth_lining_pairs": 1685,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 11.691,
+        "cloth_lining_pairs": 1607,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 15,
+      "time": 0.5,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 17,
+        "median_mm": 12.94,
+        "cloth_lining_pairs": 1601,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 13.359,
+        "cloth_lining_pairs": 1612,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 16,
+      "time": 0.53333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 13.913,
+        "cloth_lining_pairs": 1614,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 13.881,
+        "cloth_lining_pairs": 1614,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 17,
+      "time": 0.56667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 14.213,
+        "cloth_lining_pairs": 1610,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 14.219,
+        "cloth_lining_pairs": 1608,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 18,
+      "time": 0.6,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 14.185,
+        "cloth_lining_pairs": 1606,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 14.153,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 19,
+      "time": 0.63333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 14,
+        "median_mm": 13.748,
+        "cloth_lining_pairs": 1604,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 13.669,
+        "cloth_lining_pairs": 1606,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 20,
+      "time": 0.66667,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 26,
+        "median_mm": 12.231,
+        "cloth_lining_pairs": 1867,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 15,
+        "median_mm": 12.631,
+        "cloth_lining_pairs": 1611,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 21,
+      "time": 0.7,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 113,
+        "median_mm": 11.036,
+        "cloth_lining_pairs": 3477,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 13,
+        "median_mm": 11.392,
+        "cloth_lining_pairs": 1609,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    },
+    {
+      "clip": "Run",
+      "frame": 22,
+      "time": 0.73333,
+      "full": {
+        "lining_points": 2376,
+        "under_0_2mm": 241,
+        "median_mm": 9.475,
+        "cloth_lining_pairs": 4931,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      },
+      "adjusted": {
+        "lining_points": 2376,
+        "under_0_2mm": 16,
+        "median_mm": 10.575,
+        "cloth_lining_pairs": 1610,
+        "cloth_stocking_pairs": 0,
+        "lining_stocking_pairs": 0
+      }
+    }
+  ]
+}

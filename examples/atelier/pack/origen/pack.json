@@ -1,0 +1,35 @@
+{
+  "id": "aster",
+  "name": "Aster · Camelia",
+  "description": "Short uniform, puff sleeves, cape, embroidery, gold trim and heeled ankle boots with stockings.",
+  "garments": [
+    {
+      "id": "uniforme",
+      "name": "Aster · Uniforme y capa",
+      "file": "uniforme.obj",
+      "texture": "uniforme.png",
+      "body": "female",
+      "unlit": true,
+      "slot": "dress",
+      "flared": true,
+      "tags": [
+        "Female",
+        "Uniform"
+      ]
+    },
+    {
+      "id": "botines",
+      "name": "Aster · Botines y medias",
+      "file": "botines.obj",
+      "texture": "botines.png",
+      "body": "female",
+      "unlit": true,
+      "slot": "feet",
+      "heel": 0.055,
+      "tags": [
+        "Female",
+        "Elegant"
+      ]
+    }
+  ]
+}

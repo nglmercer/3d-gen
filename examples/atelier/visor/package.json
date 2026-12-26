@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "revision-aster-ara",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node compilar.mjs",
+    "test": "node comprobar.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,40 @@
+// Construye la vista independiente. Al abrir Ver.html no se conecta a Ara ni a un CDN.
+import {readFile,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {createRequire} from 'node:module'
+import {dirname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+const base=dirname(fileURLToPath(import.meta.url))
+const root=resolve(base,'..')
+const require=createRequire(import.meta.url)
+const paths=[base]
+const {build}=require(require.resolve('esbuild',{paths}))
+const three=resolve(dirname(require.resolve('three',{paths})),'..')
+const license=await readFile(join(three,'LICENSE'),'utf8')
+const glb=await readFile(join(root,'modelo/Atelier.glb'))
+const ara=resolve(root,'../..')
+const notice=await readFile(join(ara,'LICENSE'),'utf8')
+const cloth=await readFile(join(root,'modelo/Atelier.ara-cloth.json'),'utf8')
+if(JSON.parse(cloth).sha256!==createHash('sha256').update(glb).digest('hex')) throw Error('El GLB ha cambiado. Vuelve a generar el modelo con src/ara.mts.')
+const info=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
+const {outputFiles}=await build({
+  entryPoints:[join(base,'modelo.js')],nodePaths:[resolve(three,'..')],bundle:true,
+  alias:{'ara-skirt-legs':join(ara,'src/three/skirt-legs.ts')},
+  plugins:[{name:'three-unico',setup(build){
+    build.onResolve({filter:/^three$/},()=>({path:join(three,'build/three.module.js')}))
+  }}],
+  write:false,target:'es2022',platform:'browser',format:'iife',minify:true,charset:'utf8'
+})
+const bundle='/*! '+license+'\n'+notice+' */\n'+outputFiles[0].text
+const css=await readFile(join(base,'estilo.css'),'utf8')
+const html=(await readFile(join(base,'plantilla.html'),'utf8'))
+  .replace('__STYLE__',()=>css)
+  .replace('__MORPHS__',info.meshes[0].extras.targetNames.length)
+  .replace('__BONES__',info.skins[0].joints.length)
+  .replace('__CLIPS__',info.animations.length)
+  .replace('__CLOTH__',()=>cloth.replace(/</g,'\\u003c'))
+  .replace('__GLB__',()=>glb.toString('base64'))
+  .replace('__BUNDLE__',()=>bundle.replace(/<\/script/ig,'<\\/script'))
+await writeFile(join(root,'Ver.html'),html)
+console.log('Ver.html',Buffer.byteLength(html),'bytes')
