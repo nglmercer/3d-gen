@@ -16,18 +16,19 @@ const smooth = (t: number) => {
 export function shareShortHem(
   positions: Float32Array, skin: Skin, type: RigType, bones: readonly { name: string }[],
   left: Vec3, right: Vec3, kneeY: number,
-): void {
+): boolean {
   const index = (name: string) => bones.findIndex((b) => b.name === boneFor(type, name));
   const pelvis = index('Hips'), l = index('LeftUpLeg'), r = index('RightUpLeg');
   const span = left[0] - right[0], hip = (left[1] + right[1]) / 2, mid = (left[0] + right[0]) / 2;
-  if (Math.min(pelvis, l, r) < 0 || span <= 0) return;
-  for (let i = 1; i < positions.length; i += 3) if (positions[i] <= kneeY) return;
+  if (Math.min(pelvis, l, r) < 0 || span <= 0) return false;
+  for (let i = 1; i < positions.length; i += 3) if (positions[i] <= kneeY) return false;
 
   // Fade out the original fit across the seat. At the hem, let the pelvis carry a tenth of the motion:
   // more would hold the cloth back against a thigh stepping forward. Scale the transition with the wearer.
   const lowerBody = new Set([pelvis, l, r, index('LeftLeg'), index('RightLeg')]);
   // In the full rig each thigh and calf has a second segment.
   if (type === 'full') bones.forEach((b, i) => { if (/^(upperleg02|lowerleg02|pelvis)\.[LR]$/.test(b.name)) lowerBody.add(i); });
+  let changed = false;
   const acc = new Map<number, number>();
   for (let i = 0; i < positions.length / 3; i++) {
     const x = (positions[i * 3] - mid) / span, y = (hip - positions[i * 3 + 1]) / span;
@@ -48,5 +49,7 @@ export function shareShortHem(
       acc.set(bone, (acc.get(bone) ?? 0) + (1 - share) * skin.w[k]);
     }
     blendInfluences(acc, skin.j, skin.w, at);
+    changed = true;
   }
+  return changed;
 }

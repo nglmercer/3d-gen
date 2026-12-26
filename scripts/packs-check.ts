@@ -8,7 +8,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AnimationClip, Object3D, Texture, TextureLoader, type KeyframeTrack } from 'three';
+import { AnimationClip, Bone, BufferAttribute, BufferGeometry, Matrix4, MeshBasicMaterial, Object3D, Skeleton, SkinnedMesh, Texture, TextureLoader, Vector3, type KeyframeTrack } from 'three';
+import { SkirtLegs } from '../src/three/skirt-legs';
 import { BUILT_IN_CLIPS, CLIPS, clipById, onClipsChange } from '../src/core/anim/clips';
 import { animationGroup } from '../src/core/anim/groups';
 import { Animator } from '../src/core/anim/evaluate';
@@ -657,8 +658,17 @@ await check('flared is opt-in on a short skirt or dress and shares its hem betwe
   assert.throws(() => parsePackSource({ ...source, garments: [{ ...src, slot: 'dress', skirt: false, legs: true }] }), /flared/);
   const trouser = slotPack.garments!.find((t) => t.id === 'trousers')!;
   assert.throws(() => parsePack({ ...pack, garments: [{ ...trouser, skirt: true, flared: true }] }), /flared/);
-  registerPack(JSON.stringify({ ...pack, garments: [g, { ...g, id: 'dress', slot: 'dress', skirt: false }] }));
+  const midi = slotPack.garments!.find((t) => t.id === 'skirt')!;
+  registerPack(JSON.stringify({ ...pack, garments: [g, { ...g, id: 'dress', slot: 'dress', skirt: false }, { ...midi, flared: true }] }));
   try {
+    const same = { ...DEFAULT_PARAMS, gender: 1, detail: 'low' as const, outfit: 'none', top: 'test-slots/tee' };
+    const original = await buildHuman(lib, { ...same, bottom: 'test-slots/skirt' });
+    const long = await buildHuman(lib, { ...same, bottom: 'test-flare/skirt' });
+    assert.ok(long.mesh.materials.some((m) => m.name === 'Bottom'));
+    assert.ok(!long.mesh.materials.some((m) => m.sharedHem));
+    assert.deepEqual(long.mesh.joints, original.mesh.joints);
+    assert.deepEqual(long.mesh.weights, original.mesh.weights);
+    assert.deepEqual(long.mesh.hang, original.mesh.hang);
     for (const rig of ['game', 'game_lite', 'full'] as const) {
       const dress = rig === 'game_lite';
       const ch = await buildHuman(lib, { ...DEFAULT_PARAMS, gender: 1, rig, detail: 'low', outfit: 'none',
@@ -678,6 +688,39 @@ await check('flared is opt-in on a short skirt or dress and shares its hem betwe
         checked++;
       }
       assert.ok(checked >= 2, `${rig} has centre points in front and behind`);
+      assert.deepEqual(m.materials.filter((material) => material.sharedHem).map((material) => material.name), [dress ? 'Dress' : 'Bottom']);
+      if (rig === 'game') {
+        // Pose both thighs directly so this regression runs even without the optional motion capture files.
+        const geo = new BufferGeometry(), mat = new MeshBasicMaterial();
+        geo.setAttribute('position', new BufferAttribute(m.positions, 3));
+        geo.setAttribute('skinIndex', new BufferAttribute(m.joints!, 4));
+        geo.setAttribute('skinWeight', new BufferAttribute(m.weights!, 4));
+        const sk = new SkinnedMesh(geo, mat), bones = ch.rig!.bones.map((b) => {
+          const bone = new Bone();
+          bone.name = b.name; bone.position.set(...b.head); bone.updateMatrixWorld();
+          return bone;
+        });
+        sk.bind(new Skeleton(bones), new Matrix4());
+        for (const bone of bones) {
+          if (/UpLeg$/.test(bone.name)) bone.rotation.x = bone.name.startsWith('Left') ? -0.6 : 0.55;
+          bone.updateMatrixWorld();
+        }
+        sk.skeleton.update();
+        const shared = SkirtLegs.for(ch)!;
+        const regular = SkirtLegs.for({ ...ch, mesh: { ...m, materials: m.materials.map((v) => ({ ...v, sharedHem: false })) } })!;
+        regular.dress(geo, m.hang!, []);
+        assert.ok(!geo.hasAttribute('sharedHem'));
+        shared.dress(geo, m.hang!, []);
+        let offset = 0;
+        for (const v of points) {
+          const raw = sk.getVertexPosition(v, new Vector3()), pushed = regular.getVertexPosition(sk, v, new Vector3());
+          offset = Math.max(offset, raw.distanceTo(pushed));
+          assert.equal(geo.getAttribute('sharedHem').getX(v), 1);
+          assert.ok(shared.getVertexPosition(sk, v, new Vector3()).distanceTo(raw.lerp(pushed, 0.5)) < 1e-6);
+        }
+        assert.ok(offset > 0.005, 'stride engages the runtime correction');
+        shared.dispose(); regular.dispose(); sk.skeleton.dispose(); mat.dispose(); geo.dispose();
+      }
     }
   } finally {
     unregisterPack('test-flare');
@@ -687,6 +730,7 @@ await check('a pack skirt moves as one round both legs, and hangs free of the sh
   const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/tee', bottom: 'test-slots/skirt' });
   const m = ch.mesh, at = m.materials.findIndex((x) => x.name === 'Bottom');
   assert.ok(at >= 0, 'wears the skirt');
+  assert.equal(m.materials[at].sharedHem, undefined, 'ordinary midi skirt retains the full correction');
   // Points of the skirt in front of the gap between the knees follow both thighs (or the hips), not one.
   let both = 0, one = 0;
   const pts = new Set<number>();

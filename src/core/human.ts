@@ -650,12 +650,12 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
     const skirt = m.skin && slot !== 'top' && !pOutfit.meta.legs && outfitSkirt(lib, coords, bodyNormals, m.positions, pOutfit.meta.sewn ? { edges: openEdgePoints(m) } : undefined);
     const skirtArray = pOutfit.arrays.skirt as Uint8Array | undefined, mix = skirt ? skirtWhere(skirt, skirtArray) : undefined;
     if (mix) m = mixedSkin(m, mix, m.skin);
-    // Its skirt is kept off the legs as they move (a short one keeps its own skin, and is kept off them too).
-    const hang = m.skin && slot !== 'top' && !pOutfit.meta.legs ? outfitHang(lib, coords, bodyNormals, m.positions, mix, !!skirtArray || (slot === 'bottom' && !!outfit.skirt)) : undefined;
+    // An explicitly flared, short dress can end above the region checked by the automatic skirt detector.
+    const sharedHem = !!(outfit.flared && !skirt && !skirtArray && m.skin && !pOutfit.meta.legs &&
+      shareShortHem(m.positions, m.skin, p.rig, defs, bodyJoint('upperleg01.L____head'), bodyJoint('upperleg01.R____head'), bodyJoint('lowerleg01.L____head')[1]));
+    const knownSkirt = !!skirtArray || sharedHem || (slot === 'bottom' && !!outfit.skirt);
+    const hang = m.skin && slot !== 'top' && !pOutfit.meta.legs ? outfitHang(lib, coords, bodyNormals, m.positions, mix, knownSkirt) : undefined;
     if (hang) {
-      if (outfit.flared && !skirt && m.skin && !skirtArray) {
-        shareShortHem(m.positions, m.skin, p.rig, defs, bodyJoint('upperleg01.L____head'), bodyJoint('upperleg01.R____head'), bodyJoint('lowerleg01.L____head')[1]);
-      }
       if (skirtArray && !mix && skirtArray.length === hang.length) hang.forEach((x, i) => (hang[i] = x * (skirtArray[i] / 255)));
       if (pOutfit.meta.sewn) {
         // A sewn piece drapes with the pose (three/skirt-legs.ts) all the way round below the hips, its edges that keep
@@ -674,6 +674,7 @@ export async function buildHuman(lib: AssetLibrary, p: HumanParams, opts: BuildO
       m = compact(m, (_f, c) => !c.every((v) => tuck.depth[v] > 0.25));
     }
     const mat = toMaterial(outfit.material!);
+    if (sharedHem) mat.sharedHem = true;
     if (slot === 'bottom') {
       under = Float32Array.from(m.positions);
       underMesh = m;
