@@ -13,8 +13,10 @@ import { SkirtLegs } from '../src/three/skirt-legs';
 import { BUILT_IN_CLIPS, CLIPS, clipById, onClipsChange } from '../src/core/anim/clips';
 import { animationGroup } from '../src/core/anim/groups';
 import { Animator } from '../src/core/anim/evaluate';
+import { HemMotion } from '../src/core/anim/hem-motion';
+import { quatOf } from '../src/core/rig/rig';
 import { bvhTake, CMU_MAP, groundLine, parseBvh, stillFingers, uprightTake, type Take } from '../src/core/anim/mocap';
-import { qaxis, qmul, qconj, qrot } from '../src/core/anim/quat';
+import { qaxis, qmul, qconj, qrot, qfromTo, type Q } from '../src/core/anim/quat';
 import { boneMapFor, jointNames, takeFromClip } from '../src/three/anim/take-three';
 import { buildHuman } from '../src/core/human';
 import { DEFAULT_PARAMS, PRESETS, type HumanParams } from '../src/core/params';
@@ -31,6 +33,7 @@ import { REGION } from '../src/core/garments/body';
 import { PLAIN_BOTTOM, PLAIN_BOTTOM_STYLE, PLAIN_TOP, wearSeparates } from '../src/core/garments/sets';
 import { WEAR_STATES } from '../src/core/garments/sewn';
 import { exportGLB } from '../src/export/glb';
+import { exportFBX } from '../src/export/fbx';
 import { packOutfits, packSlot, wearPackGarment } from '../src/core/packs/garments';
 import { readGarmentFile, readObj } from '../src/three/packs/garment-file';
 import { decodePack, encodePack } from '../src/core/pack';
@@ -726,6 +729,10 @@ await check('flared is opt-in on a short skirt or dress and shares its hem betwe
     unregisterPack('test-flare');
   }
 });
+await check('ordinary rigs retain the original Walk samples', () => {
+  assert.equal(ch.rig!.hem, undefined);
+  assert.deepEqual(animator.bake(clipById.get('walk')!).times, Array.from({ length: 33 }, (_, i) => i / 30));
+});
 await check('animated short hems are opt-in, seekable, cyclic and limited to compatible rigs and garments', async () => {
   const joined = skirtTube(0.70);
   // A separate test piece has a genuine opening at the bottom of its centre seam.
@@ -799,6 +806,50 @@ await check('animated short hems are opt-in, seekable, cyclic and limited to com
       const settled = actor.frame(step, 0.99).rot.slice(first);
       assert.ok(after.some((q, i) => Math.abs(q.reduce((v,n,j) => v + n * settled[i][j], 0)) < 0.99999));
       assert.deepEqual(after, actor.frame(step, 0.51).rot.slice(first));
+
+      // Aim the thigh just above level and cross its sagittal or frontal plane.
+      // Independent pitch/splay angles used to flip by π at these crossings.
+      const hem = skeleton.hem;
+      const rest = skeleton.bones.map(b => quatOf(b.rot));
+      const thigh = hem.thighs[0], hip = skeleton.bones[thigh].head;
+      const knee = skeleton.bones.find(b => b.name === 'LeftLeg')!.head;
+      const kick = (x: number, z: number) => {
+        const rot = actor.bind().rot;
+        const turn = qfromTo([knee[0]-hip[0], knee[1]-hip[1], knee[2]-hip[2]], [x, 0.1, z]);
+        rot[thigh] = qmul(qconj(rest[pelvis]), qmul(turn, rest[thigh]));
+        new HemMotion(hem, skeleton.bones, rest).drive(step, 0, rot, () => rot);
+        return rot.slice(first);
+      };
+      const dot = (a: Q, b: Q) => Math.abs(a.reduce((sum, v, j) => sum + v * b[j], 0));
+      for (const [a, b] of [[kick(1e-5, 1), kick(-1e-5, 1)], [kick(1, 1e-5), kick(1, -1e-5)]]) {
+        assert.ok(a.some((q, i) => dot(q, actor.restLocal[first + i]) < 0.95), 'the kick lifts the hem');
+        assert.ok(a.every((q, i) => dot(q, b[i]) > 0.999999), 'no sideways snap on a high kick');
+      }
+
+      // Walk ends a quarter of a frame past frame 32. Preserve that frame as
+      // well as the endpoint, both in the bake and in the two portable formats.
+      const baked = actor.bake(walk);
+      assert.deepEqual(baked.times, [...Array.from({ length: 33 }, (_, i) => i / 30), walk.duration]);
+      assert.equal(actor.bake(run).times.length, 23, 'rounded-up clips already include the endpoint');
+      assert.equal(actor.bake({ ...walk, duration: 32 / 30 + 1e-9 }).times.length, 33, 'avoid duplicate float32 times');
+      for (const format of ['glb', 'fbx'] as const) {
+        const write = format === 'glb' ? exportGLB : exportFBX;
+        const bytes = write(mesh, 'Dress', new Map(), skeleton, [{ ...baked, name: 'Walk', loop: true }], { meshless: true });
+        const file = await readAnimationFile(bytes, 'walk.' + format);
+        assert('clips' in file);
+        const tracks = file.clips[0].tracks.filter(t => /^Hem\d+\.quaternion$/.test(t.name));
+        assert.equal(tracks.length, 16);
+        for (const track of tracks) {
+          const index = skeleton.bones.findIndex(b => b.name + '.quaternion' === track.name);
+          assert.equal(track.times.length, baked.times.length);
+          for (const [i, t] of baked.times.entries()) {
+            assert.ok(Math.abs(track.times[i] - t) < 1e-6);
+            const q = Array.from(track.values.slice(4 * i, 4 * i + 4)) as Q;
+            assert.ok(dot(q, baked.frames[i].rot[index]) > 0.999999, format + ' reproduces the baked rotation');
+            if (i === baked.times.length - 1) assert.ok(dot(q, baked.frames[0].rot[index]) > 0.999999, format + ' closes Walk');
+          }
+        }
+      }
     }
   } finally {
     unregisterPack('test-swing');
