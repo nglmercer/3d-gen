@@ -1,7 +1,7 @@
 import { HEM_RIBS as N, type HemRig } from '../garments/hem-rig';
 import { clamp, smoothstep, type Vec3 } from '../math';
 import type { RigBone } from '../rig/rig';
-import type { Clip } from './clips/types';
+import type { Clip, Sample } from './clips/types';
 import { qaxis, qconj, qmul, qrot, type Q } from './quat';
 
 const ring = Array.from({ length: N }, (_, i) => {
@@ -63,12 +63,14 @@ export class HemMotion {
   /** Keep free hands outside the skirt while passing the hips. Test the knuckles and
    * fingertips in the moving pelvis frame so character yaw and root motion do not matter.
    * Rotate at the shoulder: this preserves forearm length, wrist pose and all finger curls. */
-  clearHands(rot: Q[], pos: Vec3[], world: Q[], bones: RigBone[], stride: boolean) {
+  clearHands(rot: Q[], pos: Vec3[], world: Q[], bones: RigBone[], stride: boolean, ik?: Sample['ik']) {
     const { pelvis, radius } = this.hem;
     if (!(radius > 0)) return;
     const local = qmul(this.rest[pelvis], qconj(world[pelvis]));
     const point = (i: number): Vec3 => qrot(local, [pos[i][0] - pos[pelvis][0], pos[i][1] - pos[pelvis][1], pos[i][2] - pos[pelvis][2]]);
-    for (const side of ['Left', 'Right']) {
+    for (const side of ['Left', 'Right'] as const) {
+      // A wave targets just one hand. Keep its entire IK chain intact.
+      if (ik?.[side]) continue;
       const arm = bones.findIndex(b => b.name === side + 'Arm');
       const palm = bones.findIndex(b => b.name === side + 'Hand');
       if (arm < 0 || palm < 0) continue;
@@ -80,6 +82,17 @@ export class HemMotion {
       const z = clamp(wrist[2] / radius, -1, 1);
       const axis = qrot(qconj(local), [-0.8 * z, 0, sign]);
       let angle = 0;
+      // With an articulated puff sleeve, the lowered elbow can touch the
+      // overskirt even when all fingers are already outside its footprint.
+      if (!stride && bones.some(b => b.name === side + 'Sleeve')) {
+        const elbow = bones.findIndex(b => b.name === side + 'ForeArm');
+        if (elbow >= 0) {
+          const [x, y, depth] = point(elbow);
+          const r = Math.hypot(Math.max(0, x * sign), depth);
+          const lack = (0.84 * radius - r) * smoothstep(0.93, 0.62, y / radius);
+          angle = Math.max(angle, Math.atan2(lack, Math.max(radius, shoulder[1] - y)));
+        }
+      }
       for (let j = 0; j < bones.length; j++) {
         if (!bones[j].name.startsWith(side + 'Hand')) continue;
         const [x, y, depth] = point(j);

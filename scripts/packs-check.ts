@@ -816,6 +816,41 @@ await check('animated short hems are opt-in, seekable, cyclic and limited to com
       const occupied = new Animator({ ...free, holds: ['Left'] });
       const occupiedPlain = new Animator({ ...skeleton, holds: ['Left'], hem: undefined });
       assert.deepEqual(occupied.frame(idle, 0).rot[arm], occupiedPlain.frame(idle, 0).rot[arm]);
+      {
+        // A puff sleeve may brush the overskirt even when the wrist is clear.
+        // The right arm is IK-controlled in Wave, the left can move away.
+        const elbow = skeleton.bones.findIndex(b => b.name === 'LeftForeArm');
+        const sleeve = { name: 'LeftSleeve', bone: free.bones.length, source: elbow, amount: 0.5, swingOnly: false };
+        const clothed = { ...free, bones: [...free.bones, { ...free.bones[elbow], name: sleeve.name }], blends: [sleeve] };
+        const wave = clipById.get('wave')!;
+        const dressed = new Animator(clothed);
+        const uncorrected = new Animator({ ...clothed, hem: undefined });
+        const waving = dressed.frame(wave, 0.32), origin = uncorrected.frame(wave, 0.32);
+        assert.ok(dressed.positions(waving)[elbow][0] > uncorrected.positions(origin)[elbow][0]);
+        for (const name of ['RightArm', 'RightForeArm', 'RightHand', 'LeftForeArm', 'LeftHand']) {
+          const i = skeleton.bones.findIndex(b => b.name === name);
+          assert.deepEqual(waving.rot[i], origin.rot[i], 'keep local Wave rotation of ' + name);
+        }
+        assert.deepEqual(wide.frame(wave, 0.32).rot[arm], narrow.frame(wave, 0.32).rot[arm], 'no sleeves');
+        const heldWave = (hem: typeof free.hem | undefined) =>
+          new Animator({ ...clothed, hem, holds: ['Left'] }).frame(wave, 0.32).rot[arm];
+        assert.deepEqual(heldWave(free.hem), heldWave(undefined));
+        const sword = new Animator({ ...clothed, heldItems: ['Left'] });
+        const swordPlain = new Animator({ ...clothed, heldItems: ['Left'], hem: undefined });
+        assert.deepEqual(sword.frame(wave, 0.32).rot[arm], swordPlain.frame(wave, 0.32).rot[arm]);
+        // Isolate the elbow rule from finger clearance with the whole hand far away.
+        const pos = dressed.positions(origin), rot = origin.rot.slice();
+        const rest = clothed.bones.map(b => quatOf(b.rot));
+        const hip = pos[pelvis];
+        for (const [j, b] of clothed.bones.entries()) if (b.name.startsWith('LeftHand')) pos[j] = [hip[0] + 1, hip[1], hip[2]];
+        pos[elbow] = [hip[0] + 0.20, hip[1] + 0.13, hip[2]];
+        pos[arm] = [hip[0] + 0.15, hip[1] + 0.41, hip[2]];
+        const movement = new HemMotion(free.hem, clothed.bones, rest);
+        movement.clearHands(rot, pos, rest, clothed.bones, false, { Left: wave.sample(0).ik!.Right! });
+        assert.deepEqual(rot[arm], origin.rot[arm], 'respect a low IK target');
+        movement.clearHands(rot, pos, rest, clothed.bones, false);
+        assert.notDeepEqual(rot[arm], origin.rot[arm], 'a low sleeve clears the hip even if the palm is far away');
+      }
       // Both samples have the same leg pose. Only the immediately preceding swing should delay the return.
       const step = { ...run, id: 'step', duration: 1, loop: false, sample: (time: number) =>
         run.sample(time < 0.5 ? 0.4 : 0.23) };
