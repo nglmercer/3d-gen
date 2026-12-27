@@ -9,21 +9,21 @@ import type { PolyMesh } from '../../geometry';
  */
 const stations = [
   // level, lift, width, depth, forward shift
-  [0, 0, 0.90, 0.95, 0],
-  [85, 0, 0.90, 0.95, 0],
-  [180, 9, 0.87, 0.91, 0],
-  [320, 50, 0.845, 0.86, 0],
-  [462, 99, 0.768, 0.82, 0],
-  [545, 126, 0.79, 0.81, 0],
-  [608, 143, 0.80, 0.83, 0],
-  [660, 144, 0.782, 0.84, 0],
-  [750, 138, 0.716, 0.84, 0],
-  [828, 127, 0.67, 0.83, 0],
-  [930, 110, 0.616, 0.76, 0],
-  [984, 100, 0.57, 0.71, -4],
-  [1014, 94, 0.56, 0.706, -4],
-  [1054, 85, 0.595, 0.73, -3],
-  [1110, 75, 0.66, 0.79, -3],
+  [0, 0, 0.90, 0.942, -19],
+  [85, 0, 0.90, 0.98, -18],
+  [180, 9, 0.87, 1.015, -13],
+  [320, 50, 0.845, 1.005, -9],
+  [462, 99, 0.758, 0.97, -7],
+  [545, 126, 0.80, 0.948, -6],
+  [608, 143, 0.819, 0.948, -5],
+  [660, 144, 0.79, 0.93, -3],
+  [750, 138, 0.716, 0.915, 1],
+  [828, 127, 0.67, 0.91, 4],
+  [930, 110, 0.616, 0.83, 4],
+  [984, 100, 0.57, 0.806, 0],
+  [1014, 94, 0.56, 0.797, -1],
+  [1054, 85, 0.595, 0.817, -1],
+  [1110, 75, 0.66, 0.837, -1],
   [1173, 61, 0.696, 0.84, -1],
   [1230, 44, 0.7, 0.83, 0],
   [1271, 25, 0.715, 0.81, 0],
@@ -60,8 +60,10 @@ export function tailorFigure(
       // Ease the inner thigh inward while retaining the outside contour.
       const inset = 0.245 * smoothstep(450, 617, h) * smoothstep(786, 720, h) * Math.exp(-((d * 1.64) ** 2));
       // Taper the toe around the ankle, keeping the foot centred above the sole.
-      const toe = 0.178 * smoothstep(124, 22, h) * smoothstep(0.18, 0.48, d);
-      const fitted = x * (width(h) - inset) - toe * (x - Math.sign(x) * foot);
+      const toe = 0.119 * smoothstep(124, 22, h) * smoothstep(0.18, 0.48, d);
+      // Retain the profile of the calf as it narrows towards the ankle.
+      const ankleTaper = 0.115 * smoothstep(100, 202, h) * smoothstep(315, 185, h);
+      const fitted = x * (width(h) - inset) - (toe + ankleTaper) * (x - Math.sign(x) * foot);
       points[i] = lerp(x, lerp(fitted, xArm, arm), amount);
       points[i + 1] = lerp(y, lerp(y + lift(h) * trunk, yArm, arm), amount);
       points[i + 2] = lerp(z, lerp(z * depth(h) + forward(h) * trunk, z * 0.963, arm), amount);
