@@ -1,6 +1,6 @@
 # Live garment contact in Avatar Lab
 
-Run [the Atelier build](atelier-avatar.md) or use **Open VRM** in [Avatar Lab](avatar-lab.md). The live solver runs in the preview. No upload, camera or running server is required for the offline build.
+Run [the Atelier build](atelier-avatar.md) or use **Open VRM** in [Avatar Lab](avatar-lab.md). The live solver runs in the preview. For external playback, [export a VRM with the optional profile and add the player module](vrm-cloth.md). No upload, camera or running server is required for the offline build.
 
 ## Compare the same pose
 

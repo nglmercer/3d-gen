@@ -39,6 +39,10 @@ An existing tracker can instead serve a WebSocket on `127.0.0.1`. The default po
 
 Angles use radians in YXZ order. Weights use the 0–1 range. [Accepted channels](../src/app/avatar/tracking.ts) include the five speech vowels, independent eye blinks and brow controls. Unspecified values return to neutral each frame. After 600 ms without a valid message the preview returns to manual expressions. Close the connection to stop tracking.
 
+## Export clothing for another viewer
+
+On a supported rig, **Export → Download VRM with cloth profile** writes a separate file. [Build the independent player or integrate the module](vrm-cloth.md). Other VRM players can use the fitted spring supports. The editor's ordinary download is unchanged.
+
 ## Test or distribute an offline preview
 
 With Node 22, dependencies and the [character assets](../CONTRIBUTING.md#getting-set-up) installed, run these commands from the repository root.
