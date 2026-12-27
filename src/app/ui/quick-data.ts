@@ -303,11 +303,12 @@ export const HAIR_COLOURS: Option[] = [
   ['auburn', 'Auburn', '#6a2f1e'], ['lightbrown', 'Light brown', '#7c5c42'], ['blonde', 'Blonde', '#b39563'], ['platinum', 'Platinum', '#d6cdbb'],
   ['grey', 'Grey', '#8c8c8a'], ['red', 'Red', '#8c2a1c'], ['pink', 'Pink', '#c86a96'], ['blue', 'Blue', '#3b5aa8'], ['purple', 'Purple', '#7a4aa8'],
 ].map(([id, label, swatch]) => ({ id, label, swatch }));
-/** The settings for a hair colour (beards follow the hair). */
-export function applyHairColour(id: string): Patch {
-  const c = HAIR_COLOURS.find((x) => x.id === id)!;
-  if (id === 'natural') return { hairTint: '#ffffff', hairColor: DEFAULT_PARAMS.hairColor, beardColor: DEFAULT_PARAMS.beardColor };
-  return { hairTint: c.swatch!, hairColor: c.swatch!, beardColor: c.swatch! };
+/** Anime uses the same colour as Detailed. Only Human dyes the catalogue hair and beard. */
+export function applyHairColour(p: HumanParams, id: string): Patch {
+  const { swatch } = HAIR_COLOURS.find((x) => x.id === id)!;
+  const hairColor = swatch || DEFAULT_PARAMS.hairColor;
+  if (p.headStyle === 'anime') return { hairColor };
+  return { hairColor, hairTint: swatch || DEFAULT_PARAMS.hairTint, beardColor: swatch || DEFAULT_PARAMS.beardColor };
 }
 /** Which hair colour the character has (undefined: one picked elsewhere). */
 export function hairColourOf(p: HumanParams): string | undefined {

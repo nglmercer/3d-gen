@@ -275,16 +275,25 @@ try {
     await tap('hairColour:natural');
     await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#ffffff'`, 'natural hair', 5000);
   });
-  await step('Quick build switches to the anime head and restores the human hairstyle', async () => {
-    let before = await statsNow();
+  await step('Quick build switches to the anime head and restores the human hairstyle, tint and beard colour', async () => {
+    const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
     if (animeOnly) {
+      const before = await statsNow();
       await tap('hair:afro01');
       await builtAfter(before, 'setting the human cut');
-      before = await statsNow();
     }
+    // A catalogue dye and an independently chosen beard colour must survive an Anime swatch.
+    await tap('hairColour:blonde');
+    const beard = "[...document.querySelectorAll('#controls .ctl')].find(row => row.firstChild.textContent === 'Beard colour').querySelector('input')";
+    await evaluate(`(() => { const colour = ${beard}; colour.value = '#4a3226'; colour.dispatchEvent(new Event('change')); })()`);
+    const humanColours = `${saved('hairTint')} === '#b39563' && ${saved('beardColor')} === '#4a3226'`;
+    await waitFor(humanColours, 'separate human hair and beard colours');
+    let before = await statsNow();
     await tap('headStyle:anime'); await builtAfter(before, 'anime head');
     if (!/anime/.test(await sentence()) || await evaluate(`!!${quick('hair:afro01')}`)) throw Error('human hairstyle still shown');
-    const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
+    await tap('hairColour:purple');
+    await waitFor(`${saved('hairColor')} === '#7a4aa8' && ${quick('hairColour:purple')}.ariaPressed === 'true'`, 'anime hair colour');
+    if (!await evaluate(humanColours)) throw Error('anime colour changed the human tint or beard');
     for (const [key, value] of [['animeHair', 'windswept'], ['animeHairDetail', 'light'], ['animeFace', 'soft'], ['animeHair', 'crop']]) {
       await tap(key + ':' + value);
       await waitFor(`${saved(key)} === '${value}' && ${quick(key + ':' + value)}.ariaPressed === 'true'`, key + ' saved');
@@ -304,6 +313,7 @@ try {
     before = await statsNow();
     await tap('headStyle:human'); await builtAfter(before, 'human head');
     if ((await evaluate<string>(`${quick('hair:afro01')}.ariaPressed`)) !== 'true') throw Error('hairstyle was lost');
+    if (!await evaluate(`${humanColours} && ${quick('hairColour:blonde')}.ariaPressed === 'true'`)) throw Error('human colours were lost');
     if (await evaluate(`!!${quick('animeHair:crop')} || ${saved('animeHair')} !== 'crop'`)) throw Error('human mode must hide and retain the anime cut');
   });
   await step('Quick build New face changes only the face, Surprise me keeps it, and Undo brings the last face back', async () => {
