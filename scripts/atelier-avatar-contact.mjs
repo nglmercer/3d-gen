@@ -74,12 +74,17 @@ function intersections(skirt, stockings) {
   return count;
 }
 
-export function checkSkirt(avatar, meshes, stress) {
+export function skirtLegProbe(meshes) {
   // Aster packs the tights in the same material as the boots. Select in
   // bind space so the same triangles are tested even when the leg swings.
   const material = name => meshes.find(mesh => mesh.material.name === name);
   const skirt = band(material('Dress'), 0.76, 1.045);
   const stockings = band(material('Shoes'), 0.69, 1.03);
+  return () => intersections(skirt(), stockings());
+}
+
+export function checkSkirt(avatar, meshes, stress) {
+  const crossings = skirtLegProbe(meshes);
   const { humanoid, scene, springBoneManager } = avatar;
   for (const stride of stress ? [0, 0.18, 0.32] : [0, 0.18]) {
     humanoid.resetNormalizedPose();
@@ -95,7 +100,7 @@ export function checkSkirt(avatar, meshes, stress) {
       avatar.update(1 / 60);
       if (frame % 6) continue;
       scene.updateMatrixWorld(true);
-      const hits = intersections(skirt(), stockings());
+      const hits = crossings();
       samples++;
       if (hits > 0) failures++;
       peak = Math.max(peak, hits);

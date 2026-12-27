@@ -4,6 +4,7 @@ import { AnimationMixer, LoopOnce, Scene, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import validator from 'gltf-validator';
 import { createClothSolver } from './cloth.mjs';
+import { createLiveContact } from './live-contact.mjs';
 import { createClothMotion } from './cloth-skin.mjs';
 import { clothProfile } from './cloth-profile.mjs';
 import { bakeClothGLB, clothComparison } from './cloth-glb.mjs';
@@ -85,6 +86,38 @@ test('binding uses the skinned world transform, does not accumulate and can be r
   mixer.stopAllAction();
   scene.updateMatrixWorld(true);
   assert.deepEqual(patch.sample(),base);
+});
+
+test('compact live bindings switch at fixed time, including a body projection and reset', async () => {
+  const { adapter, glb } = fold();
+  const { scene, animations } = await read(glb);
+  assert.equal(createLiveContact(scene), null);
+  const mixer = new AnimationMixer(scene);
+  mixer.clipAction(animations[0]).play();
+  mixer.setTime(1);
+  scene.rotation.set(-.2, .46, .1);
+  scene.scale.set(.98, 1.1, .85);
+  scene.updateMatrixWorld(true);
+  const def = adapter(scene), patch = def.patches[0];
+  const original = patch.sample();
+  patch.project = positions => { positions[positions.length - 1] += .004; };
+  const dense = createClothMotion(def);
+  dense.update();
+  const reference = patch.sample();
+  dense.reset();
+  assert.notDeepEqual(original, reference);
+  const compact = createClothMotion(def, { compact: true });
+  const { outputs, states } = compact.update();
+  assert.deepEqual(patch.sample(), reference);
+  assert.deepEqual(states[0].target, original);
+  for (let i = 0; i < 3; ++i) {
+    compact.display(outputs, false);
+    assert.deepEqual(patch.sample(), original);
+    compact.display(outputs, true);
+    assert.deepEqual(patch.sample(), reference);
+  }
+  compact.reset();
+  assert.deepEqual(patch.sample(), original);
 });
 
 for (const [name,scale] of [['Swatch',1],['OtherPanel',.62]]) {

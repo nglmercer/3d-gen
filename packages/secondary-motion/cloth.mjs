@@ -55,6 +55,130 @@ function topology({ inverseMass, triangles = [], edges = [], exclude = [], rings
   return { n, mass: Float64Array.from(inverseMass), faces, lines, ignored };
 }
 
+// Every feature takes its lower bound from a vertex. Sort just those vertices,
+// then bucket faces and edges using a fixed secondary order for equal minima.
+// Sample the edge bounds after vertex/face projection has updated the surface.
+function compactPhase({ n, lines, faces, ignored }, thickness) {
+  const lo = new Float64Array(n * 3), hi = new Float64Array(n * 3);
+  const excluded = new Uint8Array(n * n);
+  for (let i = 0; i < n; i++) for (const j of ignored[i]) excluded[i * n + j] = 1;
+  const first = new Int32Array(n), rank = new Int32Array(n);
+  const byId = (a,b) => a[0]-b[0] || a.length-b.length || a[1]-b[1] || a[2]-b[2];
+  function sweep(features, surface) {
+    // Isolated points count in the surface sweep, never in the edge span.
+    const vertices = [...new Set(features.flat())];
+    features.sort(byId);
+    const m = features.length, next = new Int32Array(m), order = new Int32Array(m);
+    const left = new Float64Array(m), right = new Float64Array(m);
+    const bottom = new Float64Array(m), top = new Float64Array(m);
+    const back = new Float64Array(m), front = new Float64Array(m);
+    const id0 = new Int32Array(m), id1 = new Int32Array(m), id2 = new Int32Array(m);
+    for (let i = 0; i < m; i++) {
+      id0[i] = features[i][0];
+      id1[i] = features[i][1] ?? id0[i];
+      id2[i] = features[i][2] ?? id1[i];
+    }
+    // Bitset masks for the orthogonal dimensions. Quantization is only
+    // conservative pruning. Every survivor is checked at full precision.
+    const stride = 24, words = (m+31) >>> 5;
+    const overlaps = new Int32Array(4*stride*words);
+    const types = new Int32Array(words);
+    const y0 = new Int32Array(m), y1 = new Int32Array(m), z0 = new Int32Array(m), z1 = new Int32Array(m);
+    const bucket = (x, d, low, scale) => Math.min(stride-1, Math.floor((x-low)*scale) || 0)*words + d*stride*words;
+    return (p, prev, visit) => {
+      const low = [Infinity,Infinity,Infinity], high = [-Infinity,-Infinity,-Infinity];
+      for (let i = 0; i < vertices.length; i++) {
+        for (let d = 0, k = 3*vertices[i]; d < 3; d++, k++) {
+          const x = p[k], y = prev ? prev[k] : x;
+          lo[k] = Math.min(x, y);
+          hi[k] = Math.max(x, y);
+          if (lo[k] < low[d]) low[d] = lo[k];
+          if (hi[k] > high[d]) high[d] = hi[k];
+        }
+      }
+      const span = low.map((v,i) => high[i] - v);
+      const axis = span.indexOf(Math.max(...span)), y = (axis+1)%3, z = (axis+2)%3;
+      vertices.sort((a,b) => lo[3*a+axis] - lo[3*b+axis]);
+      let bin = -1, last;
+      for (let i = 0; i < vertices.length; i++) {
+        const v = vertices[i], key = lo[3*v+axis];
+        if (key !== last) { first[++bin] = -1; last = key; }
+        rank[v] = bin;
+      }
+      for (let i = m-1; i >= 0; i--) {
+        const b = Math.min(rank[id0[i]], rank[id1[i]], rank[id2[i]]);
+        next[i] = first[b];
+        first[b] = i;
+      }
+      const dy = stride / (span[y] + thickness), dz = stride / (span[z] + thickness);
+      overlaps.fill(0);
+      types.fill(0);
+      let l = 0;
+      for (let b = 0; b <= bin; b++) for (let i = first[b]; i !== -1; i = next[i]) {
+        const u = id0[i]*3, v = id1[i]*3, w = id2[i]*3;
+        order[l] = i;
+        left[l] = Math.min(lo[u+axis], lo[v+axis], lo[w+axis]);
+        right[l] = Math.max(hi[u+axis], hi[v+axis], hi[w+axis]) + thickness;
+        bottom[l] = Math.min(lo[u+y], lo[v+y], lo[w+y]);
+        top[l] = Math.max(hi[u+y], hi[v+y], hi[w+y]) + thickness;
+        back[l] = Math.min(lo[u+z], lo[v+z], lo[w+z]);
+        front[l] = Math.max(hi[u+z], hi[v+z], hi[w+z]) + thickness;
+        const word = l >>> 5, mask = 1 << l;
+        // The first two tables store end bins, the last two store start bins.
+        y0[l] = bucket(bottom[l], 0, low[y], dy);
+        y1[l] = bucket(top[l], 2, low[y], dy);
+        z0[l] = bucket(back[l], 1, low[z], dz);
+        z1[l] = bucket(front[l], 3, low[z], dz);
+        overlaps[y0[l] + (2*stride*words) + word] |= mask;
+        overlaps[z0[l] + (2*stride*words) + word] |= mask;
+        overlaps[y1[l] - (2*stride*words) + word] |= mask;
+        overlaps[z1[l] - (2*stride*words) + word] |= mask;
+        if (id0[i] === id1[i]) types[word] |= mask;
+        ++l;
+      }
+      // A possible match ends at or above the query minimum and starts at
+      // or below its maximum on both axes. Build suffix and prefix masks.
+      for (let d = 0; d < 2; ++d) {
+        const from = d * stride * words, to = from + (stride-1) * words;
+        for (let k = to-1; k >= from; k--) overlaps[k] |= overlaps[k+words];
+        const start = from + (2*stride+1)*words, stop = start + (stride-1)*words;
+        for (let k = start; k < stop; k++) overlaps[k] |= overlaps[k-words];
+      }
+      for (let i = 0; i < m; i++) {
+        const a = order[i], u = id0[a]*n, v = id1[a]*n, w = id2[a]*n;
+        const invert = u === v ? -1 : 0;
+        // Visit sorted pairs in the same order as the scalar sweep. Every
+        // bit indexes one feature in the sorted array, including bit 31.
+        let mask = -1 << (i+1);
+        for (let k = (i+1) >>> 5; k < words && left[k*32] <= right[i]; k++) {
+          let sets = overlaps[y0[i]+k] & overlaps[y1[i]+k] & overlaps[z0[i]+k] & overlaps[z1[i]+k] & mask;
+          if (surface) sets &= types[k] ^ invert;
+          mask = -1;
+          while (sets) {
+            const j = k*32 + 31 - Math.clz32(sets & -sets);
+            sets &= sets-1;
+            if (right[i] < left[j]) break;
+            if (top[i] < bottom[j] || top[j] < bottom[i] || front[i] < back[j] || front[j] < back[i]) continue;
+            const b = order[j], s = id0[b], t = id1[b];
+            if (surface) {
+              if (u === v) {
+                if (!excluded[u+s] && !excluded[u+t] && !excluded[u+id2[b]]) visit(features[a], features[b]);
+              } else if (!excluded[u+s] && !excluded[v+s] && !excluded[w+s]) visit(features[b], features[a]);
+            } else if (!excluded[u+s] && !excluded[v+s] && !excluded[u+t] && !excluded[v+t])
+              visit(features[a], features[b]);
+          }
+        }
+      }
+    };
+  }
+  const surface = faces.length && sweep([...faces,...Array.from({ length: n }, (_, i) => [i])], true);
+  const edges = sweep(lines.slice(), false);
+  return (p,prev,visit) => {
+    if (surface) surface(p,prev,visit);
+    edges(p,prev,visit);
+  };
+}
+
 // Sweep and prune over the widest dimension. The bounds include both ends
 // of the time step, so fast motion is not discarded by the broad phase.
 function broadPhase({ n, lines, faces, ignored }, thickness) {
@@ -191,14 +315,19 @@ function narrowPhase() {
   };
 }
 
-export function createClothSolver(patch, { iterations = 16, strain = 0.12 } = {}) {
+export function createClothSolver(patch, { iterations = 16, strain = 0.12, compact = false, extraProjections = 0 } = {}) {
   const topo = topology(patch), { n, mass, lines } = topo;
   const gap = patch.thickness;
   requireValue(Number.isFinite(gap) && gap > 0, 'thickness must be positive');
-  requireValue(Number.isInteger(iterations) && iterations > 0 && iterations <= 128 &&
+  requireValue(Number.isInteger(iterations) && iterations > 0 &&
+    Number.isInteger(extraProjections) && extraProjections >= 0 && iterations + extraProjections <= 128 &&
     Number.isFinite(strain) && strain >= 0 && strain <= 1, 'invalid solver settings');
   const tolerance = Math.min(1e-5, gap * 0.002);
-  const sweep = broadPhase(topo, gap), check = narrowPhase();
+  // The dense exclusion table is for small live proxies. Larger grids and
+  // offline bakes keep the scalar sweep's linear scratch storage.
+  const small = compact && n <= 1024 && topo.faces.length + lines.length <= 8192;
+  const sweep = small ? compactPhase(topo, gap) : broadPhase(topo, gap);
+  const check = narrowPhase();
   const u = new Vector3(), v = new Vector3();
   let previous;
   function validate(p) {
@@ -248,18 +377,21 @@ export function createClothSolver(patch, { iterations = 16, strain = 0.12 } = {}
       validate(target);
       const p = Float64Array.from(target);
       const before = scan(p, undefined, false);
-      let passes = 0, swept = 0;
+      let passes = 0, swept = 0, projected = false;
       if (previous || before.count) {
-        for (let k = 0; k < iterations; k++) {
+        // Increase the ceiling for tight folds without prolonging strain
+        // relaxation. A separated surface still exits on its first clear pass.
+        for (let k = 0; k < iterations + extraProjections; k++) {
           const stats = scan(p, k === 0 ? previous : undefined, true);
           swept += stats.swept;
           passes++;
           if (stats.count === stats.blocked) break;
+          projected = true;
           if (strain && k < Math.floor(iterations/3)) relax(p, target);
         }
       }
       validate(p);
-      const after = scan(p, undefined, false);
+      const after = projected ? scan(p, undefined, false) : { ...before };
       let correction = 0;
       for (let i = 0; i < n; i++) {
         correction = Math.max(correction, u.fromArray(p,i*3).distanceTo(v.fromArray(target,i*3)));
