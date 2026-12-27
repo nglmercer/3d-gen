@@ -2,7 +2,7 @@
 
 Aster uses Windswept, Soft and automatic hair detail. Ren uses Short crop, Classic, custom face sliders and Light with a teal riding jacket, tie, gloves and tall boots. Each character uses stock wardrobe pieces. Open the `*.params.json` files in Ara to edit the characters. The GLBs contain the game rig and Idle, Walk, Run and Wave.
 
-Both turnarounds show frame 10 of Idle at 30 fps with orthographic cameras at 0°, 37°, 90° and 180°. The portraits use the same rotations and scale with a different camera height for each adult.
+Generate the two GLBs with the [rebuild command](#rebuild-the-two-examples) below. Both turnarounds show frame 10 of Idle at 30 fps with orthographic cameras at 0°, 37°, 90° and 180°. The portraits use the same rotations and scale with a different camera height for each adult.
 
 ![Aster in four views](Aster-full.png)
 ![Aster portrait](Aster-face.png)
@@ -13,12 +13,12 @@ The same Aster GLB exposes 34 facial morph targets. The four samples below hold 
 
 ![Aster facial controls](Aster-expressions.png)
 
-The [glTF checks](validation.json) found zero errors in both files. All warnings were `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE`. The stock wardrobe uses normal maps and leaves tangent generation to the viewer. The heads use painted unlit atlases. The counts below describe the two downloadable outfits. Pose changes and custom outfits may require further fitting.
+The [glTF checks](validation.json) found zero errors in both files. All warnings were `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE`. The stock wardrobe uses normal maps and leaves tangent generation to the viewer. The heads use painted unlit atlases. The counts below describe the two generated outfits. Pose changes and custom outfits may require further fitting.
 
 | File | Triangles | GLB bytes | Joints | Facial targets | Warnings |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Aster](Aster.glb) | 120,992 | 8,772,160 | 69 | 34 | 11 |
-| [Ren](Ren.glb) | 63,912 | 5,485,816 | 69 | 34 | 8 |
+| [Aster](Aster.params.json) | 120,992 | 8,772,160 | 69 | 34 | 11 |
+| [Ren](Ren.params.json) | 63,912 | 5,485,816 | 69 | 34 | 8 |
 
 ## Portrait revision
 
