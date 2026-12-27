@@ -1,13 +1,15 @@
 /**
  * Head styles by pack, kept separate from the registry like garments so a lookup doesn't load the animation lists.
- * The current pack format supplies no heads.
  */
-type Body = 'female' | 'male';
+import type { PackHead } from './format';
+
+type Body = keyof PackHead['variants'];
 export interface LoadedHead {
   /** Full item ID, e.g. "portrait/classic". */
   id: string;
   name: string;
   bodies: readonly Body[];
+  head: PackHead;
   pack: { id: string; name: string; serial: number };
 }
 
