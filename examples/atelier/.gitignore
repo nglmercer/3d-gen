@@ -14,6 +14,8 @@ comprobaciones/capas/
 modelo/*.ara-cloth.json
 vistas/visor-*.png
 !vistas/visor-ara-040.png
+!vistas/visor-apoyo-fixed.png
+!vistas/visor-apoyo-instant.png
 !vistas/visor-carrera-040.png
 !vistas/visor-inicial-040.png
 !vistas/visor-inicial-ara-040.png
@@ -21,5 +23,7 @@ renders/
 visor/node_modules/
 
 comprobaciones/lirio/capas/
+comprobaciones/**/capas-rapido/
+comprobaciones/**/capas*-fallo.json
 comprobaciones/**/motores-*-rapido.json
 comprobaciones/**/capas-rapido.json

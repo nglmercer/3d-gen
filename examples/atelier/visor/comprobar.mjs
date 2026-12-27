@@ -25,8 +25,30 @@ try{
   page.on('pageerror',e=>{console.log(e.message);log.push(e.message)})
   page.on('request',r=>{if(/^https?:/i.test(r.url()))ext.push(r.url())})
   await page.route(/^https?:/i,r=>r.abort())
-  await page.goto(pathToFileURL(join(root,'Ver.html')).href,{waitUntil:'load'})
+  const downloadModel=async name=>{
+    const download=page.waitForEvent('download')
+    await page.click('#save')
+    const file=await download
+    const save=join(temp,name+'-'+file.suggestedFilename())
+    await file.saveAs(save)
+    assert.ok((await readFile(save)).equals(await readFile(join(root,'modelo/Atelier.glb'))),'archivo de descarga diferente')
+  }
+  // Abrir las dos secciones de lectura sin preparar el modelo ni sus mandos.
+  await page.goto(pathToFileURL(join(root,'Ver.html')).href+'#guia',{waitUntil:'load'})
+  await page.waitForSelector('#guia:visible')
+  assert.equal(await page.locator('#binary').count(),1)
+  await page.click('nav a[href="#comparar"]')
+  await page.waitForSelector('#comparar:visible')
+  assert.equal(await page.locator('#binary').count(),1)
+  assert(await page.locator('[data-clip=Run]').evaluate(el=>!!el.closest('[inert]')))
+  await downloadModel('sin-visor')
+  assert.equal(await page.locator('#binary').count(),0)
+  assert.equal(await page.getAttribute('#modelo','aria-busy'),null)
+  assert.equal(await page.getAttribute('#stage','data-ready'),null)
+  await page.click('nav a[href="#modelo"]')
   await page.waitForSelector('#stage[data-ready]')
+  assert.equal(await page.getAttribute('#modelo','aria-busy'),'false')
+  assert.equal(await page.locator('#modelo [inert]').count(),0)
   const shot=async name=>{await page.screenshot({path:join(evidence,'visor-'+name+'.png')})}
   const size=async (width,height)=>{
     await page.setViewportSize({width,height})
@@ -51,6 +73,23 @@ try{
   }
   await page.locator('#opacity').evaluate(el=>{el.value=27; el.dispatchEvent(new Event('input'))})
   assert.equal(await page.locator('#template').evaluate(el=>el.style.opacity),'0.27')
+  // Cross the ±180° boundary by less than a degree. The button can stay
+  // selected, but the sheet must no longer claim to match the camera.
+  const scene=await page.locator('#scene').boundingBox()
+  const x=scene.x+scene.width/2, y=scene.y+scene.height/2
+  await page.mouse.move(x,y)
+  await page.mouse.down()
+  await page.mouse.move(x-2,y)
+  await page.mouse.up()
+  assert.equal(await page.getAttribute('[data-angle="180"]','aria-pressed'),'true')
+  assert.equal(await page.getAttribute('#trace','aria-pressed'),'false')
+  assert.equal(await page.isVisible('#template'),false)
+  await pressed('#trace')
+  await page.keyboard.down('Meta')
+  try { await page.mouse.click(x,y) } finally { await page.keyboard.up('Meta') }
+  assert.equal(await page.getAttribute('#trace','aria-pressed'),'false')
+  assert.equal(await page.isVisible('#template'),false)
+  await pressed('#trace')
   await pressed('[data-angle="0"]')
   await pressed('[data-frame=face]')
   assert.equal(await page.isVisible('#template'),false)
@@ -82,18 +121,89 @@ try{
   await pressed('[data-angle="90"]')
   await pressed('[data-angle="180"]')
   await page.click('#reset')
+  const pixels=()=>page.locator('#scene').evaluate(c=>c.width*c.height)
+  const fullResolution=await pixels()
+  assert(await page.isChecked('#economy'))
   for (const name of ['Walk','Run','Wave','Idle']){
     const sel='[data-clip='+name+']'
     await pressed(sel)
     assert.equal(await page.isVisible('.timebar'),true)
     assert.equal(await page.isVisible('#template'),false)
-    await page.waitForFunction(()=>Number(document.querySelector('#time').value)>.11)
+    const firstTime=await page.inputValue('#time')
+    await page.waitForFunction(first=>document.querySelector('#time').value!==first,firstTime)
+    assert(await pixels()<=Math.min(524288,fullResolution))
+    if(name==='Walk') {
+      await page.uncheck('#economy')
+      assert.equal(await pixels(),fullResolution)
+      await page.check('#economy')
+      const reduced=await pixels()
+      assert(reduced<=Math.min(524288,fullResolution))
+      const paused=await page.evaluate(async ()=>{
+        const canvas=document.querySelector('#scene'), time=document.querySelector('#time')
+        Object.defineProperty(document,'hidden',{configurable:true,value:true})
+        try {
+          document.dispatchEvent(new Event('visibilitychange'))
+          const t=time.value
+          await new Promise(resolve=>setTimeout(resolve,180))
+          return [document.querySelector('#playback').getAttribute('aria-label'),
+            canvas.width*canvas.height,t===time.value]
+        } finally {
+          delete document.hidden
+          document.dispatchEvent(new Event('visibilitychange'))
+        }
+      })
+      assert.deepEqual(paused,['Reproducir',reduced,true])
+      assert.equal(await pixels(),fullResolution)
+      await page.click('#playback')
+    }
     await page.click('#playback')
+    assert.equal(await pixels(),fullResolution)
     assert.equal(await page.getAttribute('#playback','aria-label'),'Reproducir')
     await page.locator('#time').evaluate(el=>{el.value=String(Number(el.max)*.36);el.dispatchEvent(new Event('input'))})
     if(name==='Wave') await shot('saludo')
     console.log(name,await page.innerText('#stamp'))
   }
+  // Un turno síncrono de navegador con tiempos conocidos. Contar los borrados
+  // de WebGL distingue un giro de cámara que dibuja de otro que espera al reloj.
+  const timing=await page.evaluate(()=>{
+    const gl=document.querySelector('#scene').getContext('webgl2')
+    const clear=gl.clear, request=window.requestAnimationFrame, cancel=window.cancelAnimationFrame
+    const play=document.querySelector('#playback'), time=document.querySelector('#time')
+    let now=0, next, draws=0
+    const step=ms=>{
+      now=ms
+      const tick=next
+      next=null
+      tick(now)
+      const sample=[time.valueAsNumber,draws>0]
+      draws=0
+      return sample
+    }
+    try {
+      Object.defineProperty(performance,'now',{configurable:true,value:()=>now})
+      window.requestAnimationFrame=fn=>{next=fn;return -1}
+      window.cancelAnimationFrame=()=>{next=null}
+      gl.clear=mask=>{draws++;clear.call(gl,mask)}
+      document.querySelector('[data-clip=Walk]').click()
+      step(0)
+      document.querySelector('[data-angle="37"]').click()
+      document.querySelector('[data-angle="90"]').click()
+      const early=step(40), due=step(42), late=step(242)
+      play.click()
+      const paused=!next
+      now=2000
+      play.click()
+      const resumed=step(2050)[0]
+      play.click()
+      return {early,due,late,paused,resumed}
+    } finally {
+      delete performance.now
+      delete gl.clear
+      window.requestAnimationFrame=request
+      window.cancelAnimationFrame=cancel
+    }
+  })
+  assert.deepEqual(timing,{early:[0,false],due:[.042,true],late:[.242,true],paused:true,resumed:.292})
   await page.click('#reset')
   // Limit the comparison to the cloth area. The navigation and button focus rings change with the mouse.
   const sampleSkirt = async () => {
@@ -124,6 +234,8 @@ try{
   // relative to the original weights instead of requiring visible deformation.
   const inspect=async (skin,cloth,time)=>{
     await page.waitForSelector('#sample[data-measurement]:visible')
+    assert.equal(await page.getAttribute('#measurement','role'),'status')
+    assert.equal(await page.getAttribute('#measurement','aria-busy'),'false')
     const x=JSON.parse(await page.getAttribute('#sample','data-measurement'))
     assert.deepEqual([x.skin,x.cloth,x.time,x.clip],[skin,cloth,time,'Run'])
     assert.ok(x.edges>25000)
@@ -153,6 +265,27 @@ try{
     const time=Number(id)/100
     await page.click('#inspection summary')
     const fixed=await inspect('shared','glb',time)
+    assert.equal(fixed.response,'baked')
+    assert.equal(await page.isVisible('#joint-reading'),false)
+    for(const mode of ['instant','fixed']){
+      await pressed('[data-response='+mode+']')
+      await page.waitForSelector('#sample[data-measurement]:visible')
+      const r=JSON.parse(await page.getAttribute('#sample','data-measurement'))
+      assert.deepEqual([r.response,r.time,r.clip,r.skin,r.cloth],[mode,time,'Run','shared','glb'])
+      assert(r.angle>0 && r.angle<180)
+      assert.equal(await page.innerText('#stamp'),stamp)
+      assert.equal(await page.isVisible('#joint-reading'),true)
+      if(mode==='instant')assert(r.angle<4.59,'La vuelta respeta el máximo de 0,08 rad')
+      else {
+        assert(r.angle>5)
+        assert.ok(await changedPixels(before,await sampleSkirt())>.02,'el control fijo deja de acompañar la zancada')
+      }
+      console.log('Bajo',mode,time,r.angle,r.glb.stretch_max)
+      if(id==='040')await shot('apoyo-'+mode)
+    }
+    await pressed('[data-response=baked]')
+    assert.deepEqual(await inspect('shared','glb',time),fixed)
+    assert.ok(await changedPixels(before,await sampleSkirt())<.001,'El cambio de curvas debe ser reversible')
     let previousEffect
     if(compareWeights) {
       assert.equal(await page.getAttribute('[data-skin=shared]','aria-pressed'),'true')
@@ -160,6 +293,7 @@ try{
       assert.equal(await page.innerText('#stamp'),stamp)
       const control=await sampleSkirt()
       const original=await inspect('original','glb',time)
+      assert.equal(await page.isVisible('#joint-study'),false)
       assert.ok(fixed.glb.stretch_max < original.glb.stretch_max)
       assert.ok(fixed.correction_max_mm < original.correction_max_mm)
       await shot('inicial-'+id)
@@ -202,21 +336,47 @@ try{
       await inspect('shared','glb',.7)
       await pressed('[data-step="0.4"]')
       await inspect('shared','glb',.4)
+      // Check the data, since the parent alone would hide any stale reading.
+      await page.click('nav a[href="#guia"]')
+      await page.waitForSelector('#guia:visible')
+      await page.waitForTimeout(180)
+      assert.equal(await page.getAttribute('#sample','data-measurement'),null)
+      await page.click('nav a[href="#modelo"]')
+      assert.deepEqual(await inspect('shared','glb',time),fixed)
+      // Headless Chromium can keep all tabs visible. Simulate a background tab.
+      const hiddenReading=await page.evaluate(async ()=>{
+        Object.defineProperty(document,'hidden',{configurable:true,value:true})
+        try {
+          document.dispatchEvent(new Event('visibilitychange'))
+          await new Promise(resolve=>setTimeout(resolve,180))
+          return document.querySelector('#sample').getAttribute('data-measurement')
+        } finally {
+          delete document.hidden
+          document.dispatchEvent(new Event('visibilitychange'))
+        }
+      })
+      assert.equal(hiddenReading,null)
+      assert.deepEqual(await inspect('shared','glb',time),fixed)
     }
     await page.click('#inspection summary')
   }
   await page.click('#reset')
   if(compareWeights)await pressed('[data-skin=original]')
-  const download=page.waitForEvent('download')
-  await page.click('#save')
-  const file=await download
-  const save=join(temp,file.suggestedFilename())
-  await file.saveAs(save)
-  assert.ok((await readFile(save)).equals(await readFile(join(root,'modelo/Atelier.glb'))),'archivo de descarga diferente')
+  await downloadModel('visor')
   for(const [w,h] of [[1280,720],[819,1060],[390,844],[320,710]]){
     await size(w,h)
     if(compareWeights)await pressed('[data-skin=shared]')
     if(w===390)await shot('movil')
+    if(w===320 || w===1280){
+      await page.click('#inspection summary')
+      await pressed('[data-step="0.4"]')
+      await pressed('[data-response=instant]')
+      await page.waitForSelector('#joint-reading:visible')
+      await size(w,h)
+      await page.click('#inspection summary')
+      await page.waitForSelector('[data-response=baked][aria-pressed=true]',{state:'attached'})
+      await page.click('#reset')
+    }
     for(const section of ['comparar','guia','modelo']){
       await page.click('nav [href="#'+section+'"]')
       await page.waitForSelector('#'+section+':visible')
@@ -228,6 +388,7 @@ try{
   if(!quick){
     const files=await page.evaluate(()=>[...document.querySelectorAll('a[href],img[src]')].map(el=>el.getAttribute('href')??el.getAttribute('src')).filter(x=>!/^#|^[a-z]+:/i.test(x)))
     for(const path of new Set(files))await access(join(root,path))
+    await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()})))
     assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete && i.naturalWidth>0)),true)
     assert.deepEqual(log,[])
   }

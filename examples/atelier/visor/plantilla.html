@@ -26,16 +26,16 @@
 <main>
 <section id="modelo" class="page lab" aria-label="Prueba del modelo en 3D">
 <div class="stage" id="stage">
-<canvas id="scene" tabindex="0" aria-label="Aster en 3D. Arrastra para girar o usa las flechas. Acerca con la rueda o con el botón Rostro."></canvas>
+<canvas id="scene" inert tabindex="0" aria-label="Aster en 3D. Arrastra para girar o usa las flechas. Acerca con la rueda o con el botón Rostro."></canvas>
 <div id="template" aria-hidden="true" hidden><img src="referencias/Aster.png" alt=""></div>
 <img id="fallback" src="vistas/retrato.png" alt="Aster en reposo, renderizado del GLB" hidden>
 <div id="loading" role="status">Abriendo el GLB…</div>
-<div class="topbar"><div class="segmented" role="group" aria-label="Encuadre">
+<div class="topbar" inert><div class="segmented" role="group" aria-label="Encuadre">
 <button data-frame="body" aria-pressed="true">Cuerpo</button><button data-frame="face" aria-pressed="false">Rostro</button></div>
 <div class="segmented" role="group" aria-label="Superficie">
 <button data-mode="painted" aria-pressed="true">Color</button><button data-mode="clay" aria-pressed="false">Arcilla</button><button data-mode="mesh" aria-pressed="false">Malla</button></div>
 <button id="reset" title="Restablecer vista" aria-label="Restablecer vista"><svg><use href="#again"/></svg></button></div>
-<div class="azimuth"><div role="group" class="angles" aria-label="Ángulo del modelo">
+<div class="azimuth" inert><div role="group" class="angles" aria-label="Ángulo del modelo">
 <button data-angle="0" aria-pressed="true">Frente</button><button data-angle="37" aria-pressed="false">Tres cuartos</button><button data-angle="90" aria-pressed="false">Perfil</button><button data-angle="180" aria-pressed="false">Espalda</button>
 </div></div>
 <div class="hint"><svg><use href="#orbit"/></svg> Arrastra para girar</div>
@@ -45,30 +45,42 @@
 <h1>Aster<svg aria-hidden="true"><use href="#star"/></svg></h1>
 <p>Gira la figura o superpón el dibujo para revisar el corte de la capa, la cintura y los pliegues.</p></div>
 <div class="stats"><span><b>__BONES__</b> huesos</span><span><b>__MORPHS__</b> formas faciales</span><span><b>__CLIPS__</b> clips</span></div>
-<div class="group"><h2>Movimiento</h2>
+<div class="group" inert><h2>Movimiento</h2>
 <div class="options" role="group" aria-label="Movimiento">
 <button data-clip="Reference" aria-pressed="true">Pose</button><button data-clip="Idle" aria-pressed="false">Reposo</button><button data-clip="Walk" aria-pressed="false">Caminar</button><button data-clip="Run" aria-pressed="false">Correr</button><button data-clip="Wave" aria-pressed="false">Saludar</button>
 </div>
 <div class="timebar" hidden><button id="playback" aria-label="Reproducir" title="Reproducir"><svg><use href="#play"/></svg></button><input type="range" id="time" aria-label="Posición en la animación" min="0" max="4" step=".001" value=".333"><span id="stamp">0,33 s</span></div>
-<div class="drape-line" id="skin-control" hidden><span title="Cuánto mueve cada hueso los vértices de la prenda">Pesos</span><div class="options" role="group" aria-label="Pesos de la falda"><button data-skin="original" aria-pressed="false" title="Ajuste automático que seguía cada muslo">Originales</button><button data-skin="shared" aria-pressed="true" title="Dieciséis articulaciones acompañan la falda completa">Con vuelo</button></div></div>
+<label id="play-budget" hidden title="Reduce la resolución mientras se mueve. Al pausar se recupera el detalle completo."><input id="economy" type="checkbox" checked> Ahorro al reproducir <span>Hasta 24 fps</span></label>
+<div class="drape-line" id="skin-control" hidden><span title="Cuánto mueve cada hueso los vértices de la prenda">Pesos</span><div class="options" role="group" aria-label="Pesos de la falda"><button data-skin="original" aria-pressed="false" title="Mismo patrón adaptado a la cadera, sin el soporte de los 16 huesos">Sin vuelo</button><button data-skin="shared" aria-pressed="true" title="Dieciséis articulaciones acompañan la falda completa">Con vuelo</button></div></div>
 <div class="drape-line" id="drape-control" hidden><span title="El GLB trae los pesos de la falda. El ajuste de Ara añade separación de las piernas en el visor.">Visor</span><div class="options" role="group" aria-label="Movimiento de la falda"><button data-cloth="glb" aria-pressed="true" title="Pesos guardados en el archivo">Solo GLB</button><button data-cloth="ara" aria-pressed="false" title="Añade la corrección del editor sobre la misma pose">Ajuste de Ara</button></div></div>
 <details id="inspection" hidden>
 <summary>Medir el bajo</summary>
 <div class="steps"><span>En carrera</span><button type="button" data-step="0.4">0,40 s</button><button type="button" data-step="0.7">0,70 s</button></div>
+<div id="joint-study" hidden>
+<div class="steps" role="group" aria-label="Soporte del bajo">
+<button type="button" data-response="baked" aria-pressed="true">Con inercia</button>
+<button type="button" data-response="instant" aria-pressed="false">Inmediato</button>
+<button type="button" data-response="fixed" aria-pressed="false">Fijo</button>
+</div>
+<p id="response-note" aria-live="polite"></p>
+</div>
+<div id="measurement" role="status" aria-atomic="true" aria-busy="false">
 <p id="measure-tip">Pausa el movimiento para medir la falda.</p>
 <div id="sample" hidden>
 <dl><div><dt>Estiramiento máximo</dt><dd id="stretch"></dd></div>
-<div><dt>Desplazamiento por Ara</dt><dd id="push"></dd></div></dl>
+<div><dt>Desplazamiento por Ara</dt><dd id="push"></dd></div>
+<div id="joint-reading" hidden><dt title="Mayor diferencia de giro local entre los 16 huesos del bajo y los del GLB guardado">Giro respecto al GLB</dt><dd id="joint-angle"></dd></div></dl>
 <p id="hem-note"></p>
+</div>
 </div>
 </details>
 </div>
-<div class="group"><h2>Expresión</h2>
+<div class="group" inert><h2>Expresión</h2>
 <div class="options" role="group" aria-label="Expresión">
 <button data-mood="base" aria-pressed="true">Natural</button><button data-mood="smile" aria-pressed="false">Sonrisa</button><button data-mood="wink" aria-pressed="false">Guiño</button><button data-mood="aa" aria-pressed="false">Vocal A</button>
 </div></div>
 <div class="study">
-<div class="ruler"><button id="trace" aria-pressed="false" aria-controls="template mix"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="7" y="7" width="12" height="12" rx="2"/></svg> Superponer dibujo</button><a href="diagnostico/Comparar.html">Medidas <svg><use href="#go"/></svg></a></div>
+<div class="ruler"><button id="trace" inert aria-pressed="false" aria-controls="template mix"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="7" y="7" width="12" height="12" rx="2"/></svg> Superponer dibujo</button><a href="diagnostico/Comparar.html">Medidas <svg><use href="#go"/></svg></a></div>
 <label id="mix" hidden>3D <input id="opacity" aria-label="Opacidad del dibujo" type="range" min="0" max="100" step="1" value="50"> Dibujo</label>
 <a class="sample" href="referencias/Aster.png" target="_blank" rel="noopener" title="Abrir la lámina a tamaño completo"><img src="referencias/Aster.png" alt="Ilustración de referencia desde cuatro ángulos"></a>
 </div>
@@ -80,10 +92,10 @@
 <figure><figcaption><b>Human</b><span>Generador original</span><a href="modelo/Humano.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/humano.png"><img src="vistas/humano.png" alt="Rostro original renderizado en cuatro vistas"></a></figure>
 <figure><figcaption><b>Anime</b><span>Ropa incluida en Ara</span><a href="../anime/aster.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/anime.png"><img src="vistas/anime.png" alt="Rostro generado con el parámetro anime"></a></figure>
 <div class="lead"><h2>La falda en carrera</h2>
-<p>El borde formaba un escalón al cambiar de pierna. La falda ahora tiene 16 articulaciones que responden al movimiento de ambos muslos y amortiguan los cambios de dirección. Estos renders de Blender usan el mismo clip de Ara y las mismas cámaras. El GLB conserva los pesos al abrirlo en otro visor.</p><p class="drape-note">Pausa en uno de los instantes. Con <b>Solo GLB</b> activo, alterna entre <b>Originales</b> y <b>Con vuelo</b> para ver qué cambia en el modelo. Luego activa <b>Ajuste de Ara</b> para ver cuánto cambia el resultado al activar la separación de las piernas en el editor. La descarga siempre entrega el GLB corregido.</p></div>
+<p>El borde formaba un escalón al cambiar de pierna. Ajustar las tablas a la cadera suavizó el escalón, pero aún se veía el muslo a través de la tela. Estas dos pruebas usan el mismo patrón ajustado y el mismo movimiento. Solo cambian los pesos de la falda.</p><p class="drape-note">Con <b>Solo GLB</b>, cambia de <b>Sin vuelo</b> a <b>Con vuelo</b>. Las 16 articulaciones del bajo levantan las tablas sobre la rodilla. En <b>Medir el bajo</b> prueba <b>Inmediato</b> para quitar la inercia y <b>Fijo</b> para quitar también el apoyo. <b>Ajuste de Ara</b> añade la corrección del editor. La descarga siempre entrega el GLB corregido.</p></div>
 <div class="jump"><a href="#carrera-040">Ver en 3D a 0,40 s <svg><use href="#go"/></svg></a><a href="#carrera-070">Ver en 3D a 0,70 s <svg><use href="#go"/></svg></a><a href="https://github.com/nglmercer/3d-gen/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 <svg><use href="#go"/></svg></a></div>
-<figure><figcaption><b>Antes</b><span>Pesos de ajuste automático</span></figcaption><a href="vistas/falda-antes.png"><img src="vistas/falda-antes.png" alt="Escalón en la falda en dos momentos de la carrera y vistas lateral y posterior"></a></figure>
-<figure><figcaption><b>Ahora</b><span>Vuelo continuo con inercia</span></figcaption><a href="vistas/falda-despues.png"><img src="vistas/falda-despues.png" alt="Dobladillo continuo en los mismos seis encuadres"></a></figure>
+<figure><figcaption><b>Sin vuelo</b><span>Mismo patrón, sin apoyo de los muslos</span></figcaption><a href="vistas/falda-antes.png"><img src="vistas/falda-antes.png" alt="Cruces de la pierna y la falda en dos momentos de la carrera y vistas lateral y posterior"></a></figure>
+<figure><figcaption><b>Con vuelo</b><span>Apoyo de los muslos e inercia</span></figcaption><a href="vistas/falda-despues.png"><img src="vistas/falda-despues.png" alt="Dobladillo continuo en los mismos seis encuadres"></a></figure>
 <div class="lead"><h2>Del dibujo al uniforme</h2><p>Usé el dibujo como guía para modelar la cabeza y trazar las prendas. Las vistas inferiores salen de la malla exportada. Fíjate en la forma del flequillo, la altura del cuello, el largo de la falda y el bordado de la espalda.</p></div>
 <div class="jump"><a href="diagnostico/Comparar.html">Superponer siluetas <svg><use href="#go"/></svg></a><a href="diagnostico/Cortes.html">Ver cortes del patrón <svg><use href="#go"/></svg></a><a href="diagnostico/Informe.html">Leer el diagnóstico <svg><use href="#go"/></svg></a></div>
 <div class="paired">
@@ -91,6 +103,7 @@
 <figure><figcaption><b>Atelier</b><span>GLB con el paquete</span></figcaption><a href="modelo/cuatro-vistas.png"><img src="modelo/cuatro-vistas.png" alt="Render 3D del uniforme en cuatro vistas"></a></figure>
 </div>
 <div class="lead"><h2>El retrato</h2><p>Elige <b>Rostro</b> y luego <b>Superponer dibujo</b> en el visor. El dibujo se alinea por la coronilla, el mentón y la nariz. En la espalda se usa el centro de la nuca.</p></div>
+<div class="jump"><a href="diagnostico/Rasgos.html">Comparar el retrato por rasgos <svg><use href="#go"/></svg></a></div>
 <div class="paired">
 <figure><figcaption><b>Referencia facial</b><span>Ilustración</span></figcaption><a href="referencias/Rostro.png"><img loading="lazy" src="referencias/Rostro.png" alt="Frente, tres cuartos, perfil y espalda del retrato original"></a></figure>
 <figure><figcaption><b>Rostro de Aster</b><span>Render del GLB</span></figcaption><a href="modelo/rostro.png"><img loading="lazy" src="modelo/rostro.png" alt="Vista del pelo, ojos y pendientes en las cuatro cámaras"></a></figure>

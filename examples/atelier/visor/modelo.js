@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { hemStudy } from './ensayo.js'
 import { hemGauge } from '../src/orilla.mjs'
 import { materialesDeAra } from './caida.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -9,7 +10,7 @@ const all = s => [...document.querySelectorAll(s)]
 const page = q('#modelo')
 const stage = q('#stage')
 const canvas = q('#scene')
-let fit = () => {}, stop = () => {}, poseDeCarrera = () => {}
+let showModel = start, stop = () => {}
 function route() {
   const tab = ['comparar','guia'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'modelo'
   for (const s of all('.page')) s.hidden = s.id !== tab
@@ -18,13 +19,9 @@ function route() {
     else a.removeAttribute('aria-current')
   }
   window.scrollTo(0,0)
-  if (!page.hidden) {
-    fit()
-    poseDeCarrera()
-  } else stop()
+  if (page.hidden) stop()
+  else showModel()
 }
-window.addEventListener('hashchange',route)
-route()
 function activate(attr, value) {
   for (const el of all('[data-'+attr+']')) el.setAttribute('aria-pressed',String(el.dataset[attr] === String(value)))
 }
@@ -32,11 +29,19 @@ function each(attr, handler) {
   for(const btn of all('[data-'+attr+']')) btn.addEventListener('click',()=>handler(btn.dataset[attr]))
 }
 
-const raw = q('#binary').textContent.trim()
-const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(raw) : Uint8Array.from(atob(raw), c=>c.charCodeAt(0))
-q('#binary').remove()
-const modelURL = URL.createObjectURL(new Blob([bytes], { type:'model/gltf-binary' }))
-q('#save').href = modelURL
+// The reading sections need neither a decoded GLB nor a WebGL context.
+// A download can prepare the same bytes without starting the viewer.
+let bytes
+function modelBytes() {
+  if(!bytes) {
+    const binary=q('#binary'), raw=binary.textContent.trim()
+    bytes=Uint8Array.fromBase64 ? Uint8Array.fromBase64(raw) : Uint8Array.from(atob(raw), c=>c.charCodeAt(0))
+    q('#save').href=URL.createObjectURL(new Blob([bytes], {type:'model/gltf-binary'}))
+    binary.remove()
+  }
+  return bytes
+}
+q('#save').addEventListener('click',modelBytes,{once:true})
 
 function ground() {
   const n=96, alpha=new Uint8Array(n*n*4)
@@ -66,7 +71,7 @@ function skipEmptyMorphs(mesh) {
 }
 
 async function main() {
-  const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
+  const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'default'})
   renderer.outputColorSpace=THREE.SRGBColorSpace
   const scene = new THREE.Scene()
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.01,32)
@@ -86,7 +91,7 @@ async function main() {
   const edge=new THREE.DirectionalLight(0xf5efff,1.8)
   edge.position.set(2,2,-3)
   scene.add(edge)
-  const model=await new GLTFLoader().parseAsync(bytes.buffer,'')
+  const model=await new GLTFLoader().parseAsync(modelBytes().buffer,'')
   scene.add(model.scene)
   let face
   model.scene.traverse(o=>{
@@ -126,9 +131,10 @@ async function main() {
     inspect()
   }
   function changeSkin(value) {
+    if(value!=='shared')retime('baked')
     skin=value
     activate('skin',value)
-    q('#save span').textContent=value==='original'?'Guardar corregido':'Guardar GLB'
+    changeResponse(response)
   }
   each('skin',value=>{
     if(!variants?.[value])return
@@ -140,6 +146,33 @@ async function main() {
     cloth=value
     activate('cloth',cloth)
     surface(currentMode)
+  })
+  const test=dress && hemStudy(THREE,dress.skeleton)
+  const notes={
+    baked:'El GLB mueve 16 huesos. El bajo tarda en volver cuando desciende la pierna.',
+    instant:'Los mismos huesos siguen cada pierna sin retraso. Solo cambia el movimiento del bajo.',
+    fixed:'Los 16 huesos quedan en reposo respecto a la cadera. El muslo puede atravesar la tela.'
+  }
+  let response='baked'
+  function changeResponse(value) {
+    response=value
+    activate('response',response)
+    q('#response-note').textContent=notes[response]
+    q('#save span').textContent=skin==='original'||response!=='baked'?'Guardar corregido':'Guardar GLB'
+  }
+  function retime(value) {
+    if(value===response || !test || !clip)return
+    const next=test.clip(clip,value)
+    action.stop()
+    action=mixer.clipAction(next)
+    action.reset().play()
+    changeResponse(value)
+    pose(seconds)
+  }
+  each('response',value=>{
+    if(skin!=='shared' || !['Run','Walk'].includes(clip?.name))return
+    play(false)
+    retime(value)
   })
   const mixer=new THREE.AnimationMixer(model.scene)
   let clip, action, seconds=0, playing=false, last=0, handle, frame='body', mood='base'
@@ -213,23 +246,50 @@ async function main() {
   const scale=q('#time')
   const stamp=q('#stamp')
   const control=q('#playback')
+  const economy=q('#economy')
+  let due=0
+  function density() {
+    const ratio=Math.min(devicePixelRatio || 1,2)
+    if(!playing || !economy.checked)return ratio
+    const area=Math.max(1,stage.clientWidth*stage.clientHeight)
+    return Math.min(ratio,1,Math.sqrt(524288/area))
+  }
+  function updateBudget(redraw=false){
+    if(page.hidden || document.hidden) return
+    const ratio=density()
+    if(renderer.getPixelRatio()!==ratio) {
+      renderer.setPixelRatio(ratio)
+      redraw=true
+    }
+    if(redraw) render()
+  }
+  economy.onchange=()=>updateBudget()
   const expressions={base:{},smile:{mouthSmile:.97,mouthUpperUp:.17,eyeSquintLeft:.18,eyeSquintRight:.18},
     wink:{mouthSmile:.86,eyeBlinkLeft:1,browOuterUpRight:.35},aa:{viseme_aa:.95}}
   const weights=face.morphTargetInfluences
   const rest=weights.slice()
-  function render() {
-    if(page.hidden) return
+  function render(fromTick=false) {
+    if(page.hidden || document.hidden) return
+    // Orbit, zoom and the buttons update state between frames. Let the same
+    // playback tick paint those changes so dragging cannot bypass the limit.
+    if(playing && economy.checked && !fromTick) return
     registration()
     shadow.quaternion.copy(camera.quaternion)
     renderer.render(scene,camera)
   }
-  const inspection=q('#inspection'), result=q('#sample')
+  const inspection=q('#inspection'), result=q('#sample'), status=q('#measurement')
+  const inspectionVisible=()=>inspection.open && !page.hidden && !document.hidden
   let gauge, pending
   function inspect() {
     clearTimeout(pending)
+    const active=!!variants && inspectionVisible() && !!clip
+    status.setAttribute('aria-busy',String(active && !playing))
     result.hidden=true
     delete result.dataset.measurement
-    if(!variants || !inspection.open || !clip) return
+    if(!active) return
+    const showStudy=skin==='shared' && (clip.name==='Run' || clip.name==='Walk')
+    q('#joint-study').hidden=!showStudy
+    q('#joint-reading').hidden=!showStudy || response==='baked'
     for(const link of all('[data-step]')) {
       const match=!playing && clip.name==='Run' && Math.abs(Number(link.dataset.step)-seconds)<.0002
       link.setAttribute('aria-pressed',String(match))
@@ -240,7 +300,10 @@ async function main() {
     if(playing) return
     // Measure only a paused frame. Do not add any CPU work to the animation loop.
     pending=setTimeout(()=>{
-      if(!inspection.open || playing) return
+      if(!inspectionVisible() || playing) {
+        status.setAttribute('aria-busy','false')
+        return
+      }
       gauge??=hemGauge(THREE,dress.geometry)
       model.scene.updateMatrixWorld(true)
       dress.skeleton.update()
@@ -251,18 +314,27 @@ async function main() {
       q('#stretch').textContent=number(visible.stretch_max)+'×'
       q('#push').textContent=number(reading.correction_max_mm)+' mm'
       q('#hem-note').textContent='Se miden '+count+' aristas en los últimos 117 mm. Un valor de 1× conserva la longitud original. El desplazamiento compara el GLB con Ara en esta misma pose.'
-      result.dataset.measurement=JSON.stringify({time:seconds,clip:clip.name,skin,cloth,edges:gauge.edges.size,...reading})
+      const angle=response==='baked'?0:test.angle(clip,seconds)
+      q('#joint-angle').textContent=number(angle)+'°'
+      result.dataset.measurement=JSON.stringify({time:seconds,clip:clip.name,skin,cloth,response,angle,edges:gauge.edges.size,...reading})
       result.hidden=false
       tip.hidden=true
+      status.setAttribute('aria-busy','false')
     },90)
   }
-  inspection.ontoggle=()=>{if(inspection.open)play(false);else inspect()}
+  inspection.ontoggle=()=>{
+    if(inspection.open)play(false)
+    else {
+      retime('baked')
+      inspect()
+    }
+  }
   each('step',v=>{
     if(clip?.name!=='Run')switchClip('Run',false)
     play(false)
     pose(Number(v))
   })
-  function pose(time) {
+  function pose(time,fromTick=false) {
     seconds=Math.max(0,Math.min(time,clip.duration-.0001))
     scale.value=seconds
     stamp.textContent=seconds.toFixed(2).replace('.',',')+' s'
@@ -270,21 +342,34 @@ async function main() {
     mixer.setTime(seconds)
     for(let i=0;i<rest.length;i++) rest[i]=weights[i]
     for(const [name,value] of Object.entries(expressions[mood])) weights[face.morphTargetDictionary[name]]=value
-    render()
+    render(fromTick)
     if(!playing)inspect()
   }
   function tick(now) {
     if (!playing) return
-    const next=seconds+Math.min(.1,(now-last)*.001)
-    last=now
-    pose(next%clip.duration)
+    // Limit work during playback only. Use elapsed time to preserve clip speed.
+    if(economy.checked) {
+      if(now+.5 < due) {
+        handle=requestAnimationFrame(tick)
+        return
+      }
+      const interval=1000/24
+      due=(now-due>interval ? now : due)+interval
+    } else due=now
+    const next=seconds+Math.max(0,now-last)*.001
+    last=Math.max(last,now)
+    pose(next%clip.duration,true)
     handle=requestAnimationFrame(tick)
   }
   function play(on) {
+    // A small canvas can retain its density on pause. Flush any camera change
+    // that would otherwise wait for the now cancelled animation frame.
+    const pausing=playing && !on
     playing=on
     cancelAnimationFrame(handle)
+    updateBudget(pausing)
     if(on) {
-      last=performance.now()
+      last=due=performance.now()
       handle=requestAnimationFrame(tick)
     }
     control.querySelector('use').setAttribute('href',on?'#pause':'#play')
@@ -293,11 +378,17 @@ async function main() {
     inspect()
   }
   stop=()=>play(false)
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) stop()
+    else if(!page.hidden) {
+      fit()
+      inspect()
+    }
+  })
   function switchClip(name,autoplay=true) {
-    play(false)
     if(name!=='Reference' && align)overlay(null)
     if(action) action.stop()
+    changeResponse('baked')
     clip=model.animations.find(c=>c.name===name)
     if(!clip)throw Error('Falta el movimiento '+name)
     action=mixer.clipAction(clip)
@@ -306,19 +397,20 @@ async function main() {
     activate('clip',name)
     const still=name==='Reference'
     q('.timebar').hidden=still
+    q('#play-budget').hidden=still
     if(name!=='Idle' && !still && frame==='face') crop('body')
-    pose(name==='Idle'?1/3:0)
     play(autoplay && !still)
+    pose(name==='Idle'?1/3:0)
   }
   function aim(t) {
     camera.position.set(Math.sin(t)*4,0,Math.cos(t)*4).add(orbit.target)
     orbit.update()
-    render()
   }
   function resize(reset=false) {
+    if(page.hidden || document.hidden) return
     const w=stage.clientWidth,h=stage.clientHeight
     if(!w || !h) return
-    renderer.setPixelRatio(Math.min(2,devicePixelRatio||1))
+    renderer.setPixelRatio(density())
     renderer.setSize(w,h,false)
     const close=frame==='face'
     const top=w>810?64:74, bottom=w>560?97:81
@@ -336,7 +428,7 @@ async function main() {
     orbit.update()
     render()
   }
-  fit=()=>resize(false)
+  const fit=()=>resize(false)
   function crop(next) {
     if(next!==frame && align)overlay(null)
     frame=next
@@ -344,9 +436,14 @@ async function main() {
     resize(true)
   }
   function angleSync() {
-    const a=THREE.MathUtils.radToDeg(orbit.getAzimuthalAngle())
-    const rounded=[0,37,90,180].find(n=>Math.abs(a-n)<2 || n===180&&a< -178)
-    if(align && (rounded!==align.angle || Math.abs(orbit.getPolarAngle()-Math.PI/2)>.0001))overlay(null)
+    const azimuth=orbit.getAzimuthalAngle()
+    const distance=angle=>{
+      const delta=azimuth-THREE.MathUtils.degToRad(angle)
+      return Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta)))
+    }
+    // Highlight nearby views, but keep the overlay only at its calibrated angle.
+    const rounded=[0,37,90,180].find(n=>distance(n)<THREE.MathUtils.degToRad(2))
+    if(align && (distance(align.angle)>.0001 || Math.abs(orbit.getPolarAngle()-Math.PI/2)>.0001))overlay(null)
     activate('angle',rounded)
     render()
   }
@@ -379,7 +476,7 @@ async function main() {
     showAligned(aligned.reduce((a,b)=>score(b)>score(a)?b:a))
   }
   // Prevent a pan from moving the camera target away from the registration axis.
-  canvas.addEventListener('pointerdown',ev=>{if(align && (ev.button===2 || ev.ctrlKey || ev.shiftKey || !ev.isPrimary))overlay(null)})
+  canvas.addEventListener('pointerdown',ev=>{if(align && (ev.button===2 || ev.ctrlKey || ev.metaKey || ev.shiftKey || !ev.isPrimary))overlay(null)})
   if(plate.firstElementChild.complete && !plate.firstElementChild.naturalWidth)trace.disabled=true
   each('frame',v=>crop(v))
   each('mode',surface)
@@ -411,7 +508,7 @@ async function main() {
   resize(true)
   aim(0)
   switchClip('Reference',false)
-  poseDeCarrera=()=>{
+  function poseDeCarrera() {
     const tiempo = {'#carrera-040':.4,'#carrera-070':.7}[location.hash]
     if(tiempo===undefined) return
     changeSkin('shared')
@@ -425,15 +522,31 @@ async function main() {
     switchClip('Run',false)
     pose(tiempo)
   }
+  showModel=()=>{
+    fit()
+    poseDeCarrera()
+    inspect()
+  }
   poseDeCarrera()
   q('#loading').hidden=true
+  for(const control of all('#modelo [inert]')) control.removeAttribute('inert')
   stage.dataset.ready='true'
 }
-main().catch(e=>{
-  console.error(e)
-  canvas.hidden=true
-  q('#fallback').hidden=false
-  q('#loading').textContent='Vista fija. Activa WebGL 2 para girar el modelo.'
-  for(const el of all('.lab button,.lab input')) el.disabled=true
-  stage.dataset.ready='fallback'
-})
+function start() {
+  if(page.hidden || document.hidden) return
+  document.removeEventListener('visibilitychange',start)
+  // A second navigation while the loader is pending must not start another copy.
+  showModel=()=>{}
+  page.setAttribute('aria-busy','true')
+  main().catch(e=>{
+    console.error(e)
+    canvas.hidden=true
+    q('#fallback').hidden=false
+    q('#loading').textContent='Vista fija. Activa WebGL 2 para girar el modelo.'
+    for(const el of all('.lab button,.lab input')) el.disabled=true
+    stage.dataset.ready='fallback'
+  }).finally(()=>page.setAttribute('aria-busy','false'))
+}
+window.addEventListener('hashchange',route)
+document.addEventListener('visibilitychange',start)
+route()
