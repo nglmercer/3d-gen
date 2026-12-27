@@ -17,8 +17,14 @@ The [glTF checks](validation.json) found zero errors in both files. All warnings
 
 | File | Triangles | GLB bytes | Joints | Facial targets | Warnings |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Aster](Aster.glb) | 120,992 | 8,767,756 | 69 | 34 | 11 |
+| [Aster](Aster.glb) | 120,992 | 8,772,160 | 69 | 34 | 11 |
 | [Ren](Ren.glb) | 63,912 | 5,485,816 | 69 | 34 | 8 |
+
+## Portrait revision
+
+The Windswept + Soft treatment in `603c8fb` lifts a fine lock above the iris reflection and curves the camellia around the temple. Both characters were exported and validated again. Aster grew from 8,767,756 to 8,772,160 bytes (+4,404). The atlas gained 4,405 bytes before GLB padding. The geometry edits affect the hair and jewellery group only. Face positions, weights, all 34 morph targets and four clips are unchanged.
+
+Aster’s three panels were rendered again. Ren’s GLB has the same SHA-256 digest as before, so the original two panels still apply. To verify both GLBs and all five rendered panels on Linux, run `sha256sum --check SHA256SUMS` from this directory. The [checksums](SHA256SUMS) apply to the distributed files. Local Cycles output can vary by platform.
 
 ## Rebuild the two examples
 
@@ -63,6 +69,8 @@ The [expression renderer](expressions.py) gives four temporary copies of the Idl
 
 To isolate the hair settings, the six benchmark exports all use the original Aster recipe, including her classic face and jewellery. Only the cut and hair detail change. Each export has medium body detail, a 69-joint game rig and the same four clips.
 
+The measurements below use the Classic controls with the hair generator in `2621553`, recorded in `9274d59`. The [three original passes](results.json) remain unchanged. The portrait revision was checked for size, geometry and glTF validity without repeating the timing runs.
+
 The table reports medians from three passes on a shared AMD BC-250 Linux host, restricted to two logical CPUs. The order rotates by one cut per pass. Each cut uses automatic detail followed by Light. Node.js v26.15.0 measured generation. Chromium 161 ran Three.js r186 with ANGLE SwiftShader. The last column gives the lowest and highest measured frame rates for each file.
 
 | Cut | Hair and jewellery triangles | Total triangles | GLB bytes | Build ms | Parse ms | Idle FPS | FPS range |
@@ -76,4 +84,4 @@ The table reports medians from three passes on a shared AMD BC-250 Linux host, r
 
 Light removed 42.5–49.4% of the triangles in the hair and jewellery group and reduced the complete GLBs by 7.9–20.8%. **Timing varies under load.** SwiftShader shares CPU time with other work and each draw waits for readback. Use the triangle counts and file sizes to plan asset budgets. Measure playback on the target GPU before choosing a frame budget.
 
-The frame test plays Idle at 480 × 640, warms up with four draws, then reads back a pixel after each draw for at least 1.8 seconds. Parse time starts after the GLB is in memory. Run `CHROME=/path/to/chromium node --import tsx scripts/anime-benchmark.ts` from the repository root with local assets installed. The [raw measurements](results.json) include every trial.
+The frame test plays Idle at 480 × 640, warms up with four draws, then reads back a pixel after each draw for at least 1.8 seconds. Parse time starts after the GLB is in memory. Run `CHROME=/path/to/chromium node --import tsx scripts/anime-benchmark.ts` from the repository root with local assets installed.
