@@ -43,6 +43,11 @@ def _paint(k, col, row, rgb, xs, ys, x0, y0, w, h):
         # Sombra corta de la cinturilla y un acento por cada tabla.
         shade=.159*np.exp(-((v-.035)/.055)**2)
         shade=shade+.037*np.exp(-((v-.415-.165*np.cos(2*np.pi*22*u))/.028)**2)
+        # La parte metida de cada tabla oscurece también los dos galones.
+        # Se repite por pliegue, incluso a ambos lados del corte UV.
+        fold = (u*22+.37)%1-.37
+        shade+=.24*np.exp(-((fold+.119)/.079)**2)*np.clip(v*4.,0,1)
+        shade-=.046*np.exp(-((fold-.412)/.074)**2)*np.clip(v*4.,0,1)
     elif k in (157,163):
         # La luz rasante se apaga por debajo de la esclavina.
         shade=.163*np.exp(-((v-.273-.033*np.cos(2*np.pi*u))/.085)**2)

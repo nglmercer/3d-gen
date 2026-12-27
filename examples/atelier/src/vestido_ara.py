@@ -204,6 +204,22 @@ def _ajustar(p, nombre, hombro):
     return np.stack((X,-Z,Y), axis=1)*.001
 
 
+def _galon(puntos):
+    """Mantener un ancho físico constante después de ajustar la copa del hombro."""
+    cintas = puntos.reshape(42, 8, 3)
+    centro = (cintas[:, 3] + cintas[:, 4]) * .5
+    tangente = np.gradient(centro, axis=0)
+    def unidad(x):
+        return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-8)
+    tangente = unidad(tangente)
+    lado = cintas[:, -1] - cintas[:, 0]
+    lado = unidad(lado - np.sum(lado*tangente, axis=1, keepdims=True)*tangente)
+    # Alinear las secciones con el paño y conservar el relieve del bordado.
+    w = np.array([-1,-.8,-.6,-.2,.21,.58,.76,1])[None,:,None]
+    base = centro[:,None,:] + .00356*lado[:,None,:]*w
+    return base.reshape(-1, 3)
+
+
 def _aberturas(malla, costura):
     """Conservar la vista de tela bajo las dos sisas al levantar los brazos."""
     bm = bmesh.new()
@@ -242,6 +258,8 @@ def build():
         puntos = np.empty(3*len(malla.vertices), dtype=np.float32)
         malla.vertices.foreach_get('co', puntos)
         nuevos = _ajustar(puntos.reshape(-1,3), obj.name, hombro)
+        if obj.name.startswith('Hombrera · galón'):
+            nuevos = _galon(nuevos)
         malla.vertices.foreach_set('co', np.ascontiguousarray(nuevos, dtype=np.float32).ravel())
         if obj.name.startswith(('Levita · cuerpo','Costadillos')):
             _aberturas(malla, obj.name.startswith('Costadillos'))
