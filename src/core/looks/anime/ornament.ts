@@ -27,10 +27,11 @@ const tangent: Vec3 = [0.631, 0, -0.776];
 function sweptChain(sign: number, t: number, portrait: boolean): Vec3 {
   // Both cords leave the underside of the pin, then drape across the temple wave.
   const tuck = 1 - smoothstep(0, 0.18, t);
+  const hang = portrait ? smoothstep(0.07, 0.35, t) : 0;
   return [
-    173 + sign * 7 + 7 * sin(PI * t) - (portrait ? 13 : 7) * tuck,
+    173 + sign * 7 + (portrait ? 4 : 7) * sin(PI * t) - (portrait ? 13 : 7) * tuck + 3 * hang,
     195 + 204 * t,
-    10 - sign * 7.5 + 15 * (1 - t) ** 2 - 10 * tuck,
+    10 - sign * 7.5 + 15 * (1 - t) ** 2 - 10 * tuck + 3 * hang,
   ];
 }
 
@@ -89,6 +90,7 @@ function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean, portrait
           const w = (0.11 + 0.89 * sin(v * 2.02)) * (39 - 9 * layer) * a;
           const height = 4 + 14 * layer + 6 * sin(PI * v) + 5 * a * a + 10 * a * Math.sqrt(v) + 4 * v + 0.7 * cos(4 * a);
           const p = point(cos(angle) * r - sin(angle) * w, sin(angle) * r + cos(angle) * w, height);
+          let rear = 0;
           if (portrait) {
             // Curve the petals around the temple. Preserve their width in profile.
             const turn = smoothstep(14, 48, centre[2] - p[2]);
@@ -99,13 +101,19 @@ function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean, portrait
             const f = Math.max(1, (148 + 0.28 * height + temple(p)) / Math.hypot(p[0], 0.8 * p[2]));
             p[0] *= f;
             p[2] *= f;
+            // Draw the back of the cup in and turn its lip forward. The rim
+            // opens in front view while staying narrow at three quarters.
+            rear = smoothstep(150, 199, p[0]);
+            const curl = smoothstep(152, 205, p[0]);
+            p[0] += 13 * curl - 2 * rear;
+            p[2] += 10 * curl + 2 * rear;
           }
           const rim = smoothstep(0.75, 0.95, v);
           const t = 0.07 + 0.6 * v + 0.26 * rim + 0.14 * cos(4 * a + angle) - 0.22 * a * a
             - 0.14 * sin(angle) + 0.08 * layer + 0.09 * cos(8 * a - 2 * v);
           if (portrait) {
             const light = smoothstep(0.5, 0.61, v) * smoothstep(0.99, 0.84, v);
-            const shade = t + 0.15 * light - 0.11 * (1 - light);
+            const shade = t + 0.15 * light - 0.11 * (1 - light) + 0.055 - 0.16 * rear;
             return { p, uv: swatch('petal', v === 1 || u === 0 || u === 1 ? 0.03 : shade) };
           }
           return { p, uv: swatch('petal', v === 1 ? 0.03 : u === 0 || u === 1 ? Math.max(0.08, t - 0.22) : t) };
@@ -125,7 +133,9 @@ function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean, portrait
     ? (x: number, y: number, z: number) => swatch('gold', 0.28 + 0.84 * (0.28 * x - 0.85 * y + 0.48 * z))
     : swept ? polished : metal;
   // The cup turns towards the front, leaving the anthers visible above the inner petals.
-  const disk = (x: number, y: number, height: number) => point(x - (portrait ? 5 : 0), y, height);
+  const disk = (x: number, y: number, height: number) => portrait
+    ? point(x - 5, y + 1, height + 4)
+    : point(x, y, height);
   for (let i = 0; i < 13; i++) {
     const angle = (tau * i) / 13,
       r = (portrait ? 20 : swept ? 14 : 15) + 2.6 * sin(3.4 * i);
