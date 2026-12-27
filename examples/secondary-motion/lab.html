@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de movimiento</title>
+<style>
+  :root{font:15px/1.45 system-ui,sans-serif;color:#f1f8f7;background:#10292e;--mint:#8ceace;--edge:#365056;--sub:#b4cbcd}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body,h1,h2,p,dl,dd,figure{margin:0}
+  body{max-width:1800px;margin:auto}
+  button,select,a,input{font:inherit;accent-color:var(--mint);cursor:pointer;touch-action:manipulation}
+  button,select,a{border:1px solid var(--edge);color:inherit;background:transparent;border-radius:7px;min-height:39px;padding:7px 12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  button:hover,a:hover,select:hover{background:#29454a}
+  :focus-visible{outline:3px solid #ffc169;outline-offset:3px}
+  button[aria-pressed=true],#play{background:var(--mint);border-color:var(--mint);color:#062f2b;font-weight:650}
+  button:disabled{opacity:.45;cursor:default}
+  header,.group,.transport,.row,dl div,aside label{display:flex;align-items:center}
+  header{min-height:80px;justify-content:space-between;gap:15px;padding:16px 26px;border-bottom:1px solid var(--edge)}
+  h1{font-size:clamp(22px,2vw,30px);font-weight:620;letter-spacing:-.04em}
+  h2{font-size:17px;letter-spacing:-.02em;font-weight:610;margin-bottom:12px}
+  .group{gap:5px}
+  .group button,.group a{flex:1;white-space:nowrap}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 284px}
+  article{min-width:0;display:flex;flex-direction:column}
+  #stage{position:relative;isolation:isolate;display:flex;flex:1;min-height:max(490px,calc(100dvh - 169px));background:#dee9e7;color:#19393f;touch-action:pan-y;cursor:grab;user-select:none}
+  #stage:active{cursor:grabbing}
+  #stage figure{position:relative;overflow:hidden;flex:1}
+  #stage figure::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#fcfdfa,#e4eeeb 62%,#cadcd9);z-index:-2}
+  #stage figure+figure::before{box-shadow:inset 1px 0 #789b9959}
+  #stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  figcaption{position:absolute;left:22px;top:18px;font-size:16px;font-weight:650;letter-spacing:-.02em}
+  #dynamic figcaption{color:#006450}
+  .point{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:#ffd06a;border:2px solid #132931;box-shadow:0 0 0 2px white}
+  #stage:not(.points) .point{display:none}
+  #message{position:absolute;inset:35% 10% auto;text-align:center;background:white;padding:16px;border-radius:8px;overflow-wrap:anywhere}
+  .transport{min-height:88px;padding:16px 20px;gap:12px;background:#0a2025}
+  .transport .group{gap:3px}
+  .transport button{border:0;padding:8px;min-width:37px}
+  #play{min-width:45px;min-height:45px;border-radius:50%}
+  svg{display:block;width:21px;height:21px;fill:currentColor}
+  .row{flex:1;gap:15px;min-width:0}
+  #seek{margin:0;width:100%;min-width:48px;height:34px}
+  output,dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+  output{font-size:14px}
+  select{background:#10292e;padding:7px;color-scheme:dark}
+  aside{display:flex;flex-direction:column;border-left:1px solid var(--edge)}
+  aside section{padding:20px;border-bottom:1px solid var(--edge)}
+  aside section:last-child{border:0;margin-top:auto}
+  aside p{font-size:14px;color:var(--sub)}
+  .source{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .source span{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:600}
+  .source p{font-size:13px;margin:0;color:var(--sub);flex:1 0 100%;overflow-wrap:anywhere}
+  .source p[data-error]{color:#ffbcaf}
+  aside #measures{max-height:230px;overflow:auto}
+  #measures dd{white-space:nowrap}
+  #measures dt{overflow-wrap:anywhere}
+  aside button,aside a{font-size:14px;padding:7px 8px}
+  #angles{display:grid;grid-template-columns:1fr 1fr;margin:0 0 8px}
+  aside label{gap:8px;margin-top:12px;cursor:pointer}
+  input[type=checkbox]{width:18px;height:18px;margin:0}
+  dl{margin-top:8px}
+  dl div{justify-content:space-between;gap:12px;padding:5px 0}
+  dd{color:var(--mint);font-weight:600}
+  .files a{padding:7px}
+  @media(max-width:1000px){
+    main{grid-template-columns:1fr}
+    aside{display:grid;grid-template-columns:1fr 1fr;border:0}
+    aside section:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    aside section:last-child h2{margin:0}
+    #stage{min-height:clamp(380px,60vw,64dvh)}
+  }
+  @media(max-width:670px){
+    header{padding:12px 15px;align-items:stretch;flex-direction:column;gap:10px}
+    header button{padding:7px;font-size:14px}
+    #stage{flex-direction:column;min-height:clamp(430px,61dvh,700px)}
+    #stage figure+figure::before{box-shadow:inset 0 1px #789b9959}
+    figcaption{left:10px;top:9px;font-size:13px}
+    .transport{flex-wrap:wrap;gap:3px 8px;justify-content:space-between;padding:8px 13px 12px}
+    .row{order:-1;flex-basis:100%}
+    aside{display:block}
+    aside section{padding:17px}
+    aside section:last-child{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio de movimiento</h1>
+  <div class="group" role="group" aria-label="Vista">
+    <button data-mode="both" aria-pressed="true">Comparar</button>
+    <button data-mode="dynamic" aria-pressed="false">Con física</button>
+    <button data-mode="rigid" aria-pressed="false">Rígido</button>
+  </div>
+</header>
+<main>
+  <article aria-label="Comparación de movimiento">
+    <div id="stage">
+      <figure id="rigid"><figcaption>Rígido</figcaption></figure>
+      <figure id="dynamic"><figcaption>Física VRM</figcaption></figure>
+      <canvas aria-label="Modelo en tres dimensiones. Arrastra para girar la cámara."></canvas>
+      <p role="status" id="message">Preparando el maniquí…</p>
+    </div>
+    <div class="transport">
+      <div class="group">
+        <button id="prev" aria-label="Fotograma anterior" title="Fotograma anterior"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0v14L8 12z"/></svg></button>
+        <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></button>
+        <button id="next" aria-label="Fotograma siguiente" title="Fotograma siguiente"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="row">
+        <input id="seek" type="range" min="0" value="0" aria-label="Tiempo de animación">
+        <output for="seek" id="time"></output>
+      </div>
+      <select id="rate" aria-label="Velocidad"><option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value="1">1×</option></select>
+      <button id="reset" title="Volver a la pose de reposo">Reposo</button>
+    </div>
+  </article>
+  <aside>
+    <section class="source">
+      <button id="open">Abrir VRM</button>
+      <button id="example" hidden>Ver ejemplo</button>
+      <input type="file" id="file" accept=".vrm,.json" multiple hidden>
+      <span id="asset" hidden></span>
+      <p id="status" role="status">Puedes incluir su perfil JSON. Todo se procesa en este navegador.</p>
+    </section>
+    <section>
+      <h2>Cámara</h2>
+      <div class="group" id="angles">
+        <button data-angle="0">Frente</button>
+        <button data-angle="35">Tres cuartos</button>
+        <button data-angle="90">Perfil</button>
+        <button data-angle="180">Espalda</button>
+      </div>
+      <p>Arrastra el modelo para girar.</p>
+      <label><input type="checkbox" id="close"> Acercar al torso</label>
+    </section>
+    <section>
+      <h2>Desplazamiento</h2>
+      <p>Distancia de cada punta a su posición en la vista rígida.</p>
+      <dl id="measures"></dl>
+      <label><input id="tips" type="checkbox"> Marcar las puntas</label>
+    </section>
+    <section>
+      <h2>Descargar</h2>
+      <div class="group files">
+        <a id="vrm" download="mannequin.vrm">VRM</a>
+        <a id="glb" download="turn.glb">GLB</a>
+        <a id="profile" download="profile.json">Perfil JSON</a>
+      </div>
+    </section>
+  </aside>
+</main>
+<script id="data" type="application/json"><!--DATA--></script>
+<script><!--PROGRAM--></script>
+</body>
+</html>

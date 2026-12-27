@@ -1,0 +1,43 @@
+{
+  "colliders": [
+    { "name": "body", "bone": "chest", "offset": [0, -0.17, 0], "radius": 0.125, "tail": [0, 0.15, 0] },
+    { "name": "face", "bone": "head", "offset": [0, 0.175, 0.01], "radius": 0.178 }
+  ],
+  "chains": [
+    {
+      "name": "Left cord",
+      "preset": "cord",
+      "joints": ["LeftCord0", "LeftCord1", "LeftCord2", "LeftCordEnd"],
+      "center": "hips",
+      "colliders": ["body"]
+    },
+    {
+      "name": "Right cord",
+      "preset": "cord",
+      "joints": ["RightCord0", "RightCord1", "RightCord2", "RightCordEnd"],
+      "center": "hips",
+      "colliders": ["body"]
+    },
+    {
+      "name": "Left hair",
+      "preset": "hair",
+      "joints": ["LeftHair0", "LeftHair1", "LeftHair2", "LeftHairEnd"],
+      "center": "hips",
+      "colliders": ["face", "body"]
+    },
+    {
+      "name": "Right hair",
+      "preset": "hair",
+      "joints": ["RightHair0", "RightHair1", "RightHair2", "RightHairEnd"],
+      "center": "hips",
+      "colliders": ["face", "body"]
+    },
+    {
+      "name": "Cape panel",
+      "preset": "cloth",
+      "joints": ["Cape0", "Cape1", "Cape2", "CapeEnd"],
+      "center": "hips",
+      "colliders": ["body"]
+    }
+  ]
+}
