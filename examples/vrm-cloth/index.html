@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; connect-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pliegue · Reproductor de VRM</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.46 system-ui,sans-serif;color:#222728;background:#faf9f6;--hair:#dfdfd9;--green:#006854}
+body{margin:0}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:66px;background:#fffefa;padding:0 3vw;border-bottom:1px solid var(--hair)}
+.logo{font:30px Georgia,serif;letter-spacing:-.06em}.logo i{color:var(--green);font:24px system-ui}
+header span{font-size:12px;margin-left:18px;letter-spacing:.08em;color:#6b736e}
+button,select{font:600 14px system-ui;background:#fffefa;color:inherit;cursor:pointer;border:1px solid var(--hair);border-radius:8px;padding:10px 13px;transition:background .15s}
+button:disabled{opacity:.45;cursor:default}
+button:hover:enabled{border-color:#747e77}button[aria-pressed=true],.primary{background:#202b29;color:white;border-color:#202b29}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(316px,31%);min-height:calc(100dvh - 66px)}
+article{position:relative;background:radial-gradient(ellipse at 50% 42%,#fffefb,#efeee8 82%);min-height:540px;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;display:block;touch-action:none}
+#notice{position:absolute;left:10%;top:42%;width:80%;text-align:center;color:#474844;pointer-events:none}
+#lens{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;background:#fffefa;border:1px solid var(--hair);padding:4px;border-radius:12px;gap:4px;box-shadow:0 4px 20px #1820170c}
+#lens button{border:none;padding-inline:16px;white-space:nowrap}
+aside{background:#fffefa;border-left:1px solid var(--hair);padding:32px clamp(22px,2.2vw,45px)}
+h1{font:clamp(34px,4vw,58px)/1 Georgia,serif;letter-spacing:-.045em;margin:10px 0 18px;overflow-wrap:anywhere}
+small{color:var(--green);font-weight:750;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+h2{font-size:15px;margin:0 0 12px}
+section{border-top:1px solid var(--hair);margin-top:22px;padding-top:20px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}.choices button{flex:1;white-space:nowrap;padding-inline:9px}
+.row{margin:10px 0}output,table{font-variant-numeric:tabular-nums}
+output{font-weight:650}p{font-size:13px;line-height:1.52;color:#5e6561}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+th,td{text-align:right;padding:7px 0;border-bottom:1px solid #ebeae5}
+th{font-size:12px;color:#616864}td:first-child,th:first-child{text-align:left}
+#contact[aria-pressed=true]{background:#dfefe8;color:#006854;border-color:transparent}
+#force{margin-top:4px;width:100%}#play{min-width:90px}
+#status{font-weight:650}#assets:empty{display:none}
+@media(max-width:760px){header{height:54px;padding:0 14px}header span{display:none}main{display:block}article{min-height:0;height:55dvh;min-height:340px}aside{border-top:1px solid var(--hair);padding:16px 20px}h1{font-size:36px;margin:4px 0 10px}section{margin-top:13px;padding-top:12px}#lens{bottom:8px}#lens button{padding:8px}button{font-size:13px}}
+</style>
+<body>
+<header><div class="logo"><i>∿</i> Pliegue<span>REPRODUCTOR VRM 1.0</span></div>
+<button id="open">Abrir VRM ↗</button><input type="file" accept=".vrm" id="file" hidden></header>
+<main>
+<article><canvas aria-label="Vista del avatar"></canvas>
+<p id="notice" role="status">Abre un archivo VRM 1.0 o arrástralo aquí.</p>
+<div id="lens"><button>Cuerpo</button><button>Prenda</button><button>Espalda</button></div></article>
+<aside>
+<small>three-vrm · Local</small>
+<h1 id="name">Tu avatar</h1>
+<div class="choices" id="assets"></div>
+<section>
+<h2>Movimiento</h2>
+<div class="choices" id="gaits"><button>Caminar</button><button>Correr</button><button>Extremas</button></div>
+<div class="row"><button class="primary" id="play">▶ Iniciar</button><output id="clock">0,00 s</output><button id="step">+1 cuadro</button></div>
+</section>
+<section><div class="row"><b>Autocolisión</b><button id="contact" aria-pressed="false">Sin perfil</button></div>
+<p id="status">Esperando archivo</p>
+<table hidden><thead><tr><th>Zona</th><th>Entrada</th><th>Vista</th><th>Ajuste</th></tr></thead><tbody></tbody></table>
+<button id="force" aria-pressed="false">Forzar pliegue</button>
+<p id="explain">El visor lee el perfil de tela incluido en el archivo. Si falta, reproduce la física estándar del VRM.</p></section>
+<section><p>Arrastra para girar y usa la rueda para acercarte. Pausa y alterna la autocolisión para comparar el mismo cuadro. La presión de prueba solo afecta al visor.</p></section>
+</aside></main>
+<script>/* BUNDLE */</script></body></html>
