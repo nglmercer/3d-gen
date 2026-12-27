@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Character } from '../core/human';
+import { HEM_RIBS } from '../core/garments/hem-rig';
 import { boneFor } from '../core/rig/poses';
 
 /** Cloth comes no closer to a leg's bone than its radius and this (metres), where it hung clear of it at rest. */
@@ -16,8 +17,9 @@ const APART_KEEP = 0.6, APART_FROM = 0.15, APART_TO = 0.6;
 /** Of a calf kicked back's turn at the knee, the share sewn cloth keeps (the rest it takes from the thigh). */
 const KICK_KEEP = 0.3;
 // A shared short hem already follows both legs. A full second correction flattens its pleats, lining and trim
-// onto a single capsule. Keep half of the skinned separation through contact, in both the CPU and shader paths.
-const SHARED_KEEP = 0.5;
+// onto a single capsule. When a hem has its own animated joints, preserve more of their motion:
+// a second large push can fold the outer cloth back into itself at the end of a step.
+const SHARED_KEEP = 0.5, ANIMATED_KEEP = 0.75;
 
 /** The legs of a character that wears cloth hanging free of them (see MeshData.hang). */
 interface LegFrame {
@@ -93,7 +95,15 @@ export class SkirtLegs {
       const I = g.indices;
       if (m.materials[g.material]?.sharedHem) {
         shared ??= new Uint8Array(n);
-        for (const v of I) shared[v] = 1;
+        // Choose once per panel so the lining, waistband and vertices at a UV cut all agree.
+        // Test the binding, not just a request for swingHem (it may have fallen back).
+        const first = ch.rig?.hem?.first, joints = m.joints, weights = m.weights;
+        const animated = first !== undefined && I.some(v => {
+          for (let j = 4 * v; j < 4 * v + 4; j++)
+            if (weights[j] > 0 && joints[j] >= first && joints[j] < first + HEM_RIBS) return true;
+          return false;
+        });
+        for (const v of I) shared[v] = animated ? 2 : 1;
       }
       for (let t = 0; t < I.length; t += 3) {
         const c = [I[t], I[t + 1], I[t + 2]];
@@ -176,7 +186,7 @@ export class SkirtLegs {
     const st = this.drapeState(mesh), skinned = this.shared?.[index] ? target.clone() : undefined;
     if (this.legs.drape) target.copy(this.drapePoint(mesh, index, rest, st));
     target.add(this.offLegs(mesh, rest, target.clone(), st).multiplyScalar(hang));
-    return skinned ? target.lerp(skinned, SHARED_KEEP) : target;
+    return skinned ? target.lerp(skinned, this.shared![index] === 2 ? ANIMATED_KEEP : SHARED_KEEP) : target;
   }
 
   /** The legs' bone matrices (as THREE.Skeleton.boneMatrices holds them): left thigh, left shin, right thigh, right shin. */
@@ -351,7 +361,7 @@ ${legs.drape ? `  vec4 s = bindMatrix * vec4(p, 1.0), o = vec4(0.0);
 vec3 hangSkin(vec3 p, vec4 joints, vec4 weights, float h, vec3 st) {
   vec3 q = drapePoint(p, joints, weights, st);
   q += offLegs(p, q, st) * h;
-  ${this.shared ? `if (sharedHem > 0.5) return mix(q, skinPoint(p, joints, weights), ${f(SHARED_KEEP)});` : ''}
+  ${this.shared ? `if (sharedHem > 0.5) return mix(q, skinPoint(p, joints, weights), sharedHem > 1.5 ? ${f(ANIMATED_KEEP)} : ${f(SHARED_KEEP)});` : ''}
   return q;
 }
 // A point of the data texture, skinned, draped and pushed off the legs; its rest point in \`rest\`.
