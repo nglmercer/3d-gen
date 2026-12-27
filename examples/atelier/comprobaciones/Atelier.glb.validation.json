@@ -2,7 +2,7 @@
   "uri": "Atelier.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-27T03:02:32.336Z",
+  "validatedAt": "2026-12-27T03:55:40.298Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 2,
@@ -142,5 +142,5 @@
     "maxInfluences": 4,
     "maxAttributes": 5
   },
-  "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f"
+  "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553"
 }

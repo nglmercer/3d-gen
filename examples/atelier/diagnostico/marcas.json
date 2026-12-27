@@ -1,6 +1,6 @@
 {
-  "input": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
-  "marked": "6cfd62bc6e7cf97328a546068c3f09e5118884d1b4c8b2d11ce4c22e06e037ce",
+  "input": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "marked": "6e1d36f3534d86191e932af39efcbad7c2dd453c5fd03da56af5d093f3c6242d",
   "settings": {
     "angles": [
       0,
@@ -419,7 +419,7 @@
         "maxDressDelta": 0,
         "highlights": 19669,
         "maxHighlightDelta": 0,
-        "pixelsChangingOutsideDress": 14992
+        "pixelsChangingOutsideDress": 14991
       },
       "views": [
         {
@@ -545,7 +545,7 @@
       ]
     }
   },
-  "interiorPixels": 222509,
+  "interiorPixels": 222515,
   "threshold": 12,
   "baseColorDelta": {
     "median": 1,

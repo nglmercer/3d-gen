@@ -9,9 +9,11 @@ La variante C conserva las 22 tablas de la falda y su pintura. Resuelve dos prob
 3. Al crear el paquete, [pliegues.mts](../src/pliegues.mts) busca 16 anclas por nivel en la malla auxiliar de la plantilla femenina de Ara. Los niveles están a 1015, 968, 921 y 870 mm del suelo. Cada punto de los paneles 82 a 132 usa tres anclas de la misma retícula, con pesos baricéntricos. Por debajo del último nivel la referencia queda en la cadera. Al recalcular el desplazamiento se conserva el relieve cosido. En el montaje final del bordado, los paneles 116 a 132 avanzan gradualmente hasta 3,528 mm en X y Z entre los 904 y 938 mm de altura.
 4. La adaptación de talla queda guardada en los campos de Ara `refs`, `weights` y `offsets`. El movimiento posterior depende de las opciones `flared` y `swingHem` de la prenda y del rig elegido. En el GLB se reproducen los pesos y las claves de animación habituales.
 
-## Cordón y faldones en P30
+## Cordón y faldones en P36
 
-Los dos ensayos leen los GLB de Atelier (`791094dedbf8`) y Lirio (`2966bf128659`) sin aplicar la corrección del visor. Cada uno recorre 204 poses por cuerpo. A una muestra de Reference se suman 97 claves de Idle, 34 de Walk, 23 de Run y 49 de Wave. Se incluye la última clave fraccionaria de Walk.
+Los dos ensayos leen los GLB de Atelier (`1e92c631c9b0`) y Lirio (`2966bf128659`) sin aplicar la corrección del visor. Desde P30, [solo cambió el pelo de Atelier](coronilla.json). El uniforme y las mediciones de los pliegues se mantienen.
+
+Cada ensayo recorre 204 poses por cuerpo. A una muestra de Reference se suman 97 claves de Idle, 34 de Walk, 23 de Run y 49 de Wave. Se incluye la última clave fraccionaria de Walk.
 
 En el [ensayo del cordón](cordon.py), el paño exterior (82) y la enagua (105) registraron cero cruces entre sí y cero autocruces. Tampoco se detectaron cruces del bordado (116–132) ni de los extremos libres del cordón (146–155) con ninguno de estos tejidos. La cinta de anclaje (145) sí atraviesa el paño en la cintura. La tabla muestra el intervalo de pares de triángulos que se cruzan allí por pose.
 

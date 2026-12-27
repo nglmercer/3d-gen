@@ -4,38 +4,42 @@ En reposo, el patrón y las proporciones del cuerpo determinan cómo cae el unif
 
 [Comparar el dibujo](Comparar.html) · [Cortar el patrón](Cortes.html) · [Ver las mediciones](../comprobaciones/resumen.json) · [Seguir las ocho incidencias](../BACKLOG.md)
 
-**P30** corresponde a los modelos Atelier `791094dedbf8` y Lirio `2966bf128659`. Las mediciones de imagen usan la [lámina de Atelier](../modelo/cuatro-vistas.png) `e24c2845cce8` y el [retrato](../modelo/rostro.png) `93e1a3f5239e`. El [patrón](patron.json) y el [ensayo de costuras](costuras.json) usan el mismo OBJ de uniforme `48ab46ece7aa`. Los identificadores son los primeros doce caracteres de cada SHA-256. Los ensayos emplean el mismo patrón sobre dos cuerpos. La imagen de cada postura, la separación en milímetros y el número de intersecciones miden aspectos distintos.
+**P36** corresponde a Atelier `1e92c631c9b0` y Lirio `2966bf128659`. El [ajuste de la coronilla y la nuca](coronilla.json) cambió atributos de 18.858 vértices del pelo de Atelier respecto a P30 (`791094dedbf8`). Las demás superficies y el GLB de Lirio se mantuvieron iguales.
+
+Las mediciones de imagen usan la [lámina de Atelier](../modelo/cuatro-vistas.png) `098ce680f74a` y el [retrato](../modelo/rostro.png) `5a850de0fda0`. El [patrón](patron.json) y el [ensayo de costuras](costuras.json) usan el mismo OBJ de uniforme `48ab46ece7aa`. Los identificadores son los primeros doce caracteres de cada SHA-256. Los ensayos emplean el mismo patrón sobre dos cuerpos. La imagen de cada postura, la separación en milímetros y el número de intersecciones miden aspectos distintos.
 
 ## 1. Silueta en cuatro vistas
 
 [![Vista frontal con las cotas del cinturón y el bajo](silueta.png)](Comparar.html)
 
-En [Comparar](Comparar.html), elige **Superponer** y mueve el control de mezcla. Empieza por las botas en tres cuartos y la cabeza de perfil. Son las dos franjas con menor coincidencia en P30. Luego alterna las imágenes para revisar el broche, los pliegues y el borde de la esclavina en la [pose Reference](../src/referencia.mts).
+En [Comparar](Comparar.html), elige **Superponer** y mueve el control de mezcla. Empieza por las botas en tres cuartos y de perfil. Son las dos franjas con menor coincidencia en P36. Luego alterna las imágenes para revisar la nuca, el broche, los pliegues y el borde de la esclavina en la [pose Reference](../src/referencia.mts).
 
 Para alinear la [hoja original](../referencias/Aster.png) y el [render de Cycles](../modelo/cuatro-vistas.png), se iguala la altura de coronilla a suela y se centra cada silueta completa en horizontal. Se conserva la relación de aspecto. La **intersección sobre unión** (IoU) divide el área común entre el área que ocupa al menos una de las dos siluetas. El color, los rasgos y las costuras internas quedan fuera de esta métrica.
 
-| Vista | [IoU inicial](https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png) | IoU P28 | [IoU P30](registro.json) | Cambio desde el inicio en puntos | Ancho de cabeza¹ | Ancho del bajo¹ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Frente | 68,637 % | 88,034 % | 87,971 % | +19,334 | −1,57 % | −0,54 % |
-| Tres cuartos | 66,627 % | 85,055 % | 85,071 % | +18,444 | +6,60 % | +3,38 % |
-| Perfil | 71,497 % | 85,479 % | 85,490 % | +13,993 | +4,67 % | +3,87 % |
-| Espalda | 70,399 % | 87,109 % | 87,124 % | +16,725 | −2,52 % | +1,61 % |
+| Vista | [IoU inicial](https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png) | IoU P28 | IoU P30 | [IoU P36](registro.json) | Cambio desde el inicio en puntos | Ancho de cabeza¹ | Ancho del bajo¹ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frente | 68,637 % | 88,034 % | 87,971 % | 88,002 % | +19,365 | −1,57 % | −0,54 % |
+| Tres cuartos | 66,627 % | 85,055 % | 85,071 % | 85,026 % | +18,399 | +5,05 % | +3,57 % |
+| Perfil | 71,497 % | 85,479 % | 85,490 % | 85,517 % | +14,020 | +2,04 % | +4,06 % |
+| Espalda | 70,399 % | 87,109 % | 87,124 % | 86,706 % | +16,307 | −2,43 % | +1,70 % |
 
-¹ Diferencia relativa de P30 respecto al dibujo, tras dividir cada ancho por la altura de su figura. El signo positivo indica mayor anchura en la malla. La columna de P28 corresponde a la lámina `9fb4107e8a52`.
+¹ Diferencia relativa de P36 respecto al dibujo, tras dividir cada ancho por la altura de su figura. El signo positivo indica mayor anchura en la malla. Las columnas de P28 y P30 corresponden a las láminas `9fb4107e8a52` y `e24c2845cce8`, respectivamente.
 
-Entre P28 y P30 la IoU bajó 0,063 puntos porcentuales de frente. Subió 0,016 puntos en tres cuartos, 0,011 de perfil y 0,015 de espaldas. Al medir por franjas desde la coronilla, las botas en tres cuartos (87–100 % de la altura) alcanzan un 75,991 % de IoU y la cabeza de perfil (0–15 %) un 79,650 %.
+Entre P30 y P36 la IoU subió 0,031 puntos porcentuales de frente y 0,027 de perfil. Bajó 0,045 puntos en tres cuartos y **0,418 de espaldas**. La franja de la cabeza de perfil (0–15 % de la altura) pasó del 79,650 % al 80,395 %. En P36, la franja de las botas (87–100 %) alcanza el 76,064 % en tres cuartos y el 79,908 % de perfil.
 
-La IoU por sí sola no demuestra un parecido 1:1. En los [retratos de tres cuartos](rasgos.json), el desnivel entre los centros de los iris equivale al 4,665 % de la altura de la cabeza en el dibujo y al 0,087 % en el modelo. Para revisar también la sonrisa, la flor y el pendiente, consulta el [estudio de rasgos](RASGOS.md).
+El ajuste del pelo puede cambiar las medidas de la ropa en la imagen porque la escala y el centrado dependen de la silueta completa. Por ejemplo, en P36 la figura ocupa 1.095 píxeles de alto de frente y 1.094 de espaldas. El bajo mide 272 píxeles de ancho en ambas vistas.
 
-La cámara ortográfica abarca 1,79 m en vertical, con el centro a 0,84 m del suelo. La lámina de 1.160 píxeles de alto usa giros de 0°, 37°, 90° y 180°. En el [barrido independiente de 13 ángulos](registro.json), a 812 píxeles de alto, el máximo se obtuvo a 36° (85,245 %), frente al 85,079 % a 37°. Se mantuvieron los 37° para comparar la lámina con el visor y las pruebas de pintura. El cambio desde la primera versión incluye los efectos de la pose, la cámara y la malla.
+Los rasgos internos se miden por separado. En los [retratos de tres cuartos](rasgos.json), el desnivel entre los centros de los iris equivale al 4,665 % de la altura de la cabeza en el dibujo y al 0,087 % en el modelo. Para revisar también la sonrisa, la flor y el pendiente, consulta el [estudio de rasgos](RASGOS.md).
+
+La cámara ortográfica abarca 1,79 m en vertical, con el centro a 0,84 m del suelo. La lámina de 1.160 píxeles de alto usa giros de 0°, 37°, 90° y 180°. En el [barrido independiente de 13 ángulos](registro.json), a 812 píxeles de alto, el máximo se obtuvo a 36° (85,149 %), frente al 85,083 % a 37°. Se mantuvieron los 37° para comparar la lámina con el visor y las pruebas de pintura. El cambio desde la primera versión incluye los efectos de la pose, la cámara y la malla.
 
 Para separar la figura del fondo, [siluetas.mjs](siluetas.mjs) toma la mediana de cada canal en los 36 × 36 píxeles de la esquina superior izquierda. Los fondos RGB son (254, 254, 254) en el dibujo y (240, 243, 248) en el render. Se conserva un píxel si `max(|ΔR|, |ΔG|, |ΔB|) > 22`, con canales de 8 bits. Por ejemplo, (218, 243, 248) difiere del segundo fondo en 22 niveles y queda fuera. Con rojo 217 ya entra. Se centra cada figura una sola vez en una cuadrícula de 500 × 1.000 píxeles. Todas las franjas comparten esa alineación.
 
 | Umbral RGB | Dibujo en tres cuartos | Modelo a 37° | Dibujo de perfil | Modelo de perfil |
 | ---: | ---: | ---: | ---: | ---: |
-| 14 | 16,45 % | 16,70 % | 16,20 % | 16,97 % |
-| 22 | 15,66 % | 16,70 % | 16,21 % | 16,97 % |
-| 32 | 15,66 % | 16,64 % | 16,21 % | 16,36 % |
+| 14 | 16,45 % | 16,53 % | 16,20 % | 16,53 % |
+| 22 | 15,66 % | 16,45 % | 16,21 % | 16,54 % |
+| 32 | 15,66 % | 16,47 % | 16,21 % | 16,47 % |
 
 Los anchos de cabeza incluyen pelo y adornos y se expresan como porcentaje de la altura completa de cada figura. Algunos mechones claros se confunden con el fondo según el umbral. En [medidas.json](medidas.json), `sensitivity` repite las cotas a 14, 22 y 32. La IoU publicada usa solo 22.
 
@@ -43,7 +47,7 @@ Los anchos de cabeza incluyen pelo y adornos y se expresan como porcentaje de la
 
 [![Sección horizontal de las capas y el cuerpo](corte.png)](Cortes.html)
 
-La prenda se construye sobre un molde sin tacón. Después se adapta al cuerpo, al calzado y a la pose. El [ensayo de proporciones](controles.json) usa el [paquete de P30](paquete.json) y la receta de Atelier. Al subir `animeProportions` de 0 a 1 sin cambiar los demás controles, el cinturón se estrecha más que la falda. En los tres casos la figura mide 1.683,797 mm en la pose de enlace (A).
+La prenda se construye sobre un molde sin tacón. Después se adapta al cuerpo, al calzado y a la pose. El [ensayo de proporciones](controles.json) usa el [paquete de P36](paquete.json) y la receta de Atelier. Al subir `animeProportions` de 0 a 1 sin cambiar los demás controles, el cinturón se estrecha más que la falda. En los tres casos la figura mide 1.682,175 mm en la pose de enlace (A). La coronilla queda 1,622 mm más baja que en P30 y los anchos de la ropa se conservan.
 
 | `animeProportions` | Ancho del cinturón | Ancho de la falda | Ancho de la capa |
 | ---: | ---: | ---: | ---: |
@@ -51,22 +55,22 @@ La prenda se construye sobre un molde sin tacón. Después se adapta al cuerpo, 
 | 0,5 | 225,116 mm | 476,983 mm | 454,644 mm |
 | 1 (Atelier) | 162,406 mm | 419,452 mm | 402,686 mm |
 
-El control de [proporciones ilustradas](https://github.com/nglmercer/3d-gen/blob/feat/anime-style/docs/illustrated-body.md) modifica el tronco, las piernas y sus prendas antes de situar el esqueleto. El control general `proportions` también puede cambiar la estatura. Al fijar solo este último en 1 sobre la receta de Atelier, la altura pasa a 1.689,247 mm y el cinturón mide 156,116 mm de ancho.
+El control de [proporciones ilustradas](https://github.com/nglmercer/3d-gen/blob/feat/anime-style/docs/illustrated-body.md) modifica el tronco, las piernas y sus prendas antes de situar el esqueleto. El control general `proportions` también puede cambiar la estatura. Al fijar solo este último en 1 sobre la receta de Atelier, la altura pasa a 1.687,624 mm y el cinturón mide 156,116 mm de ancho.
 
-La tabla siguiente compara el dibujo con la silueta de P30 en la pose `Reference`. Cada cota se expresa como porcentaje de la altura de su figura.
+La tabla siguiente compara el dibujo con la silueta de P36 en la pose `Reference`. Cada cota se expresa como porcentaje de la altura de su figura.
 
-| Cota | Dibujo de frente | P30 de frente | Dibujo de espaldas | P30 de espaldas |
+| Cota | Dibujo de frente | P36 de frente | Dibujo de espaldas | P36 de espaldas |
 | --- | ---: | ---: | ---: | ---: |
-| Ancho de cinturón | 9,53 % | 9,59 % | 9,15 % | 9,59 % |
-| Ancho de capa | 22,37 % | 21,64 % | 22,13 % | 21,64 % |
-| Altura del cinturón desde la coronilla | 31,09 % | 31,42 % | 31,39 % | 31,42 % |
-| Nivel del bajo desde la coronilla | 51,96 % | 52,05 % | 52,52 % | 52,05 % |
+| Ancho de cinturón | 9,53 % | 9,59 % | 9,15 % | 9,60 % |
+| Ancho de capa | 22,37 % | 21,64 % | 22,13 % | 21,66 % |
+| Altura del cinturón desde la coronilla | 31,09 % | 31,42 % | 31,39 % | 31,35 % |
+| Nivel del bajo desde la coronilla | 51,96 % | 52,05 % | 52,52 % | 52,01 % |
 
 El nivel del bajo usa el comienzo del hueco persistente entre las piernas. La manga oculta parte del cinturón de lado, por lo que solo se evalúa su anchura en frente y espalda. El dibujo da dos anchuras de cinturón distintas. En proyección ortográfica, el cinturón del modelo mide 162,406 mm de ancho tanto de frente como de espaldas. Esta diferencia acota la fidelidad posible.
 
 La [proyección de perfil a 90°](patron.json) mide la profundidad completa de cada pieza en `Reference`, incluidas las partes ocultas. El cinturón alcanza 170,091 mm, la esclavina con ribete y forro 221,168 mm y la falda exterior 354,357 mm. En la pose de enlace, las profundidades de la esclavina y la falda son 221,689 y 354,282 mm, respectivamente.
 
-El mayor desfase vertical es el bajo trasero, 0,460 puntos más alto en la malla. El [segundo cuerpo](../modelo/lirio.png) usa el mismo uniforme y otro ajuste. [Lirio](../modelo/Lirio.params.json) lleva `animeProportions` en 0,87 y [Atelier](../modelo/Atelier.params.json) en 1. Lirio también cambia estatura, peso, musculatura y el control general `proportions`. Para aislar el efecto de las proporciones ilustradas hay que variar únicamente `animeProportions` sobre Atelier. La [receta humana](../modelo/Humano.params.json) y la [receta de control anime](https://github.com/nglmercer/3d-gen/blob/feat/anime-style/examples/anime/aster.params.json) conservan el cuerpo estándar y el vestuario de catálogo.
+Según las [cotas originales](medidas.json), el mayor desfase vertical corresponde al bajo trasero, 0,504 puntos porcentuales más alto en la malla. El [segundo cuerpo](../modelo/lirio.png) usa el mismo uniforme y otro ajuste. [Lirio](../modelo/Lirio.params.json) lleva `animeProportions` en 0,87 y [Atelier](../modelo/Atelier.params.json) en 1. Lirio también cambia estatura, peso, musculatura y el control general `proportions`. Para aislar el efecto de las proporciones ilustradas hay que variar únicamente `animeProportions` sobre Atelier. La [receta humana](../modelo/Humano.params.json) y la [receta de control anime](https://github.com/nglmercer/3d-gen/blob/feat/anime-style/examples/anime/aster.params.json) conservan el cuerpo estándar y el vestuario de catálogo.
 
 ## 3. Forro, galones y pliegues
 

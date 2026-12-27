@@ -1,9 +1,9 @@
 {
   "archivo": "Atelier.glb",
   "sha256": {
-    "original": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
-    "instantaneo": "85003de0d9cab582e8f960efa6ccd2b02efddb873eb1b1d34daba2f071f6b2d0",
-    "fijo": "1c099638abf407c8ff4aaa1651e395dbaf05eb018503481345fb590ef42257a6"
+    "original": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+    "instantaneo": "03fb7709eaa867d9f73269728f19a42ad34b511252541e51c91c2ba4954744ed",
+    "fijo": "e9068220bbb485915154c1f72deea3d3538baa907e79b32295323564d93cb87f"
   },
   "pistas_reemplazables": 80,
   "pistas_modificadas": {

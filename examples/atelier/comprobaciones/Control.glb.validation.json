@@ -2,7 +2,7 @@
   "uri": "Control.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-27T03:02:35.703Z",
+  "validatedAt": "2026-12-27T03:55:43.889Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 2,
@@ -142,5 +142,5 @@
     "maxInfluences": 4,
     "maxAttributes": 5
   },
-  "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4"
+  "sha256": "12489d6d72b82793e0590a15a6331ea5250236043bcfa8d835c93ef4e49280d2"
 }

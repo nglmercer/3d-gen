@@ -2,7 +2,7 @@
 
 [Ver los dos hombros de Atelier](hombros-atelier.png) · [Ver los dos hombros de Lirio](hombros-lirio.png)
 
-En **P30**, el ajuste de mangas elimina los casos de piel por delante de la tela en los rayos muestreados. En el gesto con ambos brazos en alto, el volumen mínimo de la banda del codo fue del 90,74 % del volumen de enlace en Atelier y del 91,50 % en Lirio.
+En **P36**, el ajuste de mangas elimina los casos de piel por delante de la tela en los rayos muestreados. En el gesto con ambos brazos en alto, el volumen mínimo de la banda del codo fue del 90,74 % del volumen de enlace en Atelier y del 91,50 % en Lirio. Los resultados se mantienen desde P30. El [cambio de coronilla y nuca](coronilla.json) solo afectó al pelo de Atelier.
 
 Cada fila muestra una clave del GLB de ensayo. Las láminas reúnen Reference al inicio, Idle, Walk, Run y Wave a 0,60 s, y Cheer a 1/6 s. La primera vista es frontal. Los recortes miran cada sisa a 62° y 122° desde el frente y 20° desde abajo. Se usaron las posiciones, los pesos, las expresiones y el color de las texturas del GLB, sin iluminación añadida. Las referencias derecha e izquierda corresponden al personaje.
 
@@ -38,7 +38,7 @@ La opción `--control` exporta también un archivo terminado en `-control.glb`. 
 
 ## Resultados del ensayo
 
-El ensayo bilateral de P30 usa dos recetas adultas con el mismo paquete. Cada GLB ajustado tiene 89 huesos y 34 expresiones. Se miden **259 claves por archivo** entre Idle (97), Walk (34), Run (23), Wave (49), Reference (31) y Cheer (25). Las 31 claves de Reference repiten la misma pose. Cheer solo se añade a las copias de ensayo.
+El ensayo bilateral de P36 usa dos recetas adultas con el mismo paquete. Cada GLB ajustado tiene 89 huesos y 34 expresiones. Se miden **259 claves por archivo** entre Idle (97), Walk (34), Run (23), Wave (49), Reference (31) y Cheer (25). Las 31 claves de Reference repiten la misma pose. Cheer solo se añade a las copias de ensayo.
 
 En cada archivo se lanzaron 209.272 rayos hacia las sisas y 43.512 hacia la zona bajo la capa junto al cuello, **252.784 en total**. La salida de [probar-mangas.mts](probar-mangas.mts) registró 440 vértices adicionales en la máscara de cada cuerpo, 193 del brazo y 27 de la costura por lado.
 
@@ -67,7 +67,7 @@ El [estudio del codo derecho de Atelier](manga.json) mide también el propio GLB
 
 ### Capa, corbatín y mangas
 
-En P30, [capa.py](capa.py) comprueba 21 parejas en 205 poses por cuerpo. Son la pose de enlace, una muestra de Reference y las 203 claves de Idle, Walk, Run y Wave, incluido el cierre de Walk a 1,075 s. En [capa.json](capa.json), todos los máximos de `peak_pairs` son cero en ambos cuerpos. Para repetir esta comprobación y la de guantes con Blender, ejecuta `bash examples/atelier/diagnostico/mediciones.sh --capas` desde la raíz.
+En P36, [capa.py](capa.py) comprueba 21 parejas en 205 poses por cuerpo. Son la pose de enlace, una muestra de Reference y las 203 claves de Idle, Walk, Run y Wave, incluido el cierre de Walk a 1,075 s. En [capa.json](capa.json), todos los máximos de `peak_pairs` son cero en ambos cuerpos. Para repetir esta comprobación y la de guantes con Blender, ejecuta `bash examples/atelier/diagnostico/mediciones.sh --capas` desde la raíz.
 
 | Superficies enfrentadas | Parejas |
 | --- | ---: |
@@ -76,7 +76,7 @@ En P30, [capa.py](capa.py) comprueba 21 parejas en 205 poses por cuerpo. Son la 
 | Una cola del corbatín con su filete frente a la otra | 1 |
 | Cada cola y el conjunto de las alas frente a levita, pechera, capa, ribete y forro | 15 |
 
-El nudo y el engaste del cuello quedan fuera de estas parejas. Las 205 poses de P30 corresponden a los GLB de entrega y excluyen Cheer. El [ensayo anterior a P28](https://github.com/nglmercer/3d-gen/blob/7c53e147095d521a37cd0a52d18b99632fe1b4cc/examples/atelier/diagnostico/MANGAS.md) sí comprobó las cinco primeras parejas en las 25 claves de Cheer sin detectar cruces. Esa observación es histórica.
+El nudo y el engaste del cuello quedan fuera de estas parejas. Las 205 poses de P36 corresponden a los GLB de entrega y excluyen Cheer. El [ensayo anterior a P28](https://github.com/nglmercer/3d-gen/blob/7c53e147095d521a37cd0a52d18b99632fe1b4cc/examples/atelier/diagnostico/MANGAS.md) sí comprobó las cinco primeras parejas en las 25 claves de Cheer sin detectar cruces. Esa observación es histórica.
 
 ### Guantes en la pose de referencia
 
@@ -88,7 +88,7 @@ blender -b --factory-startup -t 1 --python-exit-code 1 --python examples/atelier
 
 El programa comprueba que las matrices de la pose Reference sean constantes. Cuenta los cruces entre triángulos de cada guante sin vértices comunes y los cruces con todo `Dress`. Después calcula la menor distancia de cada vértice del guante a las caras de la falda y sus adornos (paneles 82–156). Las aristas pueden acercarse más entre vértices. Los resultados se imprimen en la terminal.
 
-En la [pose Reference](../src/referencia.mts) de P30, la salida de [guantes.py](guantes.py) registra cero cruces internos y cero cruces con el uniforme en los cuatro guantes. El menor margen muestreado fue el de la mano izquierda de Lirio.
+En la [pose Reference](../src/referencia.mts) de P36, la salida de [guantes.py](guantes.py) registra cero cruces internos y cero cruces con el uniforme en los cuatro guantes. El menor margen muestreado fue el de la mano izquierda de Lirio.
 
 | Distancia a la falda | Atelier | Lirio |
 |---|---:|---:|
@@ -97,13 +97,13 @@ En la [pose Reference](../src/referencia.mts) de P30, la salida de [guantes.py](
 
 ### Identificación de los archivos
 
-En P30 las huellas de los GLB de entrega en [capa.json](capa.json) coinciden con `entrega.sha256` en los informes bilaterales de ambos cuerpos. La de Atelier coincide también con la de [manga.json](manga.json). Las copias con ajuste y Cheer conservan los cinco clips de la entrega y su bloque binario original, 19.102.808 bytes para Atelier y 16.766.024 para Lirio. El campo `sha256` de cada informe bilateral identifica el archivo ensayado.
+En P36 las huellas de los GLB de entrega en [capa.json](capa.json) coinciden con `entrega.sha256` en los informes bilaterales de ambos cuerpos. La de Atelier coincide también con la de [manga.json](manga.json). Las copias con ajuste y Cheer conservan los cinco clips de la entrega y su bloque binario original, 19.102.808 bytes para Atelier y 16.766.024 para Lirio. El campo `sha256` de cada informe bilateral identifica el archivo ensayado.
 
 | Receta | GLB | SHA-256 |
 |---|---|---|
-| Atelier | Entrega | `791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f` |
-| Atelier | Ensayo con Cheer | `5339cc1c0d00d2fc9fa3549d4b6c671c1b2c952f4787019b3334f7d80ab658e5` |
-| Atelier | Control con Cheer | `31f3011e03b871ff020b028fe84c367abb68242bf70409ae51f436b75f7a6f25` |
+| Atelier | Entrega | `1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553` |
+| Atelier | Ensayo con Cheer | `203e996c40f230b6e2f68b37b25b7c702f0332427f18a3453e30abb590fd85f9` |
+| Atelier | Control con Cheer | `3762e62cfda3a052d88cf9ee21d5ac447bc37abbf85ab51896e61d19e238671d` |
 | Lirio | Entrega | `2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae` |
 | Lirio | Ensayo con Cheer | `5effc302cdebfd9bfb024d53aedcb4f8b6d37aa59c9f825fba3d4fc14bf3b089` |
 | Lirio | Control con Cheer | `123d7a620ab1ef3ddc222b995bbccc1212cddc727d8bac24229cf26260182640` |

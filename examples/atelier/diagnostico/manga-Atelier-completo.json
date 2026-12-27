@@ -1,6 +1,6 @@
 {
   "archivo": "Atelier.glb",
-  "sha256": "5339cc1c0d00d2fc9fa3549d4b6c671c1b2c952f4787019b3334f7d80ab658e5",
+  "sha256": "203e996c40f230b6e2f68b37b25b7c702f0332427f18a3453e30abb590fd85f9",
   "huesos": 89,
   "morfos": 34,
   "distancia_hombros_mm": 219.111,
@@ -539,7 +539,7 @@
   },
   "entrega": {
     "archivo": "Atelier.glb",
-    "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+    "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
     "clips_compartidos": [
       "Idle",
       "Walk",

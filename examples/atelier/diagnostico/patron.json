@@ -10,7 +10,7 @@
   "sha256": {
     "pack/origen/uniforme.obj": "48ab46ece7aa253cd77662df9cc6afc2f1214e37d9316eb87865f7a8f016e03e",
     "pack/molde/mujer.obj": "aae8d2bab22110b82e1f7d6623df00adc74bf4c6ab62aba5a0458d8e5f7300f4",
-    "modelo/Atelier.glb": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f"
+    "modelo/Atelier.glb": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553"
   },
   "piezas_obj_y_celdas_uv_16x16": {
     "capa_con_ribete_y_forro": [

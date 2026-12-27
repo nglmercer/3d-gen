@@ -4,9 +4,9 @@ The [fork's issue list](https://github.com/nglmercer/3d-gen/issues?q=is%3Aissue)
 
 ## [1 · Continuous short hem](https://github.com/nglmercer/3d-gen/issues/1)
 
-**Reproduce.** In `Ver.html` open Run at 0.40 and 0.70 seconds, pause, and compare **Originales** with **Con vuelo**. Turn off the viewer correction to inspect the portable result.
+**Reproduce.** In `Ver.html` open Run at 0.40 and 0.70 seconds, pause, and compare **Sin vuelo** with **Con vuelo**. Turn off the viewer correction to inspect the portable result.
 
-The [before](comprobaciones/carrera-antes.png) and [after](comprobaciones/carrera-despues.png) GLBs share all bytes except the joint indices and weights. The new 16-joint hem follows both thighs with a damped response. In the Blender sweep, 57 of 203 control poses had at least one contact on each body. The revised pair had zero. The worst edge stretch on Atelier goes from 33.425× to 1.664× over the full sweep, and on Lirio from 42.119× to 1.657×. See [the binary check](src/pareja.mjs), [motion tests](src/control.mjs) and [opt-in and fallback tests](../../scripts/packs-check.ts).
+The [before](comprobaciones/carrera-antes.png) and [after](comprobaciones/carrera-despues.png) GLBs share all bytes except the joint indices and weights. The new 16-joint hem follows both thighs with a damped response. In the Blender sweep, 57 of 203 control poses had at least one contact on each body. The revised pair had zero. The worst edge stretch on Atelier goes from 4.063× to 1.732× over the full sweep, and on Lirio from 3.625× to 1.738×. These controls already share the [new hip anchors](diagnostico/PLIEGUES.md). The added local vertical separation at the two Run peaks increases by 2–3.4 mm as the hem lifts clear of the thigh. See [the binary check](src/pareja.mjs), [motion tests](src/control.mjs) and [opt-in and fallback tests](../../scripts/packs-check.ts).
 
 ## [2 · Delivery across players](https://github.com/nglmercer/3d-gen/issues/2)
 
@@ -18,13 +18,23 @@ The extra joints are standard animation targets. The optional viewer correction 
 
 Install [the two-piece pack](pack/Aster.ara-pack.json) via [Detailed → Clothing](vistas/ara-ropa.png). The [editor test](visor/editor.mjs) exercises import, saving, reopening, reloading and the four motions. Compare [the close-up](vistas/ara-detalle.png) and [Lirio in the editor](vistas/ara-lirio.png). The additional mask is limited to the upper arm and adjoining closed seam. Four auxiliary joints control the shoulder and elbow bends.
 
-The [bilateral probe](diagnostico/MANGAS.md) includes raised arms. Among 252,784 rays per body, the visible-skin count falls from 3,721 to 0 for Atelier and 5,492 to 0 for Lirio. The minimum retained elbow volumes are 90.74% and 91.50%. The [cape audit](diagnostico/capa.json) also checks five surface pairs over 205 poses on each body.
+The [bilateral probe](diagnostico/MANGAS.md) includes raised arms. Among 252,784 rays per body, the visible-skin count falls from 5,606 to 0 for Atelier and 7,496 to 0 for Lirio. The minimum retained elbow volumes are 90.74% and 91.50%. The [cape audit](diagnostico/capa.json) also checks 21 surface pairs over 205 poses on each body.
 
 ## [4 · Upstream design review](https://github.com/nglmercer/3d-gen/issues/4)
 
 The [control recipe](modelo/Humano.params.json) and [anime recipe](../anime/aster.params.json) differ only in `headStyle`. The stock human export matches the original Ara build byte for byte. The control pair retains 69 joints, 34 facial targets and 261 clips. The [generator guide](../anime/README.md) lists the trade-offs, rig and expression checks. See the [Human](comprobaciones/Humano.glb.validation.json) and [Anime](comprobaciones/Aster.glb.validation.json) validation reports.
 
 [The upstream discussion](https://github.com/olatunde85/3d-gen/issues/296) asks which extension point the maintainers prefer and what geometry budget they would accept. The [asset setup](https://github.com/nglmercer/3d-gen/commit/b6e03a0), [ZIP epoch](https://github.com/nglmercer/3d-gen/commit/d92ef32) and [painted material](https://github.com/nglmercer/3d-gen/commit/78b4e98) changes remain separate commits. Any upstream feature PR depends on that discussion.
+
+### Final head review
+
+[Overhead, high rear, back and front](diagnostico/coronilla.png) show the previous export on the top row and the revised one below. The Soft + Windswept combination now spreads the roots along the part. The outer locks curl closer to the nape. This addresses the spoke pattern at the crown and reduces the gaps visible behind the hair. The bright and dark layers still have separate tips.
+
+The [binary comparison](diagnostico/coronilla.json) finds attribute changes at 18,858 vertices exclusive to the hair group. The face, facial targets, outfit, joint weights and motion tracks are unchanged. The [petal test](../../scripts/anime-portrait-check.ts) checks regular and light sampling. To reproduce the comparison, rebuild Atelier at `748fd1e`, keep that GLB as `previous.glb`, then rebuild the current recipe in the new checkout. From the repository root run
+
+```sh
+node examples/atelier/diagnostico/coronilla.mjs previous.glb examples/atelier/modelo/Atelier.glb crown.png
+```
 
 ## [5 · Cuts, faces and cost](https://github.com/nglmercer/3d-gen/issues/5)
 
@@ -36,11 +46,13 @@ The [control recipe](modelo/Humano.params.json) and [anime recipe](../anime/aste
 
 The gold bands and return are rows of the shell. The lining follows the inner envelope of the pleats. The [source check](diagnostico/costuras.json) covers all four triangulation combinations of those surfaces without excluding attachment rows. The [pattern sections](diagnostico/Cortes.html) compare the source and two fitted states.
 
-After fitting, [Atelier](comprobaciones/capas.json) and [Lirio](comprobaciones/lirio/capas.json) have 219 samples per mode. Minimum measured lining clearances in GLB and with the viewer correction are respectively 3.456 and 2.753 mm on Atelier, 3.152 and 2.691 mm on Lirio. The five tests for intersecting surfaces all pass. The free ends of the belt knot and folds within a single panel fall outside these five tests. A separate inspection identified contact there during Run. Forcing the old full correction on the revised weights reproduces 806 and 122 pairs of crossing triangles on Atelier at the two peaks. The new CPU and shader paths blend in the already skinned positions for shared hems.
+After fitting, [Atelier](comprobaciones/capas.json) and [Lirio](comprobaciones/lirio/capas.json) have 219 samples per mode. Minimum measured lining clearances in GLB and with the viewer correction are respectively 6.085 and 6.085 mm on Atelier, 6.059 and 5.731 mm on Lirio. The layer tests cover strict self-crossings in the pleats and lining, the free belt cord and trim as well as legs and gloves. [Free flaps and the attached part of the knot](diagnostico/PLIEGUES.md) are counted separately in 204 poses per body.
+
+Forcing a full second correction reproduces 530 and 84 pairs of crossing shell and lining triangles on Atelier at the two peaks. Even the earlier half correction produced four self-crossings in the Lirio Walk fold. The [sensitivity check](diagnostico/empuje.json) isolates the amount of push. In groups actually bound to the animated hem, both CPU and shader keep 75% of the posed position. Other shared hems keep their previous blend. The [shoulder trim check](diagnostico/adornos.json) still finds contacts at decorative joins with the satin.
 
 ## [7 · Reference fit](https://github.com/nglmercer/3d-gen/issues/7)
 
-Use [Compare](diagnostico/Comparar.html) for overlays and mask differences, [cross-sections](diagnostico/Cortes.html) for depth, and [the report](diagnostico/LIMITES.md) for the limits of the drawing. The fixed pose clears the embroidery. All tested relative width errors are below 10%, and front and back waist and hem levels are within 0.552 percentage points of body height. [The four-view comparison](diagnostico/registro.json) records 85.18–87.21% intersection over union, up from 66.63–71.50%. The [height and fit controls](diagnostico/controles.json) isolate the effect of illustrated proportions on the same garment. Lirio repeats the motion and coverage tests on a second adult body. Silhouette overlap cannot establish an exact likeness.
+Use [Compare](diagnostico/Comparar.html) for overlays and mask differences, [cross-sections](diagnostico/Cortes.html) for depth, and [the report](diagnostico/LIMITES.md) for the limits of the drawing. The fixed pose clears the embroidery. All tested relative width errors are below 10%, and front and back waist and hem levels are within 0.504 percentage points of body height. [The four-view comparison](diagnostico/registro.json) records 85.03–88.00% intersection over union, up from 66.63–71.50%. The [height and fit controls](diagnostico/controles.json) isolate the effect of illustrated proportions on the same garment. Lirio repeats the motion and coverage tests on a second adult body. A [second study](diagnostico/RASGOS.md) measures internal portrait features including the flower, eye and fringe. Silhouette overlap cannot establish an exact likeness.
 
 ## [8 · Paintable folds](https://github.com/nglmercer/3d-gen/issues/8)
 

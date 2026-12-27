@@ -1,6 +1,6 @@
 {
   "archivo": "Atelier.glb",
-  "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+  "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
   "superficies": [
     82,
     105
@@ -6984,7 +6984,7 @@
     }
   ],
   "base": {
-    "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4",
+    "sha256": "12489d6d72b82793e0590a15a6331ea5250236043bcfa8d835c93ef4e49280d2",
     "vertices_modificados": 40948
   },
   "maximos": {

@@ -3,36 +3,36 @@
   "reference": "fbf0086ac100a34c7eace1eac15dc1360a4d30fe03d5015f4dbf646be2a80b88",
   "overlap": {
     "frente": {
-      "head": 0.84119,
-      "jacket": 0.89181,
-      "skirtAndArms": 0.8737,
-      "legs": 0.90276,
+      "head": 0.84295,
+      "jacket": 0.89175,
+      "skirtAndArms": 0.87396,
+      "legs": 0.90296,
       "boots": 0.86232,
-      "full": 0.87971
+      "full": 0.88002
     },
     "tresCuartos": {
-      "head": 0.82313,
-      "jacket": 0.82524,
-      "skirtAndArms": 0.88486,
-      "legs": 0.86974,
-      "boots": 0.75991,
-      "full": 0.85071
+      "head": 0.82,
+      "jacket": 0.82184,
+      "skirtAndArms": 0.88549,
+      "legs": 0.87106,
+      "boots": 0.76064,
+      "full": 0.85026
     },
     "perfil": {
-      "head": 0.7965,
-      "jacket": 0.84132,
-      "skirtAndArms": 0.90364,
-      "legs": 0.87054,
-      "boots": 0.79717,
-      "full": 0.8549
+      "head": 0.80395,
+      "jacket": 0.83938,
+      "skirtAndArms": 0.9016,
+      "legs": 0.86937,
+      "boots": 0.79908,
+      "full": 0.85517
     },
     "espalda": {
-      "head": 0.84688,
-      "jacket": 0.88048,
-      "skirtAndArms": 0.85414,
-      "legs": 0.91353,
-      "boots": 0.83503,
-      "full": 0.87124
+      "head": 0.83573,
+      "jacket": 0.87522,
+      "skirtAndArms": 0.85045,
+      "legs": 0.91144,
+      "boots": 0.83569,
+      "full": 0.86706
     }
   },
   "beforeFit": [
@@ -94,7 +94,7 @@
   "models": {
     "Atelier": {
       "release": {
-        "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+        "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
         "bytes": 19240812,
         "warnings": 2,
         "codes": [
@@ -102,7 +102,7 @@
         ]
       },
       "control": {
-        "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4",
+        "sha256": "12489d6d72b82793e0590a15a6331ea5250236043bcfa8d835c93ef4e49280d2",
         "bytes": 19240812,
         "warnings": 2,
         "codes": [

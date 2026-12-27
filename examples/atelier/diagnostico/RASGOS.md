@@ -4,13 +4,13 @@
 
 El [dibujo del rostro](../referencias/Rostro.png) y el [retrato de la malla](../modelo/rostro.png) permiten juzgar el detalle. El selector **Figura completa** repite la prueba en las cabezas de la [hoja de personaje](../referencias/Aster.png) y el [modelo de cuerpo entero](../modelo/cuatro-vistas.png). Activa y desactiva **Marcas** para comprobar qué ha identificado cada muestra. El panel funciona en un navegador moderno sin servidor y abre los cuatro PNG originales.
 
-## El retrato de P30
+## El retrato de P36
 
-En **Soft + Windswept**, el ancho visible de la [camelia](../../../src/core/looks/anime/ornament.ts) se acerca al dibujo de frente y por detrás. A tres cuartos sigue siendo demasiado ancha y de perfil se queda corta. El [perfil](Rasgos.html) conserva un saliente del flequillo muy próximo al del dibujo.
+En **Soft + Windswept**, el [ajuste de la coronilla y la nuca](coronilla.json) desplazó 18.858 vértices del pelo de Atelier. La [camelia](../../../src/core/looks/anime/ornament.ts) conserva su geometría, pero se ve más estrecha de espaldas. El ancho rojo visible pasa del 15,58 % de la altura de la cabeza en P30 al 13,07 % en P36 y se aleja del 14,70 % del dibujo. A tres cuartos la flor sigue siendo demasiado ancha. El [perfil](Rasgos.html) conserva un saliente del flequillo muy próximo al del dibujo.
 
-La tabla compara el dibujo (`c82334e4105c`) con el retrato de P30 (`93e1a3f5239e`). H va de coronilla a mentón. Las diferencias expresan modelo menos dibujo en puntos porcentuales de H y se calculan antes de redondear a dos decimales. El intervalo indica qué ocurre al variar los umbrales y la altura de referencia.
+La tabla compara el dibujo (`c82334e4105c`) con el retrato de P36 (`5a850de0fda0`). H va de coronilla a mentón. Las diferencias expresan modelo menos dibujo en puntos porcentuales de H y se calculan antes de redondear a dos decimales. El intervalo indica qué ocurre al variar los umbrales y la altura de referencia.
 
-| Rasgo | Dibujo, % H | P30, % H | Diferencia | Intervalo |
+| Rasgo | Dibujo, % H | P36, % H | Diferencia | Intervalo |
 | --- | ---: | ---: | ---: | ---: |
 | Separación frontal de los iris | 31,04 | 30,75 | −0,29 | −0,94 a +0,40 |
 | Ancho frontal de la flor roja | 25,06 | 22,86 | −2,20 | −2,91 a −1,49 |
@@ -19,20 +19,20 @@ La tabla compara el dibujo (`c82334e4105c`) con el retrato de P30 (`93e1a3f5239e
 | Saliente del flequillo de perfil | 11,33 | 11,56 | +0,23 | −0,48 a +1,17 |
 | Distancia horizontal de nariz a iris de perfil | 16,92 | 13,72 | −3,21 | −3,55 a −2,88 |
 | Ancho de boca de perfil | 6,02 | 5,53 | −0,50 | −0,61 a −0,13 |
-| Ancho de la flor de perfil | 34,22 | 32,66 | −1,55 | −3,67 a −0,42 |
-| Ancho de la flor por detrás | 14,70 | 15,58 | +0,88 | +0,58 a +1,18 |
-| Distancia de la gota al eje por detrás | 49,51 | 43,43 | −6,08 | −7,00 a −5,16 |
+| Ancho de la flor de perfil | 34,22 | 32,66 | −1,55 | −3,92 a −0,42 |
+| Ancho de la flor por detrás | 14,70 | 13,07 | −1,63 | −1,91 a −1,36 |
+| Distancia de la gota al eje por detrás | 49,51 | 43,44 | −6,08 | −7,00 a −5,16 |
 
 ### Qué revisar en cada ángulo
 
-- **Frente.** La separación de los iris admite diferencias de ambos signos. La mediana sRGB del iris próximo a la flor es (47, 102, 128) en el dibujo y (48, 105, 132) en P30, con ΔE76 de 1,33. El contraste de la coronilla es menor en la malla, 29,83 frente a 43,39 L\*.
+- **Frente.** La separación de los iris admite diferencias de ambos signos. La mediana sRGB del iris próximo a la flor es (47, 102, 128) en el dibujo y (48, 105, 132) en P36, con ΔE76 de 1,33. El contraste de la coronilla sube de 29,83 L\* en P30 a 30,37 L\* en P36. En el dibujo llega a 43,39 L\*.
 - **Tres cuartos.** El iris junto a la flor queda más alto en el dibujo. En la malla los dos iris están casi al mismo nivel. El azul da ΔE76 de 5,61. El exceso de ancho de la flor se mantiene al variar los umbrales.
-- **Perfil.** La diferencia en el saliente del flequillo cambia de signo al variar los umbrales y H. El iris queda más cerca de la nariz y el trazo entre nariz y boca es más tenue en P30, con 31,08 frente a 48,36 L\*. El azul del iris da ΔE76 de 5,61.
-- **Espalda.** La gota aún queda demasiado cerca del eje. En el dibujo, su distancia horizontal al eje pasa del 40,33 % de H de frente al 49,51 % por detrás. En la malla pasa del 43,08 % al 43,43 %. Desplazar la cadena hacia fuera en una malla rígida la aleja del eje en ambas vistas ortográficas. Por detrás, la gota da ΔE76 de 4,77 y los pétalos de 12,77.
+- **Perfil.** La diferencia en el saliente del flequillo cambia de signo al variar los umbrales y H. El iris queda más cerca de la nariz y el trazo entre nariz y boca es más tenue en P36, con 31,08 frente a 48,36 L\*. El azul del iris da ΔE76 de 5,61.
+- **Espalda.** La gota aún queda demasiado cerca del eje. En el dibujo, su distancia horizontal al eje pasa del 40,33 % de H de frente al 49,51 % por detrás. En la malla pasa del 43,08 % al 43,44 %. Desplazar la cadena hacia fuera en una malla rígida la aleja del eje en ambas vistas ortográficas. Por detrás, el ΔE76 de la gota se mantiene en 4,77. El de los pétalos empeora de 12,77 en P30 a 16,01 en P36. El contraste de la coronilla desde este ángulo es mayor en la malla, 39,17 frente a 28,50 L\*.
 
 La separación horizontal entre el iris y los estambres supera la del dibujo en 3,73 puntos de H de frente y en 3,83 a tres cuartos. De perfil queda 3,54 puntos por debajo. El error RMS de estas tres vistas es **3,71 puntos de H**.
 
-**Figura completa.** Al cambiar a la otra pareja de imágenes de P30 (`e24c2845cce8` para el modelo), H de perfil pasa de 415 a 127 píxeles en el dibujo y de 398 a 152 en el modelo. El saliente mide 8,66 % y 11,84 % de H respectivamente. La diferencia de color del iris de perfil sube a 10,10 ΔE76. De frente, el ancho de la flor queda 6,31 puntos de H por debajo del dibujo. Las dos escalas usan imágenes y muestras distintas. Conviene comprobar el contorno y los colores en ambas.
+**Figura completa.** Al cambiar a la otra pareja de imágenes de P36 (`098ce680f74a` para el modelo), H de perfil pasa de 415 a 127 píxeles en el dibujo y de 398 a 152 en el modelo. El saliente mide 8,66 % y 11,84 % de H respectivamente. La diferencia de color del iris de perfil sube a 10,33 ΔE76. El ancho visible de la flor queda 6,31 puntos de H por debajo del dibujo de frente y 2,35 por detrás. Las dos escalas usan imágenes y muestras distintas. Conviene comprobar el contorno y los colores en ambas.
 
 ## La camelia de P28 a P30
 

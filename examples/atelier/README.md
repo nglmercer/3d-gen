@@ -4,7 +4,7 @@ Build an adult anime character in Ara, inspect it in a standalone glTF player an
 
 ![Atelier GLB seen from the front, three-quarter, side and back](modelo/cuatro-vistas.png)
 
-[Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Eight issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
+[Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Portrait evidence](diagnostico/RASGOS.md) · [Run remotely](diagnostico/REPRODUCIR.md) · [Eight issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
 
 ## Run it
 
@@ -36,8 +36,8 @@ Open `examples/atelier/Ver.html` directly in a WebGL 2 browser. The viewer inclu
 
 | Generated file in `examples/atelier` | What to inspect |
 | --- | --- |
-| `modelo/Atelier.glb` | Soft face, windswept hair, Camelia, 354,966 triangles, 19,253,484 bytes |
-| `modelo/Lirio.glb` | Classic face, short crop, lighter hair, same pack on a different body, 304,878 triangles, 16,900,988 bytes |
+| `modelo/Atelier.glb` | Soft face, windswept hair, Camelia, 355,030 triangles, 19,240,812 bytes |
+| `modelo/Lirio.glb` | Classic face, short crop, lighter hair, same pack on a different body, 304,942 triangles, 16,903,720 bytes |
 | `comprobaciones/Control.glb` and `Control-Lirio.glb` | Matched models with automatic dress weights for comparison |
 | `modelo/*.ara-cloth.json` | Optional data used by the example viewer to reproduce Ara's leg correction |
 | `modelo/Aster.blend` | Assembled character with seven packed textures, available with `--blend` |
@@ -61,10 +61,10 @@ In `Ver.html` choose **Comparación → Ver en 3D** or **Medir el bajo**. Keep t
 
 | Pesos | Solo GLB | Ajuste de Ara |
 | --- | --- | --- |
-| Originales | [Automatic weights](vistas/visor-inicial-040.png) | [Automatic weights plus leg correction](vistas/visor-inicial-ara-040.png) |
+| Sin vuelo | [Automatic weights](vistas/visor-inicial-040.png) | [Automatic weights plus leg correction](vistas/visor-inicial-ara-040.png) |
 | Con vuelo | [Baked hem motion](vistas/visor-carrera-040.png) | [Baked motion plus the shared-hem correction](vistas/visor-ara-040.png) |
 
-**Automatic weights** with a sharp switch between thighs.
+**Automatic weights** on the fitted pleats, without the extra joints carrying the hem.
 
 ![Control at 0.40 and 0.70 seconds, front, side and rear](comprobaciones/carrera-antes.png)
 
@@ -72,13 +72,15 @@ In `Ver.html` choose **Comparación → Ver en 3D** or **Medir el bajo**. Keep t
 
 ![Coupled hem at the same six camera and time combinations](comprobaciones/carrera-despues.png)
 
-At 0.40 s the longest relative stretch in the lower band falls from 33.425× to 1.656× on Atelier. At 0.70 s it falls from 26.171× to 1.579×. The [control builder](src/cuerpo.mts) copies the automatic dress influences onto the same rig. A [binary comparison](src/pareja.mjs) requires that only `JOINTS_0` and `WEIGHTS_0` differ.
+At 0.40 s the longest relative stretch in the lower band falls from 4.063× to 1.707× on Atelier. At 0.70 s it falls from 2.557× to 1.699×. The skirt clears the thigh at both peaks. Maximum added vertical separation between neighbouring vertices increases from 7.64 to 10.46 mm and 8.22 to 10.26 mm respectively. The controls already benefit from the [same pleat fitting](diagnostico/PLIEGUES.md). The [control builder](src/cuerpo.mts) copies the automatic dress influences onto the same rig. A [binary comparison](src/pareja.mjs) requires that only `JOINTS_0` and `WEIGHTS_0` differ.
+
+In **Medir el bajo**, switch between **Con inercia**, [**Inmediato**](vistas/visor-apoyo-instant.png) and [**Fijo**](vistas/visor-apoyo-fixed.png) during Run or Walk. This isolates the return of the pleats, the lift from the thighs and the fixed pelvis. During playback **Ahorro al reproducir** caps the drawing buffer at 524,288 pixels and playback at 24 fps by default. Pause to inspect a full-resolution frame.
 
 - The opt-in `flared` setting distributes influence around a closed short hem. `swingHem` adds a ring of 16 joints on compatible game rigs. An additional four joints preserve shoulder and elbow volume. Response to earlier poses is sampled on the clip timeline. Standard glTF skinning plays those rotations.
-- The editor also pushes cloth away from leg capsules. A full second correction can flatten the trim and lining. The shared-hem path blends the posed and corrected positions equally on CPU and GPU. The viewer uses the same shader source. A normal GLB player needs no extra code for the baked motion.
+- The editor also pushes cloth away from leg capsules. A full second correction can flatten the trim and lining. In groups bound to the moving hem, the CPU and shader preserve 75% of the skinned position and take 25% of the full leg correction. The simpler shared hem keeps its 50% blend. See the [fixed-pose test](diagnostico/empuje.json). The viewer uses the same shader source. A normal GLB player needs no extra code for the baked motion.
 - The test measures 203 Blender poses, 57 matching walk/run samples in Three.js and 219 samples for each layer mode, including half frames and the fractional end of Walk, on each body. The [layer test](src/capas.py) includes the forced full correction at both run peaks as a negative control. A new animation that lacks keys for the extra bones needs its own motion pass. These checks cover the sampled poses and surface pairs.
 
-See the [player study](players/README.md) and [per-body results](comprobaciones/resumen.json) for the scope of each comparison.
+See the [current player study](players/v2/README.md) and [per-body results](comprobaciones/resumen.json) for the scope of each comparison.
 
 ## Fit the illustration and paint the outfit
 
@@ -87,9 +89,11 @@ From a checkout, [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagn
 | Mask overlap with the drawing | Front | Three-quarter | Profile | Back |
 | --- | ---: | ---: | ---: | ---: |
 | [First demo](https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png) | 68.64% | 66.63% | 71.50% | 70.40% |
-| [Current GLB](modelo/cuatro-vistas.png) | 87.21% | 85.18% | 85.44% | 86.49% |
+| [Current GLB](modelo/cuatro-vistas.png) | 88.00% | 85.03% | 85.52% | 86.71% |
 
-These are measured intersection-over-union scores. The gain includes the change of pose and camera. Facial resemblance, internal seams and painting require their own review. The largest relative width discrepancy in [the measured fields](diagnostico/medidas.json) is 9.52% for the head at three quarters. The largest measured vertical difference is 0.552 percentage points of height at the back hem. See the [angle sweep](diagnostico/registro.json), [profile and face](modelo/rostro.png), [second body](modelo/lirio.png) and [motion poses](modelo/movimiento.png).
+[Check the crown from above, diagonally behind, behind and in front](diagnostico/coronilla.png). The first row is the previous cut. The lower row distributes the roots along the part and brings the tips nearer the nape. Only the hair group changed. The back mask overlap decreased by 0.418 percentage points after this adjustment. The three-quarter head width error fell from 6.604% to 5.049%.
+
+These are measured intersection-over-union scores. The gain includes the change of pose and camera. Facial resemblance, internal seams and painting require their own review. The largest relative width discrepancy in [the measured fields](diagnostico/medidas.json) is 5.05% for the head at three quarters. The largest measured vertical difference is 0.504 percentage points of height at the back hem. See the [angle sweep](diagnostico/registro.json), [profile and face](modelo/rostro.png), [second body](modelo/lirio.png) and [motion poses](modelo/movimiento.png).
 
 [![Where the drawing and the rendered figure differ](diagnostico/mapa.png)](diagnostico/LIMITES.md)
 
@@ -116,7 +120,7 @@ node --import tsx examples/atelier/src/pintar.mts out/pintura/uniforme.png out/m
 ## Regenerate the evidence
 
 - `node examples/atelier/src/resumen.mjs --check` verifies file identities, measured tolerances, rig and control pairs. It runs with Node.js alone once you have the four matched GLBs and sidecars.
-- `bash examples/atelier/src/check.sh` regenerates the skinned GLBs and runs the motion and layer checks for both bodies. `bash examples/atelier/src/falda.sh` renders matched before/after boards. See [the diagnostic guide](diagnostico/LIMITES.md#8-reproducir-las-mediciones) for the pattern, paint, camera and cross-section commands. These checks use the current Camelia layout, NumPy and Blender. A changed pattern can require new panel selections.
+- `bash examples/atelier/src/check.sh` regenerates the skinned GLBs and runs the motion and layer checks for both bodies. The final sweep requires Python 3 with NumPy. `bash examples/atelier/src/falda.sh` renders matched before/after boards. See [the diagnostic guide](diagnostico/LIMITES.md#8-reproducir-las-mediciones) for the pattern, paint, camera and cross-section commands. These checks use the current Camelia layout, NumPy and Blender. A changed pattern can require new panel selections.
 - Use Chromium from the viewer's Playwright installation for the browser checks. `visor/comprobar.mjs` exercises the offline viewer, `visor/editor.mjs` imports and reopens the pack from the wardrobe, and `visor/probar-inicio.mjs` exercises the optional development launcher. These tests use fresh browser contexts.
 - For a silent 14-second film from the animated mesh, run `HILOS=3 ANCHO=960 MUESTRAS=24 LIMPIAR=1 bash examples/atelier/src/video.sh` with FFmpeg and ffprobe. Resume with the same options. Separate runs can use `--lote 1` through `--lote 14` and then `--unir`.
 

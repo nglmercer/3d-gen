@@ -28,7 +28,7 @@ bash "$D/diagnostico/mediciones.sh" --todo --plan
 
 Si ya tienes un clon superficial, ejecuta `git fetch --unshallow origin` antes de comprobar el historial. Playwright puede pedir permisos para las bibliotecas del sistema. Omite `--with-deps` si ya están instaladas. Guarda las revisiones de Ara y MakeHuman y las versiones junto a los resultados. El plan solo enumera las órdenes.
 
-## Revisar las láminas de P30 sin renderizar
+## Revisar las láminas de P36 sin renderizar
 
 Si solo necesitas comprobar las imágenes publicadas, basta con el clon y las dependencias de Node de la raíz. Ejecuta este bloque antes de reconstruir. Lee los PNG, contrasta las mediciones y el panel de rasgos, y comprueba las cinco láminas de estilos sin escribir archivos.
 
@@ -44,7 +44,7 @@ Si solo necesitas comprobar las imágenes publicadas, basta con el clon y las de
 )
 ```
 
-En P30, las huellas SHA-256 de `modelo/rostro.png` y `modelo/cuatro-vistas.png` empiezan por `93e1a3f5239e` y `e24c2845cce8`, respectivamente. Son las láminas de **Atelier** en la pose Reference. Los [estilos de Aster y Ren](../estilos/README.md) usan la animación Idle, prendas de catálogo y otro encuadre.
+En P36, las huellas SHA-256 de `modelo/rostro.png` y `modelo/cuatro-vistas.png` empiezan por `5a850de0fda0` y `098ce680f74a`, respectivamente. Son las láminas de **Atelier** en la pose Reference. Los [estilos de Aster y Ren](../estilos/README.md) usan la animación Idle, prendas de catálogo y otro encuadre.
 
 ## Reconstruir y medir
 

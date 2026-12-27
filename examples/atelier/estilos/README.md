@@ -13,18 +13,18 @@ The same Aster GLB exposes 34 facial morph targets. The four samples below hold 
 
 ![Aster facial controls](Aster-expressions.png)
 
-## P30 exports
+## P36 exports
 
 The [glTF validation report](validation.json) records zero errors for both GLBs with validator `2.0.0-dev.3.10`. It lists warning counts and the full SHA-256 digests. The stock garments use normal maps and leave tangent generation to the viewer. The heads use painted unlit atlases. Pose changes and custom outfits may require further fitting.
 
 | Recipe | GLB SHA-256 prefix | Triangles | GLB bytes | Joints | Facial targets | Warnings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [Aster](Aster.params.json) | `553204633c26` | 120,992 | 8,756,832 | 69 | 34 | 11 |
+| [Aster](Aster.params.json) | `c32dbeb7d26b` | 120,992 | 8,756,832 | 69 | 34 | 11 |
 | [Ren](Ren.params.json) | `8d4644712cfe` | 63,912 | 5,485,816 | 69 | 34 | 8 |
 
-For Aster, inspect the fringe in profile, the width of the camellia from the front and the pendant from behind. The [P30 facial measurements](../diagnostico/RASGOS.md) use the [Atelier portrait](../modelo/rostro.png) and [full figure](../modelo/cuatro-vistas.png) in the **Reference** pose. The stock outfits shown here use **Idle** and a different camera framing.
+For Aster, inspect the fringe in profile, the width of the camellia from the front and the pendant from behind. The [P36 facial measurements](../diagnostico/RASGOS.md) use the [Atelier portrait](../modelo/rostro.png) and [full figure](../modelo/cuatro-vistas.png) in the **Reference** pose. The stock outfits shown here use **Idle** and a different camera framing.
 
-The earlier portrait revision in `603c8fb` used 8,772,160 bytes for Aster. P30 uses 15,328 fewer bytes at the same triangle count. All five panels above were rendered for P30.
+The earlier portrait revision in `603c8fb` used 8,772,160 bytes for Aster. P36 uses 15,328 fewer bytes at the same triangle count. Aster’s three panels use the new crown. Ren’s geometry and both renders are unchanged.
 
 The [checksums](SHA256SUMS) cover the two GLBs and all five PNGs. A fresh checkout includes the panels and recipes. To check just the panels on Linux, run `grep '\.png$' SHA256SUMS | sha256sum --check -` in this directory. If both GLBs are alongside the PNGs, run `sha256sum --check SHA256SUMS` here to check all seven files.
 
@@ -38,7 +38,7 @@ node --import tsx examples/atelier/estilos/rebuild.mjs
 cmp examples/atelier/estilos/validation.json out/estilos/validation.json
 ```
 
-The [export script](rebuild.mjs) writes both GLBs and a validator report to `out/estilos`. The final command compares the report, including both GLB hashes, with P30. To render the same poses with Blender 5 and Cycles, run the following in Bash from the same location. The subshell keeps the render settings local to this batch.
+The [export script](rebuild.mjs) writes both GLBs and a validator report to `out/estilos`. The final command compares the report, including both GLB hashes, with P36. To render the same poses with Blender 5 and Cycles, run the following in Bash from the same location. The subshell keeps the render settings local to this batch.
 
 ```bash
 (
@@ -62,7 +62,7 @@ The [export script](rebuild.mjs) writes both GLBs and a validator report to `out
 )
 ```
 
-To compare the seven rebuilt files with P30 from the repository root, run `(cd out/estilos && sha256sum --check ../../examples/atelier/estilos/SHA256SUMS)`. Cycles output can vary by platform. If only PNG hashes differ, compare the panels at the same scale and check the Blender version and sample counts.
+To compare the seven rebuilt files with P36 from the repository root, run `(cd out/estilos && sha256sum --check ../../examples/atelier/estilos/SHA256SUMS)`. Cycles output can vary by platform. If only PNG hashes differ, compare the panels at the same scale and check the Blender version and sample counts.
 
 The [expression renderer](expressions.py) gives four temporary copies of the Idle clip independent facial weights. It leaves the source GLB unchanged. To reproduce the expression poses in a GLB player, pause Idle at 1/3 second and zero the morphs on the mesh before applying each row. Left and right follow the character.
 
@@ -75,7 +75,7 @@ The [expression renderer](expressions.py) gives four temporary copies of the Idl
 
 ## Controlled comparison
 
-**Historical benchmark.** The [three original passes](results.json) used the hair generator in `2621553` and were recorded in `9274d59`. Build time, parse time and frame rate have not been remeasured for P30.
+**Historical benchmark.** The [three original passes](results.json) used the hair generator in `2621553` and were recorded in `9274d59`. Build time, parse time and frame rate have not been remeasured for P36.
 
 To isolate the hair settings, the six benchmark exports all use the original Aster recipe, including her Classic face and jewellery. Only the cut and hair detail change. Each export has medium body detail, a 69-joint game rig and the same four clips.
 

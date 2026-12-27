@@ -6,15 +6,15 @@
     {
       "name": "Atelier",
       "changes": {},
-      "heightMm": 1683.797,
+      "heightMm": 1682.175,
       "torsoMm": 131.532,
       "depthMm": 123.363,
       "beltMm": 162.406,
       "skirtMm": 419.452,
       "capeMm": 402.686,
-      "beltPct": 9.645,
-      "beltFromTopPct": 31.429,
-      "skirtFromTopPct": 51.763,
+      "beltPct": 9.655,
+      "beltFromTopPct": 31.363,
+      "skirtFromTopPct": 51.716,
       "skirtToBelt": 2.583
     },
     {
@@ -22,15 +22,15 @@
       "changes": {
         "animeProportions": 0
       },
-      "heightMm": 1683.797,
+      "heightMm": 1682.175,
       "torsoMm": 234.476,
       "depthMm": 154.593,
       "beltMm": 287.937,
       "skirtMm": 534.569,
       "capeMm": 506.602,
-      "beltPct": 17.1,
-      "beltFromTopPct": 36.992,
-      "skirtFromTopPct": 60.269,
+      "beltPct": 17.117,
+      "beltFromTopPct": 36.931,
+      "skirtFromTopPct": 60.231,
       "skirtToBelt": 1.857
     },
     {
@@ -38,15 +38,15 @@
       "changes": {
         "animeProportions": 0.5
       },
-      "heightMm": 1683.797,
+      "heightMm": 1682.175,
       "torsoMm": 183.007,
       "depthMm": 138.975,
       "beltMm": 225.116,
       "skirtMm": 476.983,
       "capeMm": 454.644,
-      "beltPct": 13.37,
-      "beltFromTopPct": 34.211,
-      "skirtFromTopPct": 56.016,
+      "beltPct": 13.382,
+      "beltFromTopPct": 34.147,
+      "skirtFromTopPct": 55.973,
       "skirtToBelt": 2.119
     },
     {
@@ -56,15 +56,15 @@
           "torso/torso-scale-horiz": -1
         }
       },
-      "heightMm": 1683.797,
+      "heightMm": 1682.175,
       "torsoMm": 102.338,
       "depthMm": 123.363,
       "beltMm": 130.099,
       "skirtMm": 419.501,
       "capeMm": 356.583,
-      "beltPct": 7.727,
-      "beltFromTopPct": 31.429,
-      "skirtFromTopPct": 51.763,
+      "beltPct": 7.734,
+      "beltFromTopPct": 31.363,
+      "skirtFromTopPct": 51.716,
       "skirtToBelt": 3.224
     },
     {
@@ -74,15 +74,15 @@
           "hip/hip-waist": 1
         }
       },
-      "heightMm": 1683.797,
+      "heightMm": 1682.175,
       "torsoMm": 136.13,
       "depthMm": 126.035,
       "beltMm": 171.46,
       "skirtMm": 419.452,
       "capeMm": 402.686,
-      "beltPct": 10.183,
-      "beltFromTopPct": 30.173,
-      "skirtFromTopPct": 51.763,
+      "beltPct": 10.193,
+      "beltFromTopPct": 30.105,
+      "skirtFromTopPct": 51.716,
       "skirtToBelt": 2.446
     },
     {
@@ -90,15 +90,15 @@
       "changes": {
         "proportions": 1
       },
-      "heightMm": 1689.247,
+      "heightMm": 1687.624,
       "torsoMm": 127.701,
       "depthMm": 118.707,
       "beltMm": 156.116,
       "skirtMm": 421.702,
       "capeMm": 407.614,
-      "beltPct": 9.242,
-      "beltFromTopPct": 31.421,
-      "skirtFromTopPct": 51.471,
+      "beltPct": 9.251,
+      "beltFromTopPct": 31.356,
+      "skirtFromTopPct": 51.424,
       "skirtToBelt": 2.701
     },
     {
@@ -106,15 +106,15 @@
       "changes": {
         "weight": 0.25
       },
-      "heightMm": 1685.357,
+      "heightMm": 1683.735,
       "torsoMm": 124.416,
       "depthMm": 120.672,
       "beltMm": 156.853,
       "skirtMm": 408.16,
       "capeMm": 396.324,
-      "beltPct": 9.307,
-      "beltFromTopPct": 31.475,
-      "skirtFromTopPct": 51.8,
+      "beltPct": 9.316,
+      "beltFromTopPct": 31.409,
+      "skirtFromTopPct": 51.754,
       "skirtToBelt": 2.602
     },
     {
@@ -127,15 +127,15 @@
         "proportions": 1,
         "weight": 0.25
       },
-      "heightMm": 1690.782,
+      "heightMm": 1689.16,
       "torsoMm": 93.887,
       "depthMm": 117.971,
       "beltMm": 127.594,
       "skirtMm": 410.448,
       "capeMm": 352.062,
-      "beltPct": 7.546,
-      "beltFromTopPct": 30.28,
-      "skirtFromTopPct": 51.509,
+      "beltPct": 7.554,
+      "beltFromTopPct": 30.213,
+      "skirtFromTopPct": 51.463,
       "skirtToBelt": 3.217
     }
   ]
