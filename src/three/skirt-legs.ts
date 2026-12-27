@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Character } from '../core/human';
+import { HEM_RIBS } from '../core/garments/hem-rig';
 import { boneFor } from '../core/rig/poses';
 
 /** Cloth comes no closer to a leg's bone than its radius and this (metres), where it hung clear of it at rest. */
@@ -15,6 +16,10 @@ const ROW = 1024;
 const APART_KEEP = 0.6, APART_FROM = 0.15, APART_TO = 0.6;
 /** Of a calf kicked back's turn at the knee, the share sewn cloth keeps (the rest it takes from the thigh). */
 const KICK_KEEP = 0.3;
+// A shared short hem already follows both legs. A full second correction flattens its pleats, lining and trim
+// onto a single capsule. When a hem has its own animated joints, preserve more of their motion:
+// a second large push can fold the outer cloth back into itself at the end of a step.
+const SHARED_KEEP = 0.5, ANIMATED_KEEP = 0.75;
 
 /** The legs of a character that wears cloth hanging free of them (see MeshData.hang). */
 interface LegFrame {
@@ -69,7 +74,7 @@ function legFrame(ch: Character): LegFrame | undefined {
  * hips (its edges that keep their own skin too, see buildHuman), so it never tears from them.
  */
 export class SkirtLegs {
-  private constructor(private legs: LegFrame, private data: THREE.DataTexture, private near: Float32Array, private materials: number[]) {}
+  private constructor(private legs: LegFrame, private data: THREE.DataTexture, private near: Float32Array, private materials: number[], private shared?: Uint8Array) {}
 
   /** For a rigged character wearing hanging cloth, or undefined. */
   static for(ch: Character): SkirtLegs | undefined {
@@ -85,8 +90,21 @@ export class SkirtLegs {
       return Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
     };
     const materials = new Set<number>();
+    let shared: Uint8Array | undefined;
     for (const g of m.groups) {
       const I = g.indices;
+      if (m.materials[g.material]?.sharedHem) {
+        shared ??= new Uint8Array(n);
+        // Choose once per panel so the lining, waistband and vertices at a UV cut all agree.
+        // Test the binding, not just a request for swingHem (it may have fallen back).
+        const first = ch.rig?.hem?.first, joints = m.joints, weights = m.weights;
+        const animated = first !== undefined && I.some(v => {
+          for (let j = 4 * v; j < 4 * v + 4; j++)
+            if (weights[j] > 0 && joints[j] >= first && joints[j] < first + HEM_RIBS) return true;
+          return false;
+        });
+        for (const v of I) shared[v] = animated ? 2 : 1;
+      }
       for (let t = 0; t < I.length; t += 3) {
         const c = [I[t], I[t + 1], I[t + 2]];
         if (!c.some((v) => hang[v] > 0)) continue;
@@ -115,13 +133,14 @@ export class SkirtLegs {
     for (let i = 0; i < near.length; i++) if (near[i] >= 0) near[i] = slot[near[i]];
     const data = new THREE.DataTexture(tex, ROW * 3, rows, THREE.RGBAFormat, THREE.FloatType);
     data.needsUpdate = true;
-    return new SkirtLegs(legs, data, near, [...materials]);
+    return new SkirtLegs(legs, data, near, [...materials], shared);
   }
 
   /** Sets up a character's geometry and materials (indexed as the mesh's) to keep its hanging cloth off the legs. */
   dress(geometry: THREE.BufferGeometry, hang: Float32Array, materials: THREE.Material[]) {
     geometry.setAttribute('hang', new THREE.BufferAttribute(hang, 1));
     geometry.setAttribute('hangNear', new THREE.BufferAttribute(this.near, 2));
+    if (this.shared) geometry.setAttribute('sharedHem', new THREE.BufferAttribute(this.shared, 1));
     for (const i of this.materials) if (materials[i]) this.shade(materials[i]);
   }
 
@@ -164,9 +183,10 @@ export class SkirtLegs {
     const hang = mesh.geometry.getAttribute('hang')?.getX(index) ?? 0;
     if (hang <= 0.001) return target;
     const rest = new THREE.Vector3().fromBufferAttribute(mesh.geometry.getAttribute('position') as THREE.BufferAttribute, index);
-    const st = this.drapeState(mesh);
+    const st = this.drapeState(mesh), skinned = this.shared?.[index] ? target.clone() : undefined;
     if (this.legs.drape) target.copy(this.drapePoint(mesh, index, rest, st));
-    return target.add(this.offLegs(mesh, rest, target.clone(), st).multiplyScalar(hang));
+    target.add(this.offLegs(mesh, rest, target.clone(), st).multiplyScalar(hang));
+    return skinned ? target.lerp(skinned, this.shared![index] === 2 ? ANIMATED_KEEP : SHARED_KEEP) : target;
   }
 
   /** The legs' bone matrices (as THREE.Skeleton.boneMatrices holds them): left thigh, left shin, right thigh, right shin. */
@@ -260,6 +280,7 @@ export class SkirtLegs {
 #ifdef USE_SKINNING
 attribute float hang;
 attribute vec2 hangNear;
+${this.shared ? 'attribute float sharedHem;' : ''}
 uniform highp sampler2D hangData;
 const vec3 legJoint[6] = vec3[6](${legs.joints.map(vec).join(', ')});
 const float legRadius[14] = float[14](${legs.radius.map(f).join(', ')});
@@ -339,7 +360,9 @@ ${legs.drape ? `  vec4 s = bindMatrix * vec4(p, 1.0), o = vec4(0.0);
 // A hanging point skinned with the drape and pushed off the legs by its hang.
 vec3 hangSkin(vec3 p, vec4 joints, vec4 weights, float h, vec3 st) {
   vec3 q = drapePoint(p, joints, weights, st);
-  return q + offLegs(p, q, st) * h;
+  q += offLegs(p, q, st) * h;
+  ${this.shared ? `if (sharedHem > 0.5) return mix(q, skinPoint(p, joints, weights), sharedHem > 1.5 ? ${f(ANIMATED_KEEP)} : ${f(SHARED_KEEP)});` : ''}
+  return q;
 }
 // A point of the data texture, skinned, draped and pushed off the legs; its rest point in \`rest\`.
 vec3 hangPoint(float slot, vec3 st, out vec3 rest) {
@@ -376,7 +399,7 @@ vec3 hangPoint(float slot, vec3 st, out vec3 rest) {
   transformed += legOffset;
 #endif`);
     };
-    material.customProgramCacheKey = () => `${key()}|legs${legs.drape ? '+drape' : ''}:${legs.bones.join(',')}:${legs.joints.flat().map(f).join(',')}:${legs.radius.map(f).join(',')}`;
+    material.customProgramCacheKey = () => `${key()}|legs${legs.drape ? '+drape' : ''}${this.shared ? '+shared' : ''}:${legs.bones.join(',')}:${legs.joints.flat().map(f).join(',')}:${legs.radius.map(f).join(',')}`;
   }
 }
 

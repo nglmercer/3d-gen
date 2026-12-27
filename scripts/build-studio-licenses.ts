@@ -23,7 +23,8 @@ export function studioLicenses(): Plugin {
       for (const name of ['LICENSE', 'README.md', 'package.json']) files[`mediabunny-${pkg.version}/${name}`] = readFileSync(join(root, name));
       const emit = (name: string, source: string | Uint8Array) => this.emitFile({ type: 'asset', fileName: `third-party/mediabunny/${name}`, source });
       emit('LICENSE.txt', readFileSync(join(root, 'LICENSE')));
-      emit('source.zip', zipSync(files, { level: 9, mtime: new Date('1980-01-01T00:00:00Z') }));
+      // fflate writes local time. UTC midnight falls in 1979 west of UTC, outside the ZIP date range.
+      emit('source.zip', zipSync(files, { level: 9, mtime: new Date(1980, 0, 1) }));
       emit('NOTICE.txt', `Mediabunny ${pkg.version}\nCopyright (c) 2026-present, Vanilagy and contributors\nLicence: ${pkg.license}\n\nAra Studio uses the unmodified Mediabunny library for MP4 encoding and muxing.\nThe exact original source used by this build is available in source.zip in this directory.\nIts licence is included in LICENSE.txt and in the source archive.\n\nUpstream: https://github.com/Vanilagy/mediabunny\nPackage: https://www.npmjs.com/package/mediabunny/v/${pkg.version}\n`);
     },
   };

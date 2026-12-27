@@ -12,6 +12,8 @@ export interface AssetMaterial {
   metalness: number;
   diffuse?: string; // texture file name in assets/textures
   normal?: string;
+  /** Painted lighting in the diffuse map of a content pack garment. */
+  unlit?: boolean;
   /** Skins: `diffuse` without the short hair painted on the scalp, for shaved heads and short cuts (see scripts/bare-scalp.ts). */
   bare?: string;
   /** Outfits and hair: a light grey copy of `diffuse` that a chosen colour dyes (see scripts/outfit-dye.ts). */
@@ -94,6 +96,10 @@ export interface CatalogItem {
   states?: SewnStates;
   /** A sewn bottom that is a skirt (see garments/sewn). */
   skirt?: boolean;
+  /** The maker allows a closed, flared short hem to share the motion of both thighs. */
+  flared?: boolean;
+  /** Add secondary motion to a closed short skirt on the game rigs. */
+  swingHem?: boolean;
 }
 
 export interface Slider {

@@ -117,12 +117,15 @@ Each garment in `pack.json`:
 | `file` | The garment, next to `pack.json`: OBJ, GLB or glTF, with UVs |
 | `texture` | Its colour texture: PNG or JPEG |
 | `normal` | Its normal map: PNG or JPEG |
+| `unlit` | Set to `true` for painted light and shadow. The builder, Studio and GLB use the colour texture on both sides without scene lighting. A normal map has no effect in this mode. Omit for ordinary cloth. |
 | `id` | Its ID in the pack: lower-case letters, digits and underscores (the default comes from the file name) |
 | `name` | The name shown in the builder |
 | `tags` | Any of `Male`, `Female`, `Casual`, `Elegant`, `Sport`, `Work`, `Uniform`, `Historical`, `Dress`, `Swimwear`, `Sleepwear` |
 | `slot` | Where it is worn: `outfit` (the default), `top`, `bottom`, `outer`, `dress`, `feet`, `hat`, `glasses`, `bag` or `belt` (see [Garments by slot](#garments-by-slot)) |
 | `legs` | `true` for trousers and shorts: the crotch follows the groin as the legs part, and the legs are never held together like a skirt |
 | `skirt` | `true` for a bottom that is a skirt |
+| `flared` | Optional. A dress or skirt with a closed, flared hem above the knees can share motion across both thighs. |
+| `swingHem` | Optional boolean. Requires `flared`. Add a ring of animated joints for a short closed skirt with the Game or Game Lite rig. |
 | `hold` | For a bag: `"hand"` (the default) or `"body"` |
 | `heel` | For shoes with a heel: its height in metres (0.01 to 0.15), as made on `ara3d pack body --heel` |
 | `body` | `"female"` for a garment made on the female body (the default is `"male"`) |
@@ -146,6 +149,14 @@ An outfit dresses the whole character, as Ara's full outfits do. The other slots
 | `bag` | with the accessories | `"hold": "hand"`: held in the left hand as Ara's own bags are, in place of a carried bag the character came with; `"hold": "body"` (a backpack, a shoulder bag): rigid on the trunk, over everything |
 
 Make every garment on the reference body where it is worn, except a bag held in the hand: make that on its own, in metres, with the grip of its handle at the origin, hanging down (−y) and its front toward +z.
+
+For a short flared dress, try `"slot": "dress", "flared": true`. For a separate skirt use `"slot": "bottom", "skirt": true, "flared": true`. The fitter blends the thighs across the front and back so a pleat at the centre can follow both legs during a stride. The same weights travel with a rigged GLB. In Ara the additional pose adjustment keeps half the skinned separation between layers, so the lining and pleats keep some depth as the knee rises. Leave this off for a tight skirt, a slit, or separate trouser legs. Keep enough room for the front thigh and test both sides of a full Run cycle in an independent viewer. Skin weights alone cannot guarantee clearance in every pose.
+
+For secondary motion in the exported clips, add `"swingHem": true` to a flared garment. This adds 16 helper joints under Hips, with continuous weights around the circumference and a pinned waistband. On groups weighted to these joints Ara keeps 75% of the skinned position and 25% of the leg correction. This gives pleats room to return as the foot lands. The simpler shared hem keeps the 50% blend. Each joint pivots near its own sector at the top of the moving fabric. This limits the rise of the upper pleats into waist ties without pinning the lower cloth against the thighs. The joints follow the envelope of the two thighs with a damped return sampled on the clip clock. Free arms allow space for the hem during Idle, Walk and Run. Idle uses a smaller margin. If the pack also provides sleeve joints, a lowered elbow can brush a hip panel even with the fingertips clear. Idle and Wave check this space at the elbow as well. In Wave the shoulder of the free arm can rotate outward while the raised arm follows its hand target. Held items, reach targets and hand IK retain control of the arms. The clips contain ordinary glTF joint transforms, so a standard player can reproduce the movement. Custom animations added later must also animate the extra joints, or use the simpler `flared` option. The Full rig keeps the shared weights. Rigid poses and unrigged exports have no secondary motion.
+
+For a lined cape and closed sleeves, a pack generator can supply an optional `sleeves` array in a fitted garment's mesh. It contains one unsigned byte per garment point. The [constants and binder](../src/core/garments/sleeves.ts) define 0 for ordinary fitting, 1 for the mantle and trim, 2 for the fitted bodice, 3 for the concealed sleeve crown, 55 at the upper arm, 155 at the elbow fold and 255 at the cuff. Interpolate the last four along the seam, using the same value around each ring, including the seam duplicates. Mark a crown only where it joins under the bodice. There it retains the authored depth even if the nearest body point is exposed. This field belongs to the compiled mesh. The OBJ importer does not infer it. Game rigs can use four blend joints for the shoulders and elbows. See [the sleeve test](../scripts/sleeves-check.ts) for a minimal example.
+
+Only enable `flared` and `swingHem` for a continuous closed hem above the knees. The importer checks the slot and leg metadata, but the maker must identify cuts and slits. Both the extra joints and Ara's leg adjustment approximate contact. Test your actual body, cloth layers and range of motion, including intermediate frames. A deep crouch, a kick or a garment with insufficient room can still put a leg through the fabric.
 
 A skirt (`"slot": "bottom", "skirt": true`) hangs free of the shoes, and past the knees it moves as one round both legs, shared between the hips and the thighs, so it never splits between the legs as they stride. In the apps its cloth is kept off the legs as they move: a knee stepping forward or a calf kicking back carries the cloth with it instead of coming through (exported files carry the skin weights, not this). A top tucked into it goes inside its waistband.
 
@@ -182,6 +193,8 @@ Read the source's terms before sharing a pack: some services let you use their a
 ## Use a pack
 
 ### In the builder, Studio and Play
+
+For clothes, open **Detailed → Clothing → Add clothing pack…** in the builder. Use **Choose files…** to select a `.ara-pack.json` file. Close the window when the new pack appears in the list.
 
 **Add animations…** (at the top of the builder's animation browser, and under Studio's performance picker) opens the Packs window. Drop animation files or pack files into it, or open **Add a pack by its address** and paste one. Its animations then appear under the pack's name in the builder's animation browser and Export panel, and in Studio's performance picker and category menu. Its outfits appear in the builder's **Clothing** section, under "From" and the pack's name; **Outfit colour** tints them. Its tops, outer layers, bottoms and dresses join the **Top**, **Jacket** and **Bottom** lists, its shoes and hats follow Ara's own under **Footwear** and **Hat**, and its glasses, belts and bags are ticked on under **Accessories**, "From packs".
 

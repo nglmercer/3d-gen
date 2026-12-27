@@ -1,3 +1,4 @@
+import { animeFace, animeHair, animeHairDetail, type AnimeHair } from './looks/anime/options';
 import type { Catalog } from './assets';
 import { rng } from './math';
 import type { RigType } from './rig/skeletons';
@@ -20,6 +21,16 @@ export type Detail = (typeof DETAILS)[number];
 export interface HumanParams {
   name: string;
   seed: number;
+  /** The illustrated head has its own eyes, lids, hair and ornament. */
+  headStyle?: 'human' | 'anime';
+  /** Camellia hair pin, chains and earrings. Defaults to on for the anime head. */
+  animeOrnaments?: boolean;
+  /** Blend into the long-legged illustrated silhouette after fitting the clothing, 0..1. */
+  animeProportions?: number;
+  /** Separate from the human cut. Missing fields keep the original Camellia head. */
+  animeHair?: AnimeHair;
+  animeFace?: (typeof animeFace)[number];
+  animeHairDetail?: (typeof animeHairDetail)[number];
   // Macro body controls, 0..1 (MakeHuman conventions)
   gender: number; // 0 female .. 1 male
   age: number; // 0.1875 = 11y, 0.5 = 25y, 1 = 90y
@@ -932,8 +943,14 @@ export function sanitizeParams(raw: unknown, base: HumanParams = DEFAULT_PARAMS)
   out.teeth = str(src.teeth, base.teeth, 40);
   out.expression = oneOf(src.expression, EXPRESSIONS, base.expression);
   out.detail = oneOf(src.detail, DETAILS, base.detail);
+  if (typeof src.animeProportions === 'number') out.animeProportions = num(src.animeProportions, 0, 1, 0);
   out.rig = oneOf(src.rig, ['game', 'game_lite', 'full', 'none'] as const, base.rig);
   out.restPose = oneOf(src.restPose, ['A', 'T'] as const, base.restPose);
+  if (src.headStyle === 'anime' || src.headStyle === 'human') out.headStyle = src.headStyle;
+  if (animeHair.some((v) => v === src.animeHair)) out.animeHair = src.animeHair as AnimeHair;
+  if (animeFace.some((v) => v === src.animeFace)) out.animeFace = src.animeFace as HumanParams['animeFace'];
+  if (animeHairDetail.some((v) => v === src.animeHairDetail)) out.animeHairDetail = src.animeHairDetail as HumanParams['animeHairDetail'];
+  if (typeof src.animeOrnaments === 'boolean') out.animeOrnaments = src.animeOrnaments;
   if (typeof src.imported === 'string' && /^[a-z0-9]{1,24}$/.test(src.imported)) out.imported = src.imported;
   else delete out.imported;
   out.weapon = oneOf(src.weapon, WEAPONS, base.weapon);

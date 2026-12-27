@@ -77,6 +77,10 @@ export interface PackGarment {
   slot?: GarmentSlot;
   /** A bottom that is a skirt: it hangs free of the shoes and, past the knees, moves as one round both legs. */
   skirt?: boolean;
+  /** Use shared hip and thigh weights on a closed, flared hem above the knees. */
+  flared?: boolean;
+  /** Animate a flared hem with ordinary joints in the game rigs. */
+  swingHem?: boolean;
   /** A bag's carry (default `hand`). */
   hold?: (typeof BAG_HOLDS)[number];
   /**
@@ -91,6 +95,8 @@ export interface PackGarment {
   mesh: string;
   /** Its colour texture: JPEG or PNG, base64. */
   texture: string;
+  /** The colour texture already contains the light and shade. */
+  unlit?: boolean;
   /** Its normal map (folds and weave): JPEG or PNG, base64. */
   normal?: string;
 }
@@ -241,6 +247,8 @@ export function readGarmentMesh(mesh: string, where = 'The garment'): AssetPack<
   for (let i = 0; i < uvs!.length; i++) if (!Number.isFinite(uvs![i])) fail(`${where}: mesh uvs must be numbers.`);
   for (const v of Array.from(a.deleteVerts ?? [])) if (v >= BASE_POINTS) fail(`${where}: mesh hides a point Ara's body doesn't have.`);
   if (held) return px;
+  if (a.sleeves !== undefined && (!(a.sleeves instanceof Uint8Array) || a.sleeves.length !== n))
+    fail(`${where}: mesh sleeves needs one byte per garment point.`);
   // A cloth garment may carry its points as sewn (decimetres, on the body it was made on), which its fit is measured from.
   if (a.rest !== undefined) {
     if (a.rest.length !== n * 3) fail(`${where}: mesh rest doesn't match its ${n} points.`);
@@ -304,11 +312,21 @@ export function parsePack(source: string | unknown): Pack {
           if (!(GARMENT_SLOTS as readonly unknown[]).includes(g.slot)) fail(`${at}: slot must be one of ${GARMENT_SLOTS.join(', ')}.`);
           if (g.slot !== 'outfit') out.slot = g.slot as GarmentSlot;
         }
+        if (g.unlit !== undefined && typeof g.unlit !== 'boolean') fail(`${at}: unlit must be true or false.`);
+        if (g.unlit) out.unlit = true;
         if (g.skirt !== undefined) {
           if (g.skirt !== true && g.skirt !== false) fail(`${at}: skirt must be true or false.`);
           if (g.skirt && out.slot !== 'bottom') fail(`${at}: only a bottom can be a skirt.`);
           if (g.skirt) out.skirt = true;
         }
+        if (g.flared !== undefined && typeof g.flared !== 'boolean') fail(`${at}: flared must be true or false.`);
+        if (g.flared) {
+          if (out.slot !== 'dress' && !out.skirt) fail(`${at}: flared needs a dress or a skirt.`);
+          out.flared = true;
+        }
+        if (g.swingHem !== undefined && typeof g.swingHem !== 'boolean') fail(`${at}: swingHem must be true or false.`);
+        if (g.swingHem && !out.flared) fail(`${at}: swingHem requires flared.`);
+        if (g.swingHem) out.swingHem = true;
         if (g.heel !== undefined) {
           if (typeof g.heel !== 'number' || !(g.heel >= HEEL_RANGE[0] && g.heel <= HEEL_RANGE[1])) fail(`${at}: heel is a height in metres, ${HEEL_RANGE[0]} to ${HEEL_RANGE[1]}.`);
           if (out.slot !== 'feet') fail(`${at}: only shoes have a heel.`);
@@ -320,7 +338,9 @@ export function parsePack(source: string | unknown): Pack {
           if (g.hold !== 'hand') out.hold = g.hold as PackGarment['hold'];
         }
         out.mesh = garmentMeshText(g.mesh, at);
-        if ((readGarmentMesh(out.mesh, at).meta.kind === 'carry') !== (out.slot === 'bag' && out.hold !== 'body')) fail(`${at}: ${out.slot === 'bag' && out.hold !== 'body' ? 'a bag carried in the hand is made on its own' : 'only a bag carried in the hand is made on its own'}. Build the pack again with ara3d pack build.`);
+        const meta = readGarmentMesh(out.mesh, at).meta;
+        if (meta.legs && out.flared) fail(`${at}: a flared skirt cannot have trouser legs.`);
+        if ((meta.kind === 'carry') !== (out.slot === 'bag' && out.hold !== 'body')) fail(`${at}: ${out.slot === 'bag' && out.hold !== 'body' ? 'a bag carried in the hand is made on its own' : 'only a bag carried in the hand is made on its own'}. Build the pack again with ara3d pack build.`);
         out.texture = imageText(g.texture, `${at} texture`);
         if (g.normal !== undefined) out.normal = imageText(g.normal, `${at} normal`);
         return out;

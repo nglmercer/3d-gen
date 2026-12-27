@@ -54,13 +54,13 @@ function create() {
   d.className = 'ak-keys ak-packs'; d.id = 'packs-dialog'; d.setAttribute('aria-labelledby', 'packs-title');
   d.innerHTML = `
     <div class="ak-top"><span class="ak-eyebrow">PACKS</span><button class="ak-icon" data-r="close" aria-label="Close Packs">✕</button></div>
-    <h2 id="packs-title">Add animations</h2>
-    <p class="ak-muted">Bring animations from Mixamo, Blender or motion capture. Ara fits them to every character, and they work in the builder, Studio and Play. Packs made with <code>ara3d pack</code> can bring outfits too.</p>
+    <h2 id="packs-title">Add animations or clothing</h2>
+    <p class="ak-muted">Open a <code>${PACK_EXTENSION}</code> file to add outfits, individual pieces or animations. Use the same pack in the builder, Studio and Play.</p>
     <section class="ak-add pk-import" aria-labelledby="packs-import">
-      <h3 id="packs-import" class="sr-only">Import animations</h3>
+      <h3 id="packs-import" class="sr-only">Import content packs or animations</h3>
       <div class="pk-drop" data-r="drop">
-        <strong>Drop animation files or a folder here</strong>
-        <span class="ak-muted ak-small">FBX (such as Mixamo downloads), GLB, glTF or BVH. Names and groups are filled in for you.</span>
+        <strong>Drop packs, animation files or a folder here</strong>
+        <span class="ak-muted ak-small">For individual animations, use FBX (such as Mixamo downloads), GLB, glTF or BVH.</span>
         <button class="ak-btn ak-primary" data-r="choose">Choose files…</button>
       </div>
       <div class="pk-into"><label for="packs-into">Into</label><select id="packs-into" data-r="into"></select></div>

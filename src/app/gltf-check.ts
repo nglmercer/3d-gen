@@ -44,6 +44,14 @@ async function check(lib: AssetLibrary, config: string, p: HumanParams, loopSuff
   const buf = file.data.buffer.slice(file.data.byteOffset, file.data.byteOffset + file.data.byteLength) as ArrayBuffer;
   log(`${config}: loading GLB (${(buf.byteLength / 1e6).toFixed(1)} MB)`);
   const gltf = await new GLTFLoader().parseAsync(buf, '');
+  if (p.headStyle === 'anime') {
+    const painted = new Set<string>();
+    gltf.scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      for (const m of [o.material].flat()) if (m instanceof THREE.MeshBasicMaterial && m.map) painted.add(m.name);
+    });
+    for (const name of ['Skin', 'Camellia face', 'Camellia hair']) if (!painted.has(name)) problems.push(`Missing painted material: ${name}`);
+  }
   log(`${config}: comparing clips`);
 
   let skinned: THREE.SkinnedMesh | undefined;
@@ -136,6 +144,7 @@ async function check(lib: AssetLibrary, config: string, p: HumanParams, loopSuff
       await check(lib,'game rig, fitted vehicle cabin/deck heights',{...base,vehicle:'auto',carry:'none',weapon:'none'},false),
       await check(lib, 'game rig, A-pose', { ...base, rig: 'game', restPose: 'A' }, false),
       await check(lib, 'game rig, T-pose, angry, -loop names', { ...base, rig: 'game', restPose: 'T', faceBones: true, expression: 'angry' }, true),
+      await check(lib, 'anime head, game rig, happy', { ...base, rig: 'game', headStyle: 'anime', expression: 'happy' }, false),
       await check(lib, 'lite rig', { ...base, rig: 'game_lite' }, false),
       await check(lib, 'full MakeHuman rig, fitted SUV', { ...base, rig: 'full',vehicle:'suv',carry:'none',weapon:'none' }, false),
       await check(lib, 'game rig, parcel and pistol', { ...base, rig: 'game', carry:'parcel',weapon:'pistol' }, false),

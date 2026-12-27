@@ -13,6 +13,8 @@ import {isFirearm} from '../props/weapons';
 import type { Vec3 } from '../math';
 import { boneFor } from '../rig/poses';
 import { boneFrame, quatOf, type Rig } from '../rig/rig';
+import { HemMotion } from './hem-motion';
+import { driveJointBlends } from '../rig/blends';
 import { clipById, type Ch, type Clip, type HandTarget, type Sample } from './clips';
 import { fist,grip } from './clips/helpers';
 import { mirrored } from './clips/mirror';
@@ -151,6 +153,7 @@ export class Animator {
   private recoveryFeet:number[];
   private recoveryFloor:number;
   private restWorld: Q[];
+  private hemMotion?: HemMotion;
   private animRest: Q[];
   private names: (string | null)[];
   private scale: number;
@@ -394,6 +397,16 @@ export class Animator {
      if(m)this.rig.bones.forEach((bone,i)=>{if(bone.parent>=0)return;frame.rot[i]=qmul(m.rotation,frame.rot[i]);const p=qrot(m.rotation,frame.rootPos.get(i)??bone.head);frame.rootPos.set(i,p.map((v,d)=>v+m.translation[d])as Vec3);});}
     else{const drift=bailoutDrift(clip.id,time);if(drift)for(const [i,p]of frame.rootPos)frame.rootPos.set(i,[p[0],p[1],p[2]-drift]);}
     this.placeParachute(frame,clip,time);
+    if (this.rig.hem) {
+      this.hemMotion ??= new HemMotion(this.rig.hem, this.rig.bones, this.restWorld);
+      this.hemMotion.drive(clip, time, frame.rot, t => this.frameOf(clip.sample(t), clip, t, {}).rot);
+      const stride = clip.id === 'run' || clip.id === 'walk';
+      const sleevedWave = clip.id === 'wave' && this.rig.blends?.some(b => b.name.endsWith('Sleeve'));
+      const freeHands = (!s.ik && (stride || clip.id === 'idle')) || sleevedWave;
+      if (freeHands && !this.rig.holds?.length && !this.rig.heldItems?.length && weapon === 'none' && !opts.reach)
+        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones, stride, s.ik);
+    }
+    if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }
     return frame;
   }
@@ -1150,10 +1163,15 @@ export class Animator {
 
   /** Frames sampled at `fps` over the clip (inclusive end), quaternion signs kept continuous. */
   bake(clip: Clip, fps = 30, opts: { rootMotion?: boolean;vehicleLift?:number;weaponPose?:WeaponPose;weaponYaw?:number;weaponPitch?:number;mirror?:boolean } = {}): { times: number[]; frames: Frame[] } {
-    const n = Math.max(2, Math.round(clip.duration * fps) + 1);
+    let n = Math.max(2, Math.round(clip.duration * fps) + 1);
+    // Preserve every regular sample and the legacy timing of unmodified rigs.
+    // A looping hem also needs the exact end for its history to wrap. Never
+    // append two times that would coincide in a glTF float32 accessor.
+    const closeHem = this.rig.hem && clip.loop;
+    if (closeHem && Math.fround((n - 1) / fps) < Math.fround(clip.duration)) n++;
     const times: number[] = [], frames: Frame[] = [];
     for (let f = 0; f < n; f++) {
-      const t = Math.min(clip.duration, f / fps);
+      const t = closeHem && f === n - 1 ? clip.duration : Math.min(clip.duration, f / fps);
       const fr = this.frame(clip, t, opts);
       if (frames.length) {
         const prev = frames[frames.length - 1];

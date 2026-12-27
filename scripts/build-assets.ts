@@ -568,7 +568,5 @@ async function main() {
   log(`textures: ${texCache.size} files, ${kb(texBytes)}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// setup-assets imports this module before it enumerates the textures for the web build.
+await main();

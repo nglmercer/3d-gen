@@ -2,6 +2,7 @@
 import { GARMENTS, garmentById, type GarmentDef, OUTFIT_SETS, PATTERNS, sewnStates, setById, sharedPieces, WEAR_EXCLUSIVE, WEAR_LABELS, type WearState, wearSeparates } from '../../core/garments';
 import { ageToYears, type HumanParams } from '../../core/params';
 import { CARRY_STYLES } from '../../core/props/carry';
+import { fitsAnime } from '../../core/looks/anime/options';
 import type { Ctx } from './context';
 import { picker, selectRow, thumb, type PickerExtra } from './controls';
 import { packOutfits, packSlot, wearPackGarment } from '../../core/packs/garments';
@@ -181,9 +182,14 @@ export function accessoriesPanel(ctx: Ctx) {
     });
     store.on('sync', () => (box.checked = store.params.accessories.includes(g.id)));
     box.checked = store.params.accessories.includes(g.id);
-    wrap.append(el('label', { className: 'acc' }, box, g.label));
+    const compatible = () => store.params.headStyle !== 'anime' || fitsAnime(g.id);
+    const label = el('label', { className: 'acc' }, box, g.label);
+    const show = () => { label.style.display = compatible() ? '' : 'none'; };
+    store.on('sync', show);
+    show();
+    wrap.append(label);
     // Colour controls for every accessory except beadwork (fixed bead palettes).
-    if (!g.patterns.includes('beadbands')) wrap.append(styleControls(ctx, () => (store.params.accessories.includes(g.id) ? g.id : '')));
+    if (!g.patterns.includes('beadbands')) wrap.append(styleControls(ctx, () => (compatible() && store.params.accessories.includes(g.id) ? g.id : '')));
   }
   return wrap;
 }
@@ -295,9 +301,14 @@ export function packAccessoriesPanel(ctx: Ctx) {
         store.set(p.accessories.includes(o.id) ? { accessories: p.accessories.filter((a) => a !== o.id) } : wearPackGarment(p, o.id));
         store.emit('sync');
       });
-      store.on('sync', () => (input.checked = store.params.accessories.includes(o.id)));
-      input.checked = store.params.accessories.includes(o.id);
-      box.append(el('label', { className: 'acc' }, input, `${o.name} (${o.slot}, ${o.pack.name})`));
+      const label = el('label', { className: 'acc' }, input, `${o.name} (${o.slot}, ${o.pack.name})`);
+      const show = () => {
+        input.checked = store.params.accessories.includes(o.id);
+        label.style.display = o.slot === 'glasses' && store.params.headStyle === 'anime' ? 'none' : '';
+      };
+      store.on('sync', show);
+      show();
+      box.append(label);
     }
   };
   render();

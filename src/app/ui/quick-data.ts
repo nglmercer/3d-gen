@@ -303,15 +303,16 @@ export const HAIR_COLOURS: Option[] = [
   ['auburn', 'Auburn', '#6a2f1e'], ['lightbrown', 'Light brown', '#7c5c42'], ['blonde', 'Blonde', '#b39563'], ['platinum', 'Platinum', '#d6cdbb'],
   ['grey', 'Grey', '#8c8c8a'], ['red', 'Red', '#8c2a1c'], ['pink', 'Pink', '#c86a96'], ['blue', 'Blue', '#3b5aa8'], ['purple', 'Purple', '#7a4aa8'],
 ].map(([id, label, swatch]) => ({ id, label, swatch }));
-/** The settings for a hair colour (beards follow the hair). */
-export function applyHairColour(id: string): Patch {
-  const c = HAIR_COLOURS.find((x) => x.id === id)!;
-  if (id === 'natural') return { hairTint: '#ffffff', hairColor: DEFAULT_PARAMS.hairColor, beardColor: DEFAULT_PARAMS.beardColor };
-  return { hairTint: c.swatch!, hairColor: c.swatch!, beardColor: c.swatch! };
+/** Anime uses the same colour as Detailed. Only Human dyes the catalogue hair and beard. */
+export function applyHairColour(p: HumanParams, id: string): Patch {
+  const { swatch } = HAIR_COLOURS.find((x) => x.id === id)!;
+  const hairColor = swatch || DEFAULT_PARAMS.hairColor;
+  if (p.headStyle === 'anime') return { hairColor };
+  return { hairColor, hairTint: swatch || DEFAULT_PARAMS.hairTint, beardColor: swatch || DEFAULT_PARAMS.beardColor };
 }
 /** Which hair colour the character has (undefined: one picked elsewhere). */
 export function hairColourOf(p: HumanParams): string | undefined {
-  if (isProceduralHair(p.hair)) return p.hairColor === DEFAULT_PARAMS.hairColor ? 'natural' : HAIR_COLOURS.find((c) => c.swatch === p.hairColor)?.id;
+  if (p.headStyle === 'anime' || isProceduralHair(p.hair)) return p.hairColor === DEFAULT_PARAMS.hairColor ? 'natural' : HAIR_COLOURS.find((c) => c.swatch === p.hairColor)?.id;
   if (p.hairTint === '#ffffff') return 'natural';
   return HAIR_COLOURS.find((c) => c.swatch === p.hairTint)?.id;
 }
@@ -416,8 +417,10 @@ export function summary(p: HumanParams): { text: string; step?: string }[] {
   const heritage = HERITAGES.find((h) => h.id === heritageOf(p))!.adj;
   const noun = years < 18 ? (g === 'man' ? 'boy' : 'girl') : g;
   const style = styleById.get(styleOf(p) ?? '');
-  const beard = g === 'man' ? beardPhrase[p.facialHair] : undefined;
-  const hair = hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
+  const anime = p.headStyle === 'anime';
+  const beard = !anime && g === 'man' ? beardPhrase[p.facialHair] : undefined;
+  const cut = p.animeHair === 'crop' ? 'short crop' : p.animeHair === 'windswept' ? 'windswept bob' : 'layered bob';
+  const hair = anime ? `with an anime face and a ${cut}` : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
   // "An" before a vowel sound: "an athletic", "an 18-year-old", "an 80-year-old".
   const first = build || String(years);
   const parts: { text: string; step?: string }[] = [{ text: /^[aeiou]/i.test(first) || /^(8|11$|18$)/.test(first) ? 'An' : 'A' }];

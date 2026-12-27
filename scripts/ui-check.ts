@@ -1,4 +1,5 @@
 import {checkMobileBuilder} from './mobile-builder-check';
+const animeOnly = process.argv.includes('--anime');
 const mobileOnly=process.argv.includes('--mobile');
 const presetsOnly=process.argv.includes('--presets-only');
 const singletReview=process.argv.includes('--singlet-review');
@@ -33,7 +34,7 @@ const CHROME = process.env.CHROME ?? [
 if (!CHROME) throw new Error('No Chrome, Chromium or Edge found: set CHROME=/path/to/browser');
 
 const DIST = join(import.meta.dirname, '../dist');
-await build({ logLevel: 'error' });
+await build({ logLevel: 'error', ...(animeOnly ? { configLoader: 'runner', cacheDir: 'out/ui-cache' } : {}) });
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.pack': 'application/octet-stream', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json',
@@ -105,6 +106,7 @@ async function waitFor(js: string, what: string, ms = 120000): Promise<void> {
 // --- The checks -------------------------------------------------------------------------------
 const results: [string, boolean, string?][] = [];
 async function step(name: string, fn: () => Promise<void>) {
+  if (animeOnly && !/loads and builds|^Quick build switches to the anime/.test(name)) return;
   if(mobileOnly&&!/loads and builds|^Mobile /.test(name))return;
   if(gownsOnly&&!/loads and builds|^Gown /.test(name))return;
   if(presetsOnly&&!/loads and builds|^Preset expansion/.test(name))return;
@@ -209,7 +211,12 @@ try {
   await buildGownThumbnails({enabled:gownsOnly,step,evaluate,waitFor,send});
   // Quick build: new visitors start there.
   const quick = (k: string) => `document.querySelector('#quick [data-k="${k}"]')`;
-  const tap = async (k: string) => evaluate(`${quick(k)}.click()`);
+  const tap = async (k: string) => {
+    // Dynamic rows (e.g. the active vehicle's actions) can be one redraw
+    // behind the mesh stats, especially when Chromium uses SwiftShader.
+    await waitFor(`!!${quick(k)}`, `Quick build option ${k}`, 10000);
+    await evaluate(`${quick(k)}.click()`);
+  };
   const sentence = () => evaluate<string>("document.querySelector('.qb-sentence').textContent");
   await step('new visitors start in Quick build', async () => {
     await waitFor(`document.body.dataset.mode === 'quick' && !!document.querySelector('.qb-sentence') && getComputedStyle(document.querySelector('#controls')).display === 'none'`, 'Quick build', 5000);
@@ -251,7 +258,8 @@ try {
     const before = await statsNow();
     await evaluate("[...document.querySelectorAll('.qb-act')].find((b) => b.textContent.includes('Undo')).click()");
     await builtAfter(before, 'the undo');
-    if (/\b1[0-7]-year-old/.test(await sentence())) throw new Error(`still a teen after undo: ${await sentence()}`);
+    // The mesh and Quick summary finish on separate frames.
+    await waitFor(`${quick('age:teen')}?.ariaPressed === 'false' && !/\\b1[0-7]-year-old/.test(document.querySelector('.qb-sentence').textContent)`, 'the adult summary after undo');
   });
   await step('Surprise me builds a character', async () => {
     const before = await statsNow();
@@ -260,18 +268,70 @@ try {
   });
   await step('Quick build dyes every hairstyle any colour, and the colour stays when the hairstyle changes', async () => {
     const tint = () => evaluate<string>("JSON.parse(localStorage.getItem('3dgen.human')).hairTint");
+    // A software renderer can take several seconds between a swatch and a completed rebuild.
+    const dye = async (colour: string, hex: string) => {
+      const key = 'hairColour:' + colour;
+      await tap(key);
+      await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '${hex}' && ${quick(key)}?.ariaPressed === 'true'`,
+        `the ${colour} dye to be saved and selected`);
+    };
     let before = await statsNow();
     await tap('hair:long01'); await builtAfter(before, 'long hair');
     for (const c of ['blonde', 'platinum', 'red']) if ((await evaluate<string>(`${quick('hairColour:' + c)}.ariaDisabled`)) === 'true') throw Error(`long hair blocks ${c}`);
-    await tap('hairColour:black');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#16120f'`, 'black hair saved as black', 5000);
-    await tap('hairColour:blonde');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#b39563'`, 'blonde hair saved as blonde', 5000);
+    await dye('black', '#16120f');
+    await dye('blonde', '#b39563');
     before = await statsNow();
     await tap('hair:afro01'); await builtAfter(before, 'an afro');
+    await waitFor(`${quick('hair:afro01')}?.ariaPressed === 'true'`, 'the afro in the Quick panel');
     if ((await tint()) !== '#b39563' || (await evaluate<string>(`${quick('hairColour:blonde')}.ariaPressed`)) !== 'true') throw Error('the colour was lost when the hairstyle changed');
-    await tap('hairColour:natural');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#ffffff'`, 'natural hair', 5000);
+    await dye('natural', '#ffffff');
+  });
+  await step('Quick build switches to the anime head and restores the human hairstyle, tint and beard colour', async () => {
+    const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
+    // An earlier rebuild can update the stats while the next Quick panel is still being drawn.
+    // Store.setCharacter persists the last successful build. Wait for its recipe and the pressed button to agree.
+    const applied = async (key: string, value: string | boolean, button: string) =>
+      waitFor(`${saved(key)} === ${JSON.stringify(value)} && ${quick(button)}?.ariaPressed === 'true'`, button);
+    if (animeOnly || !(await evaluate(`${saved('hair')} === 'afro01'`))) {
+      const before = await statsNow();
+      await tap('hair:afro01');
+      await builtAfter(before, 'setting the human cut');
+    }
+    // A catalogue dye and an independently chosen beard colour must survive an Anime swatch.
+    await tap('hairColour:blonde');
+    const beard = "[...document.querySelectorAll('#controls .ctl')].find(row => row.firstChild.textContent === 'Beard colour').querySelector('input')";
+    await evaluate(`(() => { const colour = ${beard}; colour.value = '#4a3226'; colour.dispatchEvent(new Event('change')); })()`);
+    const humanColours = `${saved('hairTint')} === '#b39563' && ${saved('beardColor')} === '#4a3226'`;
+    await waitFor(humanColours, 'separate human hair and beard colours');
+    let before = await statsNow();
+    await tap('headStyle:anime'); await builtAfter(before, 'anime head');
+    await applied('headStyle', 'anime', 'headStyle:anime');
+    if (!/anime/.test(await sentence()) || await evaluate(`!!${quick('hair:afro01')}`)) throw Error('human hairstyle still shown');
+    await tap('hairColour:purple');
+    await waitFor(`${saved('hairColor')} === '#7a4aa8' && ${quick('hairColour:purple')}.ariaPressed === 'true'`, 'anime hair colour');
+    if (!await evaluate(humanColours)) throw Error('anime colour changed the human tint or beard');
+    for (const [key, value] of [['animeHair', 'windswept'], ['animeHairDetail', 'light'], ['animeFace', 'soft'], ['animeHair', 'crop']]) {
+      await tap(key + ':' + value);
+      await waitFor(`${saved(key)} === '${value}' && ${quick(key + ':' + value)}.ariaPressed === 'true'`, key + ' saved');
+      // Let the history debounce settle before making a separate edit.
+      await new Promise((r) => setTimeout(r, 550));
+    }
+    if (!/short crop/.test(await sentence())) throw Error('Quick summary does not reflect the cut');
+    await evaluate("[...document.querySelectorAll('.qb-act')].find(b => b.textContent.includes('Undo')).click()");
+    await waitFor(`${saved('animeHair')} === 'windswept' && ${saved('animeHairDetail')} === 'light' && ${saved('animeFace')} === 'soft'`, 'undo only the cut');
+    const cutSelect = "[...document.querySelectorAll('#controls .ctl')].find(row => row.firstChild.textContent === 'Anime cut').querySelector('select')";
+    if (await evaluate(`${cutSelect}.value !== 'windswept'`)) throw Error('Detailed cut is out of sync');
+    await evaluate(`(() => { const sel = ${cutSelect}; sel.value = 'crop'; sel.dispatchEvent(new Event('change')); })()`);
+    await applied('animeHair', 'crop', 'animeHair:crop');
+    before = await statsNow();
+    await tap('ornaments:off'); await builtAfter(before, 'removing the camellia');
+    await applied('animeOrnaments', false, 'ornaments:off');
+    before = await statsNow();
+    await tap('headStyle:human'); await builtAfter(before, 'human head');
+    await applied('headStyle', 'human', 'headStyle:human');
+    await applied('hair', 'afro01', 'hair:afro01');
+    if (!await evaluate(`${humanColours} && ${quick('hairColour:blonde')}.ariaPressed === 'true'`)) throw Error('human colours were lost');
+    if (await evaluate(`!!${quick('animeHair:crop')} || ${saved('animeHair')} !== 'crop'`)) throw Error('human mode must hide and retain the anime cut');
   });
   await step('Quick build New face changes only the face, Surprise me keeps it, and Undo brings the last face back', async () => {
     type Saved = { gender: number; african: number; outfit: string; hair: string; modifiers: Record<string, number>; eyebrows: string; eyelashes: string };
@@ -341,6 +401,11 @@ try {
   await step('switching to Detailed shows every control', async () => {
     await evaluate("[...document.querySelectorAll('.mode-switch button')].find((b) => b.textContent.includes('Detailed')).click()");
     await waitFor("document.body.dataset.mode === 'detailed' && getComputedStyle(document.querySelector('#controls')).display !== 'none' && getComputedStyle(document.querySelector('#quick')).display === 'none'", 'Detailed', 3000);
+  });
+  await step('Clothing opens the same pack importer as animations', async () => {
+    await evaluate("document.querySelector('#controls .clothing-packs').click()");
+    await waitFor("!!document.querySelector('#packs-dialog[open] input[type=file][accept*=json]')", 'clothing pack chooser', 3000);
+    await evaluate("document.querySelector('#packs-dialog [data-r=close]').click()");
   });
   await step('slider rebuilds the character', async () => {
     const before = await statsNow();

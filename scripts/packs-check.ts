@@ -8,12 +8,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AnimationClip, Object3D, Texture, TextureLoader, type KeyframeTrack } from 'three';
+import { AnimationClip, Bone, BufferAttribute, BufferGeometry, Matrix4, MeshBasicMaterial, Object3D, Skeleton, SkinnedMesh, Texture, TextureLoader, Vector3, type KeyframeTrack } from 'three';
+import { SkirtLegs } from '../src/three/skirt-legs';
 import { BUILT_IN_CLIPS, CLIPS, clipById, onClipsChange } from '../src/core/anim/clips';
 import { animationGroup } from '../src/core/anim/groups';
 import { Animator } from '../src/core/anim/evaluate';
+import { bindHem } from '../src/core/garments/hem-rig';
+import { HemMotion } from '../src/core/anim/hem-motion';
+import { quatOf } from '../src/core/rig/rig';
 import { bvhTake, CMU_MAP, groundLine, parseBvh, stillFingers, uprightTake, type Take } from '../src/core/anim/mocap';
-import { qaxis, qmul, qconj, qrot } from '../src/core/anim/quat';
+import { qaxis, qmul, qconj, qrot, qfromTo, type Q } from '../src/core/anim/quat';
 import { boneMapFor, jointNames, takeFromClip } from '../src/three/anim/take-three';
 import { buildHuman } from '../src/core/human';
 import { DEFAULT_PARAMS, PRESETS, type HumanParams } from '../src/core/params';
@@ -29,6 +33,8 @@ import { fitGarment, heldGarment, referenceBodyObj } from '../src/core/packs/fit
 import { REGION } from '../src/core/garments/body';
 import { PLAIN_BOTTOM, PLAIN_BOTTOM_STYLE, PLAIN_TOP, wearSeparates } from '../src/core/garments/sets';
 import { WEAR_STATES } from '../src/core/garments/sewn';
+import { exportGLB } from '../src/export/glb';
+import { exportFBX } from '../src/export/fbx';
 import { packOutfits, packSlot, wearPackGarment } from '../src/core/packs/garments';
 import { readGarmentFile, readObj } from '../src/three/packs/garment-file';
 import { decodePack, encodePack } from '../src/core/pack';
@@ -510,9 +516,9 @@ for (let i = 0; i < body.positions.length; i += 3) {
   if (y > 0.88 && y < 1.0 && Math.abs(x) < 0.2) { hips.x = Math.max(hips.x, Math.abs(x)); hips.z0 = Math.min(hips.z0, z); hips.z1 = Math.max(hips.z1, z); }
   if (Math.abs(y - eyeY) < 0.02 && Math.abs(x) < 0.05) faceZ = Math.max(faceZ, z);
 }
-/** A midi skirt: an open tube round both legs from the hips to below the knees, flaring a little. */
-const skirtObj = (() => {
-  const rings = 14, around = 48, top = 0.98, hem = 0.38, zc = (hips.z0 + hips.z1) / 2, lines: string[] = [];
+/** One open tube round both legs from the hips down, flaring a little. */
+const skirtTube = (hem: number) => {
+  const rings = 14, around = 48, top = 0.98, zc = (hips.z0 + hips.z1) / 2, lines: string[] = [];
   for (let r = 0; r <= rings; r++) for (let a = 0; a < around; a++) {
     const t = a / around * Math.PI * 2, y = top + (hem - top) * r / rings, flare = 1.06 + 0.12 * r / rings;
     lines.push(`v ${Math.sin(t) * hips.x * flare} ${y} ${zc + Math.cos(t) * (hips.z1 - hips.z0) / 2 * flare}`);
@@ -523,7 +529,8 @@ const skirtObj = (() => {
     lines.push(`f ${q.map((v) => `${v}/${v}`).join(' ')}`);
   }
   return lines.join('\n');
-})();
+};
+const skirtObj = skirtTube(0.38);
 const slotFiles: Record<string, string> = {
   'tee.obj': shellObj(1.0, 1.45, 0.17, 0.01), 'hoodie.obj': shellObj(0.95, 1.45, 0.2, 0.035), 'trousers.obj': shellObj(0.12, 1.02, 0.3, 0.012),
   'skirt.obj': skirtObj, 'gown.obj': shellObj(0.5, 1.45, 0.3, 0.015), 'shoes.obj': shellObj(-0.01, 0.1, 0.5, 0.008), 'hat.obj': shellObj(crown - 0.09, crown + 0.1, 0.2, 0.012),
@@ -533,7 +540,7 @@ const slotFiles: Record<string, string> = {
 for (const [f, text] of Object.entries(slotFiles)) { files[f] = new TextEncoder().encode(text); files[f.replace('.obj', '.png')] = PNG; }
 const slotSource = { id: 'test-slots', name: 'Test slots', garments: [
   { file: 'tee.obj', texture: 'tee.png', slot: 'top' }, { file: 'hoodie.obj', texture: 'hoodie.png', slot: 'outer' }, { file: 'trousers.obj', texture: 'trousers.png', slot: 'bottom', legs: true },
-  { file: 'skirt.obj', texture: 'skirt.png', slot: 'bottom', skirt: true }, { file: 'gown.obj', texture: 'gown.png', slot: 'dress' }, { file: 'shoes.obj', texture: 'shoes.png', slot: 'feet' },
+  { file: 'skirt.obj', texture: 'skirt.png', slot: 'bottom', skirt: true }, { file: 'gown.obj', texture: 'gown.png', slot: 'dress', unlit: true }, { file: 'shoes.obj', texture: 'shoes.png', slot: 'feet' },
   { file: 'hat.obj', texture: 'hat.png', slot: 'hat' }, { file: 'glasses.obj', texture: 'glasses.png', slot: 'glasses' }, { file: 'belt.obj', texture: 'belt.png', slot: 'belt' },
   { file: 'tote.obj', texture: 'tote.png', slot: 'bag' }, { file: 'backpack.obj', texture: 'backpack.png', slot: 'bag', hold: 'body' },
 ] } as Parameters<typeof buildPack>[0];
@@ -623,10 +630,346 @@ await check('a pack top, bottom and outer layer are worn as separate pieces', as
   const dress = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/gown', bottom: 'test-slots/trousers' });
   assert.ok(dress.mesh.materials.some((m) => m.name === 'Dress') && !dress.mesh.materials.some((m) => m.name === 'Bottom'), 'a dress stands for the bottom');
 });
+await check('painted garments keep their colours on both sides in GLB, with ordinary materials unchanged', async () => {
+  const garment = slotPack.garments!.find((g) => g.id === 'gown')!;
+  assert.equal(garment.unlit, true);
+  assert.throws(() => parsePack({ ...slotPack, garments: [{ ...garment, unlit: 1 }] }), /unlit/);
+  assert.throws(() => parsePackSource({ ...slotSource, garments: [{ ...slotSource.garments![0], unlit: 'yes' }] }), /unlit/);
+  const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/gown' });
+  const dress = ch.mesh.materials.find((m) => m.name === 'Dress')!;
+  assert.ok(dress.unlit && dress.doubleSided && dress.inside === undefined);
+  const bytes = exportGLB(ch.mesh, 'Painted', new Map([[dress.map!, PNG]]), ch.rig);
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + new DataView(bytes.buffer).getUint32(12, true))));
+  assert.deepEqual(json.extensionsUsed, ['KHR_materials_unlit']);
+  for (const material of json.materials) {
+    if (material.name !== 'Dress') assert.equal(material.extensions, undefined);
+    else assert.deepEqual(material.extensions, { KHR_materials_unlit: {} });
+  }
+});
+await check('flared is opt-in on a short skirt or dress and shares its hem between the thighs', async () => {
+  const source = { id: 'test-flare', name: 'Short hem', garments: [
+    { file: 'short.obj', texture: 'short.png', slot: 'bottom', skirt: true, flared: true },
+  ] };
+  const fitted = new TextEncoder().encode(skirtTube(0.70));
+  const pack = await buildPack(parsePackSource(source), async (f) => f === 'short.obj' ? fitted : PNG, undefined, lib);
+  const g = pack.garments![0];
+  assert.equal(g.flared, true);
+  const src = source.garments[0];
+  for (const bad of [{ flared: 1 }, { skirt: false }, { skirt: false, slot: 'top' }]) {
+    assert.throws(() => parsePackSource({ ...source, garments: [{ ...src, ...bad }] }), /flared/);
+    assert.throws(() => parsePack({ ...pack, garments: [{ ...g, ...bad }] }), /flared/);
+  }
+  assert.throws(() => parsePackSource({ ...source, garments: [{ ...src, slot: 'dress', skirt: false, legs: true }] }), /flared/);
+  const trouser = slotPack.garments!.find((t) => t.id === 'trousers')!;
+  assert.throws(() => parsePack({ ...pack, garments: [{ ...trouser, skirt: true, flared: true }] }), /flared/);
+  const midi = slotPack.garments!.find((t) => t.id === 'skirt')!;
+  registerPack(JSON.stringify({ ...pack, garments: [g, { ...g, id: 'dress', slot: 'dress', skirt: false }, { ...midi, flared: true }] }));
+  try {
+    const same = { ...DEFAULT_PARAMS, gender: 1, detail: 'low' as const, outfit: 'none', top: 'test-slots/tee' };
+    const original = await buildHuman(lib, { ...same, bottom: 'test-slots/skirt' });
+    const long = await buildHuman(lib, { ...same, bottom: 'test-flare/skirt' });
+    assert.ok(long.mesh.materials.some((m) => m.name === 'Bottom'));
+    assert.ok(!long.mesh.materials.some((m) => m.sharedHem));
+    assert.deepEqual(long.mesh.joints, original.mesh.joints);
+    assert.deepEqual(long.mesh.weights, original.mesh.weights);
+    assert.deepEqual(long.mesh.hang, original.mesh.hang);
+    for (const rig of ['game', 'game_lite', 'full'] as const) {
+      const dress = rig === 'game_lite';
+      const ch = await buildHuman(lib, { ...DEFAULT_PARAMS, gender: 1, rig, detail: 'low', outfit: 'none',
+        ...(dress ? { top: 'test-flare/dress', bottom: 'none' } : { top: 'test-slots/tee', bottom: 'test-flare/short' }) });
+      const m = ch.mesh, points = partBones(ch, dress ? 'Dress' : 'Bottom').points;
+      let checked = 0;
+      for (const v of points) {
+        if (Math.abs(m.positions[v * 3]) > 0.014 || m.positions[v * 3 + 1] > 0.75) continue;
+        const weights = new Map<string, number>();
+        for (let k = v * 4; k < v * 4 + 4; k++) {
+          const bone = ch.rig!.bones[m.joints![k]].name;
+          weights.set(bone, (weights.get(bone) ?? 0) + m.weights![k]);
+        }
+        assert.ok(Math.abs([...weights.values()].reduce((a, b) => a + b, 0) - 1) < 1e-5);
+        for (const side of rig === 'full' ? ['upperleg01.L', 'upperleg01.R'] : ['LeftUpLeg', 'RightUpLeg'])
+          assert.ok((weights.get(side) ?? 0) > 0.3, `${rig} centre hem follows ${side} (${JSON.stringify([...weights])})`);
+        checked++;
+      }
+      assert.ok(checked >= 2, `${rig} has centre points in front and behind`);
+      assert.deepEqual(m.materials.filter((material) => material.sharedHem).map((material) => material.name), [dress ? 'Dress' : 'Bottom']);
+      if (rig === 'game') {
+        // Pose both thighs directly so this regression runs even without the optional motion capture files.
+        const geo = new BufferGeometry(), mat = new MeshBasicMaterial();
+        geo.setAttribute('position', new BufferAttribute(m.positions, 3));
+        geo.setAttribute('skinIndex', new BufferAttribute(m.joints!, 4));
+        geo.setAttribute('skinWeight', new BufferAttribute(m.weights!, 4));
+        const sk = new SkinnedMesh(geo, mat), bones = ch.rig!.bones.map((b) => {
+          const bone = new Bone();
+          bone.name = b.name; bone.position.set(...b.head); bone.updateMatrixWorld();
+          return bone;
+        });
+        sk.bind(new Skeleton(bones), new Matrix4());
+        for (const bone of bones) {
+          if (/UpLeg$/.test(bone.name)) bone.rotation.x = bone.name.startsWith('Left') ? -0.6 : 0.55;
+          bone.updateMatrixWorld();
+        }
+        sk.skeleton.update();
+        const shared = SkirtLegs.for(ch)!;
+        const regular = SkirtLegs.for({ ...ch, mesh: { ...m, materials: m.materials.map((v) => ({ ...v, sharedHem: false })) } })!;
+        regular.dress(geo, m.hang!, []);
+        assert.ok(!geo.hasAttribute('sharedHem'));
+        shared.dress(geo, m.hang!, []);
+        let offset = 0;
+        for (const v of points) {
+          const raw = sk.getVertexPosition(v, new Vector3()), pushed = regular.getVertexPosition(sk, v, new Vector3());
+          offset = Math.max(offset, raw.distanceTo(pushed));
+          assert.equal(geo.getAttribute('sharedHem').getX(v), 1);
+          assert.ok(shared.getVertexPosition(sk, v, new Vector3()).distanceTo(raw.lerp(pushed, 0.5)) < 1e-6);
+        }
+        assert.ok(offset > 0.005, 'stride engages the runtime correction');
+        shared.dispose(); regular.dispose(); sk.skeleton.dispose(); mat.dispose(); geo.dispose();
+      }
+    }
+  } finally {
+    unregisterPack('test-flare');
+  }
+});
+await check('ordinary rigs retain the original Walk samples', () => {
+  assert.equal(ch.rig!.hem, undefined);
+  assert.deepEqual(animator.bake(clipById.get('walk')!).times, Array.from({ length: 33 }, (_, i) => i / 30));
+});
+await check('animated short hems are opt-in, seekable, cyclic and limited to compatible rigs and garments', async () => {
+  const joined = skirtTube(0.70);
+  // A separate test piece has a genuine opening at the bottom of its centre seam.
+  const slit = joined.split('\n').filter(line => !/^f (481|529|577|625)\//.test(line)).join('\n');
+  assert.notEqual(slit, joined);
+  const swing = { file: 'swing.obj', texture: 'swing.png', slot: 'bottom', skirt: true, flared: true, swingHem: true };
+  const source = { id: 'test-swing', name: 'Motion', garments: [
+    swing, { file: 'slit.obj', texture: 'slit.png', slot: 'bottom', skirt: true },
+  ] };
+  const pack = await buildPack(parsePackSource(source), async name => name.endsWith('.obj') ?
+    new TextEncoder().encode(name === 'slit.obj' ? slit : joined) : PNG, undefined, lib);
+  const [piece, open] = pack.garments!;
+  assert.equal(piece.swingHem, true);
+  assert.equal(open.swingHem, undefined);
+  for (const change of [{ swingHem: 1 }, { flared: false }, { legs: true }, { slot: 'top', skirt: false }]) {
+    assert.throws(() => parsePackSource({ ...source, garments: [{ ...swing, ...change }] }), /swingHem|flared|skirt/);
+    // In a built pack the trouser marker is inside the mesh header.
+    const altered = 'legs' in change ? { ...slotPack.garments!.find(g => g.id === 'trousers'), skirt: true,
+      flared: true, swingHem: true } : { ...piece, ...change };
+    assert.throws(() => parsePack({ ...pack, garments: [altered] }), /swingHem|flared|skirt/);
+  }
+  const gown = slotPack.garments!.find(g => g.id === 'gown')!;
+  registerPack({ ...pack, garments: [piece, open, { ...gown, flared: true, swingHem: true }] });
+  try {
+    const base: HumanParams = { ...DEFAULT_PARAMS, gender: 1, outfit: 'none', top: 'test-slots/tee', detail: 'low',
+      bottom: 'test-swing/swing', rig: 'game', faceShapes: true };
+    for (const alt of [{ bottom: 'test-swing/slit' }, { bottom: 'test-slots/trousers' },
+      { top: 'test-swing/gown', bottom: 'none' }, { rig: 'full' as const }, { rig: 'none' as const }]) {
+      const ordinary = await buildHuman(lib, { ...base, ...alt });
+      assert.equal(ordinary.rig?.hem, undefined);
+      assert.ok(!ordinary.rig?.bones.some(b => /^Hem\d+$/.test(b.name)));
+    }
+    for (const rig of ['game', 'game_lite'] as const) {
+      const hero = await buildHuman(lib, { ...base, rig, restPose: rig === 'game' ? 'A' : 'T' });
+      const skeleton = hero.rig!;
+      assert(skeleton.hem);
+      const { first, pelvis } = skeleton.hem;
+      assert.equal(skeleton.bones.length, first + 16);
+      assert.ok(skeleton.bones.slice(first).every(b => b.parent === pelvis));
+      const { mesh } = hero;
+      const points = partBones(hero, 'Bottom').points;
+      const used = new Set<number>();
+      for (const i of points) {
+        let w = 0;
+        for (let k = 4 * i; k < 4 * i + 4; k++) {
+          const j = mesh.joints![k];
+          assert(j < skeleton.bones.length);
+          if (j >= first && mesh.weights![k] > 0) used.add(j);
+          w += mesh.weights![k];
+        }
+        assert.ok(Math.abs(w - 1) < 1e-5);
+      }
+      assert.equal(used.size, 16);
+      const fitted = SkirtLegs.for(hero)!;
+      const geo = new BufferGeometry();
+      fitted.dress(geo, mesh.hang!, []);
+      for (const i of points) assert.equal(geo.getAttribute('sharedHem').getX(i), 2, 'bound hem retains its own motion');
+      fitted.dispose();
+      geo.dispose();
+      const actor = new Animator(skeleton, hero.face);
+      const run = clipById.get('run')!, walk = clipById.get('walk')!;
+      const sample = (t: number) => actor.frame(run, t).rot.slice(first);
+      const a = sample(0.4);
+      sample(0.7);
+      actor.frame(walk, 0.2);
+      assert.deepEqual(a, sample(0.4));
+      assert.notDeepEqual(a, actor.bind().rot.slice(first));
+      for (const [i, q] of sample(0).entries()) {
+        const loop = sample(run.duration)[i];
+        assert.ok(Math.abs(Math.hypot(...q) - 1) < 1e-6);
+        assert.ok(Math.abs(q.reduce((v, n, j) => v + n * loop[j], 0)) > 0.99999, 'no snap at loop wrap');
+      }
+      // At rest the arm needs less space, but a broad, closed hem still needs
+      // clearance. Do not disturb a hand engaged with another object.
+      const idle = clipById.get('idle')!;
+      const free = { ...skeleton, hem: { ...skeleton.hem, radius: 0.31 } };
+      const wide = new Animator(free);
+      const arm = skeleton.bones.findIndex(b => b.name === 'LeftArm');
+      const palm = skeleton.bones.findIndex(b => b.name === 'LeftHand');
+      const narrow = new Animator({ ...skeleton, hem: { ...skeleton.hem, radius: 0 } });
+      const lifted = wide.frame(idle, 0), plain = narrow.frame(idle, 0);
+      assert.ok(wide.positions(lifted)[palm][0] > narrow.positions(plain)[palm][0], 'idle clears the hem');
+      assert.deepEqual(lifted.rot[palm], plain.rot[palm], 'wrist pose is unchanged');
+      const end = wide.frame(idle, idle.duration).rot[arm];
+      assert.ok(lifted.rot[arm].every((v, i) => Math.abs(v - end[i]) < 1e-10), 'idle closes without a snap');
+      const occupied = new Animator({ ...free, holds: ['Left'] });
+      const occupiedPlain = new Animator({ ...skeleton, holds: ['Left'], hem: undefined });
+      assert.deepEqual(occupied.frame(idle, 0).rot[arm], occupiedPlain.frame(idle, 0).rot[arm]);
+      {
+        // A puff sleeve may brush the overskirt even when the wrist is clear.
+        // The right arm is IK-controlled in Wave, the left can move away.
+        const elbow = skeleton.bones.findIndex(b => b.name === 'LeftForeArm');
+        const sleeve = { name: 'LeftSleeve', bone: free.bones.length, source: elbow, amount: 0.5, swingOnly: false };
+        const clothed = { ...free, bones: [...free.bones, { ...free.bones[elbow], name: sleeve.name }], blends: [sleeve] };
+        const wave = clipById.get('wave')!;
+        const dressed = new Animator(clothed);
+        const uncorrected = new Animator({ ...clothed, hem: undefined });
+        const waving = dressed.frame(wave, 0.32), origin = uncorrected.frame(wave, 0.32);
+        assert.ok(dressed.positions(waving)[elbow][0] > uncorrected.positions(origin)[elbow][0]);
+        for (const name of ['RightArm', 'RightForeArm', 'RightHand', 'LeftForeArm', 'LeftHand']) {
+          const i = skeleton.bones.findIndex(b => b.name === name);
+          assert.deepEqual(waving.rot[i], origin.rot[i], 'keep local Wave rotation of ' + name);
+        }
+        assert.deepEqual(wide.frame(wave, 0.32).rot[arm], narrow.frame(wave, 0.32).rot[arm], 'no sleeves');
+        const heldWave = (hem: typeof free.hem | undefined) =>
+          new Animator({ ...clothed, hem, holds: ['Left'] }).frame(wave, 0.32).rot[arm];
+        assert.deepEqual(heldWave(free.hem), heldWave(undefined));
+        const sword = new Animator({ ...clothed, heldItems: ['Left'] });
+        const swordPlain = new Animator({ ...clothed, heldItems: ['Left'], hem: undefined });
+        assert.deepEqual(sword.frame(wave, 0.32).rot[arm], swordPlain.frame(wave, 0.32).rot[arm]);
+        // Isolate the elbow rule from finger clearance with the whole hand far away.
+        const pos = dressed.positions(origin), rot = origin.rot.slice();
+        const rest = clothed.bones.map(b => quatOf(b.rot));
+        const hip = pos[pelvis];
+        for (const [j, b] of clothed.bones.entries()) if (b.name.startsWith('LeftHand')) pos[j] = [hip[0] + 1, hip[1], hip[2]];
+        pos[elbow] = [hip[0] + 0.20, hip[1] + 0.13, hip[2]];
+        pos[arm] = [hip[0] + 0.15, hip[1] + 0.41, hip[2]];
+        const movement = new HemMotion(free.hem, clothed.bones, rest);
+        movement.clearHands(rot, pos, rest, clothed.bones, false, { Left: wave.sample(0).ik!.Right! });
+        assert.deepEqual(rot[arm], origin.rot[arm], 'respect a low IK target');
+        movement.clearHands(rot, pos, rest, clothed.bones, false);
+        assert.notDeepEqual(rot[arm], origin.rot[arm], 'a low sleeve clears the hip even if the palm is far away');
+      }
+      // Both samples have the same leg pose. Only the immediately preceding swing should delay the return.
+      const step = { ...run, id: 'step', duration: 1, loop: false, sample: (time: number) =>
+        run.sample(time < 0.5 ? 0.4 : 0.23) };
+      const after = actor.frame(step, 0.51).rot.slice(first);
+      const settled = actor.frame(step, 0.99).rot.slice(first);
+      assert.ok(after.some((q, i) => Math.abs(q.reduce((v,n,j) => v + n * settled[i][j], 0)) < 0.99999));
+      assert.deepEqual(after, actor.frame(step, 0.51).rot.slice(first));
+
+      // Aim the thigh just above level and cross its sagittal or frontal plane.
+      // Independent pitch/splay angles used to flip by π at these crossings.
+      const hem = skeleton.hem;
+      const rest = skeleton.bones.map(b => quatOf(b.rot));
+      const thigh = hem.thighs[0], hip = skeleton.bones[thigh].head;
+      // Swing a point in the first fully mobile row by a representative
+      // 35 degrees. It must move out for the thigh and stay well below
+      // the waistband. A hinge at the centre hoists it into the belt knot.
+      const other = skeleton.bones[hem.thighs[1]].head;
+      const spread = hip[0] - other[0];
+      assert.ok(spread > 0);
+      for (let i = 0; i < 16; i++) {
+        const angle = i * Math.PI / 8;
+        const x = Math.sin(angle), z = Math.cos(angle);
+        const [px, py, pz] = skeleton.bones[first + i].head;
+        const r = ((px - (hip[0]+other[0])/2) * x + (pz - (hip[2]+other[2])/2) * z) / spread;
+        const h = (py - (hip[1]+other[1])/2) / spread;
+        const turn = 35 * Math.PI / 180;
+        const y = h + (-0.32 - h) * Math.cos(turn) + (1.2 - r) * Math.sin(turn);
+        const depth = r + (1.2 - r) * Math.cos(turn) + (0.32 + h) * Math.sin(turn);
+        assert.ok(y < 0.10 && y > -0.35, 'upper pleats must not lift into the waist tie');
+        assert.ok(depth > 1.65, 'upper pleats make space for the advancing thigh');
+      }
+      const ring = { ...skeleton, hem: undefined, bones: skeleton.bones.slice(0,first) };
+      const spine = ring.bones.findIndex(b => b.name === 'Spine');
+      const upper = ring.bones.findIndex(b => b.name === 'Spine1');
+      const x = (hip[0]+other[0])/2 + 0.2 * spread;
+      const y = (hip[1]+other[1])/2 + 0.39 * spread;
+      const z = (hip[2]+other[2])/2 + spread;
+      const positions = new Float32Array([x,y,z, x+spread*1e-5,y,z]);
+      // The two points differ only in the nearest thigh. Its influence must
+      // have faded before it can compete with the two adjacent rib weights.
+      const skin = {
+        j: new Uint16Array([pelvis, thigh, spine, upper, pelvis, hem.thighs[1], spine, upper]),
+        w: new Float32Array([.38, .21, .32, .09, .38, .21, .32, .09]),
+      };
+      bindHem(ring, { positions, skin });
+      const group = (offset: number) => new Map(Array.from({length:4}, (_,i) =>
+        [skin.j[offset+i], skin.w[offset+i]] as const));
+      const left = group(0), right = group(4);
+      assert.deepEqual([...left.keys()].sort(), [pelvis, spine, first, first+1].sort());
+      for (const [bone, weight] of left) {
+        assert.ok(Math.abs(weight - right.get(bone)!) < 0.0001, 'the nearest thigh must not flip a waist fold');
+      }
+      const knee = skeleton.bones.find(b => b.name === 'LeftLeg')!.head;
+      const kick = (x: number, z: number) => {
+        const rot = actor.bind().rot;
+        const turn = qfromTo([knee[0]-hip[0], knee[1]-hip[1], knee[2]-hip[2]], [x, 0.1, z]);
+        rot[thigh] = qmul(qconj(rest[pelvis]), qmul(turn, rest[thigh]));
+        new HemMotion(hem, skeleton.bones, rest).drive(step, 0, rot, () => rot);
+        return rot.slice(first);
+      };
+      const dot = (a: Q, b: Q) => Math.abs(a.reduce((sum, v, j) => sum + v * b[j], 0));
+      for (const [a, b] of [[kick(1e-5, 1), kick(-1e-5, 1)], [kick(1, 1e-5), kick(1, -1e-5)]]) {
+        assert.ok(a.some((q, i) => dot(q, actor.restLocal[first + i]) < 0.95), 'the kick lifts the hem');
+        assert.ok(a.every((q, i) => dot(q, b[i]) > 0.999999), 'no sideways snap on a high kick');
+      }
+
+      // Walk ends a quarter of a frame past frame 32. Preserve that frame as
+      // well as the endpoint, both in the bake and in the two portable formats.
+      const baked = actor.bake(walk);
+      assert.deepEqual(baked.times, [...Array.from({ length: 33 }, (_, i) => i / 30), walk.duration]);
+      assert.equal(actor.bake(run).times.length, 23, 'rounded-up clips already include the endpoint');
+      assert.equal(actor.bake({ ...walk, duration: 32 / 30 + 1e-9 }).times.length, 33, 'avoid duplicate float32 times');
+      // The same idle component can be +0 or a few 1e-18 after the
+      // closed-hem solve. Preserve real motion and leave the bake untouched.
+      const withNoise = (value: number) => {
+        const frame = baked.frames[0], rot = frame.rot.slice();
+        rot[first] = [value, 0, 0, 1];
+        const frames = [{ ...frame, rot }, ...baked.frames.slice(1)];
+        const bytes = exportGLB(mesh, 'Dress', new Map(), skeleton, [{ ...baked, name: 'Walk', loop: true, frames }], { meshless: true });
+        assert.equal(rot[first][0], value);
+        return bytes;
+      };
+      const still = withNoise(0);
+      assert.deepEqual(withNoise(-1.4424971091740735e-18), still);
+      assert.notDeepEqual(withNoise(1e-6), still);
+      for (const format of ['glb', 'fbx'] as const) {
+        const write = format === 'glb' ? exportGLB : exportFBX;
+        const bytes = write(mesh, 'Dress', new Map(), skeleton, [{ ...baked, name: 'Walk', loop: true }], { meshless: true });
+        const file = await readAnimationFile(bytes, 'walk.' + format);
+        assert('clips' in file);
+        const tracks = file.clips[0].tracks.filter(t => /^Hem\d+\.quaternion$/.test(t.name));
+        assert.equal(tracks.length, 16);
+        for (const track of tracks) {
+          const index = skeleton.bones.findIndex(b => b.name + '.quaternion' === track.name);
+          assert.equal(track.times.length, baked.times.length);
+          for (const [i, t] of baked.times.entries()) {
+            assert.ok(Math.abs(track.times[i] - t) < 1e-6);
+            const q = Array.from(track.values.slice(4 * i, 4 * i + 4)) as Q;
+            assert.ok(dot(q, baked.frames[i].rot[index]) > 0.999999, format + ' reproduces the baked rotation');
+            if (i === baked.times.length - 1) assert.ok(dot(q, baked.frames[0].rot[index]) > 0.999999, format + ' closes Walk');
+          }
+        }
+      }
+    }
+  } finally {
+    unregisterPack('test-swing');
+  }
+});
 await check('a pack skirt moves as one round both legs, and hangs free of the shoes', async () => {
   const ch = await buildHuman(lib, { ...adventurer, outfit: 'none', top: 'test-slots/tee', bottom: 'test-slots/skirt' });
   const m = ch.mesh, at = m.materials.findIndex((x) => x.name === 'Bottom');
   assert.ok(at >= 0, 'wears the skirt');
+  assert.equal(m.materials[at].sharedHem, undefined, 'ordinary midi skirt retains the full correction');
   // Points of the skirt in front of the gap between the knees follow both thighs (or the hips), not one.
   let both = 0, one = 0;
   const pts = new Set<number>();

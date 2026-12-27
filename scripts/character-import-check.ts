@@ -77,6 +77,13 @@ for (const restPose of ['A', 'T'] as const) {
 const original = await buildHuman(lib, { ...DEFAULT_PARAMS, ...PRESETS['The Adventurer'], detail: 'low' });
 const glb = await exported(original, 'glb');
 const base = await characterFromFile(glb, 'hero.glb', { id: 'base' });
+await check('a painted material stays unlit after a GLB round trip', async () => {
+  const name = original.mesh.materials[0].name;
+  const materials = original.mesh.materials.map((m, i) => i ? m : { ...m, unlit: true });
+  const file = await exported({ ...original, mesh: { ...original.mesh, materials } }, 'glb');
+  const { character } = await characterFromFile(file, 'painted.glb', { id: 'painted' });
+  assert.deepEqual(character.mesh.materials.filter((m) => m.unlit).map((m) => m.name), [name]);
+});
 console.log('Models as other tools write them');
 await check('a model facing backwards and lying along Z (Z-up tools) stands up and faces forward', async () => {
   const file = await readAnimationFile(glb, 'hero.glb') as { root: Object3D };

@@ -34,12 +34,15 @@ function entry(lib: AssetLibrary, g: LoadedGarment): CatalogItem {
   const diffuse = `${stem}.${imageType(g.garment.texture)}`;
   if (!lib.hasTexture(diffuse)) lib.registerTexture(diffuse, fromBase64(g.garment.texture));
   const material: AssetMaterial = { name: g.id, color: '#ffffff', roughness: 0.9, metalness: 0, alpha: 'opaque', doubleSided: true, diffuse };
-  if (g.garment.normal) {
+  if (g.garment.unlit) material.unlit = true;
+  else if (g.garment.normal) {
     material.normal = `${stem}_normal.${imageType(g.garment.normal)}`;
     if (!lib.hasTexture(material.normal)) lib.registerTexture(material.normal, fromBase64(g.garment.normal));
   }
   const slot = g.garment.slot;
-  return { id: g.id, name: g.garment.name, tags: [...(g.garment.tags ?? [])], file, material, ...(isPiece(slot) ? { slot } : {}), ...(g.garment.skirt ? { skirt: true } : {}) };
+  return { id: g.id, name: g.garment.name, tags: [...(g.garment.tags ?? [])], file, material, ...(isPiece(slot) ? { slot } : {}),
+    ...(g.garment.skirt ? { skirt: true } : {}), ...(g.garment.flared ? { flared: true } : {}),
+    ...(g.garment.swingHem ? { swingHem: true } : {}) };
 }
 
 /**
