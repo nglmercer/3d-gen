@@ -277,6 +277,10 @@ try {
   });
   await step('Quick build switches to the anime head and restores the human hairstyle, tint and beard colour', async () => {
     const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
+    // An earlier rebuild can update the stats while the next Quick panel is still being drawn.
+    // Store.setCharacter persists the last successful build. Wait for its recipe and the pressed button to agree.
+    const applied = async (key: string, value: string | boolean, button: string) =>
+      waitFor(`${saved(key)} === ${JSON.stringify(value)} && ${quick(button)}?.ariaPressed === 'true'`, button);
     if (animeOnly) {
       const before = await statsNow();
       await tap('hair:afro01');
@@ -290,6 +294,7 @@ try {
     await waitFor(humanColours, 'separate human hair and beard colours');
     let before = await statsNow();
     await tap('headStyle:anime'); await builtAfter(before, 'anime head');
+    await applied('headStyle', 'anime', 'headStyle:anime');
     if (!/anime/.test(await sentence()) || await evaluate(`!!${quick('hair:afro01')}`)) throw Error('human hairstyle still shown');
     await tap('hairColour:purple');
     await waitFor(`${saved('hairColor')} === '#7a4aa8' && ${quick('hairColour:purple')}.ariaPressed === 'true'`, 'anime hair colour');
@@ -306,13 +311,14 @@ try {
     const cutSelect = "[...document.querySelectorAll('#controls .ctl')].find(row => row.firstChild.textContent === 'Anime cut').querySelector('select')";
     if (await evaluate(`${cutSelect}.value !== 'windswept'`)) throw Error('Detailed cut is out of sync');
     await evaluate(`(() => { const sel = ${cutSelect}; sel.value = 'crop'; sel.dispatchEvent(new Event('change')); })()`);
-    await waitFor(`${saved('animeHair')} === 'crop' && ${quick('animeHair:crop')}.ariaPressed === 'true'`, 'Detailed selection in Quick');
+    await applied('animeHair', 'crop', 'animeHair:crop');
     before = await statsNow();
     await tap('ornaments:off'); await builtAfter(before, 'removing the camellia');
-    if ((await evaluate<string>(`${quick('ornaments:off')}.ariaPressed`)) !== 'true') throw Error('jewellery still shown');
+    await applied('animeOrnaments', false, 'ornaments:off');
     before = await statsNow();
     await tap('headStyle:human'); await builtAfter(before, 'human head');
-    if ((await evaluate<string>(`${quick('hair:afro01')}.ariaPressed`)) !== 'true') throw Error('hairstyle was lost');
+    await applied('headStyle', 'human', 'headStyle:human');
+    await applied('hair', 'afro01', 'hair:afro01');
     if (!await evaluate(`${humanColours} && ${quick('hairColour:blonde')}.ariaPressed === 'true'`)) throw Error('human colours were lost');
     if (await evaluate(`!!${quick('animeHair:crop')} || ${saved('animeHair')} !== 'crop'`)) throw Error('human mode must hide and retain the anime cut');
   });
