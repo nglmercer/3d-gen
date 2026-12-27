@@ -62,7 +62,7 @@ export function faceShape(modifiers: Record<string, number>, soft = false) {
     const dy = eye * ((y - 265) * (0.15 * size + 0.2 * height) - 12 * lerp(inner, outer, u));
     const tip = gauss(x / 17) * gauss((y - 305) / 23) * forward;
     // Let the smile wrap around the cheeks in profile without detaching the ink from the lips.
-    const lipCurve = soft ? 12 * mouth * smoothstep(7, 40, a) * gauss((y - 359) / 20) : 0;
+    const lipCurve = soft ? 22.5 * smoothstep(5, 32, a) * mouth * gauss((y - 359) / 20) : 0;
     // A shallower orbital plane keeps the far eye visible at three-quarter angles.
     const socket = soft ? 31 * smoothstep(31, 111, a) * smoothstep(15, 73, z) * gauss((y - 260) / 70) : 0;
     // Keep the iris round in profile. The inner corner recedes and the arc
@@ -77,7 +77,7 @@ export function faceShape(modifiers: Record<string, number>, soft = false) {
     return [
       x + dx + x * (0.32 * lips * mouth + 0.26 * jaw * chin),
       y + dy - 7 * (smile + (soft ? 0.19 : 0)) * mouth * smoothstep(0, 32, a) + 16 * length * jaw,
-      z + 11 * depth * tip + socket - lipCurve - (soft ? 3.4 * tip : 0) + orbit + jawTip,
+      z + 11 * depth * tip + socket - lipCurve + (soft ? 0.6 * tip : 0) + orbit + jawTip,
     ];
   };
 }
@@ -154,12 +154,24 @@ function skull(s: Surface, low: boolean, exposed: boolean, soft: boolean) {
 
   // Two short strokes follow the actual raised bridge. Both disappear into the skin at their ends.
   for (const sign of [-1, 1])
-    s.grid(4, 10, (u, v) => {
+    s.grid(soft ? 2 : 4, soft ? 8 : 10, (u, v) => {
       const y = (sign < 0 ? 313 : 296) + 17 * v,
         x = sign * (1 + u * (sign < 0 ? 1.9 : 5.2) * sin(PI * v));
       return { p: [x, y, front(x, y) + 0.85], uv: sign < 0 ? swatch('rose', 0.05 + 0.3 * v) : swatch('pearl', 0.88) };
     });
 
+  if (soft) {
+    // Spend the saved bridge samples on a slim ridge. It is edge-on from
+    // the front and follows the same nose sculpt as the skin in profile.
+    s.grid(2, 24, (u, v) => {
+      const y = 278 + 76 * v;
+      const taper = smoothstep(0, 0.18, v) * smoothstep(1, 0.68, v);
+      return {
+        p: [0, y, front(0, y) - 1.7 + (0.02 + 3.42 * taper) * u],
+        uv: swatch('rose', 0.03 + 0.12 * (1 - u)),
+      };
+    });
+  }
   for (const d of [-1, 1]) {
     if (exposed) {
       // Model the rim and hollow in the same surface. Its opening faces diagonally outwards.
@@ -319,7 +331,7 @@ function mouth(s: Surface, soft: boolean) {
       const q = at(u, v, name);
       moves[name] = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
     }
-    const ink = soft ? 0.13 + 0.65 * v ** 2 + 0.31 * gauss((u - 0.5) / 0.27) : 0.09 + 0.62 * v ** 2;
+    const ink = soft ? 0.22 + 0.56 * v ** 2 + 0.42 * gauss((u - 0.5) / 0.24) : 0.09 + 0.62 * v ** 2;
     return { p, uv: swatch('inside', ink), moves };
   });
   s.grid(10, 1, (u, v) => {

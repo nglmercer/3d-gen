@@ -32,7 +32,7 @@
     "typecheck": "tsc --noEmit && tsx scripts/layers-check.ts",
     "export": "tsx scripts/export-cli.ts",
     "test": "tsx scripts/selftest.ts",
-    "test:anime": "node --import tsx scripts/anime-check.ts && node --import tsx scripts/illustrated-check.ts && node --import tsx scripts/sleeves-check.ts",
+    "test:anime": "node --import tsx scripts/anime-check.ts && node --import tsx scripts/anime-portrait-check.ts && node --import tsx scripts/illustrated-check.ts && node --import tsx scripts/sleeves-check.ts",
     "setup-assets": "tsx scripts/setup-assets.ts && npm run media:fetch",
     "media:fetch": "tsx scripts/media.ts",
     "media:publish": "tsx scripts/media.ts publish",
