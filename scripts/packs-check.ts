@@ -923,6 +923,19 @@ await check('animated short hems are opt-in, seekable, cyclic and limited to com
       assert.deepEqual(baked.times, [...Array.from({ length: 33 }, (_, i) => i / 30), walk.duration]);
       assert.equal(actor.bake(run).times.length, 23, 'rounded-up clips already include the endpoint');
       assert.equal(actor.bake({ ...walk, duration: 32 / 30 + 1e-9 }).times.length, 33, 'avoid duplicate float32 times');
+      // The same idle component can be +0 or a few 1e-18 after the
+      // closed-hem solve. Preserve real motion and leave the bake untouched.
+      const withNoise = (value: number) => {
+        const frame = baked.frames[0], rot = frame.rot.slice();
+        rot[first] = [value, 0, 0, 1];
+        const frames = [{ ...frame, rot }, ...baked.frames.slice(1)];
+        const bytes = exportGLB(mesh, 'Dress', new Map(), skeleton, [{ ...baked, name: 'Walk', loop: true, frames }], { meshless: true });
+        assert.equal(rot[first][0], value);
+        return bytes;
+      };
+      const still = withNoise(0);
+      assert.deepEqual(withNoise(-1.4424971091740735e-18), still);
+      assert.notDeepEqual(withNoise(1e-6), still);
       for (const format of ['glb', 'fbx'] as const) {
         const write = format === 'glb' ? exportGLB : exportFBX;
         const bytes = write(mesh, 'Dress', new Map(), skeleton, [{ ...baked, name: 'Walk', loop: true }], { meshless: true });
