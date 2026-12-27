@@ -144,11 +144,12 @@ export function head(
   const crown = top[1] + 52 * unit;
   const origin: Vec3 = [anchor[0], crown, anchor[2]];
   const soft = p.animeFace === 'soft';
+  const portrait = soft && p.animeHair === 'windswept';
   const face = surface(origin, unit, bone, names, weights, p.faceShapes, faceShape(p.modifiers, soft));
   const hair = surface(origin, unit, bone, [], [], false);
   drawFace(face, p.detail === 'low', soft, p.animeHair === 'crop' || p.animeHair === 'windswept');
-  drawHair(hair, p.detail === 'low' || p.animeHairDetail === 'light', p.animeHair, p.animeOrnaments !== false);
-  if (p.animeOrnaments !== false) drawOrnament(hair, p.detail === 'low', p.animeHair);
+  drawHair(hair, p.detail === 'low' || p.animeHairDetail === 'light', p.animeHair, p.animeOrnaments !== false, portrait);
+  if (p.animeOrnaments !== false) drawOrnament(hair, p.detail === 'low', p.animeHair, portrait);
   const map = atlas(lib, p);
   const parts: Part[] = [
     [face.finish(), painted('Camellia face', map)],

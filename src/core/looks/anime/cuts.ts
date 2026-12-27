@@ -8,7 +8,7 @@ const { PI, abs, sin, cos } = Math;
 
 // A continuous undercut, tucked behind the ears and darkening toward the neck.
 // Each row runs from the crown to its own point on the hairline.
-function cap(s: Surface, low: boolean, short: boolean, pin = false) {
+function cap(s: Surface, low: boolean, short: boolean, pin = false, portrait = false) {
   s.grid(low ? 48 : 80, low ? 18 : 30, (u, t) => {
     const a = (2 * u - 1) * PI;
     const brow = (short ? 140 : 119) + 96 * smoothstep(0.48, 1.18, abs(a));
@@ -20,7 +20,7 @@ function cap(s: Surface, low: boolean, short: boolean, pin = false) {
     // Repeat the lock texture around the whorl. The triangle wave joins at both UV seams.
     const stripe = abs(2 * ((u * 16) % 1) - 1);
     const p: Vec3 = [x, y, z];
-    if (pin) tuckUnderPin(p);
+    if (pin) tuckUnderPin(p, portrait);
     return { p, uv: strandUV(0.1 + 0.8 * stripe, clamp(y / 405, 0, 1), true) };
   });
 }
@@ -99,8 +99,8 @@ const cropFringe: Knot[][] = [
 
 // A longer asymmetrical bob. The underlayer, outer waves and flyaways each
 // taper at different heights, leaving a dark band visible at the nape.
-export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean) {
-  cap(s, low, false, pin);
+export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean, portrait: boolean) {
+  cap(s, low, false, pin, portrait);
   for (const d of [-1, 1]) {
     const polar = (a: number, y: number, r: number, w: number): Knot => [d * r * sin(a), y, (r + 10) * cos(a), w, d * a];
     for (let i = 0; i < 7; i++) {
@@ -213,7 +213,12 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
   }
   lock([[0, 240, -149, 18, PI], [26, 337, -172, 46, PI], [4, 411, -137, 20, PI], [-8, 453, -113, 0.11, PI]], true);
   for (const path of curtain) lock(path);
-  for (const path of wisps) lock(path, false, true);
+  for (const [i, path] of wisps.entries()) {
+    if (portrait && i === 3) {
+      // Let the tip stop on the lid instead of crossing the catchlight.
+      lock([...path.slice(0, 3), [-33, 234, 181, 4, -0.21], [-77, 253, 156, 0.11, -0.3]], false, true);
+    } else lock(path, false, true);
+  }
 }
 
 // On the flower side the two outer locks sweep back to reveal the ear and the earring.
