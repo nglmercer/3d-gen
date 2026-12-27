@@ -106,6 +106,19 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
     for (let i = 0; i < 7; i++) {
       const a = 1.51 + 0.259 * i;
       const k = sin(i * 4.51 + d);
+      // Start the turn higher in the dark layer than on the silver locks above it.
+      if (portrait && i > 0) {
+        const depth = i / 6;
+        const bend = 0.06 * k;
+        lock([
+          polar(a + 0.11, 179, 130, 19),
+          polar(a + 0.03, 284, 157, 42),
+          polar(a + 0.24, 349, 165 + k * 5, 36),
+          polar(a + 0.21 + bend, 393 + 12 * depth, 141 + 7 * k, 17),
+          polar(a - 0.12 + bend, 419 + 13 * k + 17 * depth, 106 + 20 * depth, 0.14),
+        ], true);
+        continue;
+      }
       lock([
         polar(a + 0.11, 179, 130, 19),
         polar(a + 0.12, 276, 159, 39),
@@ -119,6 +132,18 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
       const k = sin(i * 2.48 + d * 0.62);
       const end = 364 + 21 * k + 20 * (i / 7);
       const tuck = (i === 0 && d > 0) ? 0.27 : 0;
+      if (portrait && d > 0 && i < 5) {
+        lock([
+          [19, 11, -8, 6, a],
+          polar(a + 0.09, 54, 105, 30),
+          polar(a - 0.03, 148, 164, 46),
+          polar(a + 0.06 + tuck * 0.6, 226, 182 + 6 * k, 36),
+          polar(a + 0.24 + tuck, 298, (i === 0 ? 168 : 201) + 8 * k, 36),
+          polar(a + 0.32 + tuck, end - 13, (i === 0 ? 151 : 188) + 6 * k, 26),
+          polar(a + 0.04 + tuck, end + 31 - 17 * (i % 2), (i === 0 ? 116 : 154) + 10 * k, 0.12),
+        ], i < 2);
+        continue;
+      }
       lock([
         [19, 11, -8, 6, d * a],
         polar(a + 0.09, 54, 105, 30),
@@ -132,6 +157,17 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
     for (let i = 0; i < 4; i++) {
       const a = 1.12 + i * 0.403;
       const k = sin(3.3 * i + 0.6 * d);
+      if (portrait && d > 0) {
+        lock([
+          [16, 13, 0, 5, a],
+          polar(a - 0.08, 51, 109, 19),
+          polar(a, 143, 177, 32),
+          polar(a + 0.2, 216, 199 + 4 * k, 27),
+          polar(a + 0.42, 266, (i === 2 ? 211 : 200) + 6 * k, 29),
+          polar(a + 0.45, 335 + 21 * k, (i === 2 ? 192 : 177) + 16 * k, 0.1),
+        ]);
+        continue;
+      }
       lock([
         [16, 13, 0, 5, d * a],
         polar(a - 0.08, 51, 109, 19),
@@ -169,7 +205,7 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
     ]);
     // Narrow flyaways outside the main silhouette.
     for (const [index, path] of waves.entries()) {
-      const strand = d > 0 ? flowerSide[index] ?? path : path;
+      const strand = d < 0 ? path : (portrait ? portraitSide[index] : flowerSide[index] ?? path);
       lock(strand.map(([x, y, z, r, a]): Knot => [d * x, y, z, r, d * a]), false, true);
     }
     // The long taper sits in front of the ear. Leave space between the jaw and the earrings.
@@ -202,6 +238,14 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
         continue;
       }
       const a = 0.32 + 0.28 * i;
+      // Back the fringe in profile without closing over the far eye at three quarters.
+      if (portrait && i === 0) {
+        lock([
+          [22, 21, -44, 6, -0.17], [10, 51, 81, 21, 0.26],
+          [-18, 103, 145, 26, 0.84], [-9, 211, 184, 23, 1.08], [-19, 254, 165, 0.1, 0.86],
+        ]);
+        continue;
+      }
       lock([
         [22, 21, -44, 6, d * 0.17],
         [24 + d * (3 + 30 * a), 21 + i * 4, 48, 20, d * 0.36],
@@ -212,14 +256,33 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
     }
   }
   lock([[0, 240, -149, 18, PI], [26, 337, -172, 46, PI], [4, 411, -137, 20, PI], [-8, 453, -113, 0.11, PI]], true);
-  for (const path of curtain) lock(path);
+  for (const [i, path] of curtain.entries()) lock(portrait ? portraitFringe[i] ?? path : path);
   for (const [i, path] of wisps.entries()) {
-    if (portrait && i === 3) {
-      // Let the tip stop on the lid instead of crossing the catchlight.
-      lock([...path.slice(0, 3), [-33, 234, 181, 4, -0.21], [-77, 253, 156, 0.11, -0.3]], false, true);
-    } else lock(path, false, true);
+    lock(portrait ? portraitWisps[i] ?? path : path, false, true);
   }
 }
+
+// Return the lower ends towards the neck. Alternating the height of each turn
+// keeps the silver and violet layers readable from behind the flower.
+const portraitSide: Knot[][] = [
+  [[121, 143, 61, 3, 1.1], [164, 221, 5, 11, 1.36], [207, 275, -31, 13, 1.54], [204, 333, -60, 11, 1.72], [164, 393, -13, 0.1, 1.57]],
+  [[120, 152, -87, 2, 1.96], [179, 236, -165, 6, 2.18], [135, 311, -181, 0.1, 2.45]],
+  [[155, 158, 81, 6, 1], [235, 260, -12, 17, 1.35], [225, 304, -104, 19, 1.44], [175, 349, -158, 15, 1.54], [125, 408, -127, 0.12, 1.6]],
+  [[148, 224, 11, 4, 1.27], [213, 301, -38, 16, 1.42], [185, 353, -102, 12, 1.62], [133, 407, -73, 0.15, 1.75]],
+  [[122, 138, 35, 4, 1], [209, 188, -35, 5, 1.47], [223, 215, -85, 8, 1.72], [207, 173, -131, 0.14, 2.1]],
+  [[142, 145, 12, 5, 1.07], [185, 225, -128, 22, 1.98], [154, 295, -180, 24, 2.14], [105, 376, -186, 0.14, 2.27]],
+];
+
+const portraitFringe: Record<number, Knot[]> = {
+  6: [[18, 68, 147, 4, 0.17], [24, 109, 184, 13, 0.03], [25, 174, 203, 18, 0.52], [19, 239, 195, 15, 0.43], [-27, 290, 154, 0.12, 0.1]],
+  7: [[26, 58, 135, 3, 0.05], [8, 96, 190, 22, 0], [4, 153, 210, 24, 0.39], [5, 214, 214, 26, 0.84], [-11, 264, 158, 9, 0.12], [-48, 291, 145, 0.14, -0.22]],
+  10: [[23, 77, 144, 5, 0.05], [-11, 60, 166, 18, 0.01], [-52, 93, 194, 27, -0.08], [-77, 155, 218, 33, -0.24], [-106, 211, 224, 23, -0.37], [-165, 227, 158, 0.12, -0.48]],
+};
+
+const portraitWisps: Record<number, Knot[]> = {
+  2: [[8, 91, 195, 3, 0.02], [-37, 146, 218, 11, -0.12], [-74, 204, 224, 14, -0.21], [-104, 244, 233, 10, 0.1], [-113, 235, 245, 0.12, 0.16]],
+  3: [[19, 91, 194, 1, 0.04], [6, 152, 216, 7, 0.01], [-12, 208, 220, 7, -0.1], [-33, 234, 181, 4, -0.21], [-77, 253, 156, 0.11, -0.3]],
+};
 
 // On the flower side the two outer locks sweep back to reveal the ear and the earring.
 const flowerSide: Record<number, Knot[]> = {
