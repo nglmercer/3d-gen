@@ -47,394 +47,258 @@ pre code{padding:0;background:none}
 <a href="#parte-6">Acabado</a>
 <a href="#parte-7">Herramientas</a>
 <a href="#parte-8">Reproducir</a></aside>
-<article><h1>Aster · Qué limita el parecido con el diseño</h1>
-<p><strong>Primero ajustaría el conjunto formado por el cuerpo, el cinturón y la capa.</strong> La diferencia de silueta ya existe con la ropa quieta. Hay otros dos problemas independientes al animar. Los huesos comprimen parte de la manga al saludar y el visor corrige la posición de la falda en cada pose sin conservar la inercia de la tela.</p>
-<p><a href="Comparar.html">Comparación interactiva</a> · <a href="Cortes.html">Cortes horizontales</a> · <a href="../referencias/Aster.png">Dibujo</a> · <a href="../modelo/cuatro-vistas.png">Cuatro vistas del GLB</a> · <a href="https://github.com/nglmercer/3d-gen/issues">Backlog del fork</a></p>
-<p>Para ver las guías, abre <code>diagnostico/Comparar.html</code> desde una copia local del ejemplo o del kit. Funciona sin servidor. Prueba <strong>Vuelo relativo</strong>, luego <strong>Superponer</strong> y <strong>Nivel del bajo</strong>. Las cifras de este informe corresponden al uniforme Camelia de la <a href="../modelo/Atelier.params.json">receta Atelier</a>. El GLB de catálogo de Aster lleva otra ropa.</p>
-<h2 id="parte-1">1. El cinturón cambia cómo se lee toda la falda</h2>
-<p>Normalicé por la altura visible de cada vista, desde la coronilla hasta la suela más baja. La cámara de Blender es ortográfica. El modelo está en <code>Idle</code>, fotograma 10 a 30 Hz, con los brazos bajados. En la ilustración los brazos están algo separados, los dedos más abiertos y los pies en otra postura. La proyección permite comparar proporciones visuales. No permite deducir un volumen 3D único ni la distancia al cuerpo.</p>
+<article><h1>Aster · Qué cambia al vestir y mover el personaje</h1>
+<p>El escalón al correr nacía en los pesos de la falda. El patrón y las proporciones del cuerpo explicaban gran parte de la diferencia en reposo. El visor añadía un tercer problema al empujar varias capas hacia la misma superficie. Las tres causas se pueden aislar con <a href="../README.md">el mismo modelo y sus controles</a>.</p>
+<p><a href="Comparar.html">Comparar el dibujo</a> · <a href="Cortes.html">Cortar el patrón</a> · <a href="../comprobaciones/resumen.json">Ver las mediciones</a> · <a href="../BACKLOG.md">Seguir las ocho incidencias</a></p>
+<h2 id="parte-1">1. Silueta en cuatro vistas</h2>
+<p><a href="Comparar.html"><img loading="lazy" src="silueta.png" alt="Vista frontal con las cotas del cinturón y el bajo"></a></p>
+<p>En <strong>Superponer</strong>, mueve la mezcla entre el dibujo y la malla. El mapa muestra las zonas de cada silueta que se quedan fuera de la otra. Conviene empezar por el pelo de tres cuartos, el borde exterior de la capa de frente y el vuelo posterior de perfil. El pelo conserva más volumen en tres cuartos, la esclavina cae más recta y el borde lateral de la falda se arquea. La hebilla, el lazo y los reflejos también se distinguen dentro del contorno.</p>
+<p>La <a href="../referencias/Aster.png">hoja original</a> y el <a href="../modelo/cuatro-vistas.png">render de Cycles</a> se alinean por altura de coronilla a suela y por el centro de la máscara completa. Se conserva la relación de aspecto. Para cada píxel se pregunta si pertenece a una silueta, a las dos o a ninguna. El cociente entre el área común y el área ocupada por al menos una de ellas es la <strong>intersección sobre unión</strong>, o IoU. El color, los ojos y las costuras internas quedan fuera de esta métrica.</p>
 <div class="data"><table>
 <thead>
 <tr>
-<th>Medida frontal</th>
-<th align="right">Dibujo, 997 px de alto</th>
-<th align="right">Modelo, 1092 px de alto</th>
-<th>Interpretación</th>
+<th>Vista</th>
+<th align="right"><a href="https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png">Primera versión</a></th>
+<th align="right">Actual</th>
+<th align="right">Cambio en puntos</th>
+<th align="right">Ancho de cabeza¹</th>
+<th align="right">Ancho de bajo¹</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Pelo y adorno, ancho máximo</td>
-<td align="right">14,84 %</td>
-<td align="right">15,48 %</td>
-<td>Diferencia frontal pequeña comparada con la ropa</td>
+<td>Frente</td>
+<td align="right">68,64 %</td>
+<td align="right">87,21 %</td>
+<td align="right">+18,58</td>
+<td align="right">+0,28 %</td>
+<td align="right">−0,54 %</td>
 </tr>
 <tr>
-<td>Capa, ancho exterior</td>
-<td align="right">22,37 %</td>
-<td align="right">32,60 %</td>
-<td>Un 46 % más ancha</td>
+<td>Tres cuartos</td>
+<td align="right">66,63 %</td>
+<td align="right">85,18 %</td>
+<td align="right">+18,55</td>
+<td align="right">+9,52 %</td>
+<td align="right">+3,38 %</td>
 </tr>
 <tr>
-<td>Cinturón, ancho central</td>
+<td>Perfil</td>
+<td align="right">71,50 %</td>
+<td align="right">85,44 %</td>
+<td align="right">+13,94</td>
+<td align="right">−5,46 %</td>
+<td align="right">+3,87 %</td>
+</tr>
+<tr>
+<td>Espalda</td>
+<td align="right">70,40 %</td>
+<td align="right">86,49 %</td>
+<td align="right">+16,09</td>
+<td align="right">−0,09 %</td>
+<td align="right">+1,61 %</td>
+</tr>
+</tbody></table></div>
+<p>¹ Diferencia relativa respecto al dibujo, tras dividir cada ancho por la altura de su figura. El signo positivo indica mayor anchura en la malla. Los cambios se calculan antes de redondear.</p>
+<p>La cámara ortográfica abarca 1,79 m en vertical, con el centro a 0,84 m del suelo. Los giros son 0°, 37°, 90° y 180°. Entre las <a href="registro.json">13 rotaciones ensayadas</a>, 36° y 37° obtienen resultados próximos a menor resolución. Se conservó 37° en el visor, la medición y las pruebas de pintura. La nueva pose <code>Reference</code> deja el bordado y los pliegues visibles. También separa el guante de la silueta de la falda. Esta comparación mide el conjunto de pose, cámara y malla. La primera versión usaba otra pose.</p>
+<p>En <a href="medidas.json">medidas.json</a> se comparan tres umbrales de recorte del fondo. En tres cuartos, el ancho de la cabeza dibujada pasa de 16,45 % a 15,66 % de la altura al cambiar el umbral de 14 a 22. Algunos mechones tienen poco contraste. La anatomía tampoco se puede deducir con exactitud de cuatro vistas dibujadas a mano.</p>
+<h2 id="parte-2">2. Patrón y cuerpo</h2>
+<p><a href="Cortes.html"><img loading="lazy" src="corte.png" alt="Sección horizontal de las capas y el cuerpo"></a></p>
+<p>La prenda se construye sobre un molde. Después se adapta al cuerpo, al tacón y a la pose. En <a href="controles.json">el ensayo de proporciones</a>, subir <code>animeProportions</code> de 0 a 0,5 y luego a 1 reduce el ancho del cinturón en pose de enlace de 288,3 a 225,4 y 162,6 mm. Con los mismos cambios, la falda pasa de 534,8 a 477,3 y 419,9 mm. La altura de la figura se mantiene en 1.683,8 mm. El control modifica el tronco, las piernas y sus prendas antes de situar el esqueleto. Está documentado en <a href="https://github.com/nglmercer/3d-gen/blob/feat/anime-style/docs/illustrated-body.md">Illustrated body proportions</a>.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Cota</th>
+<th align="right">Dibujo frontal</th>
+<th align="right">Modelo frontal</th>
+<th align="right">Dibujo trasero</th>
+<th align="right">Modelo trasero</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ancho de cinturón</td>
 <td align="right">9,53 %</td>
-<td align="right">17,12 %</td>
-<td>Un 80 % más ancho</td>
+<td align="right">9,59 %</td>
+<td align="right">9,15 %</td>
+<td align="right">9,59 %</td>
 </tr>
 <tr>
-<td>Bajo, ancho exterior</td>
-<td align="right">24,97 %</td>
-<td align="right">31,59 %</td>
-<td>Un 27 % más ancho</td>
+<td>Ancho de capa</td>
+<td align="right">22,37 %</td>
+<td align="right">21,46 %</td>
+<td align="right">22,13 %</td>
+<td align="right">21,46 %</td>
 </tr>
 <tr>
-<td>Ancho del bajo dividido por el del cinturón</td>
-<td align="right">2,62×</td>
-<td align="right">1,84×</td>
-<td>La falda se abre menos en relación con su cintura</td>
-</tr>
-<tr>
-<td>Coronilla al centro del cinturón</td>
+<td>Altura del cinturón desde la coronilla</td>
 <td align="right">31,09 %</td>
-<td align="right">36,54 %</td>
-<td>La cintura cae 5,45 puntos</td>
+<td align="right">31,42 %</td>
+<td align="right">31,39 %</td>
+<td align="right">31,42 %</td>
 </tr>
 <tr>
-<td>Coronilla al final visible de la falda en el centro</td>
+<td>Nivel del bajo desde la coronilla</td>
 <td align="right">51,96 %</td>
-<td align="right">59,71 %</td>
-<td>El bajo cae 7,75 puntos</td>
-</tr>
-<tr>
-<td>Bajo a suela</td>
-<td align="right">48,04 %</td>
-<td align="right">40,29 %</td>
-<td>Menor longitud de pierna visible</td>
+<td align="right">51,96 %</td>
+<td align="right">52,52 %</td>
+<td align="right">51,96 %</td>
 </tr>
 </tbody></table></div>
-<p>En una figura de 1000 px, la diferencia de nivel del bajo equivale a unos 78 px. De ellos, 54–55 px proceden del nivel de la cintura y 23 px del tramo que va del cinturón al borde. <strong>Cerca del 70 % del desfase ya está presente en el cinturón.</strong> Es una descomposición geométrica. Sería prematuro alargar los huesos de la pierna o recortar la falda 78 px.</p>
-<p>La espalda reproduce el efecto. El ancho del cinturón pasa del 9,15 % al 17,12 % y el vuelo relativo de 2,67× a 1,84×. En perfil, la extensión aparente del bajo pasa del 19,94 % al 23,53 %. En tres cuartos, el ángulo dibujado puede diferir de los 40° de la cámara. En ambas vistas oblicuas descarté el ancho del cinturón porque se superpone con los brazos.</p>
-<p><strong>Método.</strong> <a href="medir.mjs">medir.mjs</a> lee las dos imágenes sin modificarlas. El eje, las bandas de búsqueda y la altura media del cinturón se eligen a mano. El contraste frente al fondo delimita los segmentos. El bajo central se aproxima por el primer hueco de al menos cuatro píxeles entre las piernas que persiste tres filas. El ancho usa la fila más ancha del bajo, a otra altura. Los datos frontales brutos son 223, 95 y 249 px para capa, cinturón y bajo en la lámina y 356, 187 y 345 px en el render. Al cambiar el umbral de color de 14 a 32, la lectura frontal del cinturón del modelo varía menos de 0,1 puntos. Esta prueba de sensibilidad no incluye el error de pose, la selección manual ni la interpretación del dibujo. <a href="medidas.json">Coordenadas, archivos y tres umbrales</a> · <a href="../src/renderizar.sh">Cámaras</a></p>
-<p><a href="Comparar.html"><img loading="lazy" src="silueta.png" alt="Comparación frontal con guías sobre el cinturón y el bajo"></a></p>
-<h2 id="parte-2">2. Qué etapa cambia la silueta</h2>
-<p>Medí las mismas piezas por su identificador de patrón y su celda UV. El OBJ ya fue ajustado al cuerpo femenino en Blender. El GLB base corresponde a la pose A del esqueleto, con zapatos de tacón de 55 mm. La tercera columna aplica las matrices y los pesos de la pose de la lámina 3D. Son extensiones laterales de vértices en milímetros e incluyen geometría oculta.</p>
+<p>Las cifras representan porcentajes de altura. El nivel del bajo usa el comienzo del hueco persistente entre las piernas. La manga oculta parte del cinturón de lado, por lo que solo se evalúa su anchura en frente y espalda. En <a href="patron.json">la geometría en pose de referencia</a>, el fondo del cinturón mide 169,9 mm, el de la esclavina 221,2 mm y el de la falda 354,3 mm. El dibujo da dos anchuras de cinturón distintas al mirar de frente y de espaldas. Una misma forma vista en proyección ortográfica produce el mismo ancho si queda igualmente expuesta. Esta diferencia acota la fidelidad posible.</p>
+<p>El <a href="../modelo/lirio.png">segundo cuerpo</a> usa el mismo uniforme y un ajuste distinto. La <a href="../modelo/Humano.params.json">receta humana</a> y la <a href="https://github.com/nglmercer/3d-gen/blob/feat/anime-style/examples/anime/aster.params.json">receta de control anime</a> conservan el cuerpo estándar y el vestuario de catálogo.</p>
+<h2 id="parte-3">3. Forro, galones y pliegues</h2>
+<p>Los dos galones dorados y la vuelta de la tela pertenecen a los mismos cuadriláteros que las 22 tablas. La enagua sigue la envolvente interior de los pliegues y su frunce avanza hacia dentro. Las <a href="../src/costuras.json">filas de costura</a> identifican ambos galones, el retorno del bajo y la fijación de la enagua en el archivo de pintura.</p>
+<p><strong>Antes de vestir.</strong> Se contrastan todos los triángulos del paño 82 y el forro 105 con las dos diagonales de cada cuadrilátero. Las cuatro combinaciones dan cero intersecciones, también en la fila de fijación. Una cara de prueba que atraviesa el paño comprueba el detector. La menor distancia de los vértices del forro a la superficie exterior es de 6,651 mm. Véanse <a href="costuras.py">la prueba</a> y <a href="costuras.json">sus resultados</a>.</p>
+<p><strong>Después de vestir.</strong> Los cinco cortes horizontales mantienen la separación en reposo y en la clave 10 de Idle. La verificación en movimiento incluye las claves de Idle, Walk, Run y Wave, el final fraccionario de Walk, muestras intermedias y la pose de comparación. Para cada instante se miden los 2.376 vértices del forro y se comprueban las intersecciones de triángulos entre las capas, las medias y los guantes.</p>
 <div class="data"><table>
 <thead>
 <tr>
-<th>Pieza</th>
-<th align="right">OBJ de Camelia</th>
-<th align="right">GLB base</th>
-<th align="right">GLB en Idle 10</th>
+<th>Cuerpo y reproducción</th>
+<th align="right">Poses</th>
+<th align="right">Mínimo del forro al paño</th>
+<th align="right">Mínimo radial con signo</th>
+<th align="right">Poses con cruces¹</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Capa, borde y forro</td>
-<td align="right">641,44</td>
-<td align="right">641,64</td>
-<td align="right">548,90</td>
+<td><a href="../comprobaciones/capas.json">Atelier · GLB</a></td>
+<td align="right">219</td>
+<td align="right">3,456 mm</td>
+<td align="right">+8,696 mm</td>
+<td align="right">0</td>
 </tr>
 <tr>
-<td>Borde superior del cuello</td>
-<td align="right">165,21</td>
-<td align="right">165,93</td>
-<td align="right">179,48</td>
+<td>Atelier · Ara</td>
+<td align="right">219</td>
+<td align="right">2,753 mm</td>
+<td align="right">+8,699 mm</td>
+<td align="right">0</td>
 </tr>
 <tr>
-<td>Cinturón</td>
-<td align="right">283,62</td>
-<td align="right">288,25</td>
-<td align="right">288,49</td>
+<td><a href="../comprobaciones/lirio/capas.json">Lirio · GLB</a></td>
+<td align="right">219</td>
+<td align="right">3,152 mm</td>
+<td align="right">+8,914 mm</td>
+<td align="right">0</td>
 </tr>
 <tr>
-<td>Falda exterior</td>
-<td align="right">545,50</td>
-<td align="right">545,96</td>
-<td align="right">530,48</td>
-</tr>
-<tr>
-<td>Falda / cinturón</td>
-<td align="right">1,92×</td>
-<td align="right">1,89×</td>
-<td align="right">1,84×</td>
+<td>Lirio · Ara</td>
+<td align="right">219</td>
+<td align="right">2,691 mm</td>
+<td align="right">+8,918 mm</td>
+<td align="right">0</td>
 </tr>
 </tbody></table></div>
-<p>La importación cambia el ancho de la falda en menos de medio milímetro. El origen de la diferencia de vuelo está en el <a href="../src/vestido_ara.py">ajuste del patrón</a>. La tabla <code>_CORTES</code> convierte un píxel lateral en 2,97 mm junto al cinturón, frente a 2,22 mm cerca del bajo. El factor mayor en la cintura ayuda a vestir el torso de MakeHuman, pero reduce el contraste entre cintura y falda. <a href="patron.json">Auditoría por pieza</a> · <a href="patron.py">Cálculo de matrices y cortes</a></p>
-<p><strong>Capa y cuello.</strong> La capa se estrecha un 14,5 % al bajar los brazos. En el paño lateral de las piezas 34 y 42, a más de 215 mm del eje, los húmeros suman un 94,52 % de influencia media. La parte exterior sigue al brazo casi como otra manga. A 1420 mm del suelo en la pose base, la piel del cuello mide 85,82 mm y la gola 173,62 mm de ancho. Es una comparación de envolventes, no un espesor. <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/human.ts#L372-L396">Ara ajusta las prendas al cuerpo</a> antes del <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/looks/anime/index.ts#L49-L92">estrechamiento local del cuello anime</a>, que llega al 18 %. Conviene encajar la gola sobre esa superficie final y hacer que el borde, el paño y el forro compartan la misma deformación cerca de la clavícula.</p>
-<h3>Cuánto permiten los controles existentes</h3>
-<p>Usé <code>buildHuman</code> con la receta y el paquete reales, en memoria. Corté la superficie completa del torso a la altura media del cinturón antes de ocultar la piel. Alineé las coordenadas con cuatro articulaciones. Cada fila individual conserva todos los demás valores de Atelier. Las anchuras son máximos laterales. El nivel del cinturón es la distancia desde el extremo superior de la malla dividida por su altura completa, en pose A.</p>
+<p>¹ Las cinco parejas verificadas son tela con forro, tela con medias, forro con medias, tela con guante y forro con guante. El radio compara las dos superficies en una misma dirección desde el interior. Un valor positivo sitúa el forro más adentro. La distancia mínima de vértice a cara y la diferencia radial responden a preguntas distintas. Solo se afirman resultados en las posturas y parejas evaluadas.</p>
+<h2 id="parte-4">4. Manga, hombro y volumen</h2>
+<p>En la pose de saludo a 0,60 s, la banda del codo de Atelier conservaba el 74,32 % del volumen de enlace con el ajuste automático. Con cuatro articulaciones auxiliares, dos de hombro y dos de codo, conserva el 93,59 %. En Lirio pasa de 74,58 % a 94,21 %. La medida cierra temporalmente la banda de la manga con dos tapas. El <a href="manga.json">ensayo de deformación</a> compara también el método de <a href="https://users.cs.utah.edu/~ladislav/dq/">cuaterniones duales</a> y una expansión radial simple. La expansión eleva el volumen hasta el 111,21 % en esa misma pose y ensancha el pliegue del codo.</p>
+<p>La <a href="MANGAS.md">prueba bilateral</a> añade un gesto de estrés con los dos brazos en alto a una copia. La versión distribuida conserva sus cinco acciones. Se lanzan 252.784 rayos por cuerpo. Los controles detectan piel por delante de la ropa en 3.721 y 5.492 rayos. El ajuste final da cero en ambos cuerpos y no hay rayos sin cobertura textil. La máscara adicional de 446 puntos se limita al brazo superior y la costura contigua. La <a href="capa.json">prueba de la capa</a> contrasta cinco parejas de superficies en 205 poses por cuerpo, sin cruces detectados.</p>
+<p>El guante que tocaba el borde de la falda en la imagen de tres cuartos era un caso de superposición en cámara. Tras abrir la muñeca de la pose de estudio, la distancia mínima muestreada de la mano a la falda es de 41,15 mm en Atelier y 41,86 mm en Lirio. El giro deja los cuatro clips de movimiento intactos.</p>
+<h2 id="parte-5">5. Motor y física durante la carrera</h2>
+<p><strong>La falda sigue a los huesos.</strong> Si dos puntos vecinos pasan a depender de muslos opuestos, al adelantar una pierna cada mitad sube por separado. En <a href="../comprobaciones/carrera-antes.png">el control de Blender</a> se reproduce el escalón. Para <a href="../comprobaciones/carrera-despues.png">la toma corregida</a> se conserva el archivo completo y se sustituyen solo los índices y pesos de influencia de los vértices del vestido. <a href="../src/pareja.mjs">La comparación de binarios</a> comprueba esa condición antes de medir.</p>
 <div class="data"><table>
 <thead>
 <tr>
-<th>Variante de diagnóstico</th>
-<th align="right">Torso (mm)</th>
-<th align="right">Cinturón (mm)</th>
-<th align="right">Cinturón / altura</th>
-<th align="right">Nivel</th>
-<th align="right">Falda / cinturón</th>
+<th>Cuerpo</th>
+<th align="right">Carrera</th>
+<th align="right">Estiramiento de arista, control → actual</th>
+<th align="right">Desnivel extra, control → actual</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Atelier</td>
-<td align="right">234,4</td>
-<td align="right">288,2</td>
-<td align="right">17,18 %</td>
-<td align="right">36,75 %</td>
-<td align="right">1,89×</td>
+<td align="right">0,40 s</td>
+<td align="right">33,425× → 1,656×</td>
+<td align="right">133,23 → 11,36 mm</td>
 </tr>
 <tr>
-<td><code>torso/torso-scale-horiz = -1</code></td>
-<td align="right">182,3</td>
-<td align="right">230,8</td>
-<td align="right">13,76 %</td>
-<td align="right">36,75 %</td>
-<td align="right">2,37×</td>
+<td>Atelier</td>
+<td align="right">0,70 s</td>
+<td align="right">26,171× → 1,579×</td>
+<td align="right">116,40 → 10,98 mm</td>
 </tr>
 <tr>
-<td><code>hip/hip-waist = 1</code></td>
-<td align="right">234,8</td>
-<td align="right">288,2</td>
-<td align="right">17,18 %</td>
-<td align="right">35,17 %</td>
-<td align="right">1,89×</td>
+<td>Lirio</td>
+<td align="right">0,40 s</td>
+<td align="right">42,119× → 1,646×</td>
+<td align="right">136,65 → 11,31 mm</td>
 </tr>
 <tr>
-<td><code>proportions = 1</code></td>
-<td align="right">227,8</td>
-<td align="right">278,0</td>
-<td align="right">16,52 %</td>
-<td align="right">36,58 %</td>
-<td align="right">1,95×</td>
-</tr>
-<tr>
-<td><code>weight = 0.25</code></td>
-<td align="right">221,7</td>
-<td align="right">277,7</td>
-<td align="right">16,54 %</td>
-<td align="right">36,82 %</td>
-<td align="right">1,92×</td>
-</tr>
-<tr>
-<td>Los cuatro cambios juntos</td>
-<td align="right">162,8</td>
-<td align="right">213,0</td>
-<td align="right">12,64 %</td>
-<td align="right">35,14 %</td>
-<td align="right">2,50×</td>
+<td>Lirio</td>
+<td align="right">0,70 s</td>
+<td align="right">31,466× → 1,588×</td>
+<td align="right">116,24 → 10,76 mm</td>
 </tr>
 </tbody></table></div>
-<p>Al escalar el dibujo a los 1678 mm de la malla original, su cinturón equivaldría a unos 160 mm de ancho proyectado. Esa cifra queda por debajo de los 234 mm del torso original. Con los cuatro cambios, el torso se acerca a esa medida, pero aún necesita espacio para la prenda. El cinturón sigue midiendo 213 mm. La falda todavía alcanza 531 mm. La holgura debe evaluarse con cortes, porque la resta de anchos máximos no mide la distancia mínima entre superficies.</p>
-<p><strong>Decisión.</strong> Los controles actuales permiten explorar un cuerpo estilizado y acotar el siguiente molde. Ajustaría los niveles de cintura y bajo, el volumen de hombros y las holguras del patrón para ese cuerpo. No adoptaría los valores extremos de la tabla como receta final. Las seis muestras delimitan el efecto de esos cambios concretos. No agotan las combinaciones posibles ni validan anatomía, colisiones o aspecto en movimiento. <a href="controles.json">Datos</a> · <a href="controles.mts">Ensayo de parámetros</a></p>
-<h2 id="parte-3">3. Por qué se cruzan las capas</h2>
-<p>Hice cortes horizontales estrictos entre falda y enagua, piezas 82 y 105, antes de cargar el uniforme en Ara. Repetí la triangulación de las caras de cuatro lados por ambas diagonales. Las dos dieron la misma primera fila. Para el GLB desplacé los planos por el cambio de altura del centro del cinturón.</p>
+<p>El estiramiento máximo divide la longitud animada de cada arista por su longitud en reposo y conserva el peor cociente. Se midieron 34.890 aristas en Atelier. Un valor de 1 mantiene la longitud. El desnivel es la variación vertical adicional entre vecinos. En Blender se detectaron cruces en 57 de las 203 poses de cada control y en ninguna de las 203 poses de cada versión corregida.</p>
+<p><strong>El GLB lleva movimiento secundario.</strong> El vestido declara <code>flared</code> y <code>swingHem</code>. El <a href="https://github.com/nglmercer/3d-gen/blob/feat/anime-style/src/core/garments/hem-rig.ts">anillo de 16 articulaciones</a> distribuye la elevación alrededor de la pelvis. El <a href="https://github.com/nglmercer/3d-gen/blob/feat/anime-style/src/core/anim/hem-motion.ts">cálculo de la respuesta</a> conecta vecinos con resortes y amortiguación. Reconstruye 20 pasos anteriores a unos 60 Hz a partir del tiempo del clip. Al cambiar el sentido de reproducción, saltar a un instante o pausar, <a href="trayectoria.json">las posiciones vuelven a coincidir</a>. Las rotaciones se hornean como <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#animation">animaciones</a> y se reproducen con el <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins">esqueleto de glTF</a>.</p>
+<p><strong>Ara aporta una corrección opcional.</strong> <a href="https://github.com/nglmercer/3d-gen/blob/feat/anime-style/src/three/skirt-legs.ts">SkirtLegs</a> aproxima las piernas mediante cápsulas. Aplicar toda esa corrección sobre la falda que ya comparten los muslos comprimía varias capas. En Atelier se detectan 806 pares de triángulos de tela y forro que se cortan a 0,40 s y 122 a 0,70 s al forzar esa configuración de diagnóstico. Al mezclar el resultado a partes iguales con la deformación del esqueleto, las dos capas vuelven a quedar separadas. La regla se activa para el bajo compartido. El ajuste del visor sigue fuera del GLB. Las <a href="../players/README.md">pruebas de reproducción</a> separan lo que hace cada reproductor.</p>
+<p>Un clip nuevo creado fuera de Ara necesita curvas para las articulaciones adicionales. Si el motor de destino solo anima las piernas, esas pistas quedan sin movimiento. El vestido carece de simulación continua de tela, viento y autocolisión general. No se ha validado cualquier postura arbitraria ni un rig al que se hayan quitado huesos.</p>
+<h2 id="parte-6">6. Acabado de la tela y el rostro</h2>
+<p>El <a href="materiales.json">atlas del uniforme</a> tiene 2.048 × 2.048 píxeles. Las dos piezas de la capa, las dos mangas y la falda utilizan coordenadas espaciales. La falda tiene 25.978 puntos de textura distintos y 50.996 triángulos, sin triángulos de área UV nula. El dorado y los adornos pequeños aún pueden compartir muestras de paleta. Un trazo sobre una celda compartida puede modificar varios adornos del mismo color.</p>
+<p>La <a href="marcas.md">prueba de pintura</a> usa una copia del archivo. Un punto turquesa se coloca bajo la hebilla y uno frambuesa en la manga. En los <a href="marcas-three.png">resultados de Three.js</a> y <a href="marcas-blender.png">de Blender</a> no se detectan cambios superiores a 12 niveles sRGB fuera de las áreas previstas. La diferencia mediana de color del vestido entre reproductores es de un nivel de 255. El percentil 95 es de dos niveles en las zonas de tono uniforme y de 22 en el interior completo, donde las costuras, solapes y filtros de textura producen las mayores diferencias.</p>
+<p>La piel, la cara, el pelo, los zapatos y el vestido emplean <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_unlit/README.md#definition">KHR_materials_unlit</a> en 347.570 de 354.966 triángulos. Al apagar las luces del ensayo, el vestido y sus brillos conservan el color en ambos motores. Los guantes sí responden a la iluminación. Un reproductor que ignore la extensión puede volver a iluminar el color base y alterar el acabado. Para editarlo, evita añadir una segunda iluminación especular sobre los brillos pintados.</p>
+<p>El <a href="../modelo/rostro.png">retrato de cuatro vistas</a> permite comprobar el flequillo, el perfil y el pendiente. La ilustración original usa mechones más finos, un gradiente distinto en los ojos y otro trazo en el contorno de la mandíbula. La forma del ojo lejano y el cruce de los mechones cambian con la cámara. Una cifra global de silueta no captura estos detalles.</p>
+<h2 id="parte-7">7. Herramientas y límites para seguir editando</h2>
 <div class="data"><table>
 <thead>
 <tr>
-<th>Etapa</th>
-<th align="right">Corte 1</th>
-<th align="right">Corte 2</th>
-<th align="right">Corte 3</th>
-<th align="right">Corte 4</th>
-<th align="right">Corte 5</th>
+<th>Objetivo</th>
+<th>Herramienta</th>
+<th>Cómo comprobar el resultado</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Altura inicial del corte, en mm</td>
-<td align="right">632,4</td>
-<td align="right">644,4</td>
-<td align="right">659,4</td>
-<td align="right">681,4</td>
-<td align="right">695,4</td>
+<td>Ajustar la figura</td>
+<td>Proporciones ilustradas en Ara y <a href="../modelo/Atelier.params.json">receta</a></td>
+<td>Superponer frente, espalda y perfil con la misma escala.</td>
 </tr>
 <tr>
-<td>Cruces de segmentos en OBJ</td>
-<td align="right">6</td>
-<td align="right">28</td>
-<td align="right">46</td>
-<td align="right">44</td>
-<td align="right">50</td>
+<td>Mover la cintura o redibujar pliegues</td>
+<td><a href="../src/vestuario.py">Patrón de Blender</a> y <a href="../src/vestido_ara.py">ajuste al cuerpo</a></td>
+<td>Reconstruir y revisar cortes, triángulos y las dos poses de carrera.</td>
 </tr>
 <tr>
-<td>Cruces en GLB base</td>
-<td align="right">8</td>
-<td align="right">32</td>
-<td align="right">56</td>
-<td align="right">50</td>
-<td align="right">52</td>
+<td>Pintar zonas concretas</td>
+<td><a href="PINTURA.md">Taller de pintura</a> y <a href="https://docs.blender.org/manual/en/5.0/modeling/meshes/uv/unwrapping/seams.html">costuras UV</a></td>
+<td>Guardar una copia, importarla como nuevo paquete y revisar los cuatro lados.</td>
 </tr>
 <tr>
-<td>Cruces en Idle 10</td>
-<td align="right">8</td>
-<td align="right">34</td>
-<td align="right">66</td>
-<td align="right">50</td>
-<td align="right">52</td>
+<td>Probar otra identidad</td>
+<td><a href="../estilos/README.md">Aster y Ren</a></td>
+<td>Comparar cortes, detalle del pelo, expresiones y coste manteniendo la misma cámara.</td>
+</tr>
+<tr>
+<td>Probar prendas con vuelo libre</td>
+<td><a href="https://docs.blender.org/manual/en/5.3/physics/cloth/settings/collisions.html">Colisiones de tela</a> y <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html">Surface Deform</a></td>
+<td>Simular primero en una malla auxiliar continua de baja resolución. Contrastar un ciclo completo con las pruebas de esta entrega.</td>
 </tr>
 </tbody></table></div>
-<p><strong>Hay cruces en los cinco planos antes de activar el esqueleto.</strong> El <a href="../src/vestuario.py">generador de pliegues y forro</a> hace entrar el pliegue hasta 6,2 unidades del patrón y su retorno hasta otras 4,5. El forro ondula independientemente alrededor de un desplazamiento interior de 9,3. Las dos superficies pueden intercambiar su orden. El ajuste de la pierna puede agravar el contacto.</p>
-<p>En las <a href="../comprobaciones/capas.json">23 muestras de Run</a>, con la corrección revisada, aún se registran entre 1594 y 1614 pares de triángulos en contacto o intersección por pose entre tela y enagua, incluidas posibles uniones. Es un contador distinto del corte plano y del número de puntos próximos. La <a href="../src/control.mjs">prueba de regresión</a> vigila la proximidad y los cruces con las medias. Un resultado satisfactorio de esa prueba es compatible con un forro que todavía se cruza. Cada pareja reportada tampoco equivale a un defecto visible.</p>
-<p><strong>Siguiente prueba.</strong> Construir la enagua desde la envolvente interior de los pliegues por ángulo y altura. Marcar las costuras que deben coincidir. Probar una separación inicial de 2–4 mm como hipótesis de trabajo, registrar la distancia con signo y exigir cero cruces fuera de las uniones en el patrón. Repetir con la malla vestida, las 202 poses de control y muestras más densas cerca de las rodillas. Unas pocas secciones nunca garantizan separación en toda la superficie.</p>
-<p><a href="Cortes.html"><img loading="lazy" src="corte.png" alt="Sección de la tela y el forro. Los círculos indican cruces de los contornos"></a></p>
-<h2 id="parte-4">4. La pérdida de volumen de la manga es local</h2>
-<p>En la manga derecha medí el área vectorial de un anillo de 72 puntos a la altura del codo y el volumen algebraico de una banda de 12 intervalos, cerrada temporalmente por sus extremos. En la pose base son 8368 mm² y 344,18 cm³. Durante las 97 muestras de <code>Idle</code> el área se conserva entre el 98,8 y el 99,3 %. En las 49 de <code>Wave</code> baja al 80,1–89,0 %. La zona abullonada del antebrazo, comprendida entre los anillos 80 y 98, conserva aproximadamente el 100 % de su volumen local.</p>
-<div class="data"><table>
-<thead>
-<tr>
-<th>Wave a 0,60 s</th>
-<th align="right">Área del codo</th>
-<th align="right">Volumen de banda</th>
-<th align="right">P95 de aristas del codo</th>
-<th align="right">P95 del galón del hombro</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Mezcla lineal de huesos del GLB</td>
-<td align="right">80,1 %</td>
-<td align="right">64,3 %</td>
-<td align="right">1,48×</td>
-<td align="right">1,68×</td>
-</tr>
-<tr>
-<td>Cuaterniones duales con los mismos pesos</td>
-<td align="right">98,4 %</td>
-<td align="right">77,6 %</td>
-<td align="right">1,62×</td>
-<td align="right">2,05×</td>
-</tr>
-<tr>
-<td>Correctivo radial local del 10 %</td>
-<td align="right">96,9 %</td>
-<td align="right">75,1 %</td>
-<td align="right">1,55×</td>
-<td align="right">1,68×</td>
-</tr>
-<tr>
-<td>Hueso auxiliar de giro intermedio</td>
-<td align="right">95,4 %</td>
-<td align="right">74,1 %</td>
-<td align="right">1,57×</td>
-<td align="right">1,68×</td>
-</tr>
-</tbody></table></div>
-<p><strong>Solo la primera fila está en el GLB.</strong> Las demás son ensayos matemáticos en memoria, sin exportar avatares ni validar su apariencia. El percentil 95 describe un estiramiento alto entre las aristas de más de 1 mm. Un valor mayor indica más alargamiento. El volumen algebraico puede reducirse por cancelación de pliegues. No mide el volumen anatómico ni el de toda la manga. El pellizco de la axila y el codo son regiones diferentes. <a href="manga.py">Cálculo</a> · <a href="manga.json">Todas las claves</a> · <a href="../comprobaciones/mangas.png">Vistas del hombro</a></p>
-<p>La <a href="https://users.cs.utah.edu/~ladislav/dq/">mezcla por cuaterniones duales</a> explica por qué la opción <a href="https://docs.blender.org/manual/en/5.0/modeling/modifiers/deform/armature.html">Preservar volumen de Blender</a> es útil para diagnosticar un codo. En este uniforme empeoró el galón. Probaría primero pesos comunes en los bordes cosidos y un correctivo local esculpido para la flexión del codo. La <a href="https://www.scribblethink.org/Work/PSD/PSD.pdf">deformación según la pose</a> permite separar el efecto de la articulación del resto del brazo. Para conservar el resultado en otros reproductores comprobaría que cada clip incluye una pista de pesos para ese correctivo. Las 34 formas actuales no desplazan vértices de <code>Dress</code>.</p>
-<h2 id="parte-5">5. Qué hace el motor y qué llega al GLB</h2>
-<p>El escalón que levantaba media falda al correr tenía una causa concreta. Dos vértices contiguos recibían el movimiento de muslos opuestos. El <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/garments/short-hem.ts">ajuste para dobladillos cortos</a> comparte esa influencia. Las posiciones y materiales de ambos GLB son idénticos. Solo difieren los índices y pesos de huesos. En el peor segmento de la zona inferior, la relación de longitud animada a longitud base a 0,40 s baja de 35,716× a 2,293×. A 0,70 s baja de 28,148× a 1,930×. Son máximos locales. <a href="../comprobaciones/carrera-antes.png">Antes</a> · <a href="../comprobaciones/carrera-despues.png">Después</a></p>
-<p>El <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/three/skirt-legs.ts">ajuste de Ara</a> aproxima muslos y pantorrillas con cápsulas de radio variable. Calcula la caída a partir de la separación de las piernas y la flexión de las rodillas. Aparta puntos de la tela de esas cápsulas. La falda corta con pesos compartidos conserva la mitad de la separación del movimiento esquelético al aplicar la corrección adicional.</p>
-<p><strong>Prueba de memoria del movimiento.</strong> Para cada instante de carrera comparé un salto directo con cuatro recorridos, avanzando, retrocediendo, saltando entre instantes y repitiendo la pose. Evalué los 25 916 vértices del panel exterior en cada paso y comprobé que las matrices finales eran idénticas.</p>
-<div class="data"><table>
-<thead>
-<tr>
-<th>Tiempo</th>
-<th align="right">Diferencia máxima entre recorridos, GLB</th>
-<th align="right">Diferencia entre recorridos, Ara CPU</th>
-<th align="right">Máximo entre Ara CPU y GLB en la misma pose</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>0,40 s</td>
-<td align="right">0 mm</td>
-<td align="right">0 mm</td>
-<td align="right">41,55 mm</td>
-</tr>
-<tr>
-<td>0,70 s</td>
-<td align="right">0 mm</td>
-<td align="right">0 mm</td>
-<td align="right">23,71 mm</td>
-</tr>
-</tbody></table></div>
-<p>Las dos primeras columnas confirman que el historial probado no cambia la pose. La última confirma que el ajuste de Ara sí mueve la prenda. Esta comprobación usa el cálculo en CPU del visor, sin leer la GPU, ni integrar tiempo físico. El código de esta ruta no guarda velocidad, deformación previa o contacto entre capas. Para observar retraso, oscilación o asentamiento después de una frenada hace falta un componente adicional. <a href="trayectoria.mjs">Ensayo</a> · <a href="trayectoria.json">Tiempos, controles y diferencias</a> · <a href="../comprobaciones/motores-despues.json">Muestras de Walk y Run</a></p>
-<p>El formato <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins">glTF 2.0 define cómo mezclar las matrices de los huesos</a>. Las <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#animation">animaciones del formato básico</a> pueden incluir transformaciones y pesos de formas. Un visor estándar no ejecuta por sí solo el código de Ara, un modificador de Blender ni un controlador de ángulos. Para movimientos conocidos se pueden convertir correctivos en pistas de animación y <a href="https://docs.blender.org/manual/en/5.0/addons/import_export/scene_gltf2.html">comprobar la exportación de Blender</a>. Para poses nuevas hay que evaluar esa lógica en tiempo real.</p>
-<h2 id="parte-6">6. Qué impide que el acabado se vea como la ilustración</h2>
-<p>Cinco materiales, piel, cara, pelo, zapatos y vestido, declaran <code>KHR_materials_unlit</code>. Suman 340 698 de los 348 094 triángulos, el 97,9 %. Es una proporción de geometría, independiente del área que ocupa en pantalla. <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_unlit/README.md#definition">Khronos define este acabado</a> para usar el color base sin aplicar iluminación de escena. Girar una luz no modelará los pliegues de estos materiales en un reproductor que respete la extensión.</p>
-<p>El <a href="../src/patron.py">atlas de Camelia</a> resume los colores de cada pieza en dos ejes de variación. El color y las sombras ya pintadas se conservan a bajo coste. Las coordenadas UV de la prenda indican qué color leer en esa paleta. Puntos físicamente alejados pueden compartir exactamente la misma coordenada.</p>
-<div class="data"><table>
-<thead>
-<tr>
-<th>Panel</th>
-<th align="right">Vértices del GLB</th>
-<th align="right">Pares UV únicos</th>
-<th align="right">Coordenadas compartidas por puntos separados más de 10 cm en altura</th>
-<th align="right">Mayor separación vertical con la misma UV</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Falda exterior</td>
-<td align="right">25 916</td>
-<td align="right">4204</td>
-<td align="right">373</td>
-<td align="right">377,4 mm</td>
-</tr>
-<tr>
-<td>Manga derecha</td>
-<td align="right">8025</td>
-<td align="right">7007</td>
-<td align="right">40</td>
-<td align="right">152,3 mm</td>
-</tr>
-<tr>
-<td>Paño derecho de la capa</td>
-<td align="right">2400</td>
-<td align="right">574</td>
-<td align="right">21</td>
-<td align="right">155,9 mm</td>
-</tr>
-</tbody></table></div>
-<p><strong>Consecuencia para el pintado.</strong> Aunque se agrandara el atlas actual de 1024 × 1024, una sola coordenada seguiría apuntando a un único lugar. Para oscurecer la tela debajo del cinturón sin tocar otra zona, hay que <a href="https://docs.blender.org/manual/en/5.0/modeling/meshes/uv/unwrapping/seams.html">desplegar las UV por costuras</a> en las áreas que requieran sombras propias. Conservaría la paleta para ribetes y piezas pequeñas. Dejaría una textura de color compatible con el GLB y evaluaría <a href="https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_materials_mtoon-1.0/README.md">MToon</a> en un reproductor compatible para controlar máscaras de sombra, brillos y contorno. Antes de añadir luz dinámica habría que separar las luces que ya están pintadas para evitar duplicarlas. <a href="materiales.json">Medición de materiales y UV</a> · <a href="materiales.mjs">Código</a></p>
-<p><strong>Rostro y pelo.</strong> En la <a href="../modelo/cuatro-vistas.png">vista de tres cuartos</a>, el flequillo tapa parte del ojo lejano. El párpado resulta más inclinado y las comisuras más rectas que en la <a href="../referencias/Aster.png">referencia</a>. Lo trataría como una observación artística. Probaría los <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/looks/anime/face.ts">controles de ojos y boca</a> y revisaría después los extremos de los <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/looks/anime/hair.ts">mechones</a> y la repetición del <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/looks/anime/paint.ts">brillo pintado</a>. El generador define pelo y cara en superficies distintas. Mover un ojo puede cambiar su oclusión.</p>
-<h2 id="parte-7">7. Qué herramientas añadir y en qué orden</h2>
-<p>El <a href="https://github.com/nglmercer/3d-gen/blob/91ccd6c/src/core/packs/format.ts#L21-L31">formato de paquetes de Ara</a> admite 120 000 puntos por prenda. El uniforme ya usa 100 393, el 83,7 %. Quedan 19 607. Los botines y medias usan otros 33 773 en otra prenda. En el uniforme empaquetado hay 268 componentes conectados por índices de posición y 6560 aristas de borde. El paño, el galón, el forro, la falda y el cinturón de la muestra son componentes distintos. El recuento se hace antes de separar vértices por UV, sin soldar posiciones coincidentes. Incluye botones y adornos intencionalmente independientes. No equivale a 268 errores.</p>
-<p>El paquete completo ocupa 6 173 988 unidades de texto de las 32 000 000 aceptadas. La malla empaquetada del uniforme ocupa 3 072 094 bytes y su textura 450 325. Cada una tiene un límite de 12 000 000 bytes. El número de puntos está más cerca del límite que el tamaño del paquete. <a href="paquete.json">Medición de topología y límites</a> · <a href="paquete.mjs">Lectura del paquete real</a></p>
-<div class="data"><table>
-<thead>
-<tr>
-<th>Orden</th>
-<th>Trabajo propuesto</th>
-<th>Cómo decidir si ayuda</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>Igualar cámara, altura, brazos y manos en una pose de revisión. Aplicar los controles de cuerpo antes de rehacer los cortes de Camelia.</td>
-<td>Frente y espalda con marcas de cintura, bajo y capa. Como primera meta propongo menos de 2 puntos de error de altura y menos del 10 % relativo de error de ancho. Volver a medir el perfil.</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Hacer que el forro siga la superficie interior de cada pliegue. Unificar el movimiento de capas que comparten costura.</td>
-<td>Inspeccionar <a href="Cortes.html">cortes</a> y cruces tridimensionales en el OBJ y en ambas versiones de reproducción. Revisar hendiduras, tela estirada y contactos de las medias.</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Probar pesos por panel, un hueso auxiliar o un correctivo local del codo. Reajustar gola y hombros sobre la piel final.</td>
-<td>Volver a medir área, volumen de banda y P95 del galón en ambos brazos. Revisar axilas y costuras desde atrás. Un aumento aislado del área no garantiza una mejora.</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Añadir UV espaciales a los paneles grandes, sombras de contacto, mechones de tamaño variable y una pose facial de control.</td>
-<td>Pintar una marca de prueba cerca del cinturón y verificar que ninguna otra zona la recibe. Revisar los ojos al girar y parpadear.</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Probar dinámica secundaria de forma opcional después de corregir la malla inicial.</td>
-<td>Con la misma animación, comparar movimiento rápido y lento, frenada, repetición y cambio de dirección. Medir retraso, reposo, penetraciones, memoria y tiempo por cuadro.</td>
-</tr>
-</tbody></table></div>
-<p><strong>Para los clips conocidos</strong>, empezaría en Blender con una malla de simulación ligera, continua y sin adornos. Fijaría el cinturón, las clavículas y los puños mediante <a href="https://docs.blender.org/manual/en/5.0/physics/cloth/settings/shape.html">grupos de anclaje</a>. Ajustaría <a href="https://docs.blender.org/manual/en/latest/physics/cloth/settings/physical_properties.html">flexión, compresión y amortiguación</a> después de eliminar los cruces. Probaría <a href="https://docs.blender.org/manual/en/5.3/physics/cloth/settings/collisions.html">colisiones y autocolisiones</a> y transferiría el movimiento a la malla visual mediante <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html">Surface Deform</a>. Verificaría la transferencia y la repetición del ciclo antes de convertir poses clave en huesos o formas animadas para GLB.</p>
-<p><strong>Para movimiento en vivo</strong>, sería razonable comparar una malla auxiliar de baja resolución con restricciones de estiramiento y flexión, por ejemplo <a href="https://mmacklin.com/xpbd.pdf">XPBD</a>, frente a una solución más barata de huesos y correctivos. Los <a href="https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md">resortes de VRM</a> son candidatos para los colgantes y algunos mechones en reproductores compatibles. Una cadena por sí sola no impone las costuras ni el contacto entre todos los pliegues de una falda. Ninguna de estas simulaciones está implementada en el modelo de control.</p>
-<h2 id="parte-8">Repetir el diagnóstico</h2>
-<p>Las dos páginas se leen directamente desde el disco. Mantén la estructura de carpetas. En el fork, crea primero los archivos fuente del uniforme, el molde, el GLB y los datos de Ara siguiendo la <a href="https://github.com/nglmercer/3d-gen/blob/demo/aster/examples/atelier/README.md">guía de reproducción</a>. El kit local ya los incluye. Usa la raíz de <code>3d-gen</code> con sus dependencias instaladas. Para el kit externo cambia la primera línea por <code>D=../Anime3D/Aster/diagnostico</code>.</p>
-<pre><code class="language-sh">D=examples/atelier/diagnostico
-node &quot;$D/medir.mjs&quot; --check
-node &quot;$D/materiales.mjs&quot; --check
-node --import tsx &quot;$D/paquete.mjs&quot; --check
-node --import tsx &quot;$D/controles.mts&quot; --check
-node --import tsx &quot;$D/trayectoria.mjs&quot; --check
-python3 -B &quot;$D/patron.py&quot; --comprobar
-python3 -B &quot;$D/manga.py&quot; --comprobar
-node &quot;$D/informe.mjs&quot; --check
-node &quot;$D/probar.mjs&quot;
+<p>El <a href="paquete.json">uniforme</a> ya ocupa 101.042 de los 120.000 puntos admitidos por prenda. Quedan 18.958. Botines y medias suman otros 33.773 puntos en la segunda pieza. Los 169 paneles del uniforme incluyen bordes abiertos y piezas decorativas. Si interesa simularlos, conviene transferir la deformación desde una superficie continua, fijar la cintura y verificar la tensión en el retorno del bajo. Para interacción en vivo se podría evaluar <a href="https://mmacklin.com/xpbd.pdf">XPBD</a> sobre esa malla auxiliar. Son vías para ampliar el sistema fuera de los clips ensayados.</p>
+<h2 id="parte-8">8. Reproducir las mediciones</h2>
+<p>Prepara las dependencias y los recursos de Ara como indica la <a href="../README.md">guía de instalación</a>. Ejecuta estas órdenes en una copia de trabajo de la rama <code>demo/aster</code>, desde la raíz del repositorio. La reconstrucción sustituye los archivos generados. Guarda antes tus propias modificaciones.</p>
+<pre><code class="language-sh">D=examples/atelier
+bash &quot;$D/src/rebuild.sh&quot; --from-source --blend --check
+bash &quot;$D/src/check.sh&quot;
+bash &quot;$D/src/falda.sh&quot;
+bash &quot;$D/src/renderizar.sh&quot;
+node &quot;$D/diagnostico/medir.mjs&quot;
+bash &quot;$D/src/angulos.sh&quot;
 </code></pre>
-<p>Los dos programas de Python requieren NumPy. El medidor de imágenes y el generador del informe usan <code>sharp</code> y <code>marked</code> de Ara. Las dos capturas de ejemplo se conservan como referencia visual. La última prueba necesita las dependencias de <code>visor</code> y Chromium de Playwright. Los indicadores <code>--check</code> y <code>--comprobar</code> preservan los informes. Omítelos solo para regenerarlos en una copia de trabajo. Las huellas, celdas UV, grupos de vértices, cortes y bandas de búsqueda están calibradas para Camelia. Tras cambiar el patrón o la pose puede ser necesario volver a identificar cada región. La prueba de interfaz también comprueba el conjunto de referencia.</p>
-<p>No se generó una nueva versión artística para este diagnóstico. El modelo de control conserva los cuatro clips y la comparación entre los pesos originales y compartidos.</p>
+<p>La primera orden coteja los archivos exportados con los informes de esta entrega. Si has modificado la prenda, omite <code>--check</code> y vuelve a generar los informes. El estudio de ángulos usa la versión anterior del repositorio como control y necesita su historial de Git.</p>
+<pre><code class="language-sh">export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 &quot;$D/diagnostico/patron.py&quot;
+python3 &quot;$D/diagnostico/manga.py&quot;
+for test in costuras capa; do
+  blender -b --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 --python &quot;$D/diagnostico/$test.py&quot;
+done
+for test in paquete.mjs materiales.mjs trayectoria.mjs controles.mts marcas.mjs; do
+  node --import tsx &quot;$D/diagnostico/$test&quot;
+done
+node &quot;$D/visor/validar.mjs&quot; &quot;$D&quot;/modelo/{Atelier,Lirio}.glb &quot;$D&quot;/comprobaciones/Control*.glb
+node &quot;$D/diagnostico/informe.mjs&quot;
+node &quot;$D/diagnostico/probar.mjs&quot;
+</code></pre>
+<p>Para completar el ensayo bilateral usa <a href="MANGAS.md">MANGAS.md</a>. Los informes de ambos cuerpos deben corresponder a los GLB sin modificar. Por último, <code>node examples/atelier/src/resumen.mjs --check</code> contrasta las huellas de los archivos y las mediciones. Las comparaciones entre reproductores se repiten con las <a href="../players/README.md">instrucciones de la prueba</a>. Los paneles, las ventanas de búsqueda y los límites numéricos pertenecen a esta versión de Camelia.</p>
 </article></main>
 </body>
 </html>
