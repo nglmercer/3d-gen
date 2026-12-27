@@ -40,6 +40,7 @@
     "avatar:camera": "node scripts/avatar-camera.mjs",
     "avatar:demo": "node scripts/avatar-demo.mjs",
     "avatar:atelier": "node scripts/avatar-demo.mjs --atelier",
+    "test:avatar:contact": "node scripts/avatar-contact-check.mjs",
     "test:avatar:browser": "node scripts/avatar-browser-check.mjs",
     "test:avatar:camera": "node scripts/avatar-camera-check.mjs",
     "test:avatar": "node --import tsx scripts/avatar-lab-check.ts && node --import tsx scripts/avatar-native-check.ts && node --test scripts/avatar-response-check.mjs && node --import tsx scripts/avatar-style-check.ts && node --import tsx scripts/avatar-vrm-check.mjs",
@@ -114,7 +115,7 @@
     "test:links": "tsx scripts/links-check.ts",
     "test:play:poses": "tsx scripts/play-pose-check.ts && tsx scripts/play-combat-pose-check.ts && tsx scripts/play-driving-pose-check.ts && tsx scripts/play-cover-pose-check.ts && tsx scripts/play-rifle-pose-check.ts",
     "physics": "node packages/secondary-motion/cli.mjs",
-    "test:physics": "node --test packages/secondary-motion/test.mjs packages/secondary-motion/cloth-test.mjs"
+    "test:physics": "node --test packages/secondary-motion/test.mjs packages/secondary-motion/cloth-test.mjs packages/secondary-motion/cloth-live-test.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

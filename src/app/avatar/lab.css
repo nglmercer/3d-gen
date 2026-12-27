@@ -84,3 +84,28 @@ p:empty { display:none }
  h2 { margin-top:15px } #tabs { position:sticky;top:-17px;background:var(--paper);z-index:2 }
 }
 @media(max-width:370px){.brand strong{display:none}.group button{font-size:11px;padding:7px 6px}.tools button{font-size:11px;padding:6px}#colors div{font-size:11px}}
+
+#gaits { margin-top:16px;gap:4px }
+#gaits button { padding:8px 5px;font-size:12px }
+.timeline, .contact-title, .contact-foot { display:flex;align-items:center;gap:8px;justify-content:space-between }
+.timeline { margin:7px 0 12px }
+.timeline button { padding:5px 8px;font-size:12px;border:0;color:var(--accent) }
+.timeline output { margin-right:auto;text-align:left }
+#detail:not(:empty) { margin-top:8px }
+#contacts { padding:12px 15px 10px;margin:14px 0 8px;border-radius:10px;border:1px solid var(--line);background:#fbf9f8 }
+.contact-title { font-size:14px }
+#contacts button { padding:6px 10px;font-size:12px }
+#collision { border-color:transparent;background:#ece8eb;color:var(--muted);display:flex;align-items:center;gap:6px }
+#collision:before { content:"";display:block;width:7px;height:7px;background:currentColor;border-radius:50% }
+#collision[aria-checked=true] { background:#dfefe8;color:#216145 }
+#force[aria-pressed=true] { background:var(--accent);color:white;border-color:var(--accent) }
+#contacts table { width:100%;font-size:12px;margin:10px 0;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse }
+#contacts th:first-child { text-align:left }
+#contacts thead th { color:var(--muted);font-weight:500;font-size:11px }
+#contacts tbody th { font-weight:550 }
+#contacts td,#contacts th { padding:4px 0 }
+#contacts tr { border-bottom:1px solid var(--line) }
+#contacts td:last-child { width:32% }
+#contacts details, .contact-foot span { font-size:11px;color:var(--muted) }
+#contacts summary { cursor:pointer;margin-top:9px }
+@media(max-width:380px){#contacts{padding:10px}#gaits button{font-size:11px;padding-inline:2px}.timeline{gap:2px}}

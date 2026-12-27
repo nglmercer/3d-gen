@@ -164,6 +164,28 @@ try {
   await js('lab("presets").children[1].click()');
   await ready();
   assert.equal(await js('parseInt(lab("stats").textContent,10)'), initial);
+  assert.equal(await js('lab("contacts").hidden'), true);
+  if (process.env.AVATAR_TEST_VRM) {
+    await loadFile('avatar', resolve(process.env.AVATAR_TEST_VRM));
+    await waitFor(() => js('!lab("contacts").hidden && !lab("vrm").disabled'), 'fitted contact panel');
+    for (const i of [1, 2, 3]) {
+      await js('lab("gaits").children[' + i + '].click();lab("play").click();lab("next").click()');
+      assert.ok(await js('parseFloat(lab("clock").textContent.replace(",", "."))') > 0);
+      assert.equal(await js('lab("play").getAttribute("aria-pressed")'), 'false');
+    }
+    await js('lab("force").click()');
+    const forced = await js('lab("pairs").textContent');
+    const time = await js('lab("clock").textContent');
+    assert.ok(await js('Array.from(lab("pairs").children).some(row => +row.children[1].textContent > 0)'));
+    await js('lab("collision").click()');
+    assert.equal(await js('lab("collision").getAttribute("aria-checked")'), 'false');
+    assert.notEqual(await js('lab("pairs").textContent'), forced);
+    await js('lab("collision").click()');
+    assert.equal(await js('lab("clock").textContent'), time);
+    assert.equal(await js('lab("pairs").textContent'), forced);
+    await js('lab("rest").click()');
+    assert.equal(await js('lab("force").getAttribute("aria-pressed")'), 'false');
+  }
   await js('lab("variants").firstElementChild.click()');
   await ready();
   assert.equal(await js('lab("title").readOnly'), false);

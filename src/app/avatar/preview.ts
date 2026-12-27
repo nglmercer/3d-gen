@@ -4,11 +4,15 @@ import {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils, type VRM } from '@pixiv/three-vrm';
 import { poseAvatar } from '../../../packages/secondary-motion/gesture.mjs';
+import { createLiveContact, type ContactFrame, type LiveContact } from '../../../packages/secondary-motion/live-contact.mjs';
 import type { FaceFrame } from './tracking';
 
 export type Detail = 'hair' | 'hood' | 'cord' | 'skirt';
 
-export function createPreview(canvas: HTMLCanvasElement) {
+export const movements = ['turn', 'walk', 'run', 'extreme'] as const;
+export type Movement = typeof movements[number];
+export function createPreview(canvas: HTMLCanvasElement,
+  inspect: (frame: number, contact: ContactFrame | null, failed: boolean) => void) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   const camera = new OrthographicCamera(-1, 1, 1, -1, .01, 25);
@@ -27,7 +31,26 @@ export function createPreview(canvas: HTMLCanvasElement) {
     request();
   }
   let expr = '', vowel = '', live: FaceFrame | undefined;
-  let stride = 0, animation = false, phase = 0, last = 0, until = 0, raf = 0;
+  let stride = 0, animation = false, tick = 0, last = 0, until = 0, raf = 0;
+  let motion: Movement = 'turn', paused = false;
+  let contact: LiveContact | null = null, failed = false;
+  let solve = true, pressure = 0;
+  function disableContact(e: unknown) {
+    console.warn('Cloth preview unavailable', e);
+    contact?.reset();
+    contact = null;
+    failed = true;
+  }
+  function sample() {
+    if (!avatar) return;
+    let result: ContactFrame | null = null;
+    if (contact) {
+      avatar.scene.updateMatrixWorld(true);
+      try { result = contact.sample(); }
+      catch (e) { disableContact(e); }
+    }
+    inspect(tick, result, failed);
+  }
   const hips = new Vector3(), chest = new Vector3();
   const anchor = new Vector3(), center = new Vector3(), offset = new Vector3();
 
@@ -63,11 +86,8 @@ export function createPreview(canvas: HTMLCanvasElement) {
     camera.updateProjectionMatrix();
   }
 
-  function update(dt: number) {
-    if (!avatar) return;
-    if (animation) phase += dt;
-    const { humanoid, expressionManager: em } = avatar;
-    poseAvatar(humanoid, phase, stride, live);
+  function expression() {
+    const em = avatar?.expressionManager;
     em?.resetValues();
     if (live) {
       for (const [name, weight] of Object.entries(live.weights)) em?.setValue(name, weight);
@@ -75,7 +95,27 @@ export function createPreview(canvas: HTMLCanvasElement) {
       if (expr) em?.setValue(expr, 1);
       if (vowel) em?.setValue(vowel, .9);
     }
+  }
+  function update(dt: number) {
+    if (!avatar) return;
+    contact?.restore();
+    poseAvatar(avatar.humanoid, tick / 60, stride, live, motion);
+    expression();
     avatar.update(dt);
+    if (!dt) {
+      avatar.scene.updateMatrixWorld(true);
+      avatar.springBoneManager?.reset();
+      contact?.reset();
+    }
+    sample();
+  }
+  function rewind(mode: Movement) {
+    motion = mode;
+    tick = elapsed = 0;
+    last = performance.now();
+    paused = false;
+    update(0);
+    request(600);
   }
   // The solver integrates velocity once per update. Keep the same step on slower
   // machines as in the headless motion checks, without rendering extra frames.
@@ -84,14 +124,18 @@ export function createPreview(canvas: HTMLCanvasElement) {
   function paint(now: number) {
     raf = 0;
     if (!avatar || closed || document.hidden) return;
-    elapsed += Math.min(.05, Math.max(0, (now - last) / 1000));
-    last = now;
-    while (elapsed >= step) {
-      update(step);
-      elapsed -= step;
+    const advancing = animation || (!paused && now < until);
+    if (advancing) {
+      elapsed += Math.min(.05, Math.max(0, (now - last) / 1000));
+      while (elapsed >= step) {
+        if (animation) tick++;
+        update(step);
+        elapsed -= step;
+      }
     }
+    last = now;
     renderer.render(scene, camera);
-    if (animation || now < until) raf = requestAnimationFrame(paint);
+    if (advancing) raf = requestAnimationFrame(paint);
   }
   function request(settle = 0) {
     if (closed) return;
@@ -124,6 +168,8 @@ export function createPreview(canvas: HTMLCanvasElement) {
   canvas.onwheel = e => { e.preventDefault(); scale(e.deltaY > 0 ? .9 : 1.1); };
   const release = () => {
     if (!avatar) return;
+    contact?.reset();
+    contact = null;
     scene.remove(avatar.scene);
     VRMUtils.deepDispose(avatar.scene);
     avatar = undefined;
@@ -143,6 +189,9 @@ export function createPreview(canvas: HTMLCanvasElement) {
       // Hide only visible, separate rear hair meshes in the inspection view.
       // Keep joint transforms, colliders and all export buffers untouched.
       vrm.scene.traverseVisible(obj => {
+        // Rest-pose bounds can be outside a close-up while the animated
+        // vertices are inside it (e.g. eyes during a jogging torso drop).
+        if ('isSkinnedMesh' in obj) obj.frustumCulled = false;
         if (!/hair.*(?:back|rear)|(?:back|rear).*hair/i.test(obj.name)) return;
         obj.traverseVisible(child => { if ('isMesh' in child) backHair.add(child); });
       });
@@ -165,9 +214,13 @@ export function createPreview(canvas: HTMLCanvasElement) {
       if (torso) torso.getWorldPosition(chest);
       else chest.copy(hips).lerp(anchor, .58);
       cameraPose();
+      failed = false;
+      try {
+        contact = createLiveContact(vrm.scene);
+        contact?.show(solve);
+        contact?.pressure(pressure);
+      } catch (e) { disableContact(e); }
       update(0);
-      vrm.scene.updateMatrixWorld(true);
-      vrm.springBoneManager?.reset();
       request(800);
       return gltf.parser.json.extensions.VRMC_springBone?.springs?.length ?? 0;
     },
@@ -181,10 +234,34 @@ export function createPreview(canvas: HTMLCanvasElement) {
     },
     frame(full: boolean) { detail = undefined; showLayers(); body = full; zoom = 1; cameraPose(); request(); },
     scale,
-    expression(name: string, mouth: string) { expr = name; vowel = mouth; request(60); },
+    expression(name: string, mouth: string) {
+      expr = name; vowel = mouth; expression(); avatar?.expressionManager?.update(); request();
+    },
     step(enabled: boolean) { stride = enabled ? .18 : 0; request(200); },
-    animate(play: boolean) { animation = play; phase = 0; request(1100); },
-    track(value?: FaceFrame) { live = value; request(300); },
+    rewind,
+    animate(play: boolean) {
+      animation = play;
+      paused = !play;
+      last = performance.now();
+      elapsed = 0;
+      request();
+    },
+    next() {
+      if (animation || live) return;
+      paused = true; tick++; update(step); request();
+    },
+    collision(active: boolean) {
+      solve = active;
+      contact?.show(active);
+      request();
+    },
+    fold(amount: number) {
+      pressure = amount;
+      contact?.pressure(amount);
+      if (contact) sample();
+      request();
+    },
+    track(value?: FaceFrame) { live = value; paused = false; request(300); },
     close() {
       closed = true;
       cancelAnimationFrame(raf);
