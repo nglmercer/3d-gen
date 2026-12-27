@@ -1,29 +1,49 @@
-# Anime avatar backlog
+# Aster engineering log
 
-[All issues on the fork](https://github.com/nglmercer/3d-gen/issues) · [Reproduction instructions](README.md) · [Generator branch](https://github.com/nglmercer/3d-gen/tree/feat/anime-style) · [Source project](https://github.com/olatunde85/3d-gen)
+The [fork's issue list](https://github.com/nglmercer/3d-gen/issues?q=is%3Aissue) tracks the work. This page maps the reproductions to their controls and evidence. [Run the demo](README.md) or [inspect the numerical summary](comprobaciones/resumen.json). The [generator branch](https://github.com/nglmercer/3d-gen/tree/feat/anime-style) contains the opt-in features. The [demo branch](https://github.com/nglmercer/3d-gen/tree/demo/aster) adds the artwork, examples and studies.
 
-Items stay open for verification. P1 covers visible defects on the reference character. P2 covers compatibility and upstream review. P3 extends the range of characters.
+## [1 · Continuous short hem](https://github.com/nglmercer/3d-gen/issues/1)
 
-| Priority | Issue | Evidence on this branch | Next check |
-| --- | --- | --- | --- |
-| P1 | [#7 Reference fit](https://github.com/nglmercer/3d-gen/issues/7) | [Equal-height figures](diagnostico/silueta.png), [six in-memory samples](diagnostico/controles.json) and [pattern audit](diagnostico/patron.json). The hem/belt width ratio falls from 2.62 in the drawing to 1.84 in Idle. Most of the apparent length difference is already present at the belt. | Match the pose, fit the torso and adjust the pattern together. Check belt and hem levels, shoulder width and profile depth before enabling secondary motion. |
-| P1 | [#1 Short hem](https://github.com/nglmercer/3d-gen/issues/1) | [Control](comprobaciones/carrera-antes.png) and [revised](comprobaciones/carrera-despues.png) with identical animation and topology. Worst sampled GLB stretch at 0.40 s fell from 35.716× to 2.293×. | Inspect the waist seam on the rising thigh and evaluate a second body with the same pack. |
-| P1 | [#6 Lining and trim](https://github.com/nglmercer/3d-gen/issues/6) | [Runtime measurements](comprobaciones/capas.json) with the revised weights. A half-strength correction reduces contact while keeping the stockings clear in Run. [Five source cuts](diagnostico/corte.png) also show pleat/lining crossings before fitting. | Generate the lining from the interior of the pleats. Separate intended seams from crossings and inspect both knees through Walk and Run. |
-| P1 | [#3 Sleeves and pack install](https://github.com/nglmercer/3d-gen/issues/3) | [Pattern](src/patron.py), [pack](pack/Aster.ara-pack.json), [front and rear views](comprobaciones/mangas.png) and [pack import](vistas/ara-pack.png). The [right elbow section](diagnostico/manga.json) retains 80.1% of its area at Wave 0.60 s. | The sleeve still pinches under the lifted arm in Wave. Check both armholes, elbow shape and trim stretch separately before adjusting weights or using a local corrective. |
-| P2 | [#8 Spatial UVs](https://github.com/nglmercer/3d-gen/issues/8) | [Atlas audit](diagnostico/materiales.json). Some points 377 mm apart on the skirt sample the same coordinate. | Preserve local shadows in the large panels, retain the portable base-colour fallback and measure the [pack budget](diagnostico/paquete.json). |
-| P2 | [#2 Player differences](https://github.com/nglmercer/3d-gen/issues/2) | [Standard GLB](vistas/visor-carrera-040.png) and [Ara shader](vistas/visor-ara-040.png). The [CPU comparison](comprobaciones/motores-despues.json) covers Walk and Run. [Motion history test](diagnostico/trayectoria.json) shows identical final positions within each player after four histories. | Repeat on a procedural skirt, trousers and other bodies. Compare frame time and loading cost. Assess whether independent motion is worth an optional simulation. |
-| P2 | [#4 Upstream discussion](https://github.com/nglmercer/3d-gen/issues/4) | [Human](vistas/humano.png) and [anime](vistas/anime.png) with the same settings. [Head regression](../../scripts/anime-check.ts) and [pack checks](../../scripts/packs-check.ts). | Discuss the extension point with maintainers. Submit changes independently if agreed. Keep the wardrobe and heavy renders in this example branch. |
-| P3 | [#5 Range and cost](https://github.com/nglmercer/3d-gen/issues/5) | 59,030 triangles for the stock control, 115,418 with the anime head and 348,094 for the full Camelia example. | Add a distinct haircut, a second adult character and a lower geometry budget. Report size, frame time and visual trade-offs on one device. |
+**Reproduce.** In `Ver.html` open Run at 0.40 and 0.70 seconds, pause, and compare **Originales** with **Con vuelo**. Turn off the viewer correction to inspect the portable result.
 
-## How to approach the remaining work
+The [before](comprobaciones/carrera-antes.png) and [after](comprobaciones/carrera-despues.png) GLBs share all bytes except the joint indices and weights. The new 16-joint hem follows both thighs with a damped response. In the Blender sweep, 57 of 203 control poses had at least one contact on each body. The revised pair had zero. The worst edge stretch on Atelier goes from 33.425× to 1.664× over the full sweep, and on Lirio from 42.119× to 1.657×. See [the binary check](src/pareja.mjs), [motion tests](src/control.mjs) and [opt-in and fallback tests](../../scripts/packs-check.ts).
 
-Start with #7 and #6. A different player cannot fit an oversized pattern or undo a lining that is already crossed. Use #3 to compare local correctives with existing weights. Keep #2 focused on playback and optional time-dependent motion. Open the [Spanish report and diagnostic commands](diagnostico/LIMITES.md), then use the two offline pages in the checkout to compare silhouettes and zoom into a specific crossing.
+## [2 · Delivery across players](https://github.com/nglmercer/3d-gen/issues/2)
 
-The current generator branch passed 578 distinct character cases across disjoint selftest shards, 22 export modes, 98 share-link round trips, 49 pack checks, 8 GLB playback checks, 23 UI checks and 13 pack-import checks locally. Optional private sewn garments were unavailable. These regression results do not establish layer clearance or a target frame rate.
+The [original six-case study](players/README.md) uses matching times and cameras on stock skirts, the Camelia outfit and trousers. It records clearance, edge distortion, import costs and the difference between ordinary skinning and the editor correction. The [fitted-body study](players/v2/README.md) covers the current GLBs, joint tracks, file sizes, playback and WebGL 2 readback. [Seeking, reversing and holding the same pose](diagnostico/trayectoria.json) produced identical skirt positions at both Run peaks for each playback path.
 
-## Rechecking a change
+The extra joints are standard animation targets. The optional viewer correction reads the leg envelope separately. New motions exported from a different tool must drive the extra bones or bake their own motion.
 
-1. Keep the control recipe, clip time, camera and costume fixed. State whether `flared`, `unlit` or the runtime solver changed.
-2. Record the GLB pair and run `bash examples/atelier/src/check.sh`. This test checks the known Camelia UV groups and reference animation lengths. Adjust the test selections for other garments.
-3. Reopen the GLB in a separate player. Include the viewer name, the clip and time, an unedited render of the model and the relevant data rows. Keep account details and unrelated desktop content out of screenshots.
-4. Report remaining contact, distortion or changes in cost. The number of close vertices is a useful diagnostic for this pattern. It cannot certify physical cloth behaviour.
+## [3 · Sleeves and coverage](https://github.com/nglmercer/3d-gen/issues/3)
+
+Install [the two-piece pack](pack/Aster.ara-pack.json) via [Detailed → Clothing](vistas/ara-ropa.png). The [editor test](visor/editor.mjs) exercises import, saving, reopening, reloading and the four motions. Compare [the close-up](vistas/ara-detalle.png) and [Lirio in the editor](vistas/ara-lirio.png). The additional mask is limited to the upper arm and adjoining closed seam. Four auxiliary joints control the shoulder and elbow bends.
+
+The [bilateral probe](diagnostico/MANGAS.md) includes raised arms. Among 252,784 rays per body, the visible-skin count falls from 3,721 to 0 for Atelier and 5,492 to 0 for Lirio. The minimum retained elbow volumes are 90.74% and 91.50%. The [cape audit](diagnostico/capa.json) also checks five surface pairs over 205 poses on each body.
+
+## [4 · Upstream design review](https://github.com/nglmercer/3d-gen/issues/4)
+
+The [control recipe](modelo/Humano.params.json) and [anime recipe](../anime/aster.params.json) differ only in `headStyle`. The stock human export matches the original Ara build byte for byte. The control pair retains 69 joints, 34 facial targets and 261 clips. The [generator guide](../anime/README.md) lists the trade-offs, rig and expression checks. See the [Human](comprobaciones/Humano.glb.validation.json) and [Anime](comprobaciones/Aster.glb.validation.json) validation reports.
+
+[The upstream discussion](https://github.com/olatunde85/3d-gen/issues/296) asks which extension point the maintainers prefer and what geometry budget they would accept. The [asset setup](https://github.com/nglmercer/3d-gen/commit/b6e03a0), [ZIP epoch](https://github.com/nglmercer/3d-gen/commit/d92ef32) and [painted material](https://github.com/nglmercer/3d-gen/commit/78b4e98) changes remain separate commits. Any upstream feature PR depends on that discussion.
+
+## [5 · Cuts, faces and cost](https://github.com/nglmercer/3d-gen/issues/5)
+
+[Aster and Ren](estilos/README.md) use stock outfits and matched views. Choose Layered bob, Windswept or Short crop separately from the face. Light preserves the selected body detail, removing 42.5–49.4% of the triangles in the hair and jewellery group in the [three-pass Classic benchmark](estilos/results.json). The measured GLBs shrink 7.9–20.8%. SwiftShader numbers on a shared host are useful for comparison within this run. Test frame rates again on the deployment hardware.
+
+[Generation checks](../../scripts/anime-check.ts) exercise the targets, settings and rig options. [Browser checks](../../scripts/ui-check.ts) also switch cuts, undo edits and preserve the human catalogue hair dye and beard colour while an anime swatch is applied.
+
+## [6 · Separation of lining and trim](https://github.com/nglmercer/3d-gen/issues/6)
+
+The gold bands and return are rows of the shell. The lining follows the inner envelope of the pleats. The [source check](diagnostico/costuras.json) covers all four triangulation combinations of those surfaces without excluding attachment rows. The [pattern sections](diagnostico/Cortes.html) compare the source and two fitted states.
+
+After fitting, [Atelier](comprobaciones/capas.json) and [Lirio](comprobaciones/lirio/capas.json) have 219 samples per mode. Minimum measured lining clearances in GLB and with the viewer correction are respectively 3.456 and 2.753 mm on Atelier, 3.152 and 2.691 mm on Lirio. The five tests for intersecting surfaces all pass. The free ends of the belt knot and folds within a single panel fall outside these five tests. A separate inspection identified contact there during Run. Forcing the old full correction on the revised weights reproduces 806 and 122 pairs of crossing triangles on Atelier at the two peaks. The new CPU and shader paths blend in the already skinned positions for shared hems.
+
+## [7 · Reference fit](https://github.com/nglmercer/3d-gen/issues/7)
+
+Use [Compare](diagnostico/Comparar.html) for overlays and mask differences, [cross-sections](diagnostico/Cortes.html) for depth, and [the report](diagnostico/LIMITES.md) for the limits of the drawing. The fixed pose clears the embroidery. All tested relative width errors are below 10%, and front and back waist and hem levels are within 0.552 percentage points of body height. [The four-view comparison](diagnostico/registro.json) records 85.18–87.21% intersection over union, up from 66.63–71.50%. The [height and fit controls](diagnostico/controles.json) isolate the effect of illustrated proportions on the same garment. Lirio repeats the motion and coverage tests on a second adult body. Silhouette overlap cannot establish an exact likeness.
+
+## [8 · Paintable folds](https://github.com/nglmercer/3d-gen/issues/8)
+
+The [dress atlas](diagnostico/materiales.json) gives five spatial panels to the skirt, sleeves and cape. Small decorations retain palette sampling. The [two-mark test](diagnostico/marcas.md) found zero pixels beyond tolerance outside the two expected regions in four views per renderer. The lit and unlit comparison detected no double lighting on the dress. [Pack topology and size](diagnostico/paquete.json) and [player costs](players/v2/README.md) describe the trade-offs.
+
+[Blender painting and reimport](diagnostico/PINTURA.md) produce a second pack and both updated recipes. A 221-pixel test change affected only the Dress PNG and left the other 547 binary views intact in each GLB. The packed images, material assignment and UV coordinates can be rechecked with [pintura.py](src/pintura.py).

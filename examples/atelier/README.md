@@ -1,108 +1,135 @@
 # Aster in Ara 3D Gen
 
-This optional example tests an anime character in the existing builder, in a standard GLB player and in Blender. [The small head example](../anime/README.md) uses Ara's built-in clothes. The version below adds a two-piece content pack named Camelia. The [design sheet](referencias/Aster.png) guided the modelling and some fabric colours. Code constructs the character and the clothing. There is no image reconstruction step.
+Build an adult anime character in Ara, inspect it in a standalone glTF player and reopen it in Blender. This example includes the Camelia pack, garment patterns, two fitted bodies and a comparison with the [four-view design sheet](referencias/Aster.png). The mesh comes from parameters and authored patterns. The illustration guides the fit and supplies the visual target.
 
-![Exported Camelia model, front, three-quarter, profile and back](modelo/cuatro-vistas.png)
+![Atelier GLB seen from the front, three-quarter, side and back](modelo/cuatro-vistas.png)
+
+[Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Eight issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
 
 ## Run it
 
-Use Git and a current Node.js release (tested with 26.15.0). Commands below start at the repository root after cloning. The initial asset setup needs network access and disk space for MakeHuman and motion data. It can take several minutes. If this checkout already has the character assets and dependencies, skip setup.
+Use the `demo/aster` branch for this example. The smaller [feat/anime-style branch](https://github.com/nglmercer/3d-gen/tree/feat/anime-style) contains the reusable generator, rig, UI and tests. The first setup needs network access for the packages and character data. We used Node.js 26.15.0 on Linux. Run commands at the checkout root.
 
 ```sh
 git clone --branch demo/aster https://github.com/nglmercer/3d-gen.git ara-aster
 cd ara-aster
 npm ci --ignore-scripts --no-audit --no-fund
 node --import tsx scripts/setup-assets.ts
-node --import tsx examples/atelier/src/ara.mts
+npm ci --prefix examples/atelier/visor --ignore-scripts --no-audit --no-fund
 ```
 
-Open `examples/atelier/modelo/Atelier.glb` in a glTF 2.0 viewer with [unlit material support](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_unlit). This example exports 348,094 triangles, 69 bones, 34 facial targets and four clips. See the [Khronos validation report](comprobaciones/Atelier.glb.validation.json). Its two warnings concern tangent generation for the existing Briefs and Gloves materials. Stock and Camelia recipes have different outfits and export selections.
-
-### Use the builder
-
-1. Run `npm run dev -- --host 127.0.0.1` and open `/app/` on the local address Vite reports.
-2. **Open character** → [aster.params.json](../anime/aster.params.json). Change **Quick build → Hair & face → Head style**. Compare [Human](vistas/humano.png) and [Anime](vistas/anime.png) with the same stock outfit. The [control recipe](modelo/Humano.params.json) differs only in the head style. For the eye, jaw and mouth controls choose **Detailed → Anime face**.
-3. Choose [**Detailed → Clothing → Add clothing pack…**](vistas/ara-ropa.png) and **Choose files…**. Select [Aster.ara-pack.json](pack/Aster.ara-pack.json). **All animations → Add animations…** opens the same dialog. Confirm that two pieces are listed and close it.
-4. **Open character** → [Atelier.params.json](modelo/Atelier.params.json). Play Idle, Walk, Run and Wave. Check [both sleeves](comprobaciones/mangas.png) and the hem from both sides. Save and reopen. When sharing the recipe, include the pack. The browser stores packs per origin.
-5. For the portable file choose a rigged **GLB** export with animations. The recipe keeps `aster/uniforme` in the dress slot and `aster/botines` in the footwear slot. Changing the proportions or pose may require another fitting.
-
-### Try both playback paths
+### Open the character in the editor
 
 ```sh
-node --import tsx examples/atelier/src/ara.mts --control
-npm ci --prefix examples/atelier/visor --ignore-scripts --no-audit --no-fund
-npm run build --prefix examples/atelier/visor
+node examples/atelier/visor/editar.mjs
 ```
 
-Open `examples/atelier/Ver.html` locally with WebGL 2. The page has Spanish controls. Under **Comparación**, open the links for 0.40 s and 0.70 s. With the pose paused, try four combinations. Both switches preserve the skeleton, camera, clip time and rest geometry.
+The local launcher opens the builder on `127.0.0.1:5197` with Camelia and the Atelier settings. Choose `--lirio` for the second adult body or `--sin-abrir` to print the links without opening a browser. Set `PUERTO` to use another local port. The launcher checks for an existing pack with the same ID and different content before loading the outfit. Use a separate port to keep a different version installed. Ara saves edits and packs per browser origin. Stop the server with Ctrl+C.
 
-| **Pesos** (skin weights) | **Solo GLB** (standard skinning) | **Ajuste de Ara** (pose correction) |
+### Build the offline viewer and both models
+
+```sh
+bash examples/atelier/src/rebuild.sh --check
+```
+
+Open `examples/atelier/Ver.html` directly in a WebGL 2 browser. The viewer includes the animated model and the controls for inspecting it offline. Keep the adjacent files for the design sheet, renders and guides. The GLBs also open in a standard glTF 2.0 viewer with [unlit materials](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_unlit).
+
+| Generated file in `examples/atelier` | What to inspect |
+| --- | --- |
+| `modelo/Atelier.glb` | Soft face, windswept hair, Camelia, 354,966 triangles, 19,253,484 bytes |
+| `modelo/Lirio.glb` | Classic face, short crop, lighter hair, same pack on a different body, 304,878 triangles, 16,900,988 bytes |
+| `comprobaciones/Control.glb` and `Control-Lirio.glb` | Matched models with automatic dress weights for comparison |
+| `modelo/*.ara-cloth.json` | Optional data used by the example viewer to reproduce Ara's leg correction |
+| `modelo/Aster.blend` | Assembled character with seven packed textures, available with `--blend` |
+| `pack/Patrones.blend` and `pack/Pintura.blend` | Original garment construction and paint-ready UVs, available with `--from-source` |
+
+Both fitted GLBs have 89 joints, 34 facial targets, Idle, Walk, Run, Wave and a static **Reference** action. The example registers this last action in its own export process. Regular exports retain Ara's clip selection. Khronos validation found zero errors and two tangent-generation warnings per fitted model, on Briefs and Gloves. See the [Atelier](comprobaciones/Atelier.glb.validation.json) and [Lirio](comprobaciones/Lirio.glb.validation.json) reports.
+
+The pack and recipes are versioned here. Large generated binary exports stay local. The optional `--check` compares the rebuilt files against [the published measurements](comprobaciones/resumen.json). Use the same dependencies and character assets for byte-level comparisons. Omit this flag when changing the design.
+
+## Import by hand
+
+1. Run `npm run dev -- --host 127.0.0.1` and open `/app/` at the address printed by Vite.
+2. Use **Open character** with [the stock Aster recipe](../anime/aster.params.json). Under **Quick build → Hair & face → Head style**, compare [Human](vistas/humano.png) with [Anime](vistas/anime.png). The [human control](modelo/Humano.params.json) differs only in `headStyle`. In **Detailed → Anime face** adjust the eyes, jaw and mouth. **Detailed → Body → Illustrated proportions** fits the trunk, legs and garments together.
+3. In [Detailed → Clothing → Add clothing pack…](vistas/ara-ropa.png), choose **Choose files…** and select [Aster.ara-pack.json](pack/Aster.ara-pack.json). The same dialog also opens under **All animations → Add animations…**. Confirm that the dress and footwear appear.
+4. Choose **Open character** with [Atelier.params.json](modelo/Atelier.params.json) or [Lirio.params.json](modelo/Lirio.params.json). Play Idle, Walk, Run and Wave. Inspect [the sleeves](comprobaciones/mangas.png) and the hem. Save the character, reopen it and reload the page. Share the pack alongside the recipe.
+5. Export a rigged GLB with animations. The game rig carries the helper joints. Test any new cut, extreme body edit or retargeted motion in the destination player.
+
+## Inspect the run at 0.40 and 0.70 seconds
+
+In `Ver.html` choose **Comparación → Ver en 3D** or **Medir el bajo**. Keep the time, camera and pose fixed while changing the two switches. **Pesos** selects the vertex weights. **Visor** changes the extra leg correction. The download button always saves the revised GLB.
+
+| Pesos | Solo GLB | Ajuste de Ara |
 | --- | --- | --- |
-| **Originales** | [Reproduce the step in the skirt](vistas/visor-inicial-040.png) | [Check the original automatic fit with the full correction](vistas/visor-inicial-ara-040.png) |
-| **Compartidos** | [Inspect the weights saved in the corrected GLB](vistas/visor-carrera-040.png) | [Inspect the revised editor result](vistas/visor-ara-040.png) |
+| Originales | [Automatic weights](vistas/visor-inicial-040.png) | [Automatic weights plus leg correction](vistas/visor-inicial-ara-040.png) |
+| Con vuelo | [Baked hem motion](vistas/visor-carrera-040.png) | [Baked motion plus the shared-hem correction](vistas/visor-ara-040.png) |
 
-[The compiler checks the two files](src/pareja.mjs) and includes only the two influence streams from the control. Without a control file the player offers the two revised modes. Re-export both files whenever the recipe or pattern changes. The download button always returns the corrected GLB. The compiler checks the matching hash of a small, separate `.ara-cloth.json` file before embedding the leg data. The player makes no network requests. Keep the images and documentation beside the HTML file.
+**Automatic weights** with a sharp switch between thighs.
 
-To run the browser checks, install Chromium for Playwright in `examples/atelier/visor` with `npx playwright install chromium`, then run `npm test` there. To rerun the validator, use `node examples/atelier/visor/validar.mjs` from the repository root.
+![Control at 0.40 and 0.70 seconds, front, side and rear](comprobaciones/carrera-antes.png)
 
-## Where the step in the skirt came from
+**Revised weights** on the same mesh, joints and keyframes.
 
-An automatic fit let neighbouring pleats follow opposite thighs. The short-hem option [shares those weights](../../src/core/garments/short-hem.ts) across the centre. A standard player sees the new joint weights directly. Ara also applies [a pose correction](../../src/three/skirt-legs.ts) to help keep cloth clear of the legs. On an already shared hem it retains half of the skinned separation, which leaves more room for the lining and trim.
+![Coupled hem at the same six camera and time combinations](comprobaciones/carrera-despues.png)
 
-**Fitted weights**
+At 0.40 s the longest relative stretch in the lower band falls from 33.425× to 1.656× on Atelier. At 0.70 s it falls from 26.171× to 1.579×. The [control builder](src/cuerpo.mts) copies the automatic dress influences onto the same rig. A [binary comparison](src/pareja.mjs) requires that only `JOINTS_0` and `WEIGHTS_0` differ.
 
-![Front, profile and back of the control at 0.40 and 0.70 seconds](comprobaciones/carrera-antes.png)
+- The opt-in `flared` setting distributes influence around a closed short hem. `swingHem` adds a ring of 16 joints on compatible game rigs. An additional four joints preserve shoulder and elbow volume. Response to earlier poses is sampled on the clip timeline. Standard glTF skinning plays those rotations.
+- The editor also pushes cloth away from leg capsules. A full second correction can flatten the trim and lining. The shared-hem path blends the posed and corrected positions equally on CPU and GPU. The viewer uses the same shader source. A normal GLB player needs no extra code for the baked motion.
+- The test measures 203 Blender poses, 57 matching walk/run samples in Three.js and 219 samples for each layer mode, including half frames and the fractional end of Walk, on each body. The [layer test](src/capas.py) includes the forced full correction at both run peaks as a negative control. A new animation that lacks keys for the extra bones needs its own motion pass. These checks cover the sampled poses and surface pairs.
 
-**Shared weights**
+See the [player study](players/README.md) and [per-body results](comprobaciones/resumen.json) for the scope of each comparison.
 
-![The same poses with a continuous transition between the thighs](comprobaciones/carrera-despues.png)
+## Fit the illustration and paint the outfit
 
-| Run | GLB control | GLB shared | Ara CPU control | Ara CPU shared |
+From a checkout, [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagnostico/Cortes.html) and [Informe.html](diagnostico/Informe.html) open locally. **Superponer dibujo** in the 3D viewer also aligns the reference against the model. The camera uses a fixed orthographic scale at 0°, 37°, 90° and 180°. The comparison aligns crown and soles and the horizontal centre of the entire silhouette. It never scales parts independently.
+
+| Mask overlap with the drawing | Front | Three-quarter | Profile | Back |
 | --- | ---: | ---: | ---: | ---: |
-| 0.40 s | 35.716× | 2.293× | 18.352× | 1.902× |
-| 0.70 s | 28.148× | 1.930× | 9.804× | 1.692× |
+| [First demo](https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png) | 68.64% | 66.63% | 71.50% | 70.40% |
+| [Current GLB](modelo/cuatro-vistas.png) | 87.21% | 85.18% | 85.44% | 86.49% |
 
-Each entry is the maximum deformed length divided by the rest length among 28,363 distinct outer hem edges over 1 mm, with both endpoints below 0.76 m at rest. It describes the most distorted local edge. Three.js and Blender agree on the standard path within the tolerances in [control.mjs](src/control.mjs). The Ara numbers use the CPU counterpart of its shader on matching poses. Compare [GLB](vistas/visor-carrera-040.png) and [Ara](vistas/visor-ara-040.png) in the WebGL player.
+These are measured intersection-over-union scores. The gain includes the change of pose and camera. Facial resemblance, internal seams and painting require their own review. The largest relative width discrepancy in [the measured fields](diagnostico/medidas.json) is 9.52% for the head at three quarters. The largest measured vertical difference is 0.552 percentage points of height at the back hem. See the [angle sweep](diagnostico/registro.json), [profile and face](modelo/rostro.png), [second body](modelo/lirio.png) and [motion poses](modelo/movimiento.png).
 
-The two exported files differ only in the `JOINTS_0` and `WEIGHTS_0` streams. On the improved GLB, the sampled stocking triangles had zero intersections with the checked skirt and lining triangles across 202 poses at 30 Hz, including clip endpoints. The lining and the outer fabric can still touch or intersect. The [layer test](comprobaciones/capas.json) measures that separately. Keeping the same revised weights and changing just the runtime correction reduced lining points within 0.2 mm of the shell from 275 to 19 at 0.40 s and 113 to 13 at 0.70 s. Those counts include contacts close to attached edges.
+[![Where the drawing and the rendered figure differ](diagnostico/mapa.png)](diagnostico/LIMITES.md)
 
-**Limits.** The samples cover this pattern and body. A discrete intersection check does not establish continuous clearance. This is skeletal deformation with optional pose-based clearance. There is no time-dependent cloth simulation or independent hair motion. Leave `flared` off for trousers, slits and close-fitting dresses. Review the [backlog](BACKLOG.md) before adapting the pack to other bodies or rendering budgets.
+### Edit in Blender
 
-## Inspect body fit, cloth motion and texture coordinates
-
-From this checkout open [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagnostico/Cortes.html) or the illustrated [report](diagnostico/Informe.html) in a browser. These three Spanish-language pages work offline without building the character. Once you build the 3D viewer, they are also linked from **Comparación → Del dibujo al uniforme**. The [Markdown report](diagnostico/LIMITES.md) also renders on GitHub.
-
-[![Front elevation with belt and hem guides](diagnostico/silueta.png)](diagnostico/LIMITES.md)
-
-- **Fit.** At equal projected height the frontal belt spans 9.53% of the drawing and 17.12% of the render. The skirt is wider, yet its width relative to the belt falls from 2.62 to 1.84. The [pattern audit](diagnostico/patron.json) tracks this ratio from 1.92 in the authored OBJ to 1.89 in bind pose and 1.84 at Idle frame 10. The [six parameter samples](diagnostico/controles.json) measure what can change using the existing builder.
-- **Layering.** Five horizontal cuts of the source OBJ show 6, 28, 46, 44 and 50 strict segment crossings between the outer pleats and lining, before skinning. The [cross-section viewer](diagnostico/Cortes.html) lets you zoom in and compare the source, bind pose and Idle. These counts do not describe visibility or the total number of 3D triangle intersections.
-- **Deformation.** At Wave 0.60 s the [right elbow section](diagnostico/manga.json) retains 80.1% of its bind area. A numerical dual-quaternion experiment restores area but stretches the shoulder trim more. Only linear skinning ships in the GLB. [Different pose histories](diagnostico/trayectoria.json) ending on the same Run matrices give identical CPU results within each player. The Ara correction moves the skirt up to 41.55 mm from the GLB at 0.40 s.
-- **Paint.** The dress uses a colour palette. [Identical UV coordinates](diagnostico/materiales.json) can be shared across distant folds. Painting local shadows needs spatial UVs on the relevant panels. The [pack audit](diagnostico/paquete.json) checks the point budget and connectivity before splitting vertices at UV seams.
-
-Use the [diagnostic commands](diagnostico/LIMITES.md#repetir-el-diagnóstico) after the build below. The image comparison and HTML report use Ara's `sharp` and `marked`. The pattern and sleeve measurements need Python with NumPy, tested with Python 3.14 and NumPy 2.5.5. The browser check uses the same Playwright installation as the viewer. Mesh groups and measurement windows belong to this character.
-
-## Rebuild and check the evidence
-
-The checked-in pack already contains the fitted data. To regenerate the original garment sources, use Blender with its glTF importer and NumPy (tested with 5.3.1). These commands regenerate the patterns, atlas, pack and export, replacing the corresponding outputs in this example. Save any manual edits elsewhere first.
+With Blender 5.3.1 on the path, the following replaces generated outputs including the local pattern and pack. Back up any manual edits first.
 
 ```sh
 D=examples/atelier
-node --import tsx "$D/src/moldes.mts"
-blender -b --factory-startup --python-exit-code 1 --python "$D/src/patron.py"
-node --import tsx "$D/src/ara.mts" --construir
+bash "$D/src/rebuild.sh" --from-source --blend --check
 ```
 
-[pack.json](pack/origen/pack.json) declares the two garments, their slots, painted finish and 55 mm heel. [patron.py](src/patron.py) builds the pleats, decorative bands, sleeves, stockings and shoes from the matching reference bodies. [ara.mts](src/ara.mts) paints the atlases, adds an upper-arm coverage mask under the closed sleeves, builds and registers the pack, and calls Ara's own `buildHuman` and `runExport`. To generate the editable scene run `blender -b --factory-startup --python-exit-code 1 --python examples/atelier/src/escena.py`. The garment source scene is `pack/Patrones.blend`. The assembled character is `modelo/Aster.blend`.
+- [moldes.mts](src/moldes.mts) exports the reference bodies. [patron.py](src/patron.py) creates the panels, texture ramps and spatial UV charts. [pack.json](pack/origen/pack.json) declares the dress, stockings and 55 mm heels in two Ara slots.
+- [ara.mts](src/ara.mts) encodes the textures and calls Ara's pack builder, `buildHuman` and `runExport`. [mangas.mts](src/mangas.mts) labels the sleeve regions and adds coverage only along the upper arm and adjacent seam. Inspect [both armholes and the elbow measurement](diagnostico/MANGAS.md).
+- [pintura.py](src/pintura.py) checks each face corner against the source OBJ and packs two atlases into `Pintura.blend`. Use the spatial skirt, sleeve and cape panels for local detail. Small palette-sampled decorations can share a colour sample. See [a two-mark test in two players](diagnostico/marcas.md).
+- [escena.py](src/escena.py) imports the actual GLB for the assembled scene. A fresh Blender process checks its animation, texture data, facial controls and mesh. Choose the same action on the armature and shape keys when switching motions in Blender.
 
-Run the following with Bash, Node and Blender. It exports the same recipe twice, disabling `flared` only in memory for the control, then regenerates the numerical evidence. The UV islands, cutoffs and frame counts belong to this reference pack. A new pattern needs its own selection rules.
+Save a painted uniform as an opaque 2048 × 2048 sRGB PNG. To generate a new installable pack and two recipes under a fresh ID, use the [painting guide](diagnostico/PINTURA.md). Add `--glb` to export both fitted characters as well.
 
 ```sh
-bash examples/atelier/src/check.sh
-bash examples/atelier/src/falda.sh
+node --import tsx examples/atelier/src/pintar.mts out/pintura/uniforme.png out/menta/Menta.ara-pack.json --glb
 ```
 
-The [Blender control](comprobaciones/falda-antes.json) and [revised run](comprobaciones/falda-despues.json) cover all four clips. [Three.js control](comprobaciones/motores-antes.json) and [revised run](comprobaciones/motores-despues.json) cover Walk and Run, 56 frames each. `bash examples/atelier/src/renderizar.sh` renders contact sheets. `bash examples/atelier/src/video.sh` additionally requires FFmpeg and ffprobe for a silent, 14-second animation. Rendering on CPU can take a while.
+## Regenerate the evidence
+
+- `node examples/atelier/src/resumen.mjs --check` verifies file identities, measured tolerances, rig and control pairs. It runs with Node.js alone once you have the four matched GLBs and sidecars.
+- `bash examples/atelier/src/check.sh` regenerates the skinned GLBs and runs the motion and layer checks for both bodies. `bash examples/atelier/src/falda.sh` renders matched before/after boards. See [the diagnostic guide](diagnostico/LIMITES.md#8-reproducir-las-mediciones) for the pattern, paint, camera and cross-section commands. These checks use the current Camelia layout, NumPy and Blender. A changed pattern can require new panel selections.
+- Use Chromium from the viewer's Playwright installation for the browser checks. `visor/comprobar.mjs` exercises the offline viewer, `visor/editor.mjs` imports and reopens the pack from the wardrobe, and `visor/probar-inicio.mjs` exercises the optional development launcher. These tests use fresh browser contexts.
+- For a silent 14-second film from the animated mesh, run `HILOS=3 ANCHO=960 MUESTRAS=24 LIMPIAR=1 bash examples/atelier/src/video.sh` with FFmpeg and ffprobe. Resume with the same options. Separate runs can use `--lote 1` through `--lote 14` and then `--unir`.
+
+```sh
+D=examples/atelier
+"$D/visor/node_modules/.bin/playwright" install chromium
+node "$D/visor/compilar.mjs"
+node "$D/visor/comprobar.mjs"
+node "$D/visor/editor.mjs"
+node "$D/visor/probar-inicio.mjs"
+node --import tsx "$D/diagnostico/pintura.mjs"
+```
 
 ## Provenance
 
-The code follows this repository's [MIT licence](../../LICENSE). The original concept art was generated with OpenAI ImageGen for this example. The pattern, recipes and rendered views were made for this example. Ara supplies the body, motion library and existing accessories. See [MakeHuman and CMU notices](licenses/MakeHuman-CMU.txt). Do not redistribute the motion capture files as a standalone motion library. The viewer bundles the Three.js and Ara notices at build time.
+The code follows Ara's [MIT licence](../../LICENSE). The original concept art was generated with OpenAI ImageGen for this example. The patterns, recipes and rendered views were made for this project. Ara supplies the base body, motion library and existing accessories. See [MakeHuman and CMU notices](licenses/MakeHuman-CMU.txt). Do not redistribute the motion capture files as a standalone library. The viewer includes the Three.js and Ara notices.
