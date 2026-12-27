@@ -20,6 +20,8 @@ Open **Quick build → Hair & face** or **Detailed → Hair** with the Anime hea
 | Hair detail | `animeHairDetail` | `auto` follows body detail. `light` always uses the lower sampling rate while keeping the body, face, jewellery and rig at their selected detail. |
 | Face style | `animeFace` | `classic` (default) or `soft` with a shallower eye socket, wider eyes and a slight smile |
 
+The [Illustrated proportions](../../docs/illustrated-body.md) slider under **Detailed → Body** adjusts the waist, hips, legs and fitted layers on the same skeleton. Set `"animeProportions": 1` for the full effect, or choose any value from 0 to 1. Omission preserves the original fit. In a custom [clothing pack](../../docs/packs.md), a closed short skirt can use `flared` and `swingHem` to carry secondary motion in standard game-rig clips. Both settings belong to the garment. A character file only needs its pack item IDs.
+
 For the longer cut, merge these fields into a copy of the Aster recipe and open it as a character.
 
 ```json
@@ -61,3 +63,18 @@ Open `out/aster/Aster.glb` in a glTF viewer that supports [KHR_materials_unlit](
 The [benchmark](../../scripts/anime-benchmark.ts) writes six textured GLBs and `results.json` under `out/anime-benchmark/`. It keeps the stock Aster face, jewellery, game rig, clothing, body detail and four clips (Idle, Walk, Run and Wave) fixed. Compare these files with one another. An export with the full animation library or an added costume has different costs.
 
 The report records medians and individual samples from three passes in rotating order. Build time covers `buildHuman` after warming the asset and atlas caches. Load time covers Three.js parsing the GLB already in memory, including texture decoding. The [frame test](../../scripts/anime-frames.ts) plays Idle at 480 × 640 in headless Chromium with SwiftShader. After four warm-up frames per file it counts completed draws for at least 1.8 seconds. A one-pixel readback forces synchronization. Software rendering, synchronization and other work on the host all affect these numbers. Use the same machine and renderer to compare variants.
+
+### Measured on Linux
+
+The table reports medians from three passes on a shared AMD BC-250 Linux host, restricted to two logical CPUs. The order rotates by one cut per pass. Each cut uses automatic detail followed by Light. Node.js v26.15.0 measured generation. Chromium 161 ran Three.js r186 with ANGLE SwiftShader. The last column gives the lowest and highest measured frame rates for each file.
+
+| Cut | Hair and jewellery triangles | Total triangles | GLB bytes | Build ms | Parse ms | Idle FPS | FPS range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Layered bob | 55,552 | 115,418 | 8,476,576 | 2813.45 | 252.50 | 3.18 | 3.11–3.37 |
+| Layered bob · Light | 28,096 | 87,962 | 6,754,124 | 2773.17 | 177.60 | 3.65 | 3.56–4.10 |
+| Short crop | 35,082 | 95,992 | 7,003,428 | 2559.73 | 227.00 | 3.34 | 2.84–3.60 |
+| Short crop · Light | 20,186 | 81,096 | 6,447,680 | 2875.11 | 266.30 | 4.32 | 3.75–4.40 |
+| Windswept | 60,082 | 120,992 | 8,740,896 | 2756.22 | 302.30 | 2.86 | 2.60–2.88 |
+| Windswept · Light | 31,130 | 92,040 | 6,923,268 | 3223.83 | 255.60 | 3.83 | 3.24–3.87 |
+
+Light removed 42.5–49.4% of the triangles in the hair and jewellery group and reduced the complete GLBs by 7.9–20.8%. **Timing varies under load.** SwiftShader shares CPU time with other work and each draw waits for readback. Use the triangle counts and file sizes to plan asset budgets. Measure playback on the target GPU before choosing a frame budget.
