@@ -88,7 +88,7 @@ function brow(u: number, v: number): RGB {
   return lerpV([186, 163, 173], [83, 62, 95], 0.21 + 0.37 * rim + (0.31 - 0.19 * u) * strand);
 }
 
-function eye(x: number, y: number, base: RGB, soft: boolean): RGB {
+function eye(x: number, y: number, base: RGB, soft: boolean, portrait: boolean): RGB {
   if (soft) y = (y - 0.35) * 0.98;
   const r = Math.hypot(x / 17.7, y / 19),
     theta = Math.atan2(y, x);
@@ -105,16 +105,25 @@ function eye(x: number, y: number, base: RGB, soft: boolean): RGB {
     c = lerpV(c, base, 0.55 * edge * bell((y - 2) / 9) * smooth(0.32, 0.62, r));
     c = lerpV(c, [254, 204, 75], 0.38 * edge * (1 + 0.55 * ray) * smooth(3, 13, y));
   }
+  if (portrait) {
+    // Interrupted radial strokes echo the colours above and below the pupil.
+    const facets = 0.5 + 0.5 * Math.sin(23 * theta + 3 * r + 1.7 * ray);
+    const ring = smooth(0.35, 0.56, r) * smooth(0.92, 0.78, r);
+    c = lerpV(c, base, (0.28 + 0.49 * facets) * ring * smooth(9, 2, y));
+    c = lerpV(c, [194, 255, 238], ring * bell((y + 0.8) / 4.8) * (0.04 + 0.39 * facets ** 3));
+    c = lerpV(c, [255, 221, 100], ring * smooth(2, 10, y) * (0.14 + 0.55 * facets));
+    c = lerpV(c, [41, 16, 47], 0.44 * smooth(0.82, 0.98, r));
+  }
   for (const [a, b, size] of [
-    [soft ? -4 : -6, -6, soft ? 3.35 : 3.6],
-    [7, 6, 1.85],
-    [1, -9, 1],
+    [portrait ? -1 : soft ? -4 : -6, portrait ? -5.2 : -6, soft ? 3.35 : 3.6],
+    [portrait ? 9 : 7, 6, 1.85],
+    [portrait ? 4 : 1, -9, 1],
     [-9, 7, 1.2],
   ]) {
     const d = Math.hypot(x - a, y - b) / size;
     c = lerpV(c, white, 0.36 * bell(d * 0.44) + 0.64 * smooth(1, 0.84, d));
   }
-  if (Math.abs(x) / (soft ? 3.9 : 4.7) + Math.abs(y - 10.5) / 7.6 < 1) c = lerpV([255, 177, 42], warm, smooth(6, 16, y));
+  if (Math.abs(x) / (soft ? 3.9 : 4.7) + Math.abs(y - 10.5) / (portrait ? 6.3 : 7.6) < 1) c = lerpV([255, 177, 42], warm, smooth(6, 16, y));
   return c;
 }
 
@@ -193,7 +202,7 @@ export function atlas(lib: AssetLibrary, p: HumanParams): string {
       } else if (soft && i < 512 && j >= 779) {
         c = brow((i - 40) / 432, clamp((j - 786) / 32, 0, 1));
       } else if (i < 512) {
-        c = j < 512 ? mul(face((i - 256) / 1.55, 85 + (j - 20) / 1.35, soft), tint) : eye((i - 256) / 4.35, (j - 670) / 4.45, iris, soft);
+        c = j < 512 ? mul(face((i - 256) / 1.55, 85 + (j - 20) / 1.35, soft), tint) : eye((i - 256) / 4.35, (j - 670) / 4.45, iris, soft, portrait);
       } else {
         const dark = j >= 512;
         c = hairPaint(clamp((i - 526) / 484, 0, 1), dark ? (j - 524) / 294 : (j - 10) / 492, dark, base, shade, portrait);

@@ -11,7 +11,7 @@ export type Knot = [number, number, number, number, number];
 
 export type Lock = (knots: Knot[], deep?: boolean, thin?: boolean) => void;
 
-export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin = true) {
+export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin = true, portrait = false) {
   let count = 0;
   // A lock follows a space curve. Its two arched faces meet along the edges and the tip.
   function lock(knots: Knot[], deep = false, thin = false) {
@@ -47,7 +47,7 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
           const lift = (under ? -0.14 : 0.275) * Math.min(35, radius) * sin(PI * u) ** 0.78;
           const p = add(add([x, y, z], scale(side, radius * (2 * u - 1))), scale(normal, lift));
           // Shape the two faces together so the edges stay joined.
-          if (pin && cut === 'windswept') tuckUnderPin(p);
+          if (pin && cut === 'windswept') tuckUnderPin(p, portrait);
           // The long cut fans out behind the ear and curls back in at the nape.
           if (cut === 'windswept' && p[2] < 0) {
             const wave = Math.exp(-(((p[1] - 271) / 135) ** 2));
@@ -80,7 +80,7 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
   }
 
   if (cut === 'crop') return drawCrop(s, low, lock);
-  if (cut === 'windswept') return drawWindswept(s, low, lock, pin);
+  if (cut === 'windswept') return drawWindswept(s, low, lock, pin, portrait);
 
   // The violet lining shows through gaps left by the longer, brighter locks.
   s.grid(low ? 40 : 72, low ? 16 : 30, (u, t) => {
