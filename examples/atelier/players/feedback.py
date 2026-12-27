@@ -12,7 +12,9 @@ HERE = Path(__file__).resolve().parent
 WORK = HERE / 'work/v2'
 SPEC = json.loads((WORK / 'cases.json').read_text())
 NAMES = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-FRAMES = [12, 21] if SPEC['draft'] else list(range(22))
+FRAMES = [('Idle', 10), ('Wave', 15), ('Walk', 8), ('Walk', 24)]
+FRAMES.extend(('Run', f) for f in ([12, 21] if SPEC['draft'] else range(22)))
+FRAMES.append(('Reference', 0))
 OTHERS = ['Skin', 'Briefs', 'Shoes', 'Gloves']
 
 
@@ -26,15 +28,63 @@ def geometry(tri):
     return tree
 
 
+def layer_check(glb, dress, panel):
+    # The GPU output uses the original vertex IDs. Read UVs from this exact GLB
+    # and verify the mapping against the indices actually drawn in the builder.
+    raw = glb.read_bytes()
+    n = int.from_bytes(raw[12:16], 'little')
+    doc = json.loads(raw[20:20 + n])
+    primitive = next(p for p in doc['meshes'][0]['primitives'] if doc['materials'][p['material']]['name'] == 'Dress')
+
+    def attribute(name, width):
+        a = doc['accessors'][primitive['attributes'][name]]
+        view = doc['bufferViews'][a['bufferView']]
+        assert a['componentType'] == 5126 and view.get('byteStride', 4 * width) == 4 * width
+        start = 28 + n + view.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.frombuffer(raw, '<f4', a['count'] * width, start).reshape(-1, width)
+
+    uv = attribute('TEXCOORD_0', 2)
+    x, y = np.floor(uv[dress[:, 0]] * 16).astype(int).T
+    tiles = np.where((y >= 12) & (x < 8), 82, x + y * 16)
+    assert np.array_equal(dress[tiles == 82], panel)
+    lining = dress[tiles == 105]
+    ids = np.unique(lining)
+    height = attribute('POSITION', 3)[ids, 1]
+    ring = height > height.max() - .044
+    assert len(ids) > 1000 and ring.sum() > 180
+    shell_tree, lining_tree = geometry(panel), geometry(lining)
+
+    def spacing(xyz):
+        # Use the same millimetre scale and moving 44 mm ring as src/capas.py.
+        # Both layer positions here come from the transform feedback buffer.
+        points = xyz * 1000
+        shell = shell_tree(points)
+        gap = np.asarray([shell.find_nearest(p)[3] for p in points[ids]])
+        pinned = points[ids[ring]]
+        centre = pinned.mean(axis=0)
+        radii = pinned - centre
+        rays = [shell.ray_cast(centre, direction, 600)[3] for direction in radii]
+        assert all(r is not None for r in rays)
+        radial = np.asarray(rays) - np.linalg.norm(radii, axis=1)
+        return dict(pairs=len(shell.overlap(lining_tree(points))), under02mm=int((gap < .2).sum()),
+                    minMm=round(float(gap.min()), 5), medianMm=round(float(np.median(gap)), 5),
+                    signedMinMm=round(float(radial.min()), 5))
+    return spacing, dict(liningVertices=len(ids), liningTriangles=len(lining), upperRingVertices=int(ring.sum()))
+
+
 def inspect(case):
     key = case['key']
     prefix = key + '.feedback.'
     data = json.loads((WORK / (prefix + 'json')).read_text())
     assert case['sha256'] == data['sha256'] == hashlib.sha256((WORK / (key + '.glb')).read_bytes()).hexdigest()
-    assert [row['frame'] for row in data['traces']] == FRAMES
+    assert [(row['clip'], row['frame']) for row in data['traces']] == FRAMES
     indices = np.fromfile(WORK / (prefix + 'indices'), dtype='<u4')
     hang = np.fromfile(WORK / (prefix + 'hang'), dtype='<f4')
     assert len(hang) == data['vertexCount']
+    # The probe stores the readbacks of each material at its original IDs.
+    # Verify that no later draw could have overwritten a different material.
+    spans = sorted((g['first'], g['first'] + g['count']) for g in data['groups'])
+    assert all(last <= start for (_, last), (start, _) in zip(spans, spans[1:]))
     groups = {g['name']: indices[g['start']:g['start'] + g['indices']].reshape(-1, 3) for g in data['groups']}
     ids = np.fromfile(WORK / (key + '.ids'), dtype='<u4')
     assert len(ids) == case['vertices'] == data['panelVertices']
@@ -50,6 +100,8 @@ def inspect(case):
             assert traces[name].shape[1] == len(ids) + 6
     panel = ids[np.fromfile(WORK / (key + '.tri'), dtype='<u4').reshape(-1, 3)]
     cloth = groups['Dress']
+    spacing, dimensions = layer_check(WORK / (key + '.glb'), cloth, panel)
+    data.update(dimensions)
     # Include non-moving neighbours on the outer panel as well as every other
     # triangle in Dress with at least one vertex eligible for SkirtLegs.
     is_panel = np.isin(cloth[:, 0], ids)
@@ -60,12 +112,13 @@ def inspect(case):
     parts = {name: geometry(groups[name]) for name in OTHERS}
     cloth_ids = np.unique(cloth)
     for result in data['traces']:
-        f = result['frame']
-        raw = np.fromfile(WORK / (prefix + 'frame' + str(f)), dtype='<f4').reshape(len(hang), 6)
+        clip, f = result['clip'], result['frame']
+        raw = np.fromfile(WORK / (prefix + clip + str(f)), dtype='<f4').reshape(len(hang), 6)
         assert np.isfinite(raw).all()
         before, after = raw[:, :3], raw[:, 3:]
+        result['layers'] = dict(before=spacing(before), after=spacing(after))
         if traces:
-            i = SPEC['frames'].index(['Run', f])
+            i = SPEC['frames'].index([clip, f])
             for name, points in [('raw', before), ('builder', after), ('three', before), ('threeFinal', after)]:
                 target = traces['three' if name == 'threeFinal' else name][i, :-6]
                 result[name + 'TraceMaxMm'] = float(1000 * np.linalg.norm(points[ids] - target, axis=1).max())
@@ -100,7 +153,7 @@ def inspect(case):
                     'examplesAfter': sorted(b)[:3],
                 }
         result['contacts'] = intersections
-        print(key, f, result['movementMaxMm'], result['clothMaxMm'], intersections, flush=True)
+        print(key, clip, f, result['movementMaxMm'], result['clothMaxMm'], intersections, flush=True)
     data.update(blender=bpy.app.version_string, triangles={name: len(tri) for name, tri in groups.items()},
                 outerTriangles=len(panel), testedTriangles=len(cloth), testedVertices=len(cloth_ids))
     del data['groups']

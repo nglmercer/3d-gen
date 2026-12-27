@@ -1,0 +1,1290 @@
+{
+  "camera": {
+    "width": 400,
+    "height": 560,
+    "span": 2.17,
+    "centerY": 1.05,
+    "yaw": -48,
+    "distance": 4
+  },
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Wave",
+    "Reference"
+  ],
+  "targets": [
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "jawOpen",
+    "mouthSmile",
+    "mouthFrown",
+    "mouthPucker",
+    "mouthPress",
+    "mouthStretch",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "mouthUpperUp",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+  ],
+  "packSHA256": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+  "fps": 30,
+  "framesPerCase": 57,
+  "toleranceMM": 0.01,
+  "cases": {
+    "Atelier": {
+      "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+      "glbBytes": 19253484,
+      "bones": 89,
+      "material": "Dress",
+      "heightM": 1.6816,
+      "vertices": 25978,
+      "triangles": 50996,
+      "thighVertices": 16953,
+      "hemEdges": 34890,
+      "hemCeilingM": 0.929383,
+      "radii": {
+        "L": [
+          0.09123674273360431,
+          0.0949625601730094,
+          0.08423281546259748,
+          0.06081387277537792,
+          0.07320773933273876,
+          0.06545746966795124,
+          0.037917131212856725
+        ],
+        "R": [
+          0.09123674273360431,
+          0.0949625601730094,
+          0.08423281546259748,
+          0.06081387277537792,
+          0.07320773933273876,
+          0.06545746966795124,
+          0.037917131212856725
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -19.9058,
+        "gapP05Mm": 3.5298,
+        "insidePct": 3.1676
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000135,
+          "jointsMaxMm": 0.000174
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000499,
+          "jointsMaxMm": 0.000402
+        }
+      },
+      "maxCorrectionMm": 17.566193,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.01885,
+            "stretchP99": 1.01521,
+            "verticalDeltaMm": 0.4788,
+            "gapMinMm": -18.694,
+            "gapP05Mm": 6.8089,
+            "insidePct": 1.9937
+          },
+          "Walk": {
+            "stretchMax": 1.66381,
+            "stretchP99": 1.45435,
+            "verticalDeltaMm": 9.241,
+            "gapMinMm": -18.104,
+            "gapP05Mm": 9.7905,
+            "insidePct": 1.3331
+          },
+          "Run": {
+            "stretchMax": 1.65585,
+            "stretchP99": 1.47723,
+            "verticalDeltaMm": 12.1774,
+            "gapMinMm": -18.0117,
+            "gapP05Mm": 8.4439,
+            "insidePct": 1.3508
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -19.9058,
+            "gapP05Mm": 3.5298,
+            "insidePct": 3.1676
+          },
+          "Reference": {
+            "stretchMax": 1.00187,
+            "stretchP99": 1.00073,
+            "verticalDeltaMm": 0.0117,
+            "gapMinMm": -19.7539,
+            "gapP05Mm": 4.2261,
+            "insidePct": 2.9139
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.01885,
+            "stretchP99": 1.01521,
+            "verticalDeltaMm": 0.4787,
+            "gapMinMm": -18.694,
+            "gapP05Mm": 6.8089,
+            "insidePct": 1.9937
+          },
+          "Walk": {
+            "stretchMax": 1.66382,
+            "stretchP99": 1.45435,
+            "verticalDeltaMm": 9.241,
+            "gapMinMm": -18.104,
+            "gapP05Mm": 6.1526,
+            "insidePct": 1.6575
+          },
+          "Run": {
+            "stretchMax": 1.65585,
+            "stretchP99": 1.47694,
+            "verticalDeltaMm": 12.1773,
+            "gapMinMm": -19.4595,
+            "gapP05Mm": 5.5519,
+            "insidePct": 1.6457
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00004,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -19.9058,
+            "gapP05Mm": 3.5298,
+            "insidePct": 3.1676
+          },
+          "Reference": {
+            "stretchMax": 1.00086,
+            "stretchP99": 1.00072,
+            "verticalDeltaMm": 0.0114,
+            "gapMinMm": -19.7539,
+            "gapP05Mm": 4.2261,
+            "insidePct": 2.9198
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.01884,
+            "stretchP99": 1.01521,
+            "verticalDeltaMm": 0.4787,
+            "gapMinMm": -18.6941,
+            "gapP05Mm": 6.8089,
+            "insidePct": 1.9937
+          },
+          "Walk": {
+            "stretchMax": 1.66381,
+            "stretchP99": 1.45435,
+            "verticalDeltaMm": 9.241,
+            "gapMinMm": -18.1041,
+            "gapP05Mm": 6.1525,
+            "insidePct": 1.6575
+          },
+          "Run": {
+            "stretchMax": 1.65584,
+            "stretchP99": 1.47693,
+            "verticalDeltaMm": 12.1773,
+            "gapMinMm": -19.4594,
+            "gapP05Mm": 5.5519,
+            "insidePct": 1.6457
+          },
+          "Wave": {
+            "stretchMax": 1.00016,
+            "stretchP99": 1.00003,
+            "verticalDeltaMm": 0.0002,
+            "gapMinMm": -19.9059,
+            "gapP05Mm": 3.5298,
+            "insidePct": 3.1676
+          },
+          "Reference": {
+            "stretchMax": 1.00086,
+            "stretchP99": 1.00072,
+            "verticalDeltaMm": 0.0116,
+            "gapMinMm": -19.754,
+            "gapP05Mm": 4.2261,
+            "insidePct": 2.9198
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1692.5,
+          "browser": "161.0.8219.4",
+          "loadMs": 19803,
+          "firstFrameMs": 7468.5,
+          "frameMs": [
+            4804.3,
+            4628.4,
+            4897.7,
+            4401.6,
+            4335.1,
+            4574.6,
+            5638.4,
+            4620.7,
+            4769.4,
+            5321.4,
+            5168.7,
+            5815.2,
+            5438.3,
+            6565.2,
+            5866.9,
+            5114.4,
+            4857.7,
+            5018.4,
+            7017,
+            6941.1,
+            7190.3,
+            5756.7
+          ],
+          "runMedianMs": 5141.55,
+          "runP95Ms": 7013.205,
+          "runFps": 0.1853
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 1433.8,
+          "downloadMs": 1126.5,
+          "firstFrameMs": 33307.4,
+          "frameMs": [
+            3919.5,
+            3685.8,
+            3358.2,
+            3378,
+            3291.1,
+            3063.7,
+            3272.2,
+            4059.2,
+            3680.7,
+            3070.9,
+            3842.7,
+            4263,
+            3956.9,
+            4545.3,
+            3667.9,
+            3082.5,
+            2581.9,
+            3314,
+            4302.9,
+            3595.9,
+            3173.9,
+            3956.1
+          ],
+          "runMedianMs": 3631.9,
+          "runP95Ms": 4300.905,
+          "runFps": 0.2783
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 4365.55,
+          "restErrorMm": 0.00035902211675420403,
+          "frameMs": [
+            29.139,
+            40.618,
+            41.085,
+            16.969,
+            16.206,
+            15.103,
+            17.901,
+            17.305,
+            16.622,
+            21.317,
+            20.456,
+            17.178,
+            19.317,
+            22.188,
+            17.542,
+            18.726,
+            21.636,
+            23.484,
+            22.158,
+            18.885,
+            17.935,
+            17.114,
+            18.056,
+            15.578,
+            23.186,
+            19.121,
+            30.318,
+            20.748,
+            19.902,
+            27.051,
+            29.761,
+            20.91,
+            28.25,
+            17.279,
+            53.341,
+            24.431,
+            21.23,
+            20.567,
+            20.911,
+            21.182,
+            19.647,
+            17.316,
+            17.487,
+            19.678,
+            21.164,
+            15.518,
+            17.275,
+            16.261,
+            15.812,
+            18.463,
+            14.894,
+            15.314,
+            16.99,
+            17.387,
+            16.492,
+            15.617,
+            67.937
+          ],
+          "rendersMs": {
+            "12": 16396.16,
+            "21": 14901.05,
+            "reference": 14550.82
+          },
+          "renderFps": 0.0654,
+          "runMedianMs": 17.437,
+          "runP95Ms": 24.2709,
+          "runFps": 50.3459
+        }
+      },
+      "screenshots": {
+        "Atelier-builder-12.png": "48bca871a919f56c3759f1a8e158469f035f88a6372ca33715417879da98e5d5",
+        "Atelier-builder-21.png": "2c65acfe2f5b5b7aa329c069b4abe4f0a8e5c06fc115af1ee1bd64e62734ead4",
+        "Atelier-builder-reference.png": "c357106c115cd3b1a4d9b0d999b2d0cd45a72aa9f933f61d54d800a875383444",
+        "Atelier-three-12.png": "a276ebb4295489f744c027e69e55f560b70302e98ccada74c25bcc8652b032e2",
+        "Atelier-three-21.png": "bd8e62c230bec17863e0ca2389471372d2095bd2215f85e8823b0b51d6a18cfc",
+        "Atelier-three-reference.png": "210391ede5c07768efdfe45d61989a2e4eac8790e2ecac7d28c3348e5cb699bf",
+        "Atelier-blender-12.png": "e2d810154555da6dc18d77cb9ceab66a902fd2450d8584279e88c00cdda39968",
+        "Atelier-blender-21.png": "a94cc88d32ba8b21aff36be07073f7c762e001339eb4f97fb1c83643de4a49e2",
+        "Atelier-blender-reference.png": "84a6afeb9e65fa4e8297f7722a93d80c5af775646b424b8f02437130c07d14a7"
+      }
+    },
+    "Lirio": {
+      "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+      "glbBytes": 16900988,
+      "bones": 89,
+      "material": "Dress",
+      "heightM": 1.62,
+      "vertices": 25978,
+      "triangles": 50996,
+      "thighVertices": 17100,
+      "hemEdges": 34682,
+      "hemCeilingM": 0.868099,
+      "radii": {
+        "L": [
+          0.08756698697648237,
+          0.09261225789051131,
+          0.08415512908441988,
+          0.06032698438543267,
+          0.07351825776801364,
+          0.06087509176004931,
+          0.038734271286900386
+        ],
+        "R": [
+          0.08756698697648237,
+          0.09261225789051131,
+          0.08415512908441988,
+          0.06032698438543267,
+          0.07351825776801364,
+          0.06087509176004931,
+          0.038734271286900386
+        ]
+      },
+      "rest": {
+        "stretchMax": 1.0,
+        "stretchP99": 1.0,
+        "verticalDeltaMm": 0.0,
+        "gapMinMm": -16.4356,
+        "gapP05Mm": 7.5081,
+        "insidePct": 1.5029
+      },
+      "parity": {
+        "builderRawVsThree": {
+          "panelMaxMm": 0.000128,
+          "jointsMaxMm": 0.000159
+        },
+        "blenderVsThree": {
+          "panelMaxMm": 0.000597,
+          "jointsMaxMm": 0.000666
+        }
+      },
+      "maxCorrectionMm": 14.97002,
+      "worstByClip": {
+        "builder": {
+          "Idle": {
+            "stretchMax": 1.01871,
+            "stretchP99": 1.01526,
+            "verticalDeltaMm": 0.4895,
+            "gapMinMm": -15.4529,
+            "gapP05Mm": 10.5219,
+            "insidePct": 0.9357
+          },
+          "Walk": {
+            "stretchMax": 1.65689,
+            "stretchP99": 1.45676,
+            "verticalDeltaMm": 9.2158,
+            "gapMinMm": -15.2153,
+            "gapP05Mm": 13.2816,
+            "insidePct": 0.6257
+          },
+          "Run": {
+            "stretchMax": 1.64642,
+            "stretchP99": 1.48291,
+            "verticalDeltaMm": 12.1263,
+            "gapMinMm": -15.1049,
+            "gapP05Mm": 11.8999,
+            "insidePct": 0.5848
+          },
+          "Wave": {
+            "stretchMax": 1.0,
+            "stretchP99": 1.0,
+            "verticalDeltaMm": 0.0,
+            "gapMinMm": -16.4356,
+            "gapP05Mm": 7.5081,
+            "insidePct": 1.5029
+          },
+          "Reference": {
+            "stretchMax": 1.00086,
+            "stretchP99": 1.00072,
+            "verticalDeltaMm": 0.0114,
+            "gapMinMm": -16.3264,
+            "gapP05Mm": 8.0828,
+            "insidePct": 1.3918
+          }
+        },
+        "three": {
+          "Idle": {
+            "stretchMax": 1.01873,
+            "stretchP99": 1.01526,
+            "verticalDeltaMm": 0.4895,
+            "gapMinMm": -15.4529,
+            "gapP05Mm": 10.5219,
+            "insidePct": 0.9357
+          },
+          "Walk": {
+            "stretchMax": 1.65689,
+            "stretchP99": 1.45677,
+            "verticalDeltaMm": 9.2158,
+            "gapMinMm": -15.2153,
+            "gapP05Mm": 11.1546,
+            "insidePct": 0.6257
+          },
+          "Run": {
+            "stretchMax": 1.64642,
+            "stretchP99": 1.48276,
+            "verticalDeltaMm": 12.1263,
+            "gapMinMm": -15.1049,
+            "gapP05Mm": 10.4788,
+            "insidePct": 0.6199
+          },
+          "Wave": {
+            "stretchMax": 1.00006,
+            "stretchP99": 1.00004,
+            "verticalDeltaMm": 0.0001,
+            "gapMinMm": -16.4355,
+            "gapP05Mm": 7.5081,
+            "insidePct": 1.5029
+          },
+          "Reference": {
+            "stretchMax": 1.00086,
+            "stretchP99": 1.00071,
+            "verticalDeltaMm": 0.0114,
+            "gapMinMm": -16.3264,
+            "gapP05Mm": 8.0828,
+            "insidePct": 1.3918
+          }
+        },
+        "blender": {
+          "Idle": {
+            "stretchMax": 1.01871,
+            "stretchP99": 1.01525,
+            "verticalDeltaMm": 0.4895,
+            "gapMinMm": -15.4529,
+            "gapP05Mm": 10.5219,
+            "insidePct": 0.9357
+          },
+          "Walk": {
+            "stretchMax": 1.65689,
+            "stretchP99": 1.45677,
+            "verticalDeltaMm": 9.2157,
+            "gapMinMm": -15.2153,
+            "gapP05Mm": 11.1546,
+            "insidePct": 0.6257
+          },
+          "Run": {
+            "stretchMax": 1.64642,
+            "stretchP99": 1.48275,
+            "verticalDeltaMm": 12.1263,
+            "gapMinMm": -15.1049,
+            "gapP05Mm": 10.4788,
+            "insidePct": 0.6199
+          },
+          "Wave": {
+            "stretchMax": 1.00011,
+            "stretchP99": 1.00003,
+            "verticalDeltaMm": 0.0002,
+            "gapMinMm": -16.4355,
+            "gapP05Mm": 7.5081,
+            "insidePct": 1.5029
+          },
+          "Reference": {
+            "stretchMax": 1.00087,
+            "stretchP99": 1.00072,
+            "verticalDeltaMm": 0.0114,
+            "gapMinMm": -16.3263,
+            "gapP05Mm": 8.0829,
+            "insidePct": 1.3918
+          }
+        }
+      },
+      "timings": {
+        "builder": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "packMs": 1692.5,
+          "browser": "161.0.8219.4",
+          "loadMs": 18404.1,
+          "firstFrameMs": 6028.7,
+          "frameMs": [
+            3767,
+            3719.1,
+            3852.8,
+            4073.9,
+            3971.6,
+            3641.8,
+            3548.9,
+            3437.2,
+            3686,
+            3677.3,
+            3612.1,
+            3037.9,
+            3203.2,
+            3336,
+            3559,
+            3589.4,
+            3548.5,
+            3541.7,
+            3549.3,
+            3632,
+            3510.5,
+            3602.4
+          ],
+          "runMedianMs": 3595.9,
+          "runP95Ms": 3965.66,
+          "runFps": 0.2781
+        },
+        "three": {
+          "three": "186",
+          "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "browser": "161.0.8219.4",
+          "loadMs": 4618.4,
+          "downloadMs": 3579.6,
+          "firstFrameMs": 16568.7,
+          "frameMs": [
+            3082.5,
+            2951.7,
+            3022.2,
+            2866.2,
+            2862.8,
+            3194.5,
+            2512.3,
+            2685.5,
+            2677.7,
+            2916.3,
+            3035,
+            2740.9,
+            2811.2,
+            3217.5,
+            3337.7,
+            3147.1,
+            3407.7,
+            3462.1,
+            2856.8,
+            2936.9,
+            3050.7,
+            2907.2
+          ],
+          "runMedianMs": 2944.3,
+          "runP95Ms": 3404.2,
+          "runFps": 0.3349
+        },
+        "blender": {
+          "version": "5.3.1",
+          "loadMs": 3673.01,
+          "restErrorMm": 0.00030135767883621156,
+          "frameMs": [
+            27.457,
+            32.954,
+            27.986,
+            13.981,
+            14.395,
+            16.378,
+            14.849,
+            14.362,
+            14.211,
+            14.427,
+            13.986,
+            14.042,
+            14.524,
+            16.925,
+            23.625,
+            21.487,
+            27.207,
+            24.708,
+            17.579,
+            19.68,
+            20.95,
+            15.092,
+            20.954,
+            13.751,
+            13.859,
+            14.766,
+            15.566,
+            16.203,
+            15.348,
+            17.682,
+            16.846,
+            15.982,
+            16.48,
+            15.453,
+            27.73,
+            13.784,
+            14.743,
+            15.433,
+            15.486,
+            18.627,
+            14.769,
+            14.663,
+            18.684,
+            19.258,
+            18.612,
+            18.997,
+            19.006,
+            14.935,
+            12.906,
+            14.36,
+            13.648,
+            14.793,
+            13.542,
+            12.476,
+            12.276,
+            12.591,
+            29.606
+          ],
+          "rendersMs": {
+            "12": 13209.11,
+            "21": 12383.17,
+            "reference": 12385.48
+          },
+          "renderFps": 0.079,
+          "runMedianMs": 14.781,
+          "runP95Ms": 19.2454,
+          "runFps": 62.6212
+        }
+      },
+      "screenshots": {
+        "Lirio-builder-12.png": "f186bbbd44e541e00081629074a10bf72457f1854d3674802d1354db10a50151",
+        "Lirio-builder-21.png": "64a3422246908e16fe357fb6287778d722f9a0af0a0ecf5daf383770826eb4ce",
+        "Lirio-builder-reference.png": "b86e6eb00bbe15a4a441c473b75883401f9ffef1eb597779b465eeaedca6ab8e",
+        "Lirio-three-12.png": "5af1b3280d66f29119d267dffc751b06256087c9642d84a4d9e3dd64c13d8d8e",
+        "Lirio-three-21.png": "b832a0592ba24f39e8b270f834e29b635d56b5765e3c4ed60bc0120085065cf1",
+        "Lirio-three-reference.png": "41af21c8e302fd40e1ff44930732c20304b8ceee038f59a62bbd3a8f7d03368c",
+        "Lirio-blender-12.png": "d1c04c4affbc8dc789e95d24986d0b94b47111e99a45062b201f9ca19d9ca44c",
+        "Lirio-blender-21.png": "c152a34d1a8186a5aeb084f6db5d5c0e0fdd8beb9c5e9f66ef1114e3a4e50f35",
+        "Lirio-blender-reference.png": "993ad7e0f91563a3fd7bbe38fc718bedf83144f10cd23fe81819bae577e378dd"
+      }
+    }
+  },
+  "inventory": {
+    "v1": {
+      "packSHA256": "4820b5769419b3896bffeef4819dfdb46d0ff6d14b82242a0199ac38f9261eaa",
+      "packBytes": 6173991,
+      "meshBytes": 3072094,
+      "points": 100393,
+      "remaining": 19607,
+      "faces": 97422,
+      "packedUVs": 36513,
+      "atlasSHA256": "c3862924d902be55e9284115c2f5794d7f94b02fc168ba91d9c0a7bf2adf994a",
+      "atlasBytes": 450325,
+      "width": 1024,
+      "height": 1024
+    },
+    "v2": {
+      "packSHA256": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+      "packBytes": 8169655,
+      "meshBytes": 3153808,
+      "points": 101042,
+      "remaining": 18958,
+      "faces": 98106,
+      "packedUVs": 63671,
+      "atlasSHA256": "e09aee9ae599c8af4208a7da99cb8fe04826a017e40520df3f9d39e8a72300ff",
+      "atlasBytes": 1852795,
+      "width": 2048,
+      "height": 2048
+    }
+  },
+  "files": [
+    {
+      "key": "Control",
+      "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+      "glbBytes": 17361028,
+      "vertices": 186597,
+      "triangles": 348094,
+      "skinJoints": 69,
+      "garmentVertices": 101035,
+      "garmentTriangles": 193492,
+      "panelVertices": 25916,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave"
+      ],
+      "recipeSHA256": "c8879257f7bd6b1862956bcd3547dcbc5c0f8bb0e8c1dc0e232aaaf53fe94b80",
+      "atlasVerified": true,
+      "whiteBaseColorFactor": true,
+      "unlit": true,
+      "loops": {
+        "Walk": {
+          "samples": 33,
+          "endSeconds": 1.0666667222976685,
+          "hemJoints": 0,
+          "maxDegrees": 1.0259705326054458,
+          "maxHemDegrees": null
+        },
+        "Run": {
+          "samples": 23,
+          "endSeconds": 0.733299970626831,
+          "hemJoints": 0,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": null
+        }
+      },
+      "bytesByType": {
+        "headersJson": 99960,
+        "atlas": 450325,
+        "otherImages": 1226808,
+        "animation": 253712,
+        "geometryAndPadding": 15330223
+      }
+    },
+    {
+      "key": "Matched",
+      "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+      "glbBytes": 18888948,
+      "vertices": 186869,
+      "triangles": 349392,
+      "skinJoints": 89,
+      "garmentVertices": 101318,
+      "garmentTriangles": 194860,
+      "panelVertices": 25978,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave"
+      ],
+      "recipeSHA256": "c8879257f7bd6b1862956bcd3547dcbc5c0f8bb0e8c1dc0e232aaaf53fe94b80",
+      "atlasVerified": true,
+      "whiteBaseColorFactor": true,
+      "unlit": true,
+      "loops": {
+        "Walk": {
+          "samples": 34,
+          "endSeconds": 1.0750000476837158,
+          "hemJoints": 16,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": 3.4150945850063755e-06
+        },
+        "Run": {
+          "samples": 23,
+          "endSeconds": 0.733299970626831,
+          "hemJoints": 16,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": 2.4148365394514667e-06
+        }
+      },
+      "bytesByType": {
+        "headersJson": 121328,
+        "atlas": 1852795,
+        "otherImages": 1232589,
+        "animation": 319928,
+        "geometryAndPadding": 15362308
+      }
+    },
+    {
+      "key": "Atelier",
+      "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+      "glbBytes": 19253484,
+      "vertices": 190366,
+      "triangles": 354966,
+      "skinJoints": 89,
+      "garmentVertices": 101318,
+      "garmentTriangles": 194860,
+      "panelVertices": 25978,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave",
+        "Reference"
+      ],
+      "recipeSHA256": "72f6cde384c955811b512241d91c3cce4715ca2e5349d2fd61a381772afaa3f3",
+      "atlasVerified": true,
+      "whiteBaseColorFactor": true,
+      "unlit": true,
+      "loops": {
+        "Walk": {
+          "samples": 34,
+          "endSeconds": 1.0750000476837158,
+          "hemJoints": 16,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": 2.9575586669421963e-06
+        },
+        "Run": {
+          "samples": 23,
+          "endSeconds": 0.733299970626831,
+          "hemJoints": 16,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": 2.4148365394514667e-06
+        }
+      },
+      "bytesByType": {
+        "headersJson": 141664,
+        "atlas": 1852795,
+        "otherImages": 1253711,
+        "animation": 368784,
+        "geometryAndPadding": 15636530
+      }
+    },
+    {
+      "key": "Lirio",
+      "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+      "glbBytes": 16900988,
+      "vertices": 160086,
+      "triangles": 304878,
+      "skinJoints": 89,
+      "garmentVertices": 101318,
+      "garmentTriangles": 194860,
+      "panelVertices": 25978,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave",
+        "Reference"
+      ],
+      "recipeSHA256": "aed0315c27015047667b0b3275bd021302d003dad75fb42b1fc1012dcf2bbbd8",
+      "atlasVerified": true,
+      "whiteBaseColorFactor": true,
+      "unlit": true,
+      "loops": {
+        "Walk": {
+          "samples": 34,
+          "endSeconds": 1.0750000476837158,
+          "hemJoints": 16,
+          "maxDegrees": 2.9575586669421963e-06,
+          "maxHemDegrees": 2.9575586669421963e-06
+        },
+        "Run": {
+          "samples": 23,
+          "endSeconds": 0.733299970626831,
+          "hemJoints": 16,
+          "maxDegrees": 3.4150945850063755e-06,
+          "maxHemDegrees": 3.4150945850063755e-06
+        }
+      },
+      "bytesByType": {
+        "headersJson": 141292,
+        "atlas": 1852795,
+        "otherImages": 1205236,
+        "animation": 368784,
+        "geometryAndPadding": 13332881
+      }
+    }
+  ],
+  "imports": {
+    "three": {
+      "three": "186",
+      "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "browser": "161.0.8219.4",
+      "loads": [
+        {
+          "key": "Control",
+          "pass": 0,
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "glbBytes": 17361028,
+          "loadMs": 5095.5,
+          "downloadMs": 4819.5,
+          "parseMs": 276
+        },
+        {
+          "key": "Matched",
+          "pass": 0,
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "glbBytes": 18888948,
+          "loadMs": 3281,
+          "downloadMs": 3002.9,
+          "parseMs": 278.1
+        },
+        {
+          "key": "Atelier",
+          "pass": 0,
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "glbBytes": 19253484,
+          "loadMs": 1324.6,
+          "downloadMs": 958.7,
+          "parseMs": 365.9
+        },
+        {
+          "key": "Lirio",
+          "pass": 0,
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "glbBytes": 16900988,
+          "loadMs": 2404.8,
+          "downloadMs": 2104.2,
+          "parseMs": 300.6
+        },
+        {
+          "key": "Control",
+          "pass": 1,
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "glbBytes": 17361028,
+          "loadMs": 1239.1,
+          "downloadMs": 1049,
+          "parseMs": 190.1
+        },
+        {
+          "key": "Matched",
+          "pass": 1,
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "glbBytes": 18888948,
+          "loadMs": 1212.7,
+          "downloadMs": 955.2,
+          "parseMs": 257.5
+        },
+        {
+          "key": "Lirio",
+          "pass": 1,
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "glbBytes": 16900988,
+          "loadMs": 842.6,
+          "downloadMs": 591,
+          "parseMs": 251.6
+        },
+        {
+          "key": "Atelier",
+          "pass": 1,
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "glbBytes": 19253484,
+          "loadMs": 1278.5,
+          "downloadMs": 999.2,
+          "parseMs": 279.3
+        },
+        {
+          "key": "Matched",
+          "pass": 2,
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "glbBytes": 18888948,
+          "loadMs": 1008,
+          "downloadMs": 728.6,
+          "parseMs": 279.4
+        },
+        {
+          "key": "Atelier",
+          "pass": 2,
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "glbBytes": 19253484,
+          "loadMs": 736.4,
+          "downloadMs": 432.9,
+          "parseMs": 303.5
+        },
+        {
+          "key": "Control",
+          "pass": 2,
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "glbBytes": 17361028,
+          "loadMs": 673.9,
+          "downloadMs": 460.3,
+          "parseMs": 213.6
+        },
+        {
+          "key": "Lirio",
+          "pass": 2,
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "glbBytes": 16900988,
+          "loadMs": 641,
+          "downloadMs": 440.4,
+          "parseMs": 200.6
+        },
+        {
+          "key": "Atelier",
+          "pass": 3,
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "glbBytes": 19253484,
+          "loadMs": 691.6,
+          "downloadMs": 365.3,
+          "parseMs": 326.3
+        },
+        {
+          "key": "Lirio",
+          "pass": 3,
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "glbBytes": 16900988,
+          "loadMs": 1119.5,
+          "downloadMs": 812.4,
+          "parseMs": 307.1
+        },
+        {
+          "key": "Matched",
+          "pass": 3,
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "glbBytes": 18888948,
+          "loadMs": 957.8,
+          "downloadMs": 695.3,
+          "parseMs": 262.5
+        },
+        {
+          "key": "Control",
+          "pass": 3,
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "glbBytes": 17361028,
+          "loadMs": 711.1,
+          "downloadMs": 528,
+          "parseMs": 183.1
+        },
+        {
+          "key": "Lirio",
+          "pass": 4,
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "glbBytes": 16900988,
+          "loadMs": 704.6,
+          "downloadMs": 455.7,
+          "parseMs": 248.9
+        },
+        {
+          "key": "Control",
+          "pass": 4,
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "glbBytes": 17361028,
+          "loadMs": 722.3,
+          "downloadMs": 555.1,
+          "parseMs": 167.2
+        },
+        {
+          "key": "Atelier",
+          "pass": 4,
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "glbBytes": 19253484,
+          "loadMs": 818.2,
+          "downloadMs": 601.1,
+          "parseMs": 217.1
+        },
+        {
+          "key": "Matched",
+          "pass": 4,
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "glbBytes": 18888948,
+          "loadMs": 675.3,
+          "downloadMs": 445.1,
+          "parseMs": 230.2
+        }
+      ],
+      "median": {
+        "Control": {
+          "loadMs": 716.7,
+          "downloadMs": 541.55,
+          "parseMs": 186.6
+        },
+        "Matched": {
+          "loadMs": 982.9,
+          "downloadMs": 711.95,
+          "parseMs": 260.0
+        },
+        "Atelier": {
+          "loadMs": 777.3,
+          "downloadMs": 517.0,
+          "parseMs": 291.4
+        },
+        "Lirio": {
+          "loadMs": 773.6,
+          "downloadMs": 523.35,
+          "parseMs": 250.25
+        }
+      }
+    },
+    "blender": {
+      "loads": [
+        {
+          "key": "Control",
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "passIndex": 0,
+          "loadMs": 4832.25
+        },
+        {
+          "key": "Matched",
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "passIndex": 0,
+          "loadMs": 5312.32
+        },
+        {
+          "key": "Atelier",
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "passIndex": 0,
+          "loadMs": 4905.32
+        },
+        {
+          "key": "Lirio",
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "passIndex": 0,
+          "loadMs": 3866.04
+        },
+        {
+          "key": "Control",
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "passIndex": 1,
+          "loadMs": 4145.61
+        },
+        {
+          "key": "Matched",
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "passIndex": 1,
+          "loadMs": 3492.82
+        },
+        {
+          "key": "Lirio",
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "passIndex": 1,
+          "loadMs": 3592.53
+        },
+        {
+          "key": "Atelier",
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "passIndex": 1,
+          "loadMs": 4562.06
+        },
+        {
+          "key": "Matched",
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "passIndex": 2,
+          "loadMs": 4177.56
+        },
+        {
+          "key": "Atelier",
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "passIndex": 2,
+          "loadMs": 4034.38
+        },
+        {
+          "key": "Control",
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "passIndex": 2,
+          "loadMs": 4079.55
+        },
+        {
+          "key": "Lirio",
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "passIndex": 2,
+          "loadMs": 3516.58
+        },
+        {
+          "key": "Atelier",
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "passIndex": 3,
+          "loadMs": 3962.01
+        },
+        {
+          "key": "Lirio",
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "passIndex": 3,
+          "loadMs": 3269.76
+        },
+        {
+          "key": "Matched",
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "passIndex": 3,
+          "loadMs": 4982.27
+        },
+        {
+          "key": "Control",
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "passIndex": 3,
+          "loadMs": 3463.71
+        },
+        {
+          "key": "Lirio",
+          "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+          "passIndex": 4,
+          "loadMs": 4234.33
+        },
+        {
+          "key": "Control",
+          "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+          "passIndex": 4,
+          "loadMs": 4337.92
+        },
+        {
+          "key": "Atelier",
+          "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+          "passIndex": 4,
+          "loadMs": 4069.46
+        },
+        {
+          "key": "Matched",
+          "sha256": "5eefc0a98200920f4a37282aeca475697f1cb3dca6b4aad3407f0f906f2f8e04",
+          "passIndex": 4,
+          "loadMs": 4316.5
+        }
+      ],
+      "median": {
+        "Control": {
+          "loadMs": 4112.58
+        },
+        "Matched": {
+          "loadMs": 4247.03
+        },
+        "Atelier": {
+          "loadMs": 4051.92
+        },
+        "Lirio": {
+          "loadMs": 3554.56
+        }
+      }
+    }
+  },
+  "runSHA256": "90094f6abac95a7fea6a7c1d6a37a0959564390b7a8e0c7ac08da79e9c1d4e5f",
+  "feedbackSHA256": "ed507f9a1a75cba808a263e2af5541a2c479a7edc267b60d8a08e8b4936b296e",
+  "comparisonSHA256": "e802dc2a4c3e850957e578eee962aa5bc82b150f2e0f42908212e43822e70afd",
+  "samplesSHA256": "e26f1875dfef09866748145cdb75012a4e71293093da10507e4f8a1172de3e32"
+}

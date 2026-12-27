@@ -1,6 +1,7 @@
 /** Check the saved evidence offline, without the generated work/ directory or Blender. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -50,6 +51,7 @@ if (v2) {
   assert.equal(control.recipeSHA256, matched.recipeSHA256);
   assert.deepEqual(control.clips, matched.clips);
   assert.equal(control.loops.Walk.samples, 33);
+  assert.equal(await digest('feedback.json'), report.feedbackSHA256);
   const feedback = JSON.parse(await file('feedback.json'));
   assert.deepEqual(Object.keys(feedback).sort(), releases.map(m => m.key).sort());
   for (const model of [matched, ...releases]) {
@@ -64,6 +66,8 @@ if (v2) {
   for (const model of releases) {
     assert.equal(model.sha256, report.cases[model.key].sha256);
     assert.equal(model.recipeSHA256, await digest(source('modelo/' + model.key + '.params.json')));
+    const glb = source('modelo/' + model.key + '.glb');
+    if (!draft && existsSync(glb)) assert.equal(model.sha256, await digest(glb));
     assert.deepEqual(model.clips, report.clips);
     assert.equal(model.skinJoints, report.cases[model.key].bones);
     const probe = feedback[model.key];
@@ -72,13 +76,29 @@ if (v2) {
     assert.equal(probe.panelVertices, model.panelVertices);
     assert.equal(probe.outerTriangles, report.cases[model.key].triangles);
     assert(probe.testedTriangles >= probe.outerTriangles);
-    assert.deepEqual(probe.traces.map(row => row.frame), draft ? [12, 21] : Array.from({length: 22}, (_, i) => i));
+    const runFrames = draft ? [12, 21] : Array.from({length: 22}, (_, i) => i);
+    assert.deepEqual(probe.traces.map(row => [row.clip, row.frame]),
+      [['Idle', 10], ['Wave', 15], ['Walk', 8], ['Walk', 24], ...runFrames.map(f => ['Run', f]), ['Reference', 0]]);
+    assert(probe.liningVertices > 1000 && probe.upperRingVertices > 180);
     for (const row of probe.traces) {
       const errors = [row.skinMaxMm, row.clothMaxMm];
       if (!draft) errors.push(row.rawTraceMaxMm, row.builderTraceMaxMm, row.threeTraceMaxMm,
         Math.abs(row.threeFinalTraceMaxMm - row.movementMaxMm));
       assert(errors.every(mm => mm >= 0 && mm < report.toleranceMM), model.key + ' shader readback at ' + row.frame);
       assert(row.maxAllMm + 0.0001 >= row.movementMaxMm);
+      for (const stage of ['before', 'after']) {
+        const result = row.layers[stage];
+        assert(result.minMm >= 0 && result.minMm <= result.medianMm && Number.isFinite(result.signedMinMm));
+        assert(Number.isInteger(result.pairs) && result.pairs >= 0);
+        assert(result.under02mm >= 0 && result.under02mm <= probe.liningVertices);
+        if (!draft) {
+          // Match the two 0.2 mm limits used by the separate full layer study.
+          const tag = [model.key, row.clip, row.frame, stage].join(' ');
+          assert(result.signedMinMm > 0.2 && result.minMm > 0.2, tag + ' lining clearance');
+          assert.equal(result.under02mm, 0, tag + ' lining points near shell');
+          assert.equal(result.pairs, 0, tag + ' lining/shell triangle contacts');
+        }
+      }
       for (const part of Object.values(row.contacts)) {
         assert.equal(part.before + part.new - part.removed, part.after);
         assert(part.outerAfter <= part.after);
@@ -96,7 +116,8 @@ if (v2) {
       assert(subset.every((s) => s.sha256 === model.sha256 && s.loadMs > 0));
     }
   }
-  console.log(shots.size, 'images,', rows.length, 'pose records, 40 timed imports');
+  console.log(shots.size, 'images,', rows.length, 'poses,', run.length, 'plain GLB rows,',
+    Object.values(feedback).reduce((n, probe) => n + probe.traces.length, 0), 'shader readbacks, 40 imports including warm-ups');
   process.exit(0);
 }
 assert.equal(shots.size, 47);

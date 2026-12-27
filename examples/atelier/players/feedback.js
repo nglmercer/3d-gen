@@ -14,8 +14,11 @@ export async function feedback({ run, viewer, scene, camera, renderer, spec, sub
   const vertexCount = geo.attributes.position.count;
   const shaderTargets = new Map();
   const saved = [];
-  const frames = spec.frames.filter(([name, frame]) => name === 'Run' &&
-    (!spec.draft || frame === 12 || frame === 21)).map(([, f]) => f);
+  const frames = spec.frames.filter(([name, frame]) => {
+    if (name === 'Walk') return frame === 8 || frame === 24;
+    if (name === 'Run' && spec.draft) return frame === 12 || frame === 21;
+    return true;
+  });
   const traces = [];
   const link = gl.linkProgram, draw = gl.drawElements;
   const tf = gl.createTransformFeedback(), buffer = gl.createBuffer();
@@ -95,9 +98,9 @@ export async function feedback({ run, viewer, scene, camera, renderer, spec, sub
   try {
     await submit('indices', Uint32Array.from(inputs));
     await submit('hang', geo.attributes.hang.array);
-    for (const frame of frames) {
+    for (const [clip, frame] of frames) {
       seen.clear();
-      run.pose('Run', frame);
+      run.pose(clip, frame);
       renderer.render(scene, camera);
       check(!gl.isContextLost() && gl.getError() === gl.NO_ERROR && seen.size === groups.length,
         'Missing feedback ' + names.filter(n => !seen.has(n)).join());
@@ -112,9 +115,8 @@ export async function feedback({ run, viewer, scene, camera, renderer, spec, sub
         movementMaxMm = Math.max(movementMaxMm, error(id, work.fromArray(raw, 6 * id), 3));
       }
       check(Number.isFinite(clothMaxMm + skinMaxMm + movementMaxMm), 'Invalid shader positions');
-      console.log('Feedback', frame, skinMaxMm, clothMaxMm, movementMaxMm);
-      traces.push({ frame, skinMaxMm, clothMaxMm, movementMaxMm });
-      await submit('frame' + frame, raw);
+      traces.push({ clip, frame, skinMaxMm, clothMaxMm, movementMaxMm });
+      await submit(clip + frame, raw);
     }
     return { method: 'WebGL2 transform feedback', groups, vertexCount, panelVertices: ids.length, traces };
   } finally {

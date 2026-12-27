@@ -1,0 +1,1782 @@
+{
+  "Atelier": {
+    "three": "186",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "packMs": 2376.9,
+    "browser": "161.0.8219.4",
+    "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+    "method": "WebGL2 transform feedback",
+    "vertexCount": 190366,
+    "panelVertices": 25978,
+    "traces": [
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "skinMaxMm": 0.00025890290910606645,
+        "clothMaxMm": 0.00025890290910606645,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.55129,
+            "medianMm": 17.39932,
+            "signedMinMm": 9.16394
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.55129,
+            "medianMm": 17.39932,
+            "signedMinMm": 9.16371
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.00023899994266685098,
+        "threeTraceMaxMm": 0.00024258048506453633,
+        "threeFinalTraceMaxMm": 0.00024258048506453633,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.042545560747385025,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "skinMaxMm": 0.00015801487080741345,
+        "clothMaxMm": 0.00015801487080741345,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54901,
+            "medianMm": 17.37213,
+            "signedMinMm": 9.2036
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54901,
+            "medianMm": 17.37213,
+            "signedMinMm": 9.2036
+          }
+        },
+        "rawTraceMaxMm": 0.00012036781845381483,
+        "builderTraceMaxMm": 0.00012036781845381483,
+        "threeTraceMaxMm": 0.00024030287750065327,
+        "threeFinalTraceMaxMm": 0.00024030287750065327,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.0,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "skinMaxMm": 0.00025545966906245673,
+        "clothMaxMm": 0.0002973727346188596,
+        "movementMaxMm": 0.517234182457775,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53081,
+            "medianMm": 18.06101,
+            "signedMinMm": 9.9082
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53081,
+            "medianMm": 18.06101,
+            "signedMinMm": 9.9082
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.0003115910803899169,
+        "threeTraceMaxMm": 0.0002408797008683905,
+        "threeFinalTraceMaxMm": 0.5172404646873474,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.5172341465950012,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "skinMaxMm": 0.00029196047874264017,
+        "clothMaxMm": 0.00033831743928434987,
+        "movementMaxMm": 0.9373798766245925,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.55549,
+            "medianMm": 18.07847,
+            "signedMinMm": 9.61311
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.55549,
+            "medianMm": 18.07847,
+            "signedMinMm": 9.61311
+          }
+        },
+        "rawTraceMaxMm": 0.00023934808268677443,
+        "builderTraceMaxMm": 0.00032469918369315565,
+        "threeTraceMaxMm": 0.0003577788593247533,
+        "threeFinalTraceMaxMm": 0.9374271035194397,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.9373798966407776,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "skinMaxMm": 0.0002698634114254858,
+        "clothMaxMm": 0.0036636809121634536,
+        "movementMaxMm": 11.172190867051613,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.48485,
+            "medianMm": 18.80683,
+            "signedMinMm": 8.9156
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.48485,
+            "medianMm": 17.76529,
+            "signedMinMm": 8.93716
+          }
+        },
+        "rawTraceMaxMm": 0.00024260194913949817,
+        "builderTraceMaxMm": 0.0036750701256096363,
+        "threeTraceMaxMm": 0.0003576472809072584,
+        "threeFinalTraceMaxMm": 11.1721830368042,
+        "pointsOver1mm": 1722,
+        "maxAllMm": 19.588350296020508,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "skinMaxMm": 0.00023863665058125873,
+        "clothMaxMm": 0.003690280512606748,
+        "movementMaxMm": 14.635109891366424,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.4566,
+            "medianMm": 19.03188,
+            "signedMinMm": 8.97977
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.37899,
+            "medianMm": 17.75886,
+            "signedMinMm": 9.00624
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.003698828862980008,
+        "threeTraceMaxMm": 0.00035971152829006314,
+        "threeFinalTraceMaxMm": 14.635110855102539,
+        "pointsOver1mm": 2254,
+        "maxAllMm": 24.046220779418945,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "skinMaxMm": 0.0002568455358212419,
+        "clothMaxMm": 0.0036897318040603182,
+        "movementMaxMm": 10.66439117346818,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.46534,
+            "medianMm": 18.94111,
+            "signedMinMm": 8.96117
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.19322,
+            "medianMm": 18.04264,
+            "signedMinMm": 8.97647
+          }
+        },
+        "rawTraceMaxMm": 0.00024073563690762967,
+        "builderTraceMaxMm": 0.00368954217992723,
+        "threeTraceMaxMm": 0.0003581759810913354,
+        "threeFinalTraceMaxMm": 10.66441822052002,
+        "pointsOver1mm": 1189,
+        "maxAllMm": 18.625755310058594,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "skinMaxMm": 0.00026832189685414707,
+        "clothMaxMm": 0.003397720486786931,
+        "movementMaxMm": 7.233171410052238,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.48915,
+            "medianMm": 18.86645,
+            "signedMinMm": 8.9319
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.48915,
+            "medianMm": 18.2439,
+            "signedMinMm": 8.93967
+          }
+        },
+        "rawTraceMaxMm": 0.00024053377273958176,
+        "builderTraceMaxMm": 0.003402077592909336,
+        "threeTraceMaxMm": 0.0003584324731491506,
+        "threeFinalTraceMaxMm": 7.233206272125244,
+        "pointsOver1mm": 615,
+        "maxAllMm": 13.818024635314941,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "skinMaxMm": 0.0002493275436526461,
+        "clothMaxMm": 0.0036264771663168443,
+        "movementMaxMm": 5.106313263632622,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51319,
+            "medianMm": 18.59418,
+            "signedMinMm": 9.04825
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51319,
+            "medianMm": 18.26218,
+            "signedMinMm": 9.05313
+          }
+        },
+        "rawTraceMaxMm": 0.00024257332552224398,
+        "builderTraceMaxMm": 0.003626160090789199,
+        "threeTraceMaxMm": 0.00024620757903903723,
+        "threeFinalTraceMaxMm": 5.106326580047607,
+        "pointsOver1mm": 395,
+        "maxAllMm": 10.989588737487793,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "skinMaxMm": 0.00026016879290675785,
+        "clothMaxMm": 0.0035924568541735335,
+        "movementMaxMm": 2.6735408735591784,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52535,
+            "medianMm": 18.45627,
+            "signedMinMm": 9.36253
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52535,
+            "medianMm": 18.22998,
+            "signedMinMm": 9.36617
+          }
+        },
+        "rawTraceMaxMm": 0.00024257332552224398,
+        "builderTraceMaxMm": 0.0035894480533897877,
+        "threeTraceMaxMm": 0.0002471990301273763,
+        "threeFinalTraceMaxMm": 2.673567056655884,
+        "pointsOver1mm": 355,
+        "maxAllMm": 5.957035541534424,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "skinMaxMm": 0.00024478945257519567,
+        "clothMaxMm": 0.0013454299643849796,
+        "movementMaxMm": 1.5043076625879641,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52955,
+            "medianMm": 18.32823,
+            "signedMinMm": 9.79387
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52955,
+            "medianMm": 18.18102,
+            "signedMinMm": 9.79381
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.0013513769954442978,
+        "threeTraceMaxMm": 0.00024226562527474016,
+        "threeFinalTraceMaxMm": 1.504334807395935,
+        "pointsOver1mm": 460,
+        "maxAllMm": 6.903188228607178,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "skinMaxMm": 0.00021334007115874043,
+        "clothMaxMm": 0.002003831055985854,
+        "movementMaxMm": 2.3546090929445147,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53714,
+            "medianMm": 18.13313,
+            "signedMinMm": 10.38196
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53714,
+            "medianMm": 18.0969,
+            "signedMinMm": 10.38193
+          }
+        },
+        "rawTraceMaxMm": 0.0002413114270893857,
+        "builderTraceMaxMm": 0.0020093927159905434,
+        "threeTraceMaxMm": 0.00024397317611146718,
+        "threeFinalTraceMaxMm": 2.354536771774292,
+        "pointsOver1mm": 680,
+        "maxAllMm": 5.666023254394531,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "skinMaxMm": 0.00023798935289722143,
+        "clothMaxMm": 0.001977771687795866,
+        "movementMaxMm": 2.4252822254607436,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.5419,
+            "medianMm": 18.10265,
+            "signedMinMm": 10.43861
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.5419,
+            "medianMm": 18.13994,
+            "signedMinMm": 10.43861
+          }
+        },
+        "rawTraceMaxMm": 0.0002400500961812213,
+        "builderTraceMaxMm": 0.001968152355402708,
+        "threeTraceMaxMm": 0.00024328786821570247,
+        "threeFinalTraceMaxMm": 2.4253013134002686,
+        "pointsOver1mm": 727,
+        "maxAllMm": 5.739060401916504,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "skinMaxMm": 0.0002404651675166493,
+        "clothMaxMm": 0.0015455786361730634,
+        "movementMaxMm": 4.57992033510677,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51064,
+            "medianMm": 18.35701,
+            "signedMinMm": 10.37483
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51064,
+            "medianMm": 18.28748,
+            "signedMinMm": 10.37912
+          }
+        },
+        "rawTraceMaxMm": 0.00023949300521053374,
+        "builderTraceMaxMm": 0.0015335894422605634,
+        "threeTraceMaxMm": 0.00024138373555615544,
+        "threeFinalTraceMaxMm": 4.579938888549805,
+        "pointsOver1mm": 820,
+        "maxAllMm": 4.579920291900635,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "skinMaxMm": 0.0002407830547786061,
+        "clothMaxMm": 0.0034444857619791956,
+        "movementMaxMm": 7.452063047332657,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.48234,
+            "medianMm": 18.67622,
+            "signedMinMm": 10.2269
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.8372,
+            "medianMm": 17.93158,
+            "signedMinMm": 10.23602
+          }
+        },
+        "rawTraceMaxMm": 0.00024073563690762967,
+        "builderTraceMaxMm": 0.0034452308900654316,
+        "threeTraceMaxMm": 0.00035772487171925604,
+        "threeFinalTraceMaxMm": 7.452104568481445,
+        "pointsOver1mm": 1007,
+        "maxAllMm": 13.65211296081543,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "skinMaxMm": 0.0002498039404572881,
+        "clothMaxMm": 0.003669214478993479,
+        "movementMaxMm": 13.206839870434235,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53283,
+            "medianMm": 18.92333,
+            "signedMinMm": 10.02676
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.11302,
+            "medianMm": 17.75421,
+            "signedMinMm": 10.03059
+          }
+        },
+        "rawTraceMaxMm": 0.00024260194913949817,
+        "builderTraceMaxMm": 0.003664231626316905,
+        "threeTraceMaxMm": 0.00024755665799602866,
+        "threeFinalTraceMaxMm": 13.206864356994629,
+        "pointsOver1mm": 1894,
+        "maxAllMm": 21.975727081298828,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "skinMaxMm": 0.0002570009627650792,
+        "clothMaxMm": 0.0036373468404369267,
+        "movementMaxMm": 12.735803940586555,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54952,
+            "medianMm": 18.95167,
+            "signedMinMm": 9.92319
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.31588,
+            "medianMm": 17.72752,
+            "signedMinMm": 9.92593
+          }
+        },
+        "rawTraceMaxMm": 0.00024268771812785417,
+        "builderTraceMaxMm": 0.0036408284213393927,
+        "threeTraceMaxMm": 0.00035956286592409015,
+        "threeFinalTraceMaxMm": 12.735889434814453,
+        "pointsOver1mm": 1954,
+        "maxAllMm": 22.030160903930664,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "skinMaxMm": 0.00027908452544107333,
+        "clothMaxMm": 0.0035715775322922427,
+        "movementMaxMm": 7.054904584402319,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53723,
+            "medianMm": 18.91736,
+            "signedMinMm": 9.94131
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.32859,
+            "medianMm": 18.30266,
+            "signedMinMm": 9.94505
+          }
+        },
+        "rawTraceMaxMm": 0.000244397233473137,
+        "builderTraceMaxMm": 0.0035749825183302164,
+        "threeTraceMaxMm": 0.0003591767163015902,
+        "threeFinalTraceMaxMm": 7.054971694946289,
+        "pointsOver1mm": 863,
+        "maxAllMm": 14.871484756469727,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "skinMaxMm": 0.000255655500783396,
+        "clothMaxMm": 0.0035855380334939924,
+        "movementMaxMm": 5.3190792955020285,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51364,
+            "medianMm": 18.80373,
+            "signedMinMm": 10.00319
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.309,
+            "medianMm": 18.39721,
+            "signedMinMm": 10.0083
+          }
+        },
+        "rawTraceMaxMm": 0.0002416064089629799,
+        "builderTraceMaxMm": 0.0035817150492221117,
+        "threeTraceMaxMm": 0.0003580399206839502,
+        "threeFinalTraceMaxMm": 5.3191022872924805,
+        "pointsOver1mm": 530,
+        "maxAllMm": 12.396760940551758,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "skinMaxMm": 0.0002629418793724094,
+        "clothMaxMm": 0.0035181334589356543,
+        "movementMaxMm": 3.8810229218273906,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.49556,
+            "medianMm": 18.67449,
+            "signedMinMm": 10.08937
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.49556,
+            "medianMm": 18.50858,
+            "signedMinMm": 10.09282
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.003522509476169944,
+        "threeTraceMaxMm": 0.00024586915969848633,
+        "threeFinalTraceMaxMm": 3.881037473678589,
+        "pointsOver1mm": 288,
+        "maxAllMm": 9.514395713806152,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "skinMaxMm": 0.00024519394705455104,
+        "clothMaxMm": 0.0030717861756861422,
+        "movementMaxMm": 1.9630881863046543,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.49436,
+            "medianMm": 18.44921,
+            "signedMinMm": 10.09377
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.49436,
+            "medianMm": 18.37537,
+            "signedMinMm": 10.0952
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0030685653910040855,
+        "threeTraceMaxMm": 0.00024177106388378888,
+        "threeFinalTraceMaxMm": 1.963097333908081,
+        "pointsOver1mm": 163,
+        "maxAllMm": 5.206270694732666,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "skinMaxMm": 0.00028668334973630267,
+        "clothMaxMm": 0.0013037461734162138,
+        "movementMaxMm": 1.5711466199323483,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51919,
+            "medianMm": 18.16959,
+            "signedMinMm": 9.94524
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.51919,
+            "medianMm": 18.16794,
+            "signedMinMm": 9.94524
+          }
+        },
+        "rawTraceMaxMm": 0.00023997238895390183,
+        "builderTraceMaxMm": 0.0013018916361033916,
+        "threeTraceMaxMm": 0.0003578024625312537,
+        "threeFinalTraceMaxMm": 1.5711461305618286,
+        "pointsOver1mm": 360,
+        "maxAllMm": 3.6906940937042236,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "skinMaxMm": 0.0002790818685909886,
+        "clothMaxMm": 0.0019115690745799714,
+        "movementMaxMm": 2.575912057413133,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53503,
+            "medianMm": 18.05395,
+            "signedMinMm": 9.3835
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.53503,
+            "medianMm": 18.08032,
+            "signedMinMm": 9.3835
+          }
+        },
+        "rawTraceMaxMm": 0.00024054100504145026,
+        "builderTraceMaxMm": 0.0019196633948013186,
+        "threeTraceMaxMm": 0.00035832569119520485,
+        "threeFinalTraceMaxMm": 2.5758867263793945,
+        "pointsOver1mm": 602,
+        "maxAllMm": 6.418210983276367,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "skinMaxMm": 0.0002270304237182472,
+        "clothMaxMm": 0.0018385961606042281,
+        "movementMaxMm": 2.4480083770015666,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54569,
+            "medianMm": 18.18609,
+            "signedMinMm": 8.90237
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54569,
+            "medianMm": 18.18609,
+            "signedMinMm": 8.90237
+          }
+        },
+        "rawTraceMaxMm": 0.00024028122425079346,
+        "builderTraceMaxMm": 0.0018388902535662055,
+        "threeTraceMaxMm": 0.00024057387781795114,
+        "threeFinalTraceMaxMm": 2.448007583618164,
+        "pointsOver1mm": 653,
+        "maxAllMm": 6.263082027435303,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "skinMaxMm": 0.00023157746404145696,
+        "clothMaxMm": 0.0027732215900015842,
+        "movementMaxMm": 4.309329270246507,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.56833,
+            "medianMm": 18.33371,
+            "signedMinMm": 8.69644
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.56833,
+            "medianMm": 18.23397,
+            "signedMinMm": 8.69949
+          }
+        },
+        "rawTraceMaxMm": 0.00023949300521053374,
+        "builderTraceMaxMm": 0.002772897481918335,
+        "threeTraceMaxMm": 0.00024388739257119596,
+        "threeFinalTraceMaxMm": 4.309354305267334,
+        "pointsOver1mm": 854,
+        "maxAllMm": 6.39786958694458,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "skinMaxMm": 0.0002573886201095087,
+        "clothMaxMm": 0.00357804176820969,
+        "movementMaxMm": 7.565563102718971,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52599,
+            "medianMm": 18.57999,
+            "signedMinMm": 8.79048
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.52599,
+            "medianMm": 18.04858,
+            "signedMinMm": 8.80328
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.003579815849661827,
+        "threeTraceMaxMm": 0.00035863538505509496,
+        "threeFinalTraceMaxMm": 7.565607070922852,
+        "pointsOver1mm": 1014,
+        "maxAllMm": 13.342787742614746,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "skinMaxMm": 0.00020298082723331861,
+        "clothMaxMm": 0.0005323558645238016,
+        "movementMaxMm": 0.12815439004768156,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54918,
+            "medianMm": 17.37165,
+            "signedMinMm": 9.20168
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.54918,
+            "medianMm": 17.35123,
+            "signedMinMm": 9.19971
+          }
+        },
+        "rawTraceMaxMm": 0.00023856404004618526,
+        "builderTraceMaxMm": 0.0005367004196159542,
+        "threeTraceMaxMm": 0.0002457844966556877,
+        "threeFinalTraceMaxMm": 0.1281818002462387,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.335201621055603,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      }
+    ],
+    "liningVertices": 2376,
+    "liningTriangles": 4356,
+    "upperRingVertices": 265,
+    "blender": "5.3.1",
+    "triangles": {
+      "Dress": 194860,
+      "Skin": 3212,
+      "Shoes": 66368,
+      "Briefs": 604,
+      "Gloves": 6792
+    },
+    "outerTriangles": 50996,
+    "testedTriangles": 67096,
+    "testedVertices": 34619
+  },
+  "Lirio": {
+    "three": "186",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "packMs": 1701.1,
+    "browser": "161.0.8219.4",
+    "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+    "method": "WebGL2 transform feedback",
+    "vertexCount": 160086,
+    "panelVertices": 25978,
+    "traces": [
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "skinMaxMm": 0.00028158243862711114,
+        "clothMaxMm": 0.00028158243862711114,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15897,
+            "medianMm": 17.16746,
+            "signedMinMm": 8.99168
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15897,
+            "medianMm": 17.16746,
+            "signedMinMm": 8.99165
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.00023899994266685098,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 0.0002402740065008402,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.017015770077705383,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "skinMaxMm": 0.0001492466447364517,
+        "clothMaxMm": 0.0001492466447364517,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15949,
+            "medianMm": 17.12577,
+            "signedMinMm": 9.02147
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15949,
+            "medianMm": 17.12577,
+            "signedMinMm": 9.02147
+          }
+        },
+        "rawTraceMaxMm": 0.00012036781845381483,
+        "builderTraceMaxMm": 0.00012036781845381483,
+        "threeTraceMaxMm": 0.00017881393432617188,
+        "threeFinalTraceMaxMm": 0.00017881393432617188,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.0,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "skinMaxMm": 0.00021763672902514974,
+        "clothMaxMm": 0.00031931047292433804,
+        "movementMaxMm": 0.5274813488045798,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.1674,
+            "medianMm": 17.87215,
+            "signedMinMm": 10.11678
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.1674,
+            "medianMm": 17.87215,
+            "signedMinMm": 10.11678
+          }
+        },
+        "rawTraceMaxMm": 0.00023891283490229398,
+        "builderTraceMaxMm": 0.00033471686765551567,
+        "threeTraceMaxMm": 0.00024030287750065327,
+        "threeFinalTraceMaxMm": 0.5274841785430908,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.5274813771247864,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "skinMaxMm": 0.00021638496478482117,
+        "clothMaxMm": 0.00039166428499224357,
+        "movementMaxMm": 0.8312184300806825,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15936,
+            "medianMm": 17.85562,
+            "signedMinMm": 9.83366
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15936,
+            "medianMm": 17.85562,
+            "signedMinMm": 9.83366
+          }
+        },
+        "rawTraceMaxMm": 0.00023891283490229398,
+        "builderTraceMaxMm": 0.0004040695203002542,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 0.8312265872955322,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.831218421459198,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "skinMaxMm": 0.000219420882212064,
+        "clothMaxMm": 0.0028596434812986397,
+        "movementMaxMm": 9.257378542403398,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.19172,
+            "medianMm": 18.65005,
+            "signedMinMm": 9.15231
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.19172,
+            "medianMm": 17.68208,
+            "signedMinMm": 9.17479
+          }
+        },
+        "rawTraceMaxMm": 0.00024066536570899189,
+        "builderTraceMaxMm": 0.0028482761699706316,
+        "threeTraceMaxMm": 0.00024258940538857132,
+        "threeFinalTraceMaxMm": 9.25738525390625,
+        "pointsOver1mm": 1076,
+        "maxAllMm": 17.79073715209961,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "skinMaxMm": 0.00024061143176871578,
+        "clothMaxMm": 0.002885784817141347,
+        "movementMaxMm": 11.918761503061024,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.20261,
+            "medianMm": 18.75726,
+            "signedMinMm": 9.21719
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.20261,
+            "medianMm": 17.54581,
+            "signedMinMm": 9.24451
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.0028812079690396786,
+        "threeTraceMaxMm": 0.000244397233473137,
+        "threeFinalTraceMaxMm": 11.918783187866211,
+        "pointsOver1mm": 1649,
+        "maxAllMm": 21.436222076416016,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "skinMaxMm": 0.00022183672375764268,
+        "clothMaxMm": 0.002890228338634797,
+        "movementMaxMm": 8.68390673519523,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.20056,
+            "medianMm": 18.71487,
+            "signedMinMm": 9.203
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.20056,
+            "medianMm": 17.84636,
+            "signedMinMm": 9.21877
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.002901300322264433,
+        "threeTraceMaxMm": 0.00024089589715003967,
+        "threeFinalTraceMaxMm": 8.683899879455566,
+        "pointsOver1mm": 840,
+        "maxAllMm": 15.823702812194824,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "skinMaxMm": 0.00023518463858027518,
+        "clothMaxMm": 0.0026160588169304535,
+        "movementMaxMm": 5.85403239310715,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.19344,
+            "medianMm": 18.60915,
+            "signedMinMm": 9.18175
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.19344,
+            "medianMm": 18.13251,
+            "signedMinMm": 9.18987
+          }
+        },
+        "rawTraceMaxMm": 0.000241030880715698,
+        "builderTraceMaxMm": 0.002624646294862032,
+        "threeTraceMaxMm": 0.0002408797008683905,
+        "threeFinalTraceMaxMm": 5.854012489318848,
+        "pointsOver1mm": 426,
+        "maxAllMm": 11.436331748962402,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "skinMaxMm": 0.0002693767606720075,
+        "clothMaxMm": 0.002673794540862015,
+        "movementMaxMm": 4.245221754994349,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18468,
+            "medianMm": 18.38597,
+            "signedMinMm": 9.29044
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18468,
+            "medianMm": 18.11429,
+            "signedMinMm": 9.29619
+          }
+        },
+        "rawTraceMaxMm": 0.0002392194146523252,
+        "builderTraceMaxMm": 0.0026816294994205236,
+        "threeTraceMaxMm": 0.00024038947594817728,
+        "threeFinalTraceMaxMm": 4.245207786560059,
+        "pointsOver1mm": 279,
+        "maxAllMm": 9.630739212036133,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "skinMaxMm": 0.00020267516602733728,
+        "clothMaxMm": 0.0022509998790142672,
+        "movementMaxMm": 2.1231103119420367,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17767,
+            "medianMm": 18.28005,
+            "signedMinMm": 9.59616
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17767,
+            "medianMm": 18.07411,
+            "signedMinMm": 9.6002
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.002248853910714388,
+        "threeTraceMaxMm": 0.00024268771812785417,
+        "threeFinalTraceMaxMm": 2.1230862140655518,
+        "pointsOver1mm": 266,
+        "maxAllMm": 5.842620372772217,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "skinMaxMm": 0.000228887576598741,
+        "clothMaxMm": 0.0006506090594367584,
+        "movementMaxMm": 1.5346567645700455,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17192,
+            "medianMm": 18.07033,
+            "signedMinMm": 10.01541
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17192,
+            "medianMm": 17.90966,
+            "signedMinMm": 10.01537
+          }
+        },
+        "rawTraceMaxMm": 0.00023933767806738615,
+        "builderTraceMaxMm": 0.0006347002345137298,
+        "threeTraceMaxMm": 0.00024028122425079346,
+        "threeFinalTraceMaxMm": 1.5346853733062744,
+        "pointsOver1mm": 411,
+        "maxAllMm": 7.322502136230469,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "skinMaxMm": 0.0002232021947283488,
+        "clothMaxMm": 0.0009359175236390595,
+        "movementMaxMm": 2.336256297656984,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16621,
+            "medianMm": 17.983,
+            "signedMinMm": 10.62247
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16621,
+            "medianMm": 17.93746,
+            "signedMinMm": 10.62241
+          }
+        },
+        "rawTraceMaxMm": 0.00023995613446459174,
+        "builderTraceMaxMm": 0.0009378265822306275,
+        "threeTraceMaxMm": 0.00024172081612050533,
+        "threeFinalTraceMaxMm": 2.3362550735473633,
+        "pointsOver1mm": 648,
+        "maxAllMm": 5.2948222160339355,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "skinMaxMm": 0.00020466993546286707,
+        "clothMaxMm": 0.0009646327203881238,
+        "movementMaxMm": 2.3036584672156764,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16299,
+            "medianMm": 17.92636,
+            "signedMinMm": 10.6945
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16299,
+            "medianMm": 17.94133,
+            "signedMinMm": 10.6945
+          }
+        },
+        "rawTraceMaxMm": 0.00024045498867053539,
+        "builderTraceMaxMm": 0.0009704077965579927,
+        "threeTraceMaxMm": 0.00024146243231371045,
+        "threeFinalTraceMaxMm": 2.303670644760132,
+        "pointsOver1mm": 643,
+        "maxAllMm": 5.4021382331848145,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "skinMaxMm": 0.0002337525727939237,
+        "clothMaxMm": 0.0008559883209783691,
+        "movementMaxMm": 4.40307759651883,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17303,
+            "medianMm": 18.15587,
+            "signedMinMm": 10.64124
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17303,
+            "medianMm": 18.15587,
+            "signedMinMm": 10.64323
+          }
+        },
+        "rawTraceMaxMm": 0.00023894369951449335,
+        "builderTraceMaxMm": 0.0008535387460142374,
+        "threeTraceMaxMm": 0.00023891283490229398,
+        "threeFinalTraceMaxMm": 4.403071403503418,
+        "pointsOver1mm": 711,
+        "maxAllMm": 4.403077602386475,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "skinMaxMm": 0.00021345947214327282,
+        "clothMaxMm": 0.003000884966304228,
+        "movementMaxMm": 6.4579178721804595,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18695,
+            "medianMm": 18.46059,
+            "signedMinMm": 10.48781
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.95574,
+            "medianMm": 17.84562,
+            "signedMinMm": 10.49326
+          }
+        },
+        "rawTraceMaxMm": 0.00024028122425079346,
+        "builderTraceMaxMm": 0.0030092967208474874,
+        "threeTraceMaxMm": 0.00024073563690762967,
+        "threeFinalTraceMaxMm": 6.457907199859619,
+        "pointsOver1mm": 809,
+        "maxAllMm": 11.071528434753418,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "skinMaxMm": 0.00024262650436069185,
+        "clothMaxMm": 0.0028649974786787782,
+        "movementMaxMm": 10.951973846533903,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18305,
+            "medianMm": 18.72651,
+            "signedMinMm": 10.2921
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.81044,
+            "medianMm": 17.61157,
+            "signedMinMm": 10.29285
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.002857003826647997,
+        "threeTraceMaxMm": 0.00024268771812785417,
+        "threeFinalTraceMaxMm": 10.951969146728516,
+        "pointsOver1mm": 1184,
+        "maxAllMm": 19.1361083984375,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "skinMaxMm": 0.000296475835222002,
+        "clothMaxMm": 0.0028254429646719986,
+        "movementMaxMm": 10.528391771852371,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18125,
+            "medianMm": 18.73962,
+            "signedMinMm": 10.19217
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.75539,
+            "medianMm": 17.60871,
+            "signedMinMm": 10.19162
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0028220494277775288,
+        "threeTraceMaxMm": 0.00024268771812785417,
+        "threeFinalTraceMaxMm": 10.528410911560059,
+        "pointsOver1mm": 1213,
+        "maxAllMm": 19.1489200592041,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "skinMaxMm": 0.00020622579477661983,
+        "clothMaxMm": 0.0029773126018142913,
+        "movementMaxMm": 5.886058826953435,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18356,
+            "medianMm": 18.67538,
+            "signedMinMm": 10.21269
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.75285,
+            "medianMm": 18.11241,
+            "signedMinMm": 10.21361
+          }
+        },
+        "rawTraceMaxMm": 0.0002391450689174235,
+        "builderTraceMaxMm": 0.0029838529881089926,
+        "threeTraceMaxMm": 0.00024038947594817728,
+        "threeFinalTraceMaxMm": 5.88606071472168,
+        "pointsOver1mm": 684,
+        "maxAllMm": 12.004960060119629,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "skinMaxMm": 0.00022400040331848107,
+        "clothMaxMm": 0.0024741871934171366,
+        "movementMaxMm": 4.5065406899511435,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18738,
+            "medianMm": 18.61338,
+            "signedMinMm": 10.2802
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 2.7581,
+            "medianMm": 18.27417,
+            "signedMinMm": 10.28238
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.0024755331687629223,
+        "threeTraceMaxMm": 0.00023957989469636232,
+        "threeFinalTraceMaxMm": 4.506533622741699,
+        "pointsOver1mm": 339,
+        "maxAllMm": 9.775947570800781,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "skinMaxMm": 0.00023536132924065876,
+        "clothMaxMm": 0.002488417138680565,
+        "movementMaxMm": 3.300166279369602,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18878,
+            "medianMm": 18.47178,
+            "signedMinMm": 10.35529
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.14305,
+            "medianMm": 18.33048,
+            "signedMinMm": 10.35753
+          }
+        },
+        "rawTraceMaxMm": 0.00024007901083678007,
+        "builderTraceMaxMm": 0.002483011456206441,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 3.300166368484497,
+        "pointsOver1mm": 203,
+        "maxAllMm": 7.060125350952148,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "skinMaxMm": 0.0002121648946849241,
+        "clothMaxMm": 0.001918832167627359,
+        "movementMaxMm": 1.608951493349294,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18528,
+            "medianMm": 18.23789,
+            "signedMinMm": 10.34041
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.18528,
+            "medianMm": 18.18453,
+            "signedMinMm": 10.34166
+          }
+        },
+        "rawTraceMaxMm": 0.00023888378927949816,
+        "builderTraceMaxMm": 0.0019166284473612905,
+        "threeTraceMaxMm": 0.00024050493084359914,
+        "threeFinalTraceMaxMm": 1.6089255809783936,
+        "pointsOver1mm": 104,
+        "maxAllMm": 4.152073860168457,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "skinMaxMm": 0.00021166258853379184,
+        "clothMaxMm": 0.0006260623742916435,
+        "movementMaxMm": 1.6602081138983156,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17407,
+            "medianMm": 17.96471,
+            "signedMinMm": 10.16521
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17407,
+            "medianMm": 17.9851,
+            "signedMinMm": 10.16521
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.0006223353557288647,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 1.6602206230163574,
+        "pointsOver1mm": 346,
+        "maxAllMm": 3.964686870574951,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "skinMaxMm": 0.0001961952878825234,
+        "clothMaxMm": 0.001000791308761872,
+        "movementMaxMm": 2.606819970722631,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16633,
+            "medianMm": 17.86288,
+            "signedMinMm": 9.51303
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16633,
+            "medianMm": 17.90056,
+            "signedMinMm": 9.51303
+          }
+        },
+        "rawTraceMaxMm": 0.00023875861370470375,
+        "builderTraceMaxMm": 0.0010079233907163143,
+        "threeTraceMaxMm": 0.00023953692289069295,
+        "threeFinalTraceMaxMm": 2.606832981109619,
+        "pointsOver1mm": 561,
+        "maxAllMm": 6.70699405670166,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "skinMaxMm": 0.00022019014661291651,
+        "clothMaxMm": 0.000937736136432572,
+        "movementMaxMm": 2.5125919394008664,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16157,
+            "medianMm": 17.9684,
+            "signedMinMm": 9.1046
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.16157,
+            "medianMm": 17.9684,
+            "signedMinMm": 9.1046
+          }
+        },
+        "rawTraceMaxMm": 0.00023957989469636232,
+        "builderTraceMaxMm": 0.0009312927722930908,
+        "threeTraceMaxMm": 0.00023905982379801571,
+        "threeFinalTraceMaxMm": 2.5126237869262695,
+        "pointsOver1mm": 591,
+        "maxAllMm": 6.544554233551025,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "skinMaxMm": 0.0002504269795557996,
+        "clothMaxMm": 0.002508849201771272,
+        "movementMaxMm": 3.4389115239860133,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15814,
+            "medianMm": 18.11428,
+            "signedMinMm": 8.91446
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15814,
+            "medianMm": 18.00797,
+            "signedMinMm": 8.91815
+          }
+        },
+        "rawTraceMaxMm": 0.00023888378927949816,
+        "builderTraceMaxMm": 0.002510536229237914,
+        "threeTraceMaxMm": 0.0002413114270893857,
+        "threeFinalTraceMaxMm": 3.438877820968628,
+        "pointsOver1mm": 726,
+        "maxAllMm": 5.127800464630127,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "skinMaxMm": 0.0002211048165226322,
+        "clothMaxMm": 0.002718815239325387,
+        "movementMaxMm": 6.375525630094742,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17564,
+            "medianMm": 18.3593,
+            "signedMinMm": 9.0256
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.17564,
+            "medianMm": 17.91117,
+            "signedMinMm": 9.03976
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.0027206456288695335,
+        "threeTraceMaxMm": 0.00024257511540781707,
+        "threeFinalTraceMaxMm": 6.3755292892456055,
+        "pointsOver1mm": 787,
+        "maxAllMm": 12.072040557861328,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "skinMaxMm": 0.00020845137166231894,
+        "clothMaxMm": 0.000577368073571562,
+        "movementMaxMm": 0.0945227582151791,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15945,
+            "medianMm": 17.13174,
+            "signedMinMm": 9.01958
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "minMm": 3.15945,
+            "medianMm": 17.10703,
+            "signedMinMm": 9.01805
+          }
+        },
+        "rawTraceMaxMm": 0.00023844768293201923,
+        "builderTraceMaxMm": 0.0005785125540569425,
+        "threeTraceMaxMm": 0.00023949300521053374,
+        "threeFinalTraceMaxMm": 0.09450957179069519,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.22900378704071045,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      }
+    ],
+    "liningVertices": 2376,
+    "liningTriangles": 4356,
+    "upperRingVertices": 267,
+    "blender": "5.3.1",
+    "triangles": {
+      "Dress": 194860,
+      "Skin": 3214,
+      "Shoes": 66368,
+      "Briefs": 612,
+      "Gloves": 6792
+    },
+    "outerTriangles": 50996,
+    "testedTriangles": 67264,
+    "testedVertices": 34706
+  }
+}

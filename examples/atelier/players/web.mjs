@@ -81,13 +81,13 @@ try {
         window.study.measure(spec, item, path, feedback), { spec: test, item, path, feedback });
       if (feedback) {
         const prefix = resolve(work, key + '.feedback.');
-        for (const kind of ['indices', 'hang', ...result.traces.map(row => 'frame' + row.frame)]) {
+        for (const kind of ['indices', 'hang', ...result.traces.map(row => row.clip + row.frame)]) {
           if (!payloads.get(kind)?.length) throw Error('Missing ' + kind);
           await writeFile(prefix + kind, payloads.get(kind));
         }
         await writeFile(prefix + 'json', JSON.stringify({ ...info, browser: browser.version(), sha256: item.sha256, ...result }));
         await page.unroute(path + '/*');
-        console.log(key, result.traces);
+        console.log(key, result.traces.length, 'shader readbacks');
         if (errors.length) throw Error(errors.join('\n'));
         continue;
       }

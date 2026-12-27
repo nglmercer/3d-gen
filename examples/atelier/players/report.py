@@ -230,7 +230,7 @@ def main():
                   motion=motion, cases={c['key']: analyze(c, motion, samples) for c in cases})
     dest = HERE
     if V2:
-        from comparison import breakdown, table
+        from comparison import breakdown, table, visibility
         result.pop('motion')
         result.update(inventory=SPEC['inventory'], files=SPEC['files'],
                       imports={player: paired_loads(player) for player in ('three', 'blender')})
@@ -247,7 +247,11 @@ def main():
         rows = controls() + [r for r in samples if r['player'] == 'three' and r['clip'] == 'Run']
         assert len(rows) == 88
         result['runSHA256'] = write_rows(dest / 'run.csv', rows)
-        (dest / 'comparison.md').write_text(table(result, rows))
+        feedback = json.loads((dest / 'feedback.json').read_text())
+        for c in cases:
+            assert feedback[c['key']]['sha256'] == c['sha256']
+        result['feedbackSHA256'] = digest(dest / 'feedback.json')
+        (dest / 'comparison.md').write_text(table(result, rows) + '\n' + visibility(feedback))
         result['comparisonSHA256'] = digest(dest / 'comparison.md')
     result['samplesSHA256'] = write_rows(dest / 'samples.csv', samples)
     (dest / 'report.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
