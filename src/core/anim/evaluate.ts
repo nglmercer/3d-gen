@@ -401,8 +401,10 @@ export class Animator {
       this.hemMotion ??= new HemMotion(this.rig.hem, this.rig.bones, this.restWorld);
       this.hemMotion.drive(clip, time, frame.rot, t => this.frameOf(clip.sample(t), clip, t, {}).rot);
       const stride = clip.id === 'run' || clip.id === 'walk';
-      if ((stride || clip.id === 'idle') && !s.ik && !this.rig.holds?.length && weapon === 'none' && !opts.reach)
-        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones, stride);
+      const sleevedWave = clip.id === 'wave' && this.rig.blends?.some(b => b.name.endsWith('Sleeve'));
+      const freeHands = (!s.ik && (stride || clip.id === 'idle')) || sleevedWave;
+      if (freeHands && !this.rig.holds?.length && !this.rig.heldItems?.length && weapon === 'none' && !opts.reach)
+        this.hemMotion.clearHands(frame.rot, this.positions(frame), this.worldOf(frame), this.rig.bones, stride, s.ik);
     }
     if (this.rig.blends) driveJointBlends(this.rig.blends, this.restLocal, frame.rot);
     if (this.face) { frame.morph = this.faceWeights(s, clip, time, opts.faceTime);if (s.face) frame.face = s.face; }

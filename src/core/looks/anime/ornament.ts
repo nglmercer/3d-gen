@@ -18,14 +18,17 @@ function polished(x: number, y: number, z: number) {
 }
 
 const sweptPin: Vec3 = [155, 155, 21];
+const portraitPin: Vec3 = [139, 164, 13];
+// The raised brow and the orbit lie slightly outside the ellipse at the temple.
+const temple = (p: Vec3) => 13 * smoothstep(154, 227, p[1]) * smoothstep(20, 108, p[2]);
 const facing: Vec3 = [0.769, -0.132, 0.625];
 const tangent: Vec3 = [0.631, 0, -0.776];
 
-function sweptChain(sign: number, t: number): Vec3 {
+function sweptChain(sign: number, t: number, portrait: boolean): Vec3 {
   // Both cords leave the underside of the pin, then drape across the temple wave.
   const tuck = 1 - smoothstep(0, 0.18, t);
   return [
-    173 + sign * 7 + 7 * sin(PI * t) - 7 * tuck,
+    173 + sign * 7 + 7 * sin(PI * t) - (portrait ? 13 : 7) * tuck,
     195 + 204 * t,
     10 - sign * 7.5 + 15 * (1 - t) ** 2 - 10 * tuck,
   ];
@@ -52,6 +55,19 @@ export function tuckUnderPin(p: Vec3, portrait = false) {
     p[0] -= 20 * fan;
     p[2] += 8 * fan;
   }
+  if (portrait) {
+    // Compress the covered locks without collapsing them onto the same shell.
+    // Leave room for the raised brow and maintain the order of the overlapping strands.
+    const angle = Math.atan2(0.8 * p[2], p[0]);
+    const fan = smoothstep(-0.46, -0.22, angle) * smoothstep(1.23, 0.9, angle)
+      * smoothstep(118, 70, abs(p[1] - portraitPin[1]));
+    const radius = Math.hypot(p[0], p[2] * 0.8);
+    if (radius > 134) {
+      const f = 1 - fan * (0.68 * (radius - 134) - temple(p)) / radius;
+      p[0] *= f;
+      p[2] *= f;
+    }
+  }
 }
 
 /** A camellia built on a tilted plane tangent to the left temple. The cups share a centre, not a silhouette. */
@@ -77,16 +93,19 @@ function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean, portrait
             // Curve the petals around the temple. Preserve their width in profile.
             const turn = smoothstep(14, 48, centre[2] - p[2]);
             const spread = smoothstep(0, 74, centre[0] - p[0] + 0.83 * (p[2] - centre[2]));
-            p[0] -= 6 * (turn + spread);
+            p[0] += 5 * turn - 10 * spread;
             p[1] += 2 * sin(angle) * v;
-            p[2] += 18 * spread;
+            p[2] += 38 * spread + 9 * turn + (layer ? 3 : 19) * smoothstep(159, 208, p[0]);
+            const f = Math.max(1, (148 + 0.28 * height + temple(p)) / Math.hypot(p[0], 0.8 * p[2]));
+            p[0] *= f;
+            p[2] *= f;
           }
           const rim = smoothstep(0.75, 0.95, v);
           const t = 0.07 + 0.6 * v + 0.26 * rim + 0.14 * cos(4 * a + angle) - 0.22 * a * a
             - 0.14 * sin(angle) + 0.08 * layer + 0.09 * cos(8 * a - 2 * v);
           if (portrait) {
             const light = smoothstep(0.5, 0.61, v) * smoothstep(0.99, 0.84, v);
-            const shade = t + 0.12 * light - 0.19 * (1 - light);
+            const shade = t + 0.15 * light - 0.11 * (1 - light);
             return { p, uv: swatch('petal', v === 1 || u === 0 || u === 1 ? 0.03 : shade) };
           }
           return { p, uv: swatch('petal', v === 1 ? 0.03 : u === 0 || u === 1 ? Math.max(0.08, t - 0.22) : t) };
@@ -105,20 +124,22 @@ function flower(s: Surface, low: boolean, centre: Vec3, swept: boolean, portrait
   const anther = portrait
     ? (x: number, y: number, z: number) => swatch('gold', 0.28 + 0.84 * (0.28 * x - 0.85 * y + 0.48 * z))
     : swept ? polished : metal;
+  // The cup turns towards the front, leaving the anthers visible above the inner petals.
+  const disk = (x: number, y: number, height: number) => point(x - (portrait ? 5 : 0), y, height);
   for (let i = 0; i < 13; i++) {
     const angle = (tau * i) / 13,
-      r = (portrait ? 17 : swept ? 14 : 15) + 2.6 * sin(3.4 * i);
-    const pin = (t: number) => point(r * cos(angle) * t, r * sin(angle) * t, 24 + (swept ? 9 + 3 * sin(i * 7) : 8) * t);
+      r = (portrait ? 20 : swept ? 14 : 15) + 2.6 * sin(3.4 * i);
+    const pin = (t: number) => disk(r * cos(angle) * t, r * sin(angle) * t, 24 + (swept ? 9 + 3 * sin(i * 7) : 8) * t);
     s.stroke(3, pin, () => portrait ? 1.68 : 1.15, swatch('gold', 0.85), 4);
     s.bead(pin(1), [2.7, 3.4, 2.7], anther, low ? 6 : 9);
   }
-  s.bead(point(0, 0, 29), [9, 9, 9], anther, low ? 8 : 16);
-  s.bead(point(0, -2, 36), [4.5, 4.5, 4.5], swept ? () => swatch('shine', 0.4) : metal);
+  s.bead(disk(0, 0, 29), [9, 9, 9], anther, low ? 8 : 16);
+  s.bead(disk(0, -2, 36), [4.5, 4.5, 4.5], swept ? () => swatch('shine', 0.4) : metal);
 }
 
 /** Two articulated-looking strings of beads and a faceted turquoise drop. All are rigid to the skull. */
 export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob', portrait = false) {
-  const centre: Vec3 = cut === 'bob' ? [174, 151, 91] : cut === 'windswept' ? sweptPin : [175, 154, 102];
+  const centre: Vec3 = portrait ? portraitPin : cut === 'bob' ? [174, 151, 91] : cut === 'windswept' ? sweptPin : [175, 154, 102];
   // The short cut has less volume at the temple. Anchor the pin all the way into its cap.
   if (cut !== 'bob') s.stroke(3, (t) => [centre[0] - 67 * t, centre[1], centre[2] - 43 * t], () => 3.4, swatch('gold', 0.09));
   flower(s, low, centre, cut === 'windswept', portrait);
@@ -126,7 +147,7 @@ export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob', p
     const chain = (t: number): Vec3 => {
       if (cut === 'bob') return [192 + sign * 7 + sin(t * PI) * 13, 200 + 191 * t, 82 - sign * 10 + sin(t * PI) * 4];
       // The swept lock turns back over the ear. Let the beads clear its outer arc.
-      if (cut === 'windswept') return sweptChain(sign, t);
+      if (cut === 'windswept') return sweptChain(sign, t, portrait);
       return [187 + sign * 7 + sin(t * PI) * 12, 200 + 191 * t, 94 - sign * 10 + 8 * sin(t * PI)];
     };
     s.stroke(12, chain, () => 2.4, swatch('gold', 0.16));
@@ -142,7 +163,8 @@ export function drawOrnament(s: Surface, low: boolean, cut: AnimeHair = 'bob', p
         const a = tau * u,
           r = radius(v);
         const t = (cut === 'windswept' ? 0.77 : 0.63) * v + 0.23 * cos(a) + 0.19 * sin(a) + 0.17 * cos(5 * a) + 0.04;
-        return { p: [x + r * sin(a), y + 6 + 46 * v, r * cos(a) + z], uv: swatch('sea', t) };
+        const light = portrait ? 0.44 * smoothstep(-0.53, -0.96, cos(a)) : 0;
+        return { p: [x + r * sin(a), y + 6 + 46 * v, r * cos(a) + z], uv: swatch('sea', t + light) };
       });
       for (let a = 0; a < 4; a++)
         s.stroke(
