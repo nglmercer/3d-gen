@@ -43,10 +43,12 @@ Try `"animeHair": "crop"` and `"animeOrnaments": false` to inspect the temples a
 ```sh
 npm run export -- --params examples/anime/aster.params.json --out out/aster --formats glb
 npm run test:anime
-npm run test:gltf
+CHROME=/path/to/chromium npm run test:gltf
 CHROME=/path/to/chromium npm run test:ui -- --anime
 CHROME=/path/to/chromium node --import tsx scripts/anime-benchmark.ts
 ```
+
+The [portrait check](../../scripts/anime-portrait-check.ts) runs as part of `test:anime`. It compares Soft face geometry and expressions across all three cuts and tests the flower against the head at each sampling level.
 
 Open `out/aster/Aster.glb` in a glTF viewer that supports [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_unlit). The illustrated materials carry their own shading. The regular wardrobe still responds to the viewer's lights. For an exact control, remove just `"headStyle": "anime"` from a copy of the JSON and export it to a different folder.
 

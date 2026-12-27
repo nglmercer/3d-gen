@@ -64,10 +64,10 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
           }
           if (cut === 'windswept' && !under && !deep) {
             const sweep = sin(PI * u);
-            const across = u - 0.014 * sin(2 * PI * u) + 0.023 * sin(4 * PI * u) + 0.04 * phase * sweep;
+            const across = u - (portrait ? 0.051 : 0.014) * sin(2 * PI * u) + 0.023 * sin(4 * PI * u) + 0.04 * phase * sweep;
             const silver = 0.11 + 0.275 * clamp((abs(a) - 0.85) * 2.4, 0, 1);
             const shine = Math.exp(-(((y - 274 - 24 * phase + 39 * (u - 0.35)) / 48) ** 2)) * sweep ** 3;
-            const band = (y + 22 * phase) / 426 + 0.062 * phase * (2 * u - 1);
+            const band = (y + 22 * phase) / 426 + (portrait ? 0.104 : 0.062) * phase * (2 * u - 1);
             return { p, uv: strandUV(across, clamp(band - shine * silver, 0, 1)) };
           }
           // The new cuts catch the same light at the same height, even on locks of different lengths.
