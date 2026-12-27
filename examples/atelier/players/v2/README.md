@@ -6,14 +6,14 @@ This study compares Ara's live editor, an independent Three.js GLTFLoader and Bl
 
 ## Measured versions
 
-The checks used the generator at [ffc3a4b](https://github.com/nglmercer/3d-gen/commit/ffc3a4b017725e0ca5d3ce485cdfd69a574165fb) and the two recipes, pack and Reference pose from [6e21467](https://github.com/nglmercer/3d-gen/commit/6e21467). Regenerating both releases reproduced their GLBs byte for byte. The [machine-readable report](report.json) records the full SHA-256 digests. Each file contains 34 named facial targets, 89 joints and five clips.
+The checks used the generator at [794b288](https://github.com/nglmercer/3d-gen/commit/794b288e505b1e9a85089d62606ed739462ca246) and the two recipes, pack and Reference pose from [6e21467](https://github.com/nglmercer/3d-gen/commit/6e21467). Regenerating both releases reproduced their GLBs byte for byte. The [machine-readable report](report.json) records the full SHA-256 digests. Each file contains 34 named facial targets, 89 joints and five clips.
 
 | Name | SHA-256 prefix | Panel vertices | Ara vs Three | Blender vs Three |
 | --- | --- | ---: | ---: | ---: |
-| Atelier | `791094dedbf8` | 25,978 | 0.000239 mm | 0.000481 mm |
+| Atelier | `1e92c631c9b0` | 25,978 | 0.000239 mm | 0.000481 mm |
 | Lirio | `2966bf128659` | 25,978 | 0.000128 mm | 0.000498 mm |
 
-The distances are the maximum panel position differences over 57 poses using ordinary skinning. Across all checked joint positions the largest difference was 0.000804 mm. The live cloth correction is measured separately below. Load times come from a shared Linux VM during a batch render. The job ran on two logical CPUs, with one Blender thread and software graphics. The Control includes a 4.85 s outlier in Three.js. These timings do not predict interactive GPU performance on a desktop. The timing ranges for Control and Matched overlap in both players, so these trials cannot establish a speed improvement.
+The distances are the maximum panel position differences over 57 poses using ordinary skinning. Across all checked joint positions the largest difference was 0.000804 mm. The live cloth correction is measured separately below. Load times come from a shared Linux VM during a batch render. The job ran on two logical CPUs, with one Blender thread and software graphics. These timings do not predict interactive GPU performance on a desktop. The timing ranges for Control and Matched overlap in both players, so these trials cannot establish a speed improvement.
 
 Across 28 shader readbacks per body, none of the 2,376 lining vertices came within 0.2 mm of the exterior. The closest measured gaps after correction were 6.085 mm on Atelier and 5.747 mm on Lirio. The surface tests found zero intersecting lining/exterior pairs. The maximum CPU versus shader displacement error was 0.002143 mm. [Distances and contacts by clip](comparison.md#lining-and-exterior-pleats).
 

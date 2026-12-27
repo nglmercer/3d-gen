@@ -56,7 +56,7 @@
   "toleranceMM": 0.01,
   "cases": {
     "Atelier": {
-      "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+      "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
       "glbBytes": 19240812,
       "bones": 89,
       "material": "Dress",
@@ -237,158 +237,158 @@
         "builder": {
           "three": "186",
           "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-          "packMs": 538.4,
+          "packMs": 399.6,
           "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
           "browser": "161.0.8219.4",
-          "loadMs": 6280.7,
-          "firstFrameMs": 2511.8,
+          "loadMs": 4289.9,
+          "firstFrameMs": 3367.6,
           "frameMs": [
-            1570.6,
-            1734.3,
-            1702.1,
-            1440.1,
-            1531.6,
-            1561.7,
-            1554.3,
-            1545.8,
-            1535.9,
-            1554.8,
-            1585.7,
-            1479.2,
-            1327,
-            1735,
-            1569.5,
-            1573.1,
-            1612.5,
-            1476.6,
-            1535.8,
-            1508,
-            1501.9,
-            1440.1
+            2571.5,
+            2657.7,
+            3628.6,
+            4019.1,
+            3956.9,
+            3886.6,
+            2892.2,
+            3072.2,
+            4101.6,
+            2336,
+            2264.6,
+            2609.9,
+            2480.6,
+            2552.1,
+            2618.3,
+            2528.2,
+            2585,
+            2487.1,
+            2463.7,
+            2647.2,
+            2461.7,
+            2597.7
           ],
-          "runMedianMs": 1550.05,
-          "runP95Ms": 1732.69,
-          "runFps": 0.6456
+          "runMedianMs": 2603.8,
+          "runP95Ms": 4015.99,
+          "runFps": 0.3469
         },
         "three": {
           "three": "186",
           "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
           "browser": "161.0.8219.4",
-          "loadMs": 264.2,
-          "downloadMs": 119.2,
-          "firstFrameMs": 7383.9,
+          "loadMs": 309,
+          "downloadMs": 140.5,
+          "firstFrameMs": 14972.2,
           "frameMs": [
-            975.9,
-            1481.3,
-            1175.5,
-            1064.8,
-            817.9,
-            1023.8,
-            1057.7,
-            1052.2,
-            1101.9,
-            1062.5,
-            1252,
-            1151.4,
-            1260.1,
-            1353.4,
-            1290,
-            1083.6,
-            1093.4,
-            1159.4,
-            1159.1,
-            1253.3,
-            1134,
-            1307.4
+            2562.2,
+            2615.7,
+            2312.2,
+            2490.2,
+            2076.2,
+            2216.5,
+            1855.2,
+            2086.1,
+            2077.1,
+            2172.2,
+            2534.4,
+            2251.8,
+            2571.5,
+            2482.7,
+            1962.8,
+            1785.4,
+            1804.4,
+            1924.9,
+            1746.8,
+            1477.6,
+            1727.2,
+            1821.9
           ],
-          "runMedianMs": 1142.7,
-          "runP95Ms": 1351.1,
-          "runFps": 0.8692
+          "runMedianMs": 2081.6,
+          "runP95Ms": 2571.035,
+          "runFps": 0.4726
         },
         "blender": {
           "version": "5.3.1",
-          "loadMs": 1498.89,
+          "loadMs": 1517.79,
           "restErrorMm": 0.0003588674881029874,
           "frameMs": [
-            23.162,
-            22.537,
-            19.939,
-            8.953,
-            11.558,
-            13.362,
-            11.964,
-            10.885,
-            9.385,
-            10.366,
-            10.793,
-            12.2,
-            10.871,
-            11.698,
-            9.655,
-            11.482,
-            10.829,
-            10.934,
-            10.223,
-            12.166,
-            9.086,
-            9.929,
-            9.082,
-            10.263,
-            10.473,
-            10.395,
-            11.183,
-            9.919,
-            9.869,
-            10.62,
-            9.341,
-            10.535,
-            12.709,
-            11.685,
-            20.172,
-            10.956,
-            10.52,
-            8.412,
-            10.829,
-            8.863,
-            10.17,
-            8.723,
-            9.115,
-            10.436,
-            9.602,
-            13.273,
-            11.389,
-            6.979,
-            9.517,
-            10.003,
-            10.635,
-            12.645,
-            8.924,
-            11.269,
-            10.56,
-            9.571,
-            17.24
+            13.4,
+            15.837,
+            13.756,
+            7.538,
+            7.707,
+            9.288,
+            9.246,
+            7.222,
+            7.058,
+            7.022,
+            8.234,
+            7.386,
+            6.93,
+            7.41,
+            7.136,
+            7.079,
+            7.326,
+            7.266,
+            7.411,
+            7.451,
+            7.995,
+            7.85,
+            13.84,
+            8.137,
+            7.336,
+            7.457,
+            8.046,
+            8.117,
+            9.007,
+            7.853,
+            7.787,
+            7.214,
+            7.467,
+            7.588,
+            17.728,
+            7.344,
+            8.674,
+            7.16,
+            7.083,
+            7.335,
+            7.185,
+            7.024,
+            7.216,
+            7.3,
+            7.091,
+            7.89,
+            11.207,
+            8.214,
+            7.538,
+            6.931,
+            6.813,
+            7.778,
+            7.552,
+            6.798,
+            8.835,
+            7.552,
+            13.21
           ],
           "rendersMs": {
-            "12": 4299.2,
-            "21": 4562.11,
-            "reference": 4265.46
+            "12": 4453.78,
+            "21": 4253.23,
+            "reference": 4201.47
           },
-          "renderFps": 0.2285,
-          "runMedianMs": 10.303,
-          "runP95Ms": 13.2416,
-          "runFps": 94.598
+          "renderFps": 0.2324,
+          "runMedianMs": 7.3395,
+          "runP95Ms": 11.0884,
+          "runFps": 123.4235
         }
       },
       "screenshots": {
-        "Atelier-builder-12.png": "045f87fda68e6e25d5469ff410cc49692316b8386bad46223e14f2149627cbb8",
-        "Atelier-builder-21.png": "5282558080945bcabd9fec37ebe524eddfa7c1c9e2c6e149953205ed7cf4e447",
-        "Atelier-builder-reference.png": "8e5c8b5389a5991c8fbcebd2d642781154f2c9aee53cf79a9a2072ccd4175aab",
-        "Atelier-three-12.png": "0843570d9e21cc6230d99db387aa5129e330f23c59bd275ac717a5505f0b7069",
-        "Atelier-three-21.png": "e5358b0a5eb99e855b8877c1dd6703892564b9b8c7047f7a5bae84681bb3a7f7",
-        "Atelier-three-reference.png": "d7a676ce9ec209e0aaea32fc4fd62db8b4c2dbb476aa839242dbadd457e5ae99",
-        "Atelier-blender-12.png": "66e4d1ca59006b89f866db0c3a183b5807eb0977dd889e5f19dc25151d80b9df",
-        "Atelier-blender-21.png": "557141d4d0eba508807544e0cc6d6f528fc77b7a19c415e239fd723a24dad882",
-        "Atelier-blender-reference.png": "60fb9b0450bd828479388a36ac69ce9471b0876d08f17c2e1eb44f85511ab74d"
+        "Atelier-builder-12.png": "b94a20139fb95afaa1b05ba45d75c929814fb7e1e7ad41b4437e0a08474b7cbb",
+        "Atelier-builder-21.png": "a47d508810c3ba48231c3a00648f9286bb7d228eb7ffac5b7bb216f1f8310072",
+        "Atelier-builder-reference.png": "8d050967c007922129f33aadbc748a13175be15cd398d7c65e9348a3d11380d7",
+        "Atelier-three-12.png": "6acd986d323020d722de679c347a3fb3f72b0b711ed9037a26acacc4e69c0268",
+        "Atelier-three-21.png": "2f2ed5242a57afdfcd6ce7fbd18d9c47fadf39533b8d3c5592cd7220a369876b",
+        "Atelier-three-reference.png": "1d560e3dc74057ed883323ed40833b536dc7f5be5df277202f0bd521067f362c",
+        "Atelier-blender-12.png": "83ddfce1c88eabb14972ea2bcd3eb40da7f1c41b312d6ec45feb1788ad97f167",
+        "Atelier-blender-21.png": "8f5dce5bb0591c97afa8884a002d560b645db66c3673c62d9450f7bf96813aa8",
+        "Atelier-blender-reference.png": "ece90a464a0d5f365457d80e3d0da6d665fb24198924982e4bf46951bc76e3a4"
       }
     },
     "Lirio": {
@@ -573,146 +573,146 @@
         "builder": {
           "three": "186",
           "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-          "packMs": 538.4,
+          "packMs": 399.6,
           "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
           "browser": "161.0.8219.4",
-          "loadMs": 5379,
-          "firstFrameMs": 2020.8,
+          "loadMs": 4101.1,
+          "firstFrameMs": 2813.6,
           "frameMs": [
-            1942.2,
-            1894.3,
-            1821.2,
-            1805.2,
-            2139.4,
-            1988.5,
-            1664,
-            1517,
-            1506.7,
-            1491.3,
-            1513.8,
-            1481.5,
-            1589.7,
-            1808.6,
-            1534.3,
-            1477.1,
-            1500.6,
-            1549.5,
-            1664.6,
-            1560.3,
-            1537,
-            1458.5
+            3270.2,
+            2994.8,
+            3203.3,
+            3154,
+            3208.4,
+            3027.2,
+            3337.2,
+            3011.5,
+            2826,
+            2841.2,
+            2311.3,
+            3787.1,
+            3672,
+            2898.3,
+            2739.2,
+            2897.7,
+            3273.5,
+            3593.5,
+            3090.5,
+            2543,
+            2285.1,
+            1816.9
           ],
-          "runMedianMs": 1554.9,
-          "runP95Ms": 1986.185,
-          "runFps": 0.6036
+          "runMedianMs": 3019.35,
+          "runP95Ms": 3668.075,
+          "runFps": 0.3344
         },
         "three": {
           "three": "186",
           "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
           "browser": "161.0.8219.4",
-          "loadMs": 179.4,
-          "downloadMs": 62.6,
-          "firstFrameMs": 2450.9,
+          "loadMs": 312.1,
+          "downloadMs": 85.1,
+          "firstFrameMs": 3653.9,
           "frameMs": [
-            1025,
-            1016,
-            1085.8,
-            835.7,
-            1083.9,
-            1117,
-            1131.8,
-            1117.9,
-            1135.1,
-            1104.7,
-            1061.8,
-            953.8,
-            1095.9,
-            967.4,
-            1046.4,
-            999.2,
-            1005,
-            1198,
-            1028.4,
-            1118.3,
-            1140.4,
-            1048.8
+            1561,
+            1469.9,
+            2329.2,
+            1949.8,
+            1839.4,
+            1370.8,
+            1098.1,
+            1255.4,
+            1248.4,
+            1250.1,
+            1003.4,
+            1125,
+            1289,
+            1286.8,
+            1228.8,
+            1068.4,
+            1201,
+            1149,
+            1258.1,
+            1225.9,
+            1159.7,
+            968.8
           ],
-          "runMedianMs": 1072.85,
-          "runP95Ms": 1140.135,
-          "runFps": 0.9435
+          "runMedianMs": 1249.25,
+          "runP95Ms": 1944.28,
+          "runFps": 0.7499
         },
         "blender": {
           "version": "5.3.1",
-          "loadMs": 1293.56,
+          "loadMs": 1123.72,
           "restErrorMm": 0.00024073563690762967,
           "frameMs": [
-            30.314,
-            27.473,
-            17.383,
-            9.415,
-            7.916,
-            8.423,
-            7.136,
-            6.821,
-            7.201,
-            6.777,
-            8.677,
-            7.239,
-            7.14,
-            8.418,
-            10.447,
-            7.779,
-            7.017,
-            7.198,
-            7.33,
-            7.45,
-            6.7,
-            7.296,
-            7.167,
-            6.787,
-            8.133,
-            7.403,
-            7.552,
-            7.253,
-            6.713,
-            7.763,
-            6.916,
-            6.638,
-            6.809,
-            7.769,
-            12.821,
-            7.499,
-            7.758,
-            7.714,
-            6.873,
-            7.397,
-            9.11,
-            8.503,
-            9.371,
-            7.844,
-            8.526,
-            7.859,
-            8.243,
-            13.07,
-            8.763,
-            6.924,
-            6.433,
-            7.441,
-            7.294,
-            6.368,
-            8.129,
-            8.018,
-            17.641
+            11.878,
+            13.954,
+            11.698,
+            6.333,
+            6.499,
+            6.213,
+            6.36,
+            6.588,
+            6.628,
+            6.256,
+            6.512,
+            6.061,
+            6.157,
+            6.454,
+            6.744,
+            5.935,
+            6.06,
+            6.369,
+            6.097,
+            5.965,
+            5.894,
+            6.064,
+            5.773,
+            7.258,
+            7.179,
+            5.956,
+            6.035,
+            6.847,
+            7.496,
+            6.204,
+            7.435,
+            6.496,
+            6.414,
+            6.436,
+            11.964,
+            6.459,
+            6.312,
+            6.303,
+            6.352,
+            6.281,
+            6.17,
+            6.238,
+            6.487,
+            6.341,
+            6.236,
+            6.457,
+            6.395,
+            6.07,
+            5.916,
+            6.158,
+            6.153,
+            6.305,
+            6.398,
+            6.679,
+            6.266,
+            6.231,
+            11.592
           ],
           "rendersMs": {
-            "12": 3971.17,
-            "21": 4496.83,
-            "reference": 4263.75
+            "12": 3916.91,
+            "21": 4032.88,
+            "reference": 4013.65
           },
-          "renderFps": 0.2356,
-          "runMedianMs": 7.8515,
-          "runP95Ms": 12.6485,
-          "runFps": 120.907
+          "renderFps": 0.2508,
+          "runMedianMs": 6.304,
+          "runP95Ms": 6.6694,
+          "runFps": 152.5966
         }
       },
       "screenshots": {
@@ -722,9 +722,9 @@
         "Lirio-three-12.png": "4fa99397bee58d218e80aea95abb7c509f70019457dfd287346dfb25ad53b02a",
         "Lirio-three-21.png": "4fea1b5a1486869b9fa0cc758ca023af9e96b6e464ccf9eb7c12f4d6e9b7d60f",
         "Lirio-three-reference.png": "5fd07dfa279a6137a9917bdda921df21507f9272a0ab739b3ec9201c6c2262ca",
-        "Lirio-blender-12.png": "b0a13cb850106af7a25a1025dda4d44b587c9ff70c41d77ca9a7494c8f3ef0c3",
-        "Lirio-blender-21.png": "ec90ceadcca5bfedc979bd74ae297c41ce770b99e2cac86ecf1a006f40f09dd7",
-        "Lirio-blender-reference.png": "7cc4f23c4b522bcfc51b59fe9a2a6e8a7f043c599d575a45f57bacb06bf222be"
+        "Lirio-blender-12.png": "7837ae3fbf8df0c6a469dfb0b0726c8ce45a74cf7d95f4a675746402c73ae2b8",
+        "Lirio-blender-21.png": "03f5e84ac9566d9b1539fb46ef8960b40aae565e960ff8b22bd78708440abba0",
+        "Lirio-blender-reference.png": "a615e0c9e5c486da9fa3b36428787a2de514b91ce276b27c5e5d2fe9eddf0187"
       }
     }
   },
@@ -849,7 +849,7 @@
     },
     {
       "key": "Atelier",
-      "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+      "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
       "glbBytes": 19240812,
       "vertices": 190418,
       "triangles": 355030,
@@ -949,202 +949,202 @@
           "pass": 0,
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "glbBytes": 17361028,
-          "loadMs": 216.1,
-          "downloadMs": 100.8,
-          "parseMs": 115.3
+          "loadMs": 238.6,
+          "downloadMs": 109.8,
+          "parseMs": 128.8
         },
         {
           "key": "Matched",
           "pass": 0,
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "glbBytes": 18891288,
-          "loadMs": 158.5,
-          "downloadMs": 83.5,
-          "parseMs": 75
+          "loadMs": 172.8,
+          "downloadMs": 99.5,
+          "parseMs": 73.3
         },
         {
           "key": "Atelier",
           "pass": 0,
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "glbBytes": 19240812,
-          "loadMs": 195.5,
-          "downloadMs": 106.3,
-          "parseMs": 89.2
+          "loadMs": 335.6,
+          "downloadMs": 169.3,
+          "parseMs": 166.3
         },
         {
           "key": "Lirio",
           "pass": 0,
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "glbBytes": 16903720,
-          "loadMs": 133.7,
-          "downloadMs": 66.3,
-          "parseMs": 67.4
+          "loadMs": 9081.8,
+          "downloadMs": 8986.8,
+          "parseMs": 95
         },
         {
           "key": "Control",
           "pass": 1,
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "glbBytes": 17361028,
-          "loadMs": 4850.5,
-          "downloadMs": 4784.3,
-          "parseMs": 66.2
+          "loadMs": 192.2,
+          "downloadMs": 120.6,
+          "parseMs": 71.6
         },
         {
           "key": "Matched",
           "pass": 1,
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "glbBytes": 18891288,
-          "loadMs": 131.8,
-          "downloadMs": 65.1,
-          "parseMs": 66.7
+          "loadMs": 243.4,
+          "downloadMs": 117,
+          "parseMs": 126.4
         },
         {
           "key": "Lirio",
           "pass": 1,
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "glbBytes": 16903720,
-          "loadMs": 194.6,
-          "downloadMs": 98.1,
-          "parseMs": 96.5
+          "loadMs": 205.3,
+          "downloadMs": 134.7,
+          "parseMs": 70.6
         },
         {
           "key": "Atelier",
           "pass": 1,
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "glbBytes": 19240812,
-          "loadMs": 179.1,
-          "downloadMs": 66.3,
-          "parseMs": 112.8
+          "loadMs": 211,
+          "downloadMs": 119.6,
+          "parseMs": 91.4
         },
         {
           "key": "Matched",
           "pass": 2,
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "glbBytes": 18891288,
-          "loadMs": 161.5,
-          "downloadMs": 91,
-          "parseMs": 70.5
+          "loadMs": 261.9,
+          "downloadMs": 161.7,
+          "parseMs": 100.2
         },
         {
           "key": "Atelier",
           "pass": 2,
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "glbBytes": 19240812,
-          "loadMs": 166.2,
-          "downloadMs": 102.6,
-          "parseMs": 63.6
+          "loadMs": 236.2,
+          "downloadMs": 98,
+          "parseMs": 138.2
         },
         {
           "key": "Control",
           "pass": 2,
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "glbBytes": 17361028,
-          "loadMs": 113.4,
-          "downloadMs": 67.2,
-          "parseMs": 46.2
+          "loadMs": 167.3,
+          "downloadMs": 116,
+          "parseMs": 51.3
         },
         {
           "key": "Lirio",
           "pass": 2,
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "glbBytes": 16903720,
-          "loadMs": 188.2,
-          "downloadMs": 91.2,
-          "parseMs": 97
+          "loadMs": 245.8,
+          "downloadMs": 114.4,
+          "parseMs": 131.4
         },
         {
           "key": "Atelier",
           "pass": 3,
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "glbBytes": 19240812,
-          "loadMs": 163.2,
-          "downloadMs": 99.1,
-          "parseMs": 64.1
+          "loadMs": 187.4,
+          "downloadMs": 121,
+          "parseMs": 66.4
         },
         {
           "key": "Lirio",
           "pass": 3,
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "glbBytes": 16903720,
-          "loadMs": 167.4,
-          "downloadMs": 88.1,
-          "parseMs": 79.3
+          "loadMs": 195.3,
+          "downloadMs": 109.1,
+          "parseMs": 86.2
         },
         {
           "key": "Matched",
           "pass": 3,
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "glbBytes": 18891288,
-          "loadMs": 151.9,
-          "downloadMs": 91.4,
-          "parseMs": 60.5
+          "loadMs": 130.9,
+          "downloadMs": 68.8,
+          "parseMs": 62.1
         },
         {
           "key": "Control",
           "pass": 3,
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "glbBytes": 17361028,
-          "loadMs": 122.2,
-          "downloadMs": 56.7,
-          "parseMs": 65.5
+          "loadMs": 170.7,
+          "downloadMs": 102.9,
+          "parseMs": 67.8
         },
         {
           "key": "Lirio",
           "pass": 4,
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "glbBytes": 16903720,
-          "loadMs": 139.2,
-          "downloadMs": 80,
-          "parseMs": 59.2
+          "loadMs": 202.5,
+          "downloadMs": 142.8,
+          "parseMs": 59.7
         },
         {
           "key": "Control",
           "pass": 4,
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "glbBytes": 17361028,
-          "loadMs": 146.2,
-          "downloadMs": 59.3,
-          "parseMs": 86.9
+          "loadMs": 170.1,
+          "downloadMs": 107,
+          "parseMs": 63.1
         },
         {
           "key": "Atelier",
           "pass": 4,
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "glbBytes": 19240812,
-          "loadMs": 148,
-          "downloadMs": 66.3,
-          "parseMs": 81.7
+          "loadMs": 212.8,
+          "downloadMs": 113.5,
+          "parseMs": 99.3
         },
         {
           "key": "Matched",
           "pass": 4,
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "glbBytes": 18891288,
-          "loadMs": 171.7,
-          "downloadMs": 87.9,
-          "parseMs": 83.8
+          "loadMs": 195.4,
+          "downloadMs": 113,
+          "parseMs": 82.4
         }
       ],
       "median": {
         "Control": {
-          "loadMs": 134.2,
-          "downloadMs": 63.25,
-          "parseMs": 65.85
+          "loadMs": 170.4,
+          "downloadMs": 111.5,
+          "parseMs": 65.45
         },
         "Matched": {
-          "loadMs": 156.7,
-          "downloadMs": 89.45,
-          "parseMs": 68.6
+          "loadMs": 219.4,
+          "downloadMs": 115.0,
+          "parseMs": 91.3
         },
         "Atelier": {
-          "loadMs": 164.7,
-          "downloadMs": 82.7,
-          "parseMs": 72.9
+          "loadMs": 211.9,
+          "downloadMs": 116.55,
+          "parseMs": 95.35
         },
         "Lirio": {
-          "loadMs": 177.8,
-          "downloadMs": 89.65,
-          "parseMs": 87.9
+          "loadMs": 203.9,
+          "downloadMs": 124.55,
+          "parseMs": 78.4
         }
       }
     },
@@ -1154,141 +1154,141 @@
           "key": "Control",
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "passIndex": 0,
-          "loadMs": 1409.13
+          "loadMs": 1162.76
         },
         {
           "key": "Matched",
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "passIndex": 0,
-          "loadMs": 1392.49
+          "loadMs": 1252.47
         },
         {
           "key": "Atelier",
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "passIndex": 0,
-          "loadMs": 1804.71
+          "loadMs": 1224.87
         },
         {
           "key": "Lirio",
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "passIndex": 0,
-          "loadMs": 1411.86
+          "loadMs": 1031.57
         },
         {
           "key": "Control",
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "passIndex": 1,
-          "loadMs": 2507.38
+          "loadMs": 1355.41
         },
         {
           "key": "Matched",
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "passIndex": 1,
-          "loadMs": 1961.45
+          "loadMs": 1142.03
         },
         {
           "key": "Lirio",
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "passIndex": 1,
-          "loadMs": 1186.06
+          "loadMs": 1017.81
         },
         {
           "key": "Atelier",
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "passIndex": 1,
-          "loadMs": 1536.58
+          "loadMs": 1556.87
         },
         {
           "key": "Matched",
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "passIndex": 2,
-          "loadMs": 1161.09
+          "loadMs": 1215.06
         },
         {
           "key": "Atelier",
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "passIndex": 2,
-          "loadMs": 1418.87
+          "loadMs": 1696.93
         },
         {
           "key": "Control",
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "passIndex": 2,
-          "loadMs": 1768.19
+          "loadMs": 1750.86
         },
         {
           "key": "Lirio",
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "passIndex": 2,
-          "loadMs": 1362.42
+          "loadMs": 1350.81
         },
         {
           "key": "Atelier",
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "passIndex": 3,
-          "loadMs": 1693.03
+          "loadMs": 1626.35
         },
         {
           "key": "Lirio",
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "passIndex": 3,
-          "loadMs": 1233.68
+          "loadMs": 1361.31
         },
         {
           "key": "Matched",
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "passIndex": 3,
-          "loadMs": 1500.77
+          "loadMs": 1784.11
         },
         {
           "key": "Control",
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "passIndex": 3,
-          "loadMs": 1233.48
+          "loadMs": 1475.67
         },
         {
           "key": "Lirio",
           "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
           "passIndex": 4,
-          "loadMs": 1093.91
+          "loadMs": 1438.12
         },
         {
           "key": "Control",
           "sha256": "88c8b5c28e0adea2e213f56c64b617c7ccce0c15fb447416ae822546052b964b",
           "passIndex": 4,
-          "loadMs": 1556.36
+          "loadMs": 1820.9
         },
         {
           "key": "Atelier",
-          "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+          "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
           "passIndex": 4,
-          "loadMs": 1316.64
+          "loadMs": 1708.55
         },
         {
           "key": "Matched",
           "sha256": "01cec47f3a78a322a91623168e9c61e820e62ccee837baa6bbee9279fadd558c",
           "passIndex": 4,
-          "loadMs": 1285.16
+          "loadMs": 1493.97
         }
       ],
       "median": {
         "Control": {
-          "loadMs": 1662.28
+          "loadMs": 1613.26
         },
         "Matched": {
-          "loadMs": 1392.97
+          "loadMs": 1354.51
         },
         "Atelier": {
-          "loadMs": 1477.72
+          "loadMs": 1661.64
         },
         "Lirio": {
-          "loadMs": 1209.87
+          "loadMs": 1356.06
         }
       }
     }
   },
   "runSHA256": "a7bacac6467294ff0bcd70e6502172f26ae6eed4569dfc92f843b049e18c3226",
-  "feedbackSHA256": "a5d5f7249f0d3eb5fff9a6e3e686e71974b828845e4f0514f8f1f8e5cd446fcd",
-  "comparisonSHA256": "2ab2b67f354a68ed29a57206acc95c786572fb0e55583f0f0ea6ae5ff13c0f93",
+  "feedbackSHA256": "b3b298e4f9c8a4ba7c8f006386e7cd1d449e117cc307e69fafb862439bd696ca",
+  "comparisonSHA256": "abb47b5f0146aec66e7934d1c63b3ec2c596e52f0c640f2fcc2e7a96236c5c8b",
   "samplesSHA256": "0c68edc3f56299b3556bb74c6d438b4bcb66f32988c836a354d2d87b0dd05e83"
 }

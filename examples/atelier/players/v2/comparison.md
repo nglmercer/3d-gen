@@ -37,10 +37,10 @@ Tracks include key times and values. Other binary includes mesh attributes, indi
 
 | File | Three total | Δ | Transfer | Parse | Blender | Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Control | 134.20 (113.40–4,850.50) | — | 63.25 | 65.85 | 1,662.28 (1,233.48–2,507.38) | — |
-| Matched | 156.70 (131.80–171.70) | +22.50 | 89.45 | 68.60 | 1,392.97 (1,161.09–1,961.45) | -269.31 |
-| Atelier | 164.70 (148.00–179.10) | +30.50 | 82.70 | 72.90 | 1,477.72 (1,316.64–1,693.03) | -184.56 |
-| Lirio | 177.80 (139.20–194.60) | +43.60 | 89.65 | 87.90 | 1,209.87 (1,093.91–1,362.42) | -452.41 |
+| Control | 170.40 (167.30–192.20) | — | 111.50 | 65.45 | 1,613.26 (1,355.41–1,820.90) | — |
+| Matched | 219.40 (130.90–261.90) | +49.00 | 115.00 | 91.30 | 1,354.51 (1,142.03–1,784.11) | -258.75 |
+| Atelier | 211.90 (187.40–236.20) | +41.50 | 116.55 | 95.35 | 1,661.64 (1,556.87–1,708.55) | +48.38 |
+| Lirio | 203.90 (195.30–245.80) | +33.50 | 124.55 | 78.40 | 1,356.06 (1,017.81–1,438.12) | -257.20 |
 
 Totals show the median and observed range of four balanced loads after one warm-up. Each delta compares medians against Control on the same host. Transfer and parse medians are independent. See [all timed imports](report.json) for individual trials and [the protocol](README.md#timing-protocol) for limits.
 
@@ -48,8 +48,8 @@ Totals show the median and observed range of four balanced loads after one warm-
 
 | Body | Builder setup | Ara FPS | Three FPS | Blender pose ms | Blender still s |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Atelier | 6.28 s | 0.65 | 0.87 | 10.30 | 4.38 |
-| Lirio | 5.38 s | 0.60 | 0.94 | 7.85 | 4.24 |
+| Atelier | 4.29 s | 0.35 | 0.47 | 7.34 | 4.30 |
+| Lirio | 4.10 s | 0.33 | 0.75 | 6.30 | 3.99 |
 
 Builder setup covers the recipe change, rebuild and texture readiness. Browser FPS include the pose update, the 400 × 560 draw and a blocking read of one pixel on a single CPU with SwiftShader. The Blender columns show median pose evaluation time during Run and mean CPU time per rendered still. Both browser and Blender results depend on host load. The separate shader diagnostic is excluded.
 

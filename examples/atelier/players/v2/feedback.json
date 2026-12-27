@@ -2,10 +2,10 @@
   "Atelier": {
     "three": "186",
     "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-    "packMs": 716.8,
+    "packMs": 609.8,
     "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
     "browser": "161.0.8219.4",
-    "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+    "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
     "method": "WebGL2 transform feedback",
     "vertexCount": 190418,
     "panelVertices": 25978,
@@ -1037,7 +1037,7 @@
   "Lirio": {
     "three": "186",
     "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-    "packMs": 577.1,
+    "packMs": 308.4,
     "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
     "browser": "161.0.8219.4",
     "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
