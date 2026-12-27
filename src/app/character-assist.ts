@@ -1,5 +1,6 @@
 /** Character-only LLM contract. IDs and ranges come from the installed builder catalogues. */
 import { packOutfits } from '../core/packs/garments';
+import { ITEM_ID, MAX_HEAD_SHAPES, PACK_ITEM_ID } from '../core/packs/format';
 import { EYE_MAKEUP, LIPSTICKS } from '../core/looks/makeup';
 import { BROW_SHAVES } from '../core/looks/brows';
 import type { Catalog } from '../core/assets';
@@ -76,6 +77,7 @@ export function characterRules(cat:Catalog){
     shoes:enumeration(['none','sandals','combat_boots','flipflops',...items('shoes'),...garments('feet'),...packed('feet')]),hat:enumeration(['none',...items('hats'),...garments('hat'),...packed('hat')]),
     detail:enumeration(DETAILS),rig:enumeration(['none','game','game_lite','full']),restPose:enumeration(['A','T']),weapon:enumeration(WEAPONS),carry:enumeration(CARRIED),
     vehicle:enumeration(VEHICLE_CHOICES),expression:enumeration(EXPRESSIONS),facialHair:enumeration(FACIAL_HAIR),hairSides:enumeration(HAIR_SIDES),hairline:enumeration(HAIRLINES),earrings:enumeration(EARRINGS),lipstick:enumeration(LIPSTICKS),outfitPattern:enumeration(OUTFIT_PATTERNS),eyeMakeup:enumeration(EYE_MAKEUP),browShave:enumeration(BROW_SHAVES),earringMetal:enumeration(['gold','silver']),teeth:enumeration(['none',...items('teeth')]),
+    headStyle:{type:'string',pattern:PACK_ITEM_ID.source},headShapes:{type:'object'},
     accessories:{type:'array'},tattoos:{type:'array'},modifiers:{type:'object'},garmentStyles:{type:'object'},
   });
   return rules;
@@ -91,7 +93,7 @@ function check(value:unknown,rule:Rule,path:string){
   if(rule.type==='number'||rule.type==='integer'){
     if(typeof value!=='number'||!Number.isFinite(value)||rule.type==='integer'&&!Number.isInteger(value)||value<(rule.minimum??-Infinity)||value>(rule.maximum??Infinity))throw Error(`${path}: use ${rule.type==='integer'?'an integer':'a number'} from ${rule.minimum} to ${rule.maximum}.`);
   }else if(rule.type==='string'){
-    if(typeof value!=='string'||rule.maxLength!==undefined&&value.length>rule.maxLength||rule.enum&&!rule.enum.includes(value)||rule.pattern&&!new RegExp(rule.pattern).test(value))throw Error(`${path}: use ${rule.enum?choices(rule.enum,value):rule.pattern?'a #RRGGBB colour':'a string of up to 80 characters'}.`);
+    if(typeof value!=='string'||rule.maxLength!==undefined&&value.length>rule.maxLength||rule.enum&&!rule.enum.includes(value)||rule.pattern&&!new RegExp(rule.pattern).test(value))throw Error(`${path}: use ${rule.enum?choices(rule.enum,value):rule.pattern===PACK_ITEM_ID.source?'a pack/item ID':rule.pattern?'a #RRGGBB colour':'a string of up to 80 characters'}.`);
   }else if(rule.type==='boolean'){if(typeof value!=='boolean')throw Error(`${path}: use true or false.`);}
   else if(rule.type==='array'){if(!Array.isArray(value))throw Error(`${path}: use an array.`);}
   else if(!object(value))throw Error(`${path}: use an object.`);
@@ -119,6 +121,16 @@ export function parseCharacterInput(source:string,cat:Catalog,initial:HumanParam
   if(typeof patch.gender==='number'&&patch.gender<0.5&&!('facialHair'in patch)&&base.facialHair!=='none')base={...base,facialHair:'none'};
   const rules=characterRules(cat);
   for(const [key,value]of Object.entries(patch)){if(!Object.hasOwn(rules,key))throw Error(`Unknown character parameter: ${key}.`);check(value,rules[key],key);}
+  // A saved head can outlive its pack. Keep the recipe and let the active variant resolve its controls at build time.
+  if('headStyle'in patch&&patch.headStyle!==base.headStyle)delete base.headShapes;
+  if(object(patch.headShapes)){
+    if(!patch.headStyle&&!base.headStyle)throw Error('headShapes requires a headStyle.');
+    if(Object.keys(patch.headShapes).length>MAX_HEAD_SHAPES)throw Error(`Use at most ${MAX_HEAD_SHAPES} head shapes.`);
+    for(const [id,value]of Object.entries(patch.headShapes)){
+      if(!ITEM_ID.test(id)||id==='constructor')throw Error(`Invalid head shape ID: ${id}.`);
+      check(value,numeric(-4,4),`headShapes.${id}`);
+    }
+  }
   if('age'in patch&&'ageYears'in patch)throw Error('Use either ageYears or age, not both.');
   for(const [key,allowed,max]of [['accessories',[...GARMENTS.filter(g=>g.slot==='acc').map(g=>g.id),...packOutfits().filter(o=>['glasses','belt','bag'].includes(o.slot)).map(o=>o.id)],40],['tattoos',TATTOOS,20]]as const)if(key in patch){const array=patch[key]as unknown[];if(array.length>max||new Set(array).size!==array.length||array.some(v=>typeof v!=='string'||!(allowed as readonly string[]).includes(v)))throw Error(`${key}: use available IDs from the guide.`);}
   if(object(patch.modifiers)){const ranges=modifierRanges(cat);if(Object.keys(patch.modifiers).length>400)throw Error('Use at most 400 detail sliders.');for(const [key,value]of Object.entries(patch.modifiers)){const range=ranges.get(key);if(!range)throw Error(`Unknown detail slider: ${key}.`);check(value,numeric(range.minimum,1),`modifiers.${key}`);}}
@@ -142,6 +154,7 @@ export function parseCharacterInput(source:string,cat:Catalog,initial:HumanParam
 export function characterExample(){return{kind:'ara-character',version:1,preset:'The Adventurer',params:{name:'Desert explorer',ageYears:34,hair:'cornrows',carry:'backpack',weapon:'none',expression:'determined',garmentStyles:{tank_top:{pattern:'solid',color:'#436b67'},cargo_shorts:{pattern:'khaki',color:'#9c875f'}}}};}
 export function characterSchema(cat:Catalog){
   const properties:Record<string,unknown>={...characterRules(cat)};
+  properties.headShapes={type:'object',maxProperties:MAX_HEAD_SHAPES,propertyNames:{pattern:ITEM_ID.source,not:{const:'constructor'}},additionalProperties:numeric(-4,4)};
   properties.vehicleStyle={type:'object',additionalProperties:false,properties:vehicleStyleRules};
   properties.accessories={type:'array',maxItems:40,uniqueItems:true,items:enumeration([...GARMENTS.filter(g=>g.slot==='acc').map(g=>g.id),...packOutfits().filter(o=>['glasses','belt','bag'].includes(o.slot)).map(o=>o.id)])};
   properties.tattoos={type:'array',maxItems:20,uniqueItems:true,items:enumeration(TATTOOS)};
