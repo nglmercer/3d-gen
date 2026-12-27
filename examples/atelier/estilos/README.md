@@ -13,50 +13,58 @@ The same Aster GLB exposes 34 facial morph targets. The four samples below hold 
 
 ![Aster facial controls](Aster-expressions.png)
 
-The [glTF checks](validation.json) found zero errors in both files. All warnings were `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE`. The stock wardrobe uses normal maps and leaves tangent generation to the viewer. The heads use painted unlit atlases. The counts below describe the two generated outfits. Pose changes and custom outfits may require further fitting.
+## P30 exports
 
-| File | Triangles | GLB bytes | Joints | Facial targets | Warnings |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Aster](Aster.params.json) | 120,992 | 8,772,160 | 69 | 34 | 11 |
-| [Ren](Ren.params.json) | 63,912 | 5,485,816 | 69 | 34 | 8 |
+The [glTF validation report](validation.json) records zero errors for both GLBs with validator `2.0.0-dev.3.10`. It lists warning counts and the full SHA-256 digests. The stock garments use normal maps and leave tangent generation to the viewer. The heads use painted unlit atlases. Pose changes and custom outfits may require further fitting.
 
-## Portrait revision
+| Recipe | GLB SHA-256 prefix | Triangles | GLB bytes | Joints | Facial targets | Warnings |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [Aster](Aster.params.json) | `553204633c26` | 120,992 | 8,756,832 | 69 | 34 | 11 |
+| [Ren](Ren.params.json) | `8d4644712cfe` | 63,912 | 5,485,816 | 69 | 34 | 8 |
 
-The Windswept + Soft treatment in `603c8fb` lifts a fine lock above the iris reflection and curves the camellia around the temple. Both characters were exported and validated again. Aster grew from 8,767,756 to 8,772,160 bytes (+4,404). The atlas gained 4,405 bytes before GLB padding. The geometry edits affect the hair and jewellery group only. Face positions, weights, all 34 morph targets and four clips are unchanged.
+For Aster, inspect the fringe in profile, the width of the camellia from the front and the pendant from behind. The [P30 facial measurements](../diagnostico/RASGOS.md) use the [Atelier portrait](../modelo/rostro.png) and [full figure](../modelo/cuatro-vistas.png) in the **Reference** pose. The stock outfits shown here use **Idle** and a different camera framing.
 
-Aster’s three panels were rendered again. Ren’s GLB has the same SHA-256 digest as before, so the original two panels still apply. To verify both GLBs and all five rendered panels on Linux, run `sha256sum --check SHA256SUMS` from this directory. The [checksums](SHA256SUMS) apply to the distributed files. Local Cycles output can vary by platform.
+The earlier portrait revision in `603c8fb` used 8,772,160 bytes for Aster. P30 uses 15,328 fewer bytes at the same triangle count. All five panels above were rendered for P30.
+
+The [checksums](SHA256SUMS) cover the two GLBs and all five PNGs. A fresh checkout includes the panels and recipes. To check just the panels on Linux, run `grep '\.png$' SHA256SUMS | sha256sum --check -` in this directory. If both GLBs are alongside the PNGs, run `sha256sum --check SHA256SUMS` here to check all seven files.
 
 ## Rebuild the two examples
 
-Start at the repository root. With Node.js 26, install the root dependencies and character assets as described in the [Atelier guide](../README.md). Install the local validator in the viewer directory if needed. The two recipes select built-in wardrobe items. These exports do not require the Camelia clothing pack.
+Start at the repository root. With Node.js 26, install the root dependencies and character assets as described in the [Atelier guide](../README.md#run-it). The first command below installs the local validator. Skip it if you already installed the viewer dependencies. Both recipes use the built-in wardrobe and work without the Camelia clothing pack.
 
 ```sh
 npm ci --prefix examples/atelier/visor --ignore-scripts --no-audit --no-fund
 node --import tsx examples/atelier/estilos/rebuild.mjs
+cmp examples/atelier/estilos/validation.json out/estilos/validation.json
 ```
 
-This writes new GLBs and a validator report to `out/estilos`. To render the same poses with Blender 5 and Cycles, run the following in Bash from the same location.
+The [export script](rebuild.mjs) writes both GLBs and a validator report to `out/estilos`. The final command compares the report, including both GLB hashes, with P30. To render the same poses with Blender 5 and Cycles, run the following in Bash from the same location. The subshell keeps the render settings local to this batch.
 
-```sh
-export OUTPUT_DIR="$PWD/out/estilos"
-export CLIPS=Idle@10,Idle@10,Idle@10,Idle@10
-for actor in Aster Ren
-do
-  centre=1.545
-  if [ "$actor" = Ren ]; then centre=1.59; fi
-  SAMPLES=9 PANEL_WIDTH=1 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
-    --python-exit-code 1 --python examples/atelier/src/camaras.py -- \
-    "$OUTPUT_DIR/$actor.glb" face .356 "$centre" 562 0 37 90 180
-  SAMPLES=16 PANEL_WIDTH=.54 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
-    --python-exit-code 1 --python examples/atelier/src/camaras.py -- \
-    "$OUTPUT_DIR/$actor.glb" full 1.88 .872 950 0 37 90 180
-done
-SAMPLES=9 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
-  --python-exit-code 1 --python examples/atelier/estilos/expressions.py -- \
-  "$OUTPUT_DIR/Aster.glb"
+```bash
+(
+  set -e
+  export OUTPUT_DIR="$PWD/out/estilos"
+  export CLIPS=Idle@10,Idle@10,Idle@10,Idle@10
+  for actor in Aster Ren
+  do
+    centre=1.545
+    if [ "$actor" = Ren ]; then centre=1.59; fi
+    SAMPLES=9 PANEL_WIDTH=1 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
+      --python-exit-code 1 --python examples/atelier/src/camaras.py -- \
+      "$OUTPUT_DIR/$actor.glb" face .356 "$centre" 562 0 37 90 180
+    SAMPLES=16 PANEL_WIDTH=.54 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
+      --python-exit-code 1 --python examples/atelier/src/camaras.py -- \
+      "$OUTPUT_DIR/$actor.glb" full 1.88 .872 950 0 37 90 180
+  done
+  SAMPLES=9 blender -b -noaudio --factory-startup --offline-mode --disable-autoexec -t 2 \
+    --python-exit-code 1 --python examples/atelier/estilos/expressions.py -- \
+    "$OUTPUT_DIR/Aster.glb"
+)
 ```
 
-The [expression renderer](expressions.py) gives four temporary copies of the Idle clip independent facial weights. It leaves the downloaded GLB unchanged. To reproduce the expression poses in a GLB player, pause Idle at 1/3 second and zero the morphs on the mesh before applying each row. Left and right follow the character.
+To compare the seven rebuilt files with P30 from the repository root, run `(cd out/estilos && sha256sum --check ../../examples/atelier/estilos/SHA256SUMS)`. Cycles output can vary by platform. If only PNG hashes differ, compare the panels at the same scale and check the Blender version and sample counts.
+
+The [expression renderer](expressions.py) gives four temporary copies of the Idle clip independent facial weights. It leaves the source GLB unchanged. To reproduce the expression poses in a GLB player, pause Idle at 1/3 second and zero the morphs on the mesh before applying each row. Left and right follow the character.
 
 | Sample | Morph weights |
 | --- | --- |
@@ -67,9 +75,9 @@ The [expression renderer](expressions.py) gives four temporary copies of the Idl
 
 ## Controlled comparison
 
-To isolate the hair settings, the six benchmark exports all use the original Aster recipe, including her classic face and jewellery. Only the cut and hair detail change. Each export has medium body detail, a 69-joint game rig and the same four clips.
+**Historical benchmark.** The [three original passes](results.json) used the hair generator in `2621553` and were recorded in `9274d59`. Build time, parse time and frame rate have not been remeasured for P30.
 
-The measurements below use the Classic controls with the hair generator in `2621553`, recorded in `9274d59`. The [three original passes](results.json) remain unchanged. The portrait revision was checked for size, geometry and glTF validity without repeating the timing runs.
+To isolate the hair settings, the six benchmark exports all use the original Aster recipe, including her Classic face and jewellery. Only the cut and hair detail change. Each export has medium body detail, a 69-joint game rig and the same four clips.
 
 The table reports medians from three passes on a shared AMD BC-250 Linux host, restricted to two logical CPUs. The order rotates by one cut per pass. Each cut uses automatic detail followed by Light. Node.js v26.15.0 measured generation. Chromium 161 ran Three.js r186 with ANGLE SwiftShader. The last column gives the lowest and highest measured frame rates for each file.
 

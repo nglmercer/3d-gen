@@ -1,8 +1,8 @@
 [
   {
     "name": "Aster.glb",
-    "sha256": "55ec7a2a984d4c0c69f577d425049f3300854d08b128feeb6f3afb89f8b67cbe",
-    "bytes": 8772160,
+    "sha256": "553204633c26172ef285de1718af83430c1a2b713774c66f0ac8dd74c9d2e170",
+    "bytes": 8756832,
     "rig": 69,
     "targets": 34,
     "clips": [
@@ -18,7 +18,7 @@
   },
   {
     "name": "Ren.glb",
-    "sha256": "03f67a2913e826a34e3a3f218e5930fc5abd57998ab08532d2bba8653eda13a7",
+    "sha256": "8d4644712cfec829eaa7fc62f93fda4edb7d528e21ba65aa19ba9f52c773b13d",
     "bytes": 5485816,
     "rig": 69,
     "targets": 34,
