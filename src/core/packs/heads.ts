@@ -1,7 +1,7 @@
 /**
  * Head styles by pack, kept separate from the registry like garments so a lookup doesn't load the animation lists.
  */
-import type { PackHead } from './format';
+import type { HeadShape, PackHead } from './format';
 
 type Body = keyof PackHead['variants'];
 export interface LoadedHead {
@@ -29,4 +29,10 @@ export const packHeads = (): LoadedHead[] => [...byPack.values()].flat();
 export function packHead(id: string | undefined, body: Body): LoadedHead | undefined {
   if (!id) return undefined;
   return byPack.get(id.split('/')[0])?.find((h) => h.id === id && h.bodies.includes(body));
+}
+
+/** Recipes can outlive a pack version or switch bodies. Interpret each value against the active variant. */
+export function headShapeValue(shape: HeadShape, values?: Record<string, number>): number {
+  const value = values?.[shape.id];
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(shape.min, Math.min(shape.max, value)) : shape.default;
 }
