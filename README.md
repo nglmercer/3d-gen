@@ -47,6 +47,10 @@ Shape a body, dress it, give it hair, tattoos and a weapon, pick from **261 anim
 
 <p align="center"><img src="docs/media/demo.gif" alt="Ara 3D Gen characters: a motion-captured walk and run, the Covert Spy smiling, looking surprised and talking, then the Clown on a motorcycle that turns into an SUV and then a jet" width="560"></p>
 
+### Avatar Lab in this fork
+
+In the character builder, open **Export → Avatar Lab · VRM 1.0** to edit an illustrated hairstyle and palette, try spring physics, or drive the face from a local tracker. [Run the editor and build the offline demo](docs/avatar-lab.md) with both [Lantern variants](examples/head-packs/README.md).
+
 ### Ara 3D Studio
 
 Direct films of up to five scenes with up to five characters on **75 sets**, or on sets you build in Blender. Add dialogue with natural voices, subtitles, caption bands and title cards, sound effects and music, then export an MP4.

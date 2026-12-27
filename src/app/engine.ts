@@ -103,6 +103,11 @@ export class Engine {
     }
   }
 
+  /** Build a separate neutral avatar without replacing the regular export target. */
+  avatar(params: HumanParams, progress?: Progress): Promise<ExportFile> {
+    return this.call({ type: 'avatar', params }, progress);
+  }
+
   /** Exports the most recently built character. */
   export(settings: ExportSettings, previewPng: Uint8Array | undefined, progress?: Progress): Promise<ExportFile> {
     return this.call({ type: 'export', settings, previewPng }, progress);
