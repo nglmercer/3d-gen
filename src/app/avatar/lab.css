@@ -61,12 +61,17 @@ p:empty { display:none }
 .bottom { border-top:1px solid var(--line);padding-top:14px;margin-top:18px }
 #reset { border:0;color:var(--accent);padding:7px 2px }
 #presets,#profile-tools { margin-top:17px }
+#detail:not(:empty) { margin-top:18px }
+#variants button,#detail button { padding-inline:8px;overflow:hidden;text-overflow:ellipsis }
+#detail button { font-size:12px }
+#variants button { flex:1 1 auto;min-width:0;font-size:12px;padding-inline:7px;max-width:100% }
+.field input[readonly] { background:#f7f4f2;color:var(--muted) }
 #tracking,#error { color:#982441;font-weight:550;overflow-wrap:anywhere }
 #mood { display:grid;grid-template-columns:repeat(3,1fr) }
 #mouth button { padding:8px }
 @media(max-width:820px) {
  header { height:55px;padding:0 14px }
- .brand span { display:none }.brand strong { font-size:22px;margin:0 6px }
+ .brand span,#vrm span { display:none }.brand strong { font-size:22px;margin:0 6px }
  .brand svg { width:22px }.tools { gap:5px }.tools button { padding:8px;font-size:12px } #close { margin:0;padding:3px }
  main { height:calc(100dvh - 55px);grid-template-columns:100%;grid-template-rows:48% 52% }
  aside { border-left:0;border-top:1px solid var(--line);padding:17px 20px 33px }
@@ -78,4 +83,4 @@ p:empty { display:none }
  #colors { gap:10px 7px }#colors div { gap:3px }
  h2 { margin-top:15px } #tabs { position:sticky;top:-17px;background:var(--paper);z-index:2 }
 }
-@media(max-width:370px){.group button{font-size:11px;padding:7px 6px}.tools button{font-size:11px;padding:6px}#colors div{font-size:11px}}
+@media(max-width:370px){.brand strong{display:none}.group button{font-size:11px;padding:7px 6px}.tools button{font-size:11px;padding:6px}#colors div{font-size:11px}}

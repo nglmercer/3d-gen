@@ -1,14 +1,18 @@
 import { readMotionProfile } from '../../../packages/secondary-motion/avatar.mjs';
 import type { AvatarMetadata } from '../../export/vrm';
+import type { AvatarStyleProfile, AvatarStyle } from '../../export/avatar-style';
+import { describeRig } from './native';
 import type { Job } from './convert';
-import { fresh, lengths, readRecipe, strengths, tints, type Recipe } from './recipe';
-import { createPreview } from './preview';
+import { fresh, lengths, readRecipe, strengths, tints, type Part, type Recipe } from './recipe';
+import { createPreview, type Detail } from './preview';
 import { connectLocal, startCamera } from './tracking';
 import css from './lab.css?inline';
 
 export interface Source {
   label: string;
   meta: AvatarMetadata;
+  native?: boolean;
+  styleProfile?: AvatarStyleProfile;
   load(): Promise<Uint8Array>;
 }
 
@@ -28,7 +32,8 @@ function save(data: Uint8Array, name: string, mime: string) {
 }
 
 export function openLab(options: Options) {
-  const { sources, standalone } = options;
+  const { standalone } = options;
+  const sources = [...options.sources];
   const es = options.spanish;
   const t = (en: string, spanish: string) => es ? spanish : en;
   const host = document.createElement('dialog');
@@ -41,9 +46,10 @@ export function openLab(options: Options) {
   // Only fixed UI strings in this template. All model data is assigned as text or form values.
   root.innerHTML = `<style>${css}</style>
     <header>
-      <div class="brand"><svg viewBox="0 0 30 34" width="27" height="32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 2 13 13-13 13L2 15Z M8 6l7 4 7-4M15 28v5"/><path d="M15 8Q15 15 9 15Q15 15 15 22Q15 15 21 15Q15 15 15 8" fill="currentColor"/></svg><strong>${standalone ? 'Lantern' : 'Ara'}</strong><span>Avatar Lab</span></div>
+      <div class="brand"><svg viewBox="0 0 30 34" width="27" height="32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 2 13 13-13 13L2 15Z M8 6l7 4 7-4M15 28v5"/><path d="M15 8Q15 15 9 15Q15 15 15 22Q15 15 21 15Q15 15 15 8" fill="currentColor"/></svg><strong>${standalone && !sources[0].native ? 'Lantern' : 'Ara'}</strong><span>Avatar Lab</span></div>
       <div class="tools">
-        <button id="glb" disabled>GLB ↓</button><button id="vrm" class="primary" disabled>${t('Download','Descargar')} VRM ↓</button>
+        <button id="open">${t('Open VRM','Abrir VRM')}</button><input hidden id="avatar" type="file" accept=".vrm">
+        <button id="glb" disabled>GLB ↓</button><button id="vrm" class="primary" disabled><span>${t('Download','Descargar')} </span>VRM ↓</button>
         ${standalone ? '' : '<button id="close" aria-label="'+t('Close','Cerrar')+'">×</button>'}
       </div>
     </header>
@@ -67,10 +73,13 @@ export function openLab(options: Options) {
           <h2>${t('Hair','Cabello')}</h2><div id="cut"></div>
           <h2>${t('Palette','Paleta')}</h2><div id="colors"></div>
           <label class="check"><input id="earrings" type="checkbox" checked>${t('Show earrings','Mostrar pendientes')}</label>
-          <p>${t('Colours use the pack’s material layout. Earring controls require the Lantern atlas.','Los colores dependen de los materiales del paquete. Los pendientes requieren el atlas de Lantern.')}</p>
+          <p id="design-info">${t('Colours use the pack’s material layout. Earring controls require the Lantern atlas.','Los colores dependen de los materiales del paquete. Los pendientes requieren el atlas de Lantern.')}</p>
         </section>
         <section id="motion" hidden>
-          <h2>${t('Movement by region','Movimiento por zona')}</h2><div id="zones"></div>
+          <div class="choices" id="detail"></div>
+          <label class="check" id="stride" hidden><input id="step" type="checkbox">${t('Include short steps in test motion','Añadir pasos cortos al movimiento')}</label>
+          <label class="check" id="isolate" hidden><input id="clear-hood" type="checkbox" checked>${t('Hide back hair in this view','Ocultar pelo trasero en esta vista')}</label>
+          <h2>${t('Movement by region','Movimiento por zona')}</h2><div id="zones"></div><div id="rig"></div>
           <h2>${t('Spring response','Respuesta de los resortes')}</h2><div id="tune"></div>
           <div class="choices" id="presets"></div>
           <div class="track" id="profile-tools">
@@ -94,7 +103,7 @@ export function openLab(options: Options) {
           <h2>${t('VRM credits','Créditos del VRM')}</h2>
           <label class="field">${t('Name','Nombre')}<input maxlength="80" id="title" required></label>
           <label class="field">${t('Author','Autor')}<input maxlength="80" id="author" required></label>
-          <p>${t('Use your own author credit. The rigged GLB keeps the style. Download the VRM for spring physics and expression presets. Both use a neutral T-pose.','Revisa la autoría antes de exportar. El GLB conserva el diseño. El VRM añade resortes y expresiones. Los dos usan una pose T neutra.')}</p>
+          <p id="credits">${t('Use your own author credit. The rigged GLB keeps the style. Download the VRM for spring physics and expression presets. Both use a neutral T-pose.','Revisa la autoría antes de exportar. El GLB conserva el diseño. El VRM añade resortes y expresiones. Los dos usan una pose T neutra.')}</p>
           <h2>${t('Style settings','Ajustes de estilo')}</h2>
           <div class="track"><button id="save">${t('Save JSON','Guardar JSON')}</button><button id="load">${t('Open JSON','Abrir JSON')}</button><input hidden id="json" type="file" accept="application/json,.json"></div>
           <p>${t('Settings contain only hair, colour and physics values. Use the same base character when reloading.','El archivo guarda cabello, colores y física. Cárgalo sobre el mismo personaje base.')}</p>
@@ -131,6 +140,10 @@ export function openLab(options: Options) {
   let files: { glb: Uint8Array; vrm: Uint8Array } | undefined;
   let tracking: AbortController | undefined;
   const recipes = sources.map(fresh), metadata = sources.map(s => ({...s.meta}));
+  const rigs = new Map<number, ReturnType<typeof describeRig>>();
+  const supports = new Map<number, Record<keyof AvatarStyle, boolean>>();
+  const creditInfo = get('credits').textContent;
+  const designInfo = get('design-info').textContent;
   const change = (showBusy = true) => {
     if (failed || closed) return;
     version++;
@@ -159,7 +172,14 @@ export function openLab(options: Options) {
     try {
       const base = needsBase ? (await neutral(active)).slice() : undefined;
       if (id !== version || closed) { done(id); return; }
-      const job: Job = { id, base, recipe: recipes[active], meta };
+      const { native, styleProfile } = sources[active];
+      if (base && native && !rigs.has(active)) {
+        const rig = describeRig(base);
+        rigs.set(active, rig);
+        Object.assign(meta, { name: rig.name, author: rig.author });
+        refresh();
+      }
+      const job: Job = { id, base, recipe: recipes[active], meta, native, styleProfile };
       worker.postMessage(job, base ? [base.buffer] : []);
       needsBase = false;
     } catch (e) {
@@ -174,6 +194,11 @@ export function openLab(options: Options) {
       if (data.error) throw Error(data.error);
       const count = await view.load(vrm, () => id === version && !closed);
       if (closed || id !== version) return;
+      showIsolation();
+      if (data.support) {
+        supports.set(active, data.support);
+        showSupport();
+      }
       get('stats').textContent = count + t(' spring chains', ' cadenas de resortes');
       files = { glb, vrm };
       loading.hidden = true;
@@ -200,9 +225,25 @@ export function openLab(options: Options) {
     }
     select(id, initial);
   }
+  function showSupport() {
+    const support = supports.get(active);
+    for (const key of [...lengths, ...tints]) input(key).parentElement!.hidden = !!support && !support[key];
+    input('earrings').parentElement!.hidden = !!support && !support.accessories;
+    get('cut').previousElementSibling!.toggleAttribute('hidden', !!support && !support.fringe);
+    get('colors').previousElementSibling!.toggleAttribute('hidden', !!support && !tints.some(k => support[k]));
+    get('design-info').textContent = sources[active].native ?
+      t('Only controls supported by this model are shown. You can inspect its rig in Physics.',
+        'Se muestran los ajustes compatibles con este modelo. Puedes revisar sus resortes en Física.') : designInfo;
+  }
   function refresh() {
     const { style, motion } = recipes[active], meta = metadata[active];
     root.querySelector('h1')!.textContent = meta.name;
+    showSupport();
+    const native = !!sources[active].native;
+    input('title').readOnly = input('author').readOnly = native;
+    get('credits').textContent = native ?
+      t('Authored credits and permissions are preserved. Download VRM for expressions and springs.',
+        'Se conservan los créditos y permisos originales. Descarga el VRM para mantener las expresiones y los resortes.') : creditInfo;
     input('title').value = meta.name;
     input('author').value = meta.author;
     for (const k of lengths) input(k).value = String(style[k] ?? 0);
@@ -214,29 +255,54 @@ export function openLab(options: Options) {
     }
     input('earrings').checked = style.accessories !== false;
     select('presets', -1);
+    refreshRig(native);
     const profile = recipes[active].profile;
     btn('auto-profile').disabled = !profile;
-    get('profile-status').textContent = profile ? profile.regions.length + t(' custom regions', ' zonas personalizadas') : '';
+    if (!native) get('profile-status').textContent = profile ? profile.regions.length + t(' custom regions', ' zonas personalizadas') : '';
   }
-  if (sources.length > 1) choices('variants', sources.map(s => s.label), i => {
-    if (active === i) return;
-    active = i;
+  function switchTo(index: number, reload = false) {
+    if (active === index && !reload) return;
+    active = index;
+    view.step(false);
+    input('step').checked = false;
     needsBase = true;
+    focus = undefined; showIsolation();
+    view.frame(full);
+    view.angle(0);
+    select('frame', Number(full));
+    select('angles', 0);
     refresh(); change();
-  });
+  }
+  function variants() {
+    get('variants').replaceChildren();
+    if (sources.length > 1) choices('variants', sources.map(s => s.label), switchTo, active);
+  }
+  variants();
   choices('tabs', [t('Design','Diseño'),t('Physics','Física'),t('Face','Rostro'),t('Export','Exportar')], i => {
     if (i !== 2 && tracking) stop();
     ['look','motion','face','files'].forEach((id, j) => get(id).hidden = i !== j);
   });
-  let full = false;
-  choices('frame', [t('Face','Rostro'), t('Body','Cuerpo')], i => { full = !!i; view.frame(full); });
-  choices('angles', [t('Front','Frente'), t('¾ view','Tres cuartos'),t('Side','Perfil'), t('Back','Nuca'),t('Top','Cenital')], i => {
+  let full = false, focus: Detail | undefined;
+  function showIsolation() {
+    get('isolate').hidden = focus !== 'hood' || !view.canClearHood();
+  }
+  input('step').onchange = () => {
+    view.step(input('step').checked);
+    if (input('step').checked && btn('play').getAttribute('aria-pressed') !== 'true') play(true);
+  };
+  input('clear-hood').onchange = () => view.clearHood(input('clear-hood').checked);
+  function frame(body: boolean) {
+    full = body; focus = undefined; showIsolation();
+    select('detail', -1); select('frame', Number(body)); view.frame(body);
+  }
+  choices('frame', [t('Face','Rostro'), t('Body','Cuerpo')], i => frame(!!i));
+  choices('angles', [t('Front','Frente'), t('¾ view','Tres cuartos'),t('Side','Perfil'), t('Back','Atrás'),t('Top','Cenital')], i => {
     view.angle([0, .76, 1.57, Math.PI, 0][i], i === 4 ? 1.53 : 0);
   });
   canvas.addEventListener('orbit', () => select('angles', -1));
   [...get('zoom').children].forEach((b,i) => b.addEventListener('click', () => {
     if (i < 2) view.scale(i ? 1.16 : .86);
-    else { view.frame(full); view.angle(0); select('angles',0); }
+    else { frame(full); view.angle(0); select('angles',0); }
   }));
   function updateNumber(id: string) {
     input(id).nextElementSibling!.textContent = String(Math.round(input(id).valueAsNumber * 100));
@@ -249,6 +315,43 @@ export function openLab(options: Options) {
     get(parent).append(group);
     control.oninput = () => { apply(control.valueAsNumber); updateNumber(key); change(false); };
   }
+  const partNames: Record<Part, string> = {
+    hair: t('Hair','Cabello'), hood: t('Hood','Capucha'), cord: t('Drawstrings','Cordones'),
+    cordLeft: t('Left string','Cordón izq.'), cordRight: t('Right string','Cordón der.'),
+    skirt: t('Skirt','Falda'), cape: t('Cape','Capa'), accessory: t('Accessories','Accesorios'), other: t('Other','Otros'),
+  };
+  function refreshRig(native: boolean) {
+    const parts = rigs.get(active)?.parts ?? [];
+    get('stride').hidden = !parts.includes('skirt');
+    get('zones').hidden = get('profile-tools').hidden = native;
+    const empty = native && !parts.length;
+    for (const key of ['rig','tune','presets']) get(key).hidden = empty;
+    for (const h of get('motion').querySelectorAll('h2')) h.hidden = empty;
+    get('rig').replaceChildren();
+    get('detail').replaceChildren();
+    if (!native) return;
+    const shortcuts = (['hair','hood','cord','skirt'] as Detail[]).filter(d =>
+      parts.some(p => d === 'cord' ? p.startsWith('cord') : p === d));
+    choices('detail', shortcuts.map(p => partNames[p]), index => {
+      focus = shortcuts[index];
+      view.focus(focus); showIsolation();
+      select('frame', -1);
+      select('angles', focus === 'hood' || focus === 'hair' ? 3 : 0);
+    }, focus ? shortcuts.indexOf(focus) : -1);
+    for (const key of parts) {
+      const id = 'part-' + key;
+      slider('rig', id, partNames[key], 0, value => {
+        (recipes[active].parts ??= {})[key] = value;
+        select('presets', -1);
+      });
+      input(id).value = String(recipes[active].parts?.[key] ?? 1);
+      updateNumber(id);
+    }
+    get('profile-status').textContent = empty ?
+      t('No spring chains in this VRM.', 'Este VRM no contiene resortes.') :
+      t('Natural uses the original springs. Select a region above to inspect it.',
+        'Natural recupera los resortes originales. Elige una zona arriba para verla de cerca.');
+  }
   lengths.forEach((key,i) => slider('cut',key,
     (es ? ['Flequillo','Laterales','Largo trasero','Volumen','Dirección'] : ['Fringe','Side length','Back length','Volume','Sweep'])[i],
     -1, value => recipes[active].style[key] = value));
@@ -259,6 +362,10 @@ export function openLab(options: Options) {
     const m = fresh().motion;
     if (!i) m.hair = m.accessories = m.cloth = 0;
     if (i === 2) Object.assign(m, { stiffness: .26, drag: .31, cloth: .65 });
+    if (sources[active].native) {
+      delete recipes[active].parts;
+      if (!i) recipes[active].parts = Object.fromEntries((rigs.get(active)?.parts ?? []).map(p => [p, 0]));
+    }
     recipes[active].motion = m;
     refresh(); select('presets',i); change(false);
   }, -1);
@@ -329,6 +436,28 @@ export function openLab(options: Options) {
     const ticket = ++importing, start = version;
     return () => !closed && ticket === importing && version === start;
   };
+  // Keep one replaceable local slot. A new file never overwrites a bundled source.
+  const local = sources.length;
+  btn('open').onclick = () => input('avatar').click();
+  input('avatar').onchange = async () => {
+    const file = input('avatar').files?.[0];
+    if (!file) return;
+    const applicable = importGuard();
+    input('avatar').value = '';
+    try {
+      if (file.size > 96 * 1024 * 1024) throw Error('VRM > 96 MiB');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!applicable()) return;
+      const rig = describeRig(bytes);
+      rigs.set(local, rig);
+      supports.delete(local);
+      metadata[local] = { name: rig.name, author: rig.author };
+      sources[local] = { label: 'Local', meta: metadata[local], native: true, load: async () => bytes };
+      bases.delete(local);
+      recipes[local] = fresh();
+      switchTo(local, true); variants();
+    } catch (e) { if (applicable()) fail(String(e)); }
+  };
   btn('auto-profile').onclick = () => { delete recipes[active].profile; refresh(); change(false); };
   btn('import-profile').onclick = () => input('profile').click();
   input('profile').onchange = async () => {
@@ -377,6 +506,10 @@ export function openLab(options: Options) {
   window.addEventListener('pagehide', pagehide);
   host.onclose = dispose;
   refresh();
+  if (sources[active].native) {
+    frame(true);
+    (get('tabs').children[1] as HTMLButtonElement).click();
+  }
   change();
   return host;
 }

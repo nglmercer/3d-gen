@@ -49,7 +49,7 @@ Shape a body, dress it, give it hair, tattoos and a weapon, pick from **261 anim
 
 ### Avatar Lab in this fork
 
-In the character builder, open **Export → Avatar Lab · VRM 1.0** to edit an illustrated hairstyle and palette, try spring physics, or drive the face from a local tracker. [Run the editor and build the offline demo](docs/avatar-lab.md) with both [Lantern variants](examples/head-packs/README.md).
+In the character builder, open **Export → Avatar Lab · VRM 1.0** to edit an illustrated hairstyle and palette, try spring physics, or drive the face from a local tracker. [Run the editor and build the offline demo](docs/avatar-lab.md) with both [Lantern variants](examples/head-packs/README.md). Use **Open VRM** for a local VRM 1.0 rig, or run `npm run avatar:atelier` to [build Aster and check the skirt](docs/atelier-avatar.md).
 
 ### Ara 3D Studio
 

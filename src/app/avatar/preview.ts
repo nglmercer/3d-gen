@@ -1,9 +1,12 @@
 import {
-  DirectionalLight, HemisphereLight, OrthographicCamera, Scene, Vector3, WebGLRenderer,
+  Box3, DirectionalLight, HemisphereLight, Mesh, OrthographicCamera, Scene, Vector3, WebGLRenderer, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils, type VRM } from '@pixiv/three-vrm';
+import { poseAvatar } from '../../../packages/secondary-motion/gesture.mjs';
 import type { FaceFrame } from './tracking';
+
+export type Detail = 'hair' | 'hood' | 'cord' | 'skirt';
 
 export function createPreview(canvas: HTMLCanvasElement) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -16,8 +19,16 @@ export function createPreview(canvas: HTMLCanvasElement) {
   const loader = new GLTFLoader().register(parser => new VRMLoaderPlugin(parser));
   let avatar: VRM | undefined, closed = false;
   let yaw = 0, pitch = 0, zoom = 1, body = false;
+  let detail: Detail | undefined;
+  let clearHood = true, height = 0;
+  const backHair = new Set<Object3D>();
+  function showLayers() {
+    for (const mesh of backHair) mesh.visible = !clearHood || detail !== 'hood';
+    request();
+  }
   let expr = '', vowel = '', live: FaceFrame | undefined;
-  let animation = false, phase = 0, last = 0, until = 0, raf = 0;
+  let stride = 0, animation = false, phase = 0, last = 0, until = 0, raf = 0;
+  const hips = new Vector3(), chest = new Vector3();
   const anchor = new Vector3(), center = new Vector3(), offset = new Vector3();
 
   // Move the observer around the rig. An orbit gesture should not accelerate the springs.
@@ -25,8 +36,24 @@ export function createPreview(canvas: HTMLCanvasElement) {
     const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
     // Leave the shoes above the view buttons, even on short mobile canvases.
     const bottom = Math.min(82, h * .18);
-    const size = (body ? anchor.y * .55 / (1 - 2 * bottom / h) : .296) / zoom;
-    center.set(0, body ? anchor.y * .55 : anchor.y - .063, 0);
+    const mid = (height || 1.65) * .5;
+    const headroom = height - anchor.y;
+    let halfHeight = body ? mid / (1 - 2 * bottom / h) : Math.max(.296, headroom * 1.26);
+    center.set(0, body ? mid : anchor.y - Math.max(.005, .225 - headroom), 0);
+    if (detail) {
+      const unit = anchor.y - hips.y;
+      if (detail === 'skirt') {
+        center.copy(hips); center.y -= unit * .18;
+        halfHeight = .75 * unit;
+      } else if (detail === 'hair') {
+        center.copy(anchor); center.y -= .13 * unit;
+        halfHeight = .63 * unit;
+      } else {
+        center.copy(chest); center.y += (anchor.y - chest.y) * (detail === 'hood' ? .40 : .18);
+        halfHeight = (detail === 'hood' ? .49 : .39) * unit;
+      }
+    }
+    const size = halfHeight / zoom;
     camera.right = size * Math.max(w / h, 1);
     camera.left = -camera.right;
     camera.top = size * Math.max(h / w, 1);
@@ -39,18 +66,8 @@ export function createPreview(canvas: HTMLCanvasElement) {
   function update(dt: number) {
     if (!avatar) return;
     if (animation) phase += dt;
-    const t = phase * 2.85;
     const { humanoid, expressionManager: em } = avatar;
-    const bone = humanoid.getNormalizedBoneNode.bind(humanoid);
-    const x = live?.pitch ?? (animation ? .16 * Math.sin(t * 1.7) : 0);
-    const y = live?.yaw ?? (animation ? .59 * Math.sin(t) : 0);
-    const z = live?.roll ?? (animation ? .18 * Math.cos(t * 1.3) : 0);
-    for (const [joint, share] of [['neck', .32], ['head', .68]] as const) {
-      bone(joint)?.rotation.set(x * share, y * share, z * share, 'YXZ');
-    }
-    bone('spine')?.rotation.set(0, animation ? .23 * Math.sin(t * .81) : 0, animation ? .09 * Math.sin(t) : 0);
-    bone('leftUpperArm')?.rotation.set(0, 0, -1.26);
-    bone('rightUpperArm')?.rotation.set(0, 0, 1.26);
+    poseAvatar(humanoid, phase, stride, live);
     em?.resetValues();
     if (live) {
       for (const [name, weight] of Object.entries(live.weights)) em?.setValue(name, weight);
@@ -60,12 +77,19 @@ export function createPreview(canvas: HTMLCanvasElement) {
     }
     avatar.update(dt);
   }
+  // The solver integrates velocity once per update. Keep the same step on slower
+  // machines as in the headless motion checks, without rendering extra frames.
+  let elapsed = 0;
+  const step = 1 / 60;
   function paint(now: number) {
     raf = 0;
     if (!avatar || closed || document.hidden) return;
-    const dt = Math.min(.05, Math.max(.001, (now - last) / 1000));
+    elapsed += Math.min(.05, Math.max(0, (now - last) / 1000));
     last = now;
-    update(dt);
+    while (elapsed >= step) {
+      update(step);
+      elapsed -= step;
+    }
     renderer.render(scene, camera);
     if (animation || now < until) raf = requestAnimationFrame(paint);
   }
@@ -115,19 +139,50 @@ export function createPreview(canvas: HTMLCanvasElement) {
       }
       release();
       avatar = vrm;
+      backHair.clear();
+      // Hide only visible, separate rear hair meshes in the inspection view.
+      // Keep joint transforms, colliders and all export buffers untouched.
+      vrm.scene.traverseVisible(obj => {
+        if (!/hair.*(?:back|rear)|(?:back|rear).*hair/i.test(obj.name)) return;
+        obj.traverseVisible(child => { if ('isMesh' in child) backHair.add(child); });
+      });
+      showLayers();
+      elapsed = 0;
       scene.add(vrm.scene);
       vrm.scene.updateMatrixWorld(true);
       vrm.humanoid.getRawBoneNode('head')!.getWorldPosition(anchor);
+      // Accessor bounds are available before the first render. Account for
+      // tall hair without scanning every skinned vertex on each slider input.
+      const bounds = new Box3();
+      height = anchor.y;
+      vrm.scene.traverseVisible(obj => {
+        if (obj instanceof Mesh && obj.geometry.boundingBox)
+          height = Math.max(height, bounds.copy(obj.geometry.boundingBox).applyMatrix4(obj.matrixWorld).max.y);
+      });
+      if (height <= anchor.y || height > 1.6 * anchor.y) height = anchor.y * 1.1;
+      vrm.humanoid.getRawBoneNode('hips')!.getWorldPosition(hips);
+      const torso = vrm.humanoid.getRawBoneNode('chest') || vrm.humanoid.getRawBoneNode('spine');
+      if (torso) torso.getWorldPosition(chest);
+      else chest.copy(hips).lerp(anchor, .58);
       cameraPose();
       update(0);
+      vrm.scene.updateMatrixWorld(true);
       vrm.springBoneManager?.reset();
       request(800);
       return gltf.parser.json.extensions.VRMC_springBone?.springs?.length ?? 0;
     },
+    canClearHood() { return backHair.size > 0; },
+    clearHood(value: boolean) { clearHood = value; showLayers(); },
     angle(a: number, p = 0) { yaw = a; pitch = p; cameraPose(); request(); },
-    frame(full: boolean) { body = full; zoom = 1; cameraPose(); request(); },
+    focus(part: Detail) {
+      detail = part; zoom = 1; showLayers();
+      yaw = part === 'hair' || part === 'hood' ? Math.PI : 0;
+      pitch = 0; cameraPose(); request();
+    },
+    frame(full: boolean) { detail = undefined; showLayers(); body = full; zoom = 1; cameraPose(); request(); },
     scale,
-    expression(name: string, mouth: string) { expr = name; vowel = mouth; request(); },
+    expression(name: string, mouth: string) { expr = name; vowel = mouth; request(60); },
+    step(enabled: boolean) { stride = enabled ? .18 : 0; request(200); },
     animate(play: boolean) { animation = play; phase = 0; request(1100); },
     track(value?: FaceFrame) { live = value; request(300); },
     close() {

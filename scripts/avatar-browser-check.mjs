@@ -59,7 +59,7 @@ try {
     else pair[0](result);
   };
   await call('Runtime.enable');
-  const loadJSON = async (field, file) => {
+  const loadFile = async (field, file) => {
     const { result } = await call('Runtime.evaluate', { expression: 'lab("' + field + '")' });
     await call('DOM.setFileInputFiles', { objectId: result.objectId, files: [file] });
   };
@@ -120,16 +120,16 @@ try {
   await js('lab("reset").click()');
   await ready();
   assert.equal(await js('lab("fringe").value'), '0');
-  await loadJSON('json', resolve(dir, 'LabTest.avatar.json'));
+  await loadFile('json', resolve(dir, 'LabTest.avatar.json'));
   await waitFor(() => js('lab("fringe").value === "0.4"'), 'restored settings');
   await ready();
-  await loadJSON('profile', resolve('examples/head-packs/lantern.motion.json'));
+  await loadFile('profile', resolve('examples/head-packs/lantern.motion.json'));
   await waitFor(() => js('!lab("auto-profile").disabled'), 'custom region file');
   await ready();
   assert.match(await js('lab("stats").textContent'), /^1[34]\b/);
   const hair = resolve(dir, 'hair-only.json');
   writeFileSync(hair, JSON.stringify({ regions: [{ material: 'Head · Hair', role: 'hair' }] }));
-  await loadJSON('profile', hair);
+  await loadFile('profile', hair);
   await waitFor(() => js('lab("profile-status").textContent.startsWith("1 ")'), 'hair only profile');
   await ready();
   assert.match(await js('lab("stats").textContent'), /^6\b/);
@@ -151,6 +151,22 @@ try {
   assert.equal(await js('lab("stop").hidden'), false);
   await js('lab("tabs").children[0].click()');
   assert.equal(await js('localTracker.closed'), true);
+  const exported = resolve(dir, 'LabTest.vrm');
+  await loadFile('avatar', exported);
+  await waitFor(() => js('lab("title").readOnly && lab("variants").children.length === 2'), 'authored VRM');
+  await ready();
+  await js('lab("tabs").children[1].click()');
+  const initial = await js('parseInt(lab("stats").textContent,10)');
+  assert.ok(initial > 10);
+  await js('lab("part-hair").value=0;lab("part-hair").dispatchEvent(new Event("input"))');
+  await ready();
+  assert.ok(await js('parseInt(lab("stats").textContent,10)') < initial);
+  await js('lab("presets").children[1].click()');
+  await ready();
+  assert.equal(await js('parseInt(lab("stats").textContent,10)'), initial);
+  await js('lab("variants").firstElementChild.click()');
+  await ready();
+  assert.equal(await js('lab("title").readOnly'), false);
   await js('lab("close").click()');
   await waitFor(() => js('!document.querySelector("#ara-avatar-lab")'), 'resource cleanup');
   assert.equal(await js('JSON.stringify(ara.store.params) === window.original'),true);
