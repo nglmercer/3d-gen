@@ -1,6 +1,6 @@
 {
   "Atelier": {
-    "sha256": "85821fd76607f0c3746e5d0face41d0dc8c3070bcbc2d751e8b4043252bd9795",
+    "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
     "triangles": {
       "cape": 9120,
       "braid": 4940,
@@ -1865,7 +1865,7 @@
     ]
   },
   "Lirio": {
-    "sha256": "8a2d7d26483d93b2a6937b38e19106807921101aec33e212f758a25c86287014",
+    "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
     "triangles": {
       "cape": 9120,
       "braid": 4940,

@@ -44,20 +44,39 @@ La siguiente comparación usa las mismas claves y el mismo patrón. Cada control
 | Área del codo derecho en Wave a 0,60 s | 84,85 % | 99,70 % | 84,92 % | 99,68 % |
 | Volumen local del codo derecho en esa misma clave | 74,32 % | 93,59 % | 74,58 % | 94,21 % |
 | Menor volumen local de codo en ambas mangas y todos los clips | 65,17 % | 90,74 % | 65,01 % | 91,50 % |
-| Máximo percentil 95 de longitud relativa de aristas del galón | 2,2456 | 1,0243 | 2,1353 | 1,0207 |
-| Rayos con piel visible | 3.721 | 0 | 5.616 | 0 |
+| Máximo percentil 95 de longitud relativa de aristas del galón | 2,5230 | 1,0339 | 2,4329 | 1,0403 |
+| Rayos con piel visible | 3.721 | 0 | 5.492 | 0 |
 | Rayos sin tela | 0 | 0 | 0 | 0 |
+
+### Comprobación de la capa con los brazos elevados
+
+El clip Cheer pertenece solo al ensayo. Se revisaron por separado sus 25 claves en ambos cuerpos con las cinco parejas de superficies de `capa.py`. No se detectaron intersecciones de las mangas con la capa, el ribete o el forro, ni de la capa con el forro o la levita. La comprobación de los cinco clips de entrega se conserva en [capa.json](capa.json).
+
+### Guantes en la pose de referencia
+
+Con Blender se puede repetir el control de los dos GLB de entrega desde la raíz de Ara.
+
+```sh
+blender -b --factory-startup -t 1 --python-exit-code 1 --python examples/atelier/diagnostico/guantes.py
+```
+
+El programa comprueba que las matrices de la pose Reference sean constantes. En los cuatro guantes se encontraron cero cruces entre triángulos sin vértices en común y cero cruces con el uniforme. Para cada mano se calculó la distancia desde cada vértice del guante al triángulo más próximo de la falda. La tabla muestra el mínimo de esas muestras. Las aristas pueden acercarse más entre vértices.
+
+| Distancia a la falda | Atelier | Lirio |
+|---|---:|---:|
+| Mano izquierda | 41,84 mm | 41,86 mm |
+| Mano derecha | 41,15 mm | 42,61 mm |
 
 ### Archivos verificados
 
 | Receta | GLB | SHA-256 |
 |---|---|---|
-| Atelier | Entrega | `85821fd76607f0c3746e5d0face41d0dc8c3070bcbc2d751e8b4043252bd9795` |
-| Atelier | Ensayo con Cheer | `4939d4d9c1c721f73833f40413255f8e6ddeaed46d2c53d2ff1390853522c470` |
-| Atelier | Control | `dc8bb87d4b7c80f2ee10174495dc53076d3bffdfa4b3f07388debef777e4fd33` |
-| Lirio | Entrega | `8a2d7d26483d93b2a6937b38e19106807921101aec33e212f758a25c86287014` |
-| Lirio | Ensayo con Cheer | `895bd5a3fe96927194de9058e6929285b4355c263521d3606bf09fd1f2a21212` |
-| Lirio | Control | `5d3e64176947b5a89ef75ef17a7ab4257cad3f60af2cb4d136b1711080f8d4bf` |
+| Atelier | Entrega | `5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965` |
+| Atelier | Ensayo con Cheer | `beeaf55d587269c3b81d53acac9b23231c73987109fb47db6155fb0a69f29965` |
+| Atelier | Control | `c5cab9c26b7eae4c773907a848222000ef782a08f834150238c4c43690eec0ce` |
+| Lirio | Entrega | `4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890` |
+| Lirio | Ensayo con Cheer | `e429a2c55677a92daf731815fff0f8d96529849da77dab57e5fc34fd6a8cafaf` |
+| Lirio | Control | `11384fb52a69af6ff1e450d4dc38d43b3d2f31caad0ae4f0d20947a3dcc44270` |
 
 ## Cómo se obtiene el ajuste
 

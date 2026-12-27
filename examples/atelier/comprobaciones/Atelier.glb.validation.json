@@ -2,7 +2,7 @@
   "uri": "Atelier.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-26T19:42:29.078Z",
+  "validatedAt": "2026-12-27T00:59:54.809Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 2,
@@ -35,7 +35,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 17261068
+        "byteLength": 19111820
       },
       {
         "pointer": "/images/0",
@@ -68,8 +68,8 @@
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
-          "width": 1024,
-          "height": 1024,
+          "width": 2048,
+          "height": 2048,
           "format": "rgb",
           "primaries": "srgb",
           "transfer": "srgb",
@@ -129,17 +129,18 @@
         }
       }
     ],
-    "animationCount": 4,
+    "animationCount": 5,
     "materialCount": 7,
     "hasMorphTargets": true,
     "hasSkins": true,
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 7,
-    "totalVertexCount": 1306179,
-    "totalTriangleCount": 348094,
+    "totalVertexCount": 1332562,
+    "totalTriangleCount": 354966,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 5
-  }
+  },
+  "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965"
 }

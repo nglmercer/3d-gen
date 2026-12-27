@@ -1,9 +1,9 @@
 {
-  "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+  "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
   "three": "186",
   "clip": "Run",
   "panel": 82,
-  "vertices": 25916,
+  "vertices": 25978,
   "method": "Direct sample vs different pose histories ending at identical joint matrices. Distances in mesh space. SkirtLegs CPU, no GPU readback. Held means repeated evaluation of one pose. No wall-clock integration.",
   "rows": [
     {
@@ -17,10 +17,10 @@
         0.3666666666666667,
         0.4
       ],
-      "approachMaxMm": 32.4520703,
+      "approachMaxMm": 26.74862,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 41.5469368
+      "araVsGlbMaxMm": 12.739285
     },
     {
       "t": 0.4,
@@ -31,10 +31,10 @@
         0.41000000000000003,
         0.4
       ],
-      "approachMaxMm": 6.8731968,
+      "approachMaxMm": 4.7981123,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 41.5469368
+      "araVsGlbMaxMm": 12.739285
     },
     {
       "t": 0.4,
@@ -46,10 +46,10 @@
         0.15,
         0.4
       ],
-      "approachMaxMm": 201.909164,
+      "approachMaxMm": 94.5670235,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 41.5469368
+      "araVsGlbMaxMm": 12.739285
     },
     {
       "t": 0.4,
@@ -68,7 +68,7 @@
       "approachMaxMm": 0,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 41.5469368
+      "araVsGlbMaxMm": 12.739285
     },
     {
       "t": 0.7,
@@ -81,10 +81,10 @@
         0.6666666666666666,
         0.7
       ],
-      "approachMaxMm": 50.7292648,
+      "approachMaxMm": 42.7389798,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 23.7116145
+      "araVsGlbMaxMm": 7.5683992
     },
     {
       "t": 0.7,
@@ -95,10 +95,10 @@
         0.71,
         0.7
       ],
-      "approachMaxMm": 15.315987,
+      "approachMaxMm": 12.334602,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 23.7116145
+      "araVsGlbMaxMm": 7.5683992
     },
     {
       "t": 0.7,
@@ -110,10 +110,10 @@
         0.15,
         0.7
       ],
-      "approachMaxMm": 65.3552726,
+      "approachMaxMm": 63.3582089,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 23.7116145
+      "araVsGlbMaxMm": 7.5683992
     },
     {
       "t": 0.7,
@@ -132,7 +132,7 @@
       "approachMaxMm": 0,
       "glbMaxVsDirectMm": 0,
       "araMaxVsDirectMm": 0,
-      "araVsGlbMaxMm": 23.7116145
+      "araVsGlbMaxMm": 7.5683992
     }
   ]
 }

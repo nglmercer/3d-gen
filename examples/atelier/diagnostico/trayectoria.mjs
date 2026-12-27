@@ -1,5 +1,6 @@
 // Run with node --import tsx in the prepared Ara checkout. This reproduces the
 // viewer's SkirtLegs input directly from the GLB and its matching data file.
+import { panelAt } from '../src/panel.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -42,9 +43,9 @@ const g = dress.geometry,
   a = g.attributes,
   ids = new Set(g.index.array);
 const panel = Array.from(ids).filter(
-  (i) => Math.floor(16 * a.uv.getX(i)) + 16 * Math.floor(16 * a.uv.getY(i)) === 82,
+  (i) => panelAt(a.uv.getX(i),a.uv.getY(i)) === 82,
 );
-assert.equal(panel.length, 25916, 'Check the garment atlas and panel layout');
+assert.equal(panel.length, 419 * 62, 'Check the garment atlas and panel layout');
 const packed = inflateSync(Buffer.from(encoded, 'base64'));
 const hang = new Float32Array(packed.buffer, packed.byteOffset, packed.byteLength / 4);
 assert.equal(hang.length, a.position.count);

@@ -3,6 +3,7 @@
  * From the 3d-gen root, run node --import tsx examples/atelier/diagnostico/controles.mts.
  * No OBJ, recipe, export, pose or source data are modified.
  */
+import { panelAt } from '../src/panel.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -15,6 +16,7 @@ const { buildHuman } = await api('src/core/human');
 const { readCharacterSettings } = await api('src/app/character-file');
 const { registerPack } = await api('src/core/packs/index');
 const { skeletonDefs } = await api('src/core/rig/rig');
+const { tailorFigure } = await api('src/core/looks/anime/proportions');
 const { archFeet } = await api('src/core/garments/heels');
 const { applyTargets, targetWeights } = await api('src/core/morph');
 const { REGION } = await api('src/core/garments/body');
@@ -30,6 +32,8 @@ const torso = 'torso/torso-scale-horiz',
 assert(sliders.has(torso) && sliders.has(waist));
 const cases = [
   ['Atelier', {}],
+  ['Molde estándar', { animeProportions: 0 }],
+  ['Transición', { animeProportions: .5 }],
   ['Torso −1', { modifiers: { [torso]: -1 } }],
   ['Cintura +1', { modifiers: { [waist]: 1 } }],
   ['Proporciones 1', { proportions: 1 }],
@@ -49,6 +53,13 @@ function section(p, rig, beltCenter: number) {
   const c = applyTargets(lib, targetWeights(p, sliders));
   const { regions, faceVerts: f } = lib.base.arrays;
   archFeet(c, regions, lib.base.meta.joints, heel);
+  if (p.animeProportions) {
+    const joint = (name: string) => {
+      const ids = lib.base.meta.joints[name];
+      return [0,1,2].map(d => ids.reduce((sum, i) => sum + c[3*i+d],0) / ids.length);
+    };
+    tailorFigure(p.animeProportions, joint, c, []);
+  }
   const defs = skeletonDefs(lib, { type: p.rig, face: p.faceBones });
   const shifts = ['LeftUpLeg', 'RightUpLeg', 'LeftArm', 'RightArm'].map((name) => {
     const joint = defs.find((d) => d.name === name).head;
@@ -86,7 +97,7 @@ async function measure(name: string, changes: object) {
   assert.equal(rig.restPose, 'A');
   const g = m.groups.find((g) => m.materials[g.material].name === 'Dress');
   const ids = Array.from(new Set<number>(g.indices));
-  const cell = (i: number) => Math.floor(16 * m.uvs[2 * i]) + 16 * Math.floor(16 * (1 - m.uvs[2 * i + 1]));
+  const cell = (i: number) => panelAt(m.uvs[2 * i],1 - m.uvs[2 * i + 1]);
   const coord = (i: number, d = 0) => 1000 * m.positions[3 * i + d];
   const part = (cells: number[]) => ids.filter((i) => cells.includes(cell(i)));
   const width = (is: number[]) => span(is.map((i) => coord(i)));
@@ -120,10 +131,12 @@ for (const [name, settings] of cases) {
   samples.push(await measure(name, settings));
   console.log(samples.at(-1));
 }
-assert(
-  Math.abs(samples[0].beltMm - 288) < 2 && Math.abs(samples[0].skirtMm - 546) < 2,
-  'The pattern or pack layout has changed. Re-check the UV cell selection.',
-);
+// Compare independently decoded glTF surfaces against the in-memory build.
+const base = JSON.parse(readFileSync(resolve(dir, 'patron.json'), 'utf8')).dimensiones_mm.glb_reposo;
+for (const [measured, key] of [[samples[0].beltMm, 'cinturon'], [samples[0].skirtMm, 'falda_exterior'],
+  [samples[0].capeMm, 'capa_con_ribete_y_forro']] as const)
+  assert(Math.abs(measured - base[key].ancho) < .05, 'Rebuild patron.json and check UV selection for ' + key);
+assert(samples[0].beltMm < samples[2].beltMm && samples[2].beltMm < samples[1].beltMm);
 const result = { recipeSHA256: hash(recipe), packSHA256: hash(packText), pose: 'bind / A', samples };
 const dst = resolve(dir, 'controles.json');
 const text = JSON.stringify(result, null, 2) + '\n';
