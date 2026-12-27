@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import atelier as a
+from atlas import paint_panel
 
 def pigments(m):
     """Color sRGB en cada esquina, con las costuras de la seda en islas distintas."""
@@ -53,17 +54,26 @@ def chart(c):
 
 def obj(path,parts):
     cells = max(2,2**math.ceil(math.log2(math.sqrt(len(parts)))))
-    plan = {'rows':cells,'ramps':[]}
+    spatial = path.stem=='uniforme'
+    if spatial:
+        assert cells == 16 and len(parts) <= 192
+    plan = {'rows':cells,'tile':128 if spatial else 64,'ramps':[],'panels':[]}
     lines=['# Aster · Ara. Metres, +Y up, +Z front.']
     start=1
     texels={}
     error=0
     for k,ob in enumerate(parts):
         m=ob.data
-        local,gradient,delta=chart(pigments(m))
+        colors=pigments(m)
+        local,gradient,delta=chart(colors)
         plan['ramps'].append(gradient)
-        error+=delta*len(m.vertices)
-        uv=(np.array([k%cells,k//cells])+.31+.38*local)/cells
+        panel=paint_panel(k,m,colors) if spatial else None
+        if panel is not None:
+            uv,tex=panel
+            plan['panels'].append(tex)
+        else:
+            error+=delta*len(m.vertices)
+            uv=(np.array([k%cells,k//cells])+.31+.38*local)/cells
         lines.append('o part_%03d'%k)
         for v in m.vertices:
             x,y,z=ob.matrix_world@v.co
@@ -79,6 +89,8 @@ def obj(path,parts):
             tokens=['%d/%d'%(start+vi,material[li]) for vi,li in zip(p.vertices,p.loop_indices)]
             lines.append('f '+' '.join(tokens))
         start+=len(m.vertices)
+    if spatial:
+        assert [p['id'] for p in plan['panels']]==[34,42,82,157,163]
     path.write_text('\n'.join(lines)+'\n')
     assert 0<start-1<=120000 and path.stat().st_size<=12000000
     path.with_suffix('.ramps.json').write_text(json.dumps(plan))

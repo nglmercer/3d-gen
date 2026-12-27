@@ -51,8 +51,8 @@ def visible_obj(tipo):
 
 body, rig = visible_obj('MESH'), visible_obj('ARMATURE')
 keys = body.data.shape_keys
-assert len(keys.key_blocks) == 35 and len(rig.data.bones) >= 69
-assert all(action in bpy.data.actions for action in ('Idle','Walk','Run','Wave'))
+assert len(keys.key_blocks) == 35 and len(rig.data.bones) == 89
+assert all(action in bpy.data.actions for action in ('Idle','Walk','Run','Wave','Reference'))
 assert len(body.data.polygons) == triangulos_glb(), len(body.data.polygons)
 # El importador crea un pequeño objeto auxiliar para las formas de los huesos.
 for ob in s.objects:
@@ -128,7 +128,7 @@ def editable():
     nota.write("""Aster · Camelia
 Modelo importado de Atelier.glb, generado con la rama feat/anime-style de Ara.
 Espacio para reproducir Idle. Teclado numérico 0 para salir de cámara.
-En el editor de acciones del esqueleto puedes elegir Idle, Walk, Run o Wave.
+En el editor de acciones del esqueleto puedes elegir Reference, Idle, Walk, Run o Wave.
 Asigna la misma acción a las claves de forma de la malla si quieres sus gestos sincronizados.
 Con la malla seleccionada, Datos > Claves de forma contiene los 34 controles.
 Los materiales de la cabeza y del paquete llevan el claro y oscuro en la textura.
@@ -159,6 +159,9 @@ def movie():
     s.cycles.use_denoising=os.environ.get('LIMPIAR','0')=='1'
     s.cycles.max_bounces=1
     s.render.image_settings.compression=12
+    # Walk termina en una fracción de fotograma. Usar la duración de cada
+    # acción importada evita un salto al repetir el ciclo.
+    periods = {a.name: a.frame_range[1] for a in bpy.data.actions}
     prev=''
     def easy(t):
         return t*t*(3-2*t)
@@ -176,23 +179,23 @@ def movie():
             frame(-32+67*easy(t),1.482-.04*t,.55+.16*easy(t),1.5)
         elif i < 192:
             t=(i-72)/119
-            name='Idle'
-            time=((i-72)*30/24+9)%96
+            name='Reference'
+            time=0.
             frame(360*easy(t),.846,1.845,2.5)
         elif i < 240:
             t=(i-192)/47
             name='Walk'
-            time=((i-192)*30/24+5)%32
+            time=((i-192)*30/24+5)%periods['Walk']
             frame(78-48*easy(t),.85,1.86,1.25)
         elif i < 288:
             t=(i-240)/47
             name='Run'
-            time=((i-240)*30/24+3)%22
+            time=((i-240)*30/24+3)%periods['Run']
             frame(10+57*easy(t),.865,1.91,1.45)
         else:
             t=(i-288)/47
             name='Wave'
-            time=min(47.,(i-288)*30/24)
+            time=min(periods['Wave'], (i-288)*30/24)
             frame(15-16*easy(t),1.241,1.135,1.1,-.057)
         if prev!=name:
             clip(name)

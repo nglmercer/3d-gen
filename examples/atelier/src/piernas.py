@@ -312,9 +312,9 @@ def _tip(a):
 
 def _welt(a, v):
     """Reflejo interrumpido de una cinta de latón."""
-    gleam = .4+.33*sin(a*5.1+.2+v*.02)+.18*cos(8*a-.6)
-    c = mix("ad7044", "ffe99b", gleam)
-    return mix(c,"fff4bf",.69*_light(a,.045,.34))
+    gleam = .62+.27*sin(a*5+.2+v*.02)+.2*cos(8*a-.6)
+    c = mix("b97c3c", "ffdf82", gleam)
+    return mix(c,"fff4bf",.78*_light(a,.045,.34)+.45*_light(a,1.8,.24))
 
 
 def _leather(a, h, v, side):
@@ -343,8 +343,24 @@ def _leather(a, h, v, side):
     toe = _s(-38,-59,v)
     c = mix(c, "474157", (.71+.2*cos(p))*toe)
     c = mix(c, "161424", .48*toe*_s(982,993,h))
-    c = mix(c, "89798d", toe*.34*_light(a,.10,.43))
-    c = mix(c, "e5d4dc", .48*_gauss(h,986.25,2.6)*_light(a,.115,.11))
+    # La luz de estudio se refleja en planos quebrados del cuero curvado.
+    # Respetar el ángulo polar de la pala mantiene los trazos pegados al pie.
+    tall = _gauss(h, 934, 28)
+    arc = .76 + .009*(h-930) + .05*sin(h*.2)
+    shine = .24*_light(a,arc,.15)*tall + .11*_light(a,arc+.18,.31)*tall
+    shine += .22*_light(a,2.07-.007*(h-925),.135)*_gauss(h,931,18)
+    shine += .24*_light(a,1.74,.19)*_gauss(h,877,12)
+    shine += .27*_light(a,.04,.075)*_gauss(h,882,8)
+    shine += .33*_light(a,pi,.095)*_gauss(h,936,12)
+    shine += .32*_light(a,-.48-.005*(h-929),.145)*tall
+    c = mix(c,"96869f",shine)
+    # Una arista de luz clara y otra oscura definen la curva del pliegue.
+    seam = h-913.4-2.2*sin(3*p-.6)
+    c = mix(c,"241c33",.51*_gauss(seam,1.42,1.1)*_light(a,.24,.71))
+    c = mix(c,"ada0b6",.34*_gauss(seam,-.57,1.05)*_light(a,.26,.49))
+    c = mix(c, "99889f", toe*.33*_light(a,.10,.43))
+    c = mix(c, "ead9df", .62*_gauss(h,986.25,2.25)*_light(a,.115,.11))
+    c = mix(c, "b6a0b9", .42*toe*_gauss(h,976,2.1)*_light(a,.42,.43))
     c = mix(c, "b5aec0", .24*toe*_gauss(h,978,3.2)*_light(a,-.5,.32))
     return c
 
@@ -430,8 +446,8 @@ class _Boot:
     def sole(self):
         rows=[]
         for z,b,c in [(-.88,-.76,"1a1726"),(-.79,.05,"151323"),(-.19,.42,"2f2530"),
-                      (.28,.63,"5c453d"),(.43,.77,"f6d38e"),(.88,.94,"fff2bd"),
-                      (1.6,.98,None),(2.28,.96,None),(2.63,.88,"98653e"),
+                      (.05,.63,"97532f"),(.19,.77,"f6d38e"),(.76,.94,"fff2bd"),
+                      (1.6,.98,None),(2.5,.96,None),(2.83,.88,"98653e"),
                       (2.94,.87,"251d2c"),(3.4,.92,"171420"),(4.0,1.05,"363043"),
                       (5.1,1.05,"2b2431"),(6.2,.99,"211d2c"),(6.9,.6,"14111d"),
                       (7.3,-.2,"1e1925")]:
@@ -484,9 +500,15 @@ class _Boot:
             rows.append(row)
         _rings("Tacón"+self.label,rows)
 
-    def _belt(self,a,z,b=0):
+    def _belt(self,a,z,b=0,metal=False):
         h = 899.45 + 1.4*sin(a) + 1.3*cos(2*a) - .28*sin(3*a) + z
-        return self.world(_shaft(a,h,1.28+b))
+        # La correa dobla su espesor bajo el cierre. Con el marco combado
+        # deja ver los dos cantos de latón al girar desde el frente a la nuca.
+        vuelta = 1.37*_light(a,pi/2,.36)
+        if not metal:
+            vuelta += 2.17*_light(a,pi/2,.24)
+            vuelta *= _s(-1.1,.38,b)
+        return self.world(_shaft(a,h,1.28+b+vuelta))
 
     def belt(self):
         rows=[]
@@ -499,14 +521,17 @@ class _Boot:
             for a in self.angles:
                 light = _light(a,.025,.31)+.69*_light(a,pi,.25)+.43*_light(a,-1.1,.17)
                 glow = .68*_light(a,1.75,.23)+.49*_light(a,2.54,.13)
-                paint=mix("292737","71677c",.05+.56*light+.46*glow)
+                paint=mix("242233","8b7c97",.03+.49*light+.45*glow)
+                paint=mix(paint,"25202f",.75*_light(a,pi/2,.24))
                 row.append((self._belt(a,z,b),c or paint))
             rows.append(row)
         _rings("Correa"+self.label,rows,loop=True)
 
     def _buckle(self,x,z,b):
-        a = radians(65) + x/21
-        return self._belt(a,z,b+.79)
+        # El centro de la hebilla cae en el cuarto exterior, ligeramente
+        # detrás de la costura de la caña. En planta la pala apunta a 0°.
+        a = radians(91) + x/18.65
+        return self._belt(a,z,b+1.19+.61*_gauss(x,0,5),metal=True)
 
     def buckle(self):
         # Marco redondeado de sección biselada. El gradiente simula el reflejo
@@ -531,8 +556,8 @@ class _Boot:
                     coords.extend((x0-sx*11.4*i/7,z0) for i in range(1,7))
             for x,z in coords:
                 warm = .56+.21*cos(x*.61+z*.39)+.32*cos(x*.49-z*.23)-.018*z
-                color = mix("b26035","ffe89d",warm)
-                color = mix(color,"fff1b4",.87*lit)
+                color = mix("97552e","ffdf8c",warm)
+                color = mix(color,"fff1b4",.92*lit)
                 color = mix(color,"fffbe2",.97*_gauss(x,-6.85,1.95)*_gauss(z,-5,2.8))
                 row.append((self._buckle(x,z,out),base or color))
             rows.append(row)
@@ -586,21 +611,21 @@ class _Boot:
         # Interrupciones en los pliegues que nacen bajo la correa.
         self.light_stroke("Pliegue",[
             (-1.28,-.18,.01,.0),(-1.16,-.16,.069,.12),(-.98,-.062,.11,.25),
-            (-.85,.085,.069,.29),(-.73,.25,.009,.1)],"c7b3c7")
+            (-.85,.085,.1,.46),(-.73,.25,.009,.1)],"c7b3c7")
         self.light_stroke("Empeine",[
-            (-.56,.37,.012,.01),(-.35,.24,.10,.15),(-.18,.11,.155,.26),
-            (.0,.062,.18,.32),(.21,.038,.105,.35),(.39,.006,.088,.24),
-            (.87,.003,.106,.13),(1.6,.015,.121,.16),(2.4,.021,.11,.14),
+            (-.56,.37,.012,.01),(-.35,.24,.10,.15),(-.18,.11,.166,.41),
+            (.0,.062,.18,.46),(.21,.038,.105,.47),(.39,.006,.088,.24),
+            (.87,.003,.106,.19),(1.6,.015,.121,.16),(2.4,.021,.11,.21),
             (3.37,.065,.065,.20),(3.76,.128,.025,.05),(3.92,.19,.01,.0)],"e0cbd7")
         self.light_stroke("Contrafuerte",[
-            (-.35,3.108,.016,.04),(.55,3.127,.053,.2),(1.58,3.18,.12,.41),
-            (2.16,3.19,.13,.33),(2.58,3.166,.079,.16),(3.06,3.15,.015,.03)],"c8aec5")
+            (-.35,3.108,.016,.04),(.55,3.127,.053,.2),(1.58,3.18,.14,.55),
+            (2.16,3.19,.14,.41),(2.58,3.166,.079,.16),(3.06,3.15,.015,.03)],"c8aec5")
         self.light_stroke("Bisel exterior",[
-            (.45,1.57,.01,.03),(1.31,1.55,.041,.14),(2.78,1.54,.054,.12),
-            (3.6,1.513,.063,.15),(4.32,1.49,.006,.0)],"b0a0b8")
+            (.45,.98,.01,.01),(1.31,.77,.059,.17),(2.78,.71,.113,.25),
+            (3.6,.58,.09,.18),(4.32,.45,.006,.0)],"c6abc0")
         self.light_stroke("Brillo de la puntera",[
-            (7.18,.137,.008,.01),(7.40,.126,.037,.39),(7.7,.104,.055,.74),
-            (7.91,.089,.046,.62),(8.1,.086,.025,.27),(8.42,.102,.006,.02)],"fff5f4")
+            (7.18,.151,.008,.01),(7.40,.129,.052,.39),(7.7,.104,.071,.74),
+            (7.91,.089,.051,.62),(8.1,.086,.035,.27),(8.42,.102,.006,.02)],"fff5f4")
 
     def stitching(self, pairs):
         """Agrupar las puntadas de una bota en una sola malla de hilo."""
@@ -611,11 +636,11 @@ class _Boot:
             u=ax.orthogonal().normalized()
             v=ax.cross(u)
             start=len(verts)
-            for scale,r in [(0,.065),(.18,.116),(.82,.116),(1,.065)]:
+            for scale,r in [(0,.106),(.18,.18),(.82,.18),(1,.106)]:
                 for theta in _samples(5):
                     coords=a.lerp(b,scale)+r*(u*cos(theta)+v*sin(theta))
                     verts.append(coords)
-                    colors.append(mix("514655","948498",.5-.5*sin(theta)))
+                    colors.append(mix("564041","dfb979",.55-.45*sin(theta)))
             for j in range(3):
                 for k in range(5):
                     m=start+5*j+k

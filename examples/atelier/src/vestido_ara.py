@@ -101,6 +101,31 @@ def _ajustar(p, nombre, hombro):
         # sobresale ligeramente respecto del cilindro del brazo.
         sisa = np.exp(-((Y-1250)/36)**2)*_suelta((np.abs(X)-121)/34)
         Z -= 12*sisa*_suelta((10-Z)/46)
+        # Asentar el borde de la vista dentro de la capa. Mantener el
+        # contorno inferior y toda la costura posterior de la sisa.
+        vista = _suelta((Y-1210)/75)*_suelta((np.abs(X)-71)/64)
+        X *= 1-.058*vista
+        Z = 14+(Z-14)*(1-.165*vista)
+        # Holgura local bajo la clavícula al rotar el brazo hacia arriba.
+        sisa_frente = np.exp(-((np.abs(X)-155)/28)**2 - ((Y-1250)/34)**2)
+        Z += 22*sisa_frente*_suelta((Z-40)/30)
+    # En perfil el delantero cae recto. Recoger el vuelo de la espalda
+    # gradualmente, dejando margen para los glúteos y el muslo flexionado.
+    vuelo = _suelta((h-352)/62)
+    Z += vuelo*(5-.145*np.minimum(0, Z+10))
+    X *= 1-.016*_suelta((h-401)/88)
+    # Ajustar la diagonal del vuelo. Las tablas, su vuelta, la enagua y el
+    # bordado comparten esta sección. Se conservan los dos radios principales.
+    # La mitad trasera deja libre la vuelta de la enagua al caminar.
+    atras = _suelta((6-Z)/55)
+    Z += 12*vuelo*(1-.9*atras)
+    trasero = Z-32
+    diagonal = 2*X*trasero/(X**2+trasero**2+1)
+    borde = _suelta((h-365)/85)
+    margen = 1-atras*(1-.85*_suelta((h-452)/49))
+    entalle = .132*borde*margen*((diagonal**2+.004)**.64-.004**.64)
+    X *= 1-entalle
+    Z -= trasero*entalle
     if nombre.startswith('Broche'):
         X = 2.02*x
         Y += .48*(169-h)
@@ -135,26 +160,61 @@ def _ajustar(p, nombre, hombro):
         Z += union*(Zc-Z)
         # Holgura sobre la cabeza del húmero al dejar caer el brazo.
         Y += 6.8*np.exp(-((Y-1340)/24)**2)*_suelta((np.abs(X)-79)/42)
+        # Una esclavina corta debe caer sobre la parte alta del brazo.
+        # El extremo de la copa se recoge unas tallas y el forro lo acompaña.
+        borde=_suelta((np.abs(x)-41)/64)
+        X *= 1-.21*borde
+        Z = 12+(Z-12)*(1-.177*borde)
+        Y += (12-22*_suelta((h-197)/48))*borde
+        # Alargar el frente de la gola sin doblar el faldón de la espalda.
+        Y -= 4*_suelta((h-152)/18)*_suelta((201-h)/26)
+        # Darle al remate exterior una caída recta sobre el brazo.
+        caída = _suelta((np.abs(x)-47)/41)*_suelta((h-198)/36)
+        Y -= 6*caída
+        # Holgura para el delantero de la sisa cuando la clavícula gira.
+        Z += 31*np.exp(-((Y-1256)/55)**2-((np.abs(X)-161)/61)**2)*_suelta((Z-39)/49)
+        # Redondear la base trasera de la gola sobre los omóplatos.
+        Z -= 12*np.exp(-((np.abs(X)-88)/40)**2 - ((Y-1330)/27)**2)*_suelta((-Z-17)/24)
+        # Guiar el galón con dos quiebros cortos, uno a cada lado del brazo.
+        ala = np.abs(x)
+        sesgo = _suelta((h-192)/23)
+        frente = _suelta((7-y)/15)
+        Y -= 13*np.exp(-((ala-81)/12)**2)*frente*sesgo
+        Y += 18*np.exp(-((ala-82)/17)**2)*_suelta((y-21)/17)*sesgo
+        Y += 10*_suelta((ala-88)/29)*_suelta((h-212)/33)
+        Z -= .29*(Z-12)*_suelta((ala-67)/33)*_suelta((h-180)/40)*frente
+        Z -= 5*_suelta((h-180)/15)*np.exp(-((ala-43)/10)**2)*frente
+        # Meter el ribete posterior en la costura de la gola. Durante la zancada
+        # la clavícula lo levanta más que al raso de la esclavina.
+        if nombre.startswith('Gola · solapa'):
+            Y -= 16*_suelta(y/12)
+    motivo = nombre.startswith(('Espalda · rosa', 'Espalda · lucero', 'Espalda · hilo de plata'))
+    if motivo or nombre.startswith(('Esclavina', 'Hombrera')):
+        # En la espalda recoger también el forro y el bordado sobre los omóplatos.
+        recogido = _suelta((h-168)/58)*_suelta((y-6)/31)
+        Z -= (.13+.26*_suelta((np.abs(x)-9)/37))*(Z-12)*recogido
+        if motivo:
+            Z -= 1.0
         if nombre.startswith('Esclavina · forro petróleo'):
-            Z -= 4.8*_suelta((Z-57)/32)
+            X *= .986
+            Y -= 2.3
+            Z = 12+(Z-12)*.954
+            # Dejar hueco en la curva posterior durante la torsión de la marcha.
+            Z += 3.5*_suelta((-Z-85)/45)*np.exp(-((np.abs(X)-100)/65)**2)
     return np.stack((X,-Z,Y), axis=1)*.001
 
 
 def _aberturas(malla, costura):
-    """Cortar las sisas bajo la copa de las mangas y abrir cuello y cintura."""
+    """Conservar la vista de tela bajo las dos sisas al levantar los brazos."""
     bm = bmesh.new()
     bm.from_mesh(malla)
-    fuera = []
-    for vert in bm.verts:
-        x, y, h = vert.co*1000
+    # La vista sube en la espalda para que, al levantarse la esclavina,
+    # la abertura entre ésta y el cuello siga cubierta desde abajo.
+    def limite(v):
         if costura:
-            eliminar = h>1216
-        else:
-            lateral = .736*(abs(x)-156) + .677*(h-1271)
-            radio = np.hypot(lateral,(y+21)*.90)
-            eliminar = (h>1315 or (abs(x)>122 and h>1198 and radio<41))
-        if eliminar:
-            fuera.append(vert)
+            return 1.216
+        return 1.315 + .024 * patron.ease((v.co.y-.008)/.032)
+    fuera = [v for v in bm.verts if v.co.z > limite(v)]
     bmesh.ops.delete(bm, geom=fuera, context='VERTS')
     bmesh.ops.delete(bm, geom=[e for e in bm.edges if e.is_wire], context='EDGES')
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')

@@ -354,12 +354,10 @@ def coat():
         grid('Esclavina · doble vivo',us,vs,hem)
         # Forro, que asoma en las comisuras sobre la manga.
         def lining(u,t):
-            p=cape(s,u,1.01,-.15)
-            q=cape(s,u,.55,-2.0)
-            open_side=ease((u-8.1)*.52)*ease((15.7-u)*.63)
-            x=lerp(p[0],q[0],t*.85)
-            y=lerp(p[1],q[1],t*.83)-3.2*t*ease((u-11.7)*.7)
-            h=lerp(p[2],q[2],t*t*t)+1.12+(9.15*open_side+1.2)*sin(pi*t)
+            # Volver por dentro de la misma superficie. Una cuerda recta
+            # entre los dos cantos podría asomar a través de la curvatura.
+            x,y,h=cape(s,u,1.017-.32*t,-.59-.65*t)
+            h+=1.4+2.8*ease((u-8.1)*.52)*ease((15.7-u)*.63)*sin(pi*t)
             col=grad(t,[(0,BLACK),(.11,'11202c'),(.4,'184052'),(.72,'0b2632'),(1,'0d131f')])
             return (x,y,h),shade(col,.86+.1*cos(1.75*u))
         grid('Esclavina · forro petróleo',us,seq(7),lining)
@@ -490,7 +488,7 @@ def skirtbase():
         i,j=key
         u,delta,brightness=PLEAT[j]
         base=(i+.164+.025*sin(i*3.64)+u)*tau/COUNT
-        hem=length(base)+1.35*sin(i*2.52)+.95*(.42-u)+delta*.25
+        hem=length(base)+.52*sin(i*2.52)+.41*(.42-u)+delta*.15
         dr,pad,c=row
         if dr<0:
             t=pad
@@ -498,8 +496,8 @@ def skirtbase():
         else:
             h=hem-dr
         t=sat((h-319)/181)
-        a=base+.022*sin(t*pi*.84+i*1.31)+.005*sin(i*2+t*pi*2)
-        ripple=(.41*sin(4.13*i+u*2.8+h*.04)+.41*sin(t*4* pi+i*2))*sin(t*pi)
+        a=base+.008*sin(t*pi*.84+i*1.31)+.0018*sin(i*2+t*pi*2)
+        ripple=(.28*sin(4.13*i+u*2.8+h*.04)+.31*sin(t*4* pi+i*2))*sin(t*pi)
         p=skirt(a,h,pad+ripple+delta*(.15+.85*t**.72)-1.4*ease((326-h)/7))
         b=.974+.047*sin(i*4.32)+.036*cos(i*2.2+.9*t)+.048*cos(a*8+t*1.5)
         if c is None:
@@ -533,10 +531,15 @@ def skirtbase():
         wave=sin(22*a-.2)
         t=ratio[0]
         end=length(a)+5.3+1.89*wave+1.28*sin(11*a+1.7)-1.16*sin(a)**2
-        # Evitar que el forro se asome por las tablas al ajustar el patrón a la jaula de Ara.
         h=lerp(456,end,t)
-        depth=-9.3+2.82*wave*(.3+.7*t)-1.42*cos(44*a-.63)
-        x,y,h=skirt(a,h,depth+ratio[1])
+        # Cota interior de las 22 tablas, incluido el retorno del galón.
+        # Compartimos su patrón polar. El frunce solo puede entrar más, nunca
+        # salir y cortar el retorno de una tabla al animar la rodilla.
+        deep=min(fold[1] for fold in PLEAT)
+        turn=min(pad for dr,pad,_ in rows if dr>=0)
+        envelope=deep*(.15+.85*sat((h-319)/181)**.72)+turn-.86
+        depth=envelope-2.55-1.28*(1-wave)*(.30+.70*t)-.48*(1+cos(44*a-.63))
+        x,y,h=skirt(a,h,depth+min(0,ratio[1]))
         col=ratio[2]
         k=.94+.338*wave+.36*cos(22*a+.86)-.19*fade(sin(a),0,.35)
         return (x,y,h),shade(col,k)
@@ -693,8 +696,8 @@ def belt_knot():
         def braid(n,turn,length,i):
             # Alternan las hebras de seda, iluminadas en la cresta.
             outward=sin(angles[i])*n.x-cos(angles[i])*n.y
-            lum=.19+.385*outward-.078*n.x-.163*n.y-.212*n.z+.05*sin(.49*length)
-            lum+=.164*sin(turn)-.21*fade(sin(.5*turn+.785),0,.317)
+            lum=.27+.324*outward-.066*n.x-.122*n.y-.194*n.z+.03*sin(.49*length)
+            lum+=.109*sin(turn)-.192*fade(sin(.5*turn+.785),0,.317)
             lum+=.069*fade(sin(.5*turn+.113),0,.21)
             return grad(lum,[(0,'241221'),(.18,'461728'),(.29,'6c1c29'),(.5,'9e2735'),
                              (.75,'da4647'),(.9,'ed6753'),(1.13,'ffae74')])
@@ -708,7 +711,7 @@ def belt_knot():
         (3,1.239,359.1,9.92),(4,1.16,364.9,9.15),(5,1.035,363.,8.13),
         (6,.914,354.6,7.6),(7,.864,344.7,6.41),(8,.812,338.4,6.16)],2.92,1.17)
     for i,a in enumerate((.564,.728)):
-        end=391.7+i*2.4
+        end=401.1+i*2.4
         strand('Lazada · caída',[(0,.779+.064*i,336,7.5),(1,.702+.106*i,352,8.5),
                (2,.629+.126*i,368,7.55),(3,a,end,7.68)],2.39,i)
         cy=skirt(a,end,7.68)
@@ -735,7 +738,7 @@ def bow():
         def ends(u,t,d=0):
             hh,xm,w=curve([(0,183,3.25,2.61),(.11,193,5.76,6.51),
                         (.32,208,10.,10.41),(.56,224,12.33,11.8),
-                        (.79,239,17.27,6.25),(1,255.8,22.94,.17)],t)
+                        (.79,234,15.63,6.83),(1,247.3,19.24,.17)],t)
             x=s*(xm+u*w+.62*sin(pi*t)*sin(u*3.55+8.18*t))
             h=hh+u*(1.09+2.26*sin(t*pi))*(1-t)+s*t*1.21
             # El revés se apoya en la camisa y las puntas se separan
@@ -763,10 +766,10 @@ def bow():
         border('Corbatín · filete de seda', [ends(-1,t,.04) for t in seq(25)]+[ends(1,t,.04) for t in seq(25,1,0)],'4d1624',.65)
         # Cantos superiores y nervio de las alas frontales.
         def wing(u,t,d=0):
-            x0,ww=curve([(0,3.1,1.38),(.3,9,6.44),(.64,17.35,10.18),(.89,23.46,10.07),(1,26.2,5.87)],t)
+            x0,ww=curve([(0,3.1,2.18),(.3,8,7.84),(.64,14.18,11.66),(.89,18.83,12.07),(1,20.4,7.77)],t)
             x=s*(x0-u*t*1.64+1.65*sin(pi*u)*t**2)
-            h=183.52-3.32*t+u*ww-.85*cos(pi*u)*sin(pi*t)
-            y=-43.2+5.8*t+1.83*cos(2*pi*u-.43*t)-1.74*fade(u,.09,.17)-3.05*sin(pi*t)
+            h=182.02-3.83*t+u*ww-.85*cos(pi*u)*sin(pi*t)
+            y=-44.95+2.37*t+1.59*cos(2*pi*u-.43*t)-1.74*fade(u,.09,.17)-3.05*sin(pi*t)
             y-=.68*(h-181.)
             return x,y-d,h
         def loop(u,t):
@@ -783,7 +786,7 @@ def bow():
             return offset(p,y=max(.35,6*sin(pi*t)*cos(pi*u/2))),shade('631c26',.84+.12*sin(4*u))
         grid('Corbatín · reverso',seq(7,-1,1),seq(9),underside)
         border('Corbatín · reflejo',[(*wing(.337-.122*cos(pi*t)-.103*sin(pi*t*1.65),t,.19),.53*sin((t-.41)*pi/.55)) for t in seq(14,.41,.96)],'f47959',.44)
-    ball('Corbatín · nudo',(0,-47.31,184.4),(6.46,5.32,7.28),'a62a30',18,11,
+    ball('Corbatín · nudo',(0,-48.12,182.8),(5.94,5.32,8.52),'a62a30',18,11,
          lambda x,y,h:grad(.43-.22*x-.19*y-.32*h+.12*cos(x*9),[(0,'451826'),(.35,'701122'),(.59,'ad2b34'),(.87,'db5242'),(1,'f7946d')]))
 
 def build():

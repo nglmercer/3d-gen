@@ -12,6 +12,7 @@
       "unlit": true,
       "slot": "dress",
       "flared": true,
+      "swingHem": true,
       "tags": [
         "Female",
         "Uniform"

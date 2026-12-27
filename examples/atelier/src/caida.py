@@ -38,14 +38,16 @@ mats = read(mesh.polygons, 'material_index', 1, np.int32).ravel()
 uv = read(mesh.uv_layers.active.data, 'uv', 2)[::3]
 # El patrón crea un atlas de 16x16. El pliegue exterior y la enagua tienen celdas propias.
 tiles = (16*uv[:,0]).astype(int) + 16*(16*(1-uv[:,1])).astype(int)
+tiles[(tiles >= 192) & (tiles % 16 < 8)] = 82
 dress = mats == names.index('Dress')
 outer = tri[dress & (tiles == 82)]
 inner = tri[dress & (tiles == 105)]
-legs = tri[(mats == names.index('Shoes')) & (rest[tri,2].max(axis=1) > .48)]
+legs = tri[(mats == names.index('Shoes')) & (rest[tri,2].max(axis=1) > .44)]
 assert len(outer)>25000 and len(inner)>2000 and len(legs)>100
 edges = np.unique(np.sort(np.concatenate([outer[:,[0,1]],outer[:,[1,2]],outer[:,[2,0]]]),axis=1),axis=0)
 length = lambda points,ab: np.linalg.norm(points[ab[:,0]]-points[ab[:,1]], axis=1)
-edges = edges[(rest[edges,2].max(axis=1)<.76) & (length(rest,edges)>.001)]
+limit = rest[outer, 2].min() + .117
+edges = edges[(rest[edges,2].max(axis=1)<limit) & (length(rest,edges)>.001)]
 before = length(rest,edges)
 dz = lambda points: points[edges[:,0],2]-points[edges[:,1],2]
 dz0=dz(rest)
@@ -54,22 +56,27 @@ def part(indices):
     ix, reindex = np.unique(indices.ravel(),return_inverse=True)
     faces = reindex.reshape(-1,3).tolist()
     return lambda points: BVHTree.FromPolygons(points[ix].tolist(),faces,all_triangles=True)
-leg_bvh, fabric_bvh, lining_bvh = map(part, [legs,outer,inner])
+gloves = tri[mats == names.index('Gloves')]
+leg_bvh, fabric_bvh, lining_bvh, glove_bvh = map(part, [legs, outer, inner, gloves])
+inner_ix = np.unique(inner.ravel())
 
 def check(clip, f):
-    scene.frame_set(f)
+    scene.frame_set(int(f), subframe=f-int(f))
     ob = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
     now = coords(ob.data)
     ratio = length(now,edges)/before
     delta = np.abs(dz(now)-dz0)
     worst = edges[np.argmax(ratio)]
-    legs_now = leg_bvh(now)
+    legs_now, cloth, lining, hands = leg_bvh(now), fabric_bvh(now), lining_bvh(now), glove_bvh(now)
+    distances = np.array([cloth.find_nearest(p)[3] for p in now[inner_ix]])
     return dict(clip=clip,frame=f,t=round(f/30,4),
         stretch_max=round(float(ratio.max()),3),
         stretch_p99=round(float(np.quantile(ratio,.99)),3),
         extra_vertical_mm=round(float(delta.max()*1000),2),
-        outer_pairs=len(legs_now.overlap(fabric_bvh(now))),
-        lining_pairs=len(legs_now.overlap(lining_bvh(now))),
+        outer_pairs=len(legs_now.overlap(cloth)), lining_pairs=len(legs_now.overlap(lining)),
+        cloth_lining_pairs=len(cloth.overlap(lining)),
+        glove_pairs=len(hands.overlap(cloth)) + len(hands.overlap(lining)),
+        gap_min_mm=round(float(distances.min()*1000), 3),
         worst_edge_mm=np.round(rest[worst].astype(float)*1000,2).tolist())
 
 rows=[]
@@ -85,6 +92,8 @@ for name in ('Run','Walk','Idle','Wave'):
         else:
             anim.action=None
     times=range(round(action.frame_range[1])+1)
+    if name == 'Walk':
+        times = [*times, 32.25]  # 1,075 s, última clave fuera de la cuadrícula de 30 Hz.
     if '--rapido' in args:
         times={'Run':[0,3,6,9,12,15,18,21], 'Walk':[2,9,18,25], 'Idle':[10], 'Wave':[32]}[name]
     batch=[check(name,f) for f in times]
@@ -94,6 +103,6 @@ for name in ('Run','Walk','Idle','Wave'):
         for v in batch:
             if v['frame'] in [12,21]:
                 print('RUN',v,flush=True)
-result={'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
+result={'limit':float(limit),'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
 if len(args)>1 and not args[1].startswith('--'):
     Path(args[1]).write_text(json.dumps(result,indent=2)+'\n')

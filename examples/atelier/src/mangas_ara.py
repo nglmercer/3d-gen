@@ -85,7 +85,20 @@ class _Arm:
         else:
             d = self.humerus + (d-234.) * self.radius / 214.5
         c, n, l, f = self.frame(d)
-        return c + l*x + f*y, n, l, f, rx, ry
+        # Seda recogida bajo la capa. El volumen se concentra en el antebrazo.
+        taper=.692+.177*pattern._ease((h-270)/94)+.131*pattern._ease((h-361)/48)
+        # Rebajar la copa interior debajo del hombro sin mover el codo.
+        # El tejido de la manga vuelve al volumen de la ilustración en la salida.
+        ajuste=1-pattern._ease((h-210)/47)
+        c -= Vector((9., 10., 0.))*ajuste
+        c.y -= 11*(1-pattern._ease((h-178)/21))
+        # Salida de la manga por dentro del vivo inferior de la esclavina.
+        sisa=pattern._ease((h-182)/40)*(1-pattern._ease((h-239)/57))
+        c -= Vector((18., 29., 0.))*sisa
+        taper *= 1-.237*ajuste
+        # Recoger el exceso de vuelo en la parte baja sin encoger la fila del codo.
+        taper *= 1-.092*pattern._ease((h-325)/45)*(1-pattern._ease((h-385)/19))
+        return c + l*x + f*y, n, l, f, rx*taper, ry*taper
 
     def silk(self, h, angle, ring):
         c, n, l, f, rx, ry = ring
@@ -106,7 +119,7 @@ def _sleeve(arm):
     heights = ([177,179,181,184,188,194,199,204,209,214,218] +
                list(range(222,405,2)) + [405,407,410,413])
     cuts = [(h,arm.ring(h)) for h in heights]
-    points, faces, uv, tints = [], [], [], []
+    points, faces, uv, tints, chart = [], [], [], [], []
     borders = {}
     for panel, j0, j1 in panels:
         prev = None
@@ -119,6 +132,7 @@ def _sleeve(arm):
                     borders.setdefault((i, j%steps), []).append(len(points))
                 row.append(len(points))
                 points.append(p)
+                chart.append((j+18, i))
                 uv.append(pattern._silk_uv(panel, s, v, angle))
                 tints.append(a.shade('ffffff', fac))
             if prev is not None:
@@ -139,6 +153,12 @@ def _sleeve(arm):
 
     obj = a.mesh(pattern._sided('Seda · manga abullonada',s), points, faces,
                  uv=uv, colors=tints)
+    # Conservar el punto de costura por esquina aun al soldar las islas
+    # originales. La primera capa sigue leyendo el estampado de la lámina.
+    layer = obj.data.uv_layers.new(name='Patrón')
+    for k, loop in enumerate(obj.data.loops):
+        layer.uv[k].vector = chart[loop.vertex_index]
+    obj.data.uv_layers.active_index = 0
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     # Al soldar, mantener los pigmentos en las esquinas de cada patrón.
@@ -160,7 +180,13 @@ def _sleeve(arm):
         for h, ring in cuts:
             p, _, _ = arm.silk(h, j*2*pi/steps, ring)
             edge.append((*p, .34 + .09*pattern._ease((h-330)/50)))
-        a.line(pattern._sided('Manga · costura',s), edge, '836861', sides=5, steps=1)
+        seam = a.line(pattern._sided('Manga · costura',s), edge, '836861', sides=5, steps=1)
+        # Tapar el hilo también donde entra en la vista de la copa.
+        color = seam.data.color_attributes.new(name='Tinta', type='BYTE_COLOR', domain='POINT')
+        begin = 22 if j < 0 else 8
+        for k, point in enumerate(color.data):
+            t = pattern._ease((k//5 - begin) / 3)
+            point.color_srgb = (*a.mix('262239', '836861', t), 1.)
 
 
 def _cuff(arm):

@@ -234,8 +234,8 @@ def _radial(a):
 
 
 def _metal(t):
-    val = .5+.27*cos(2*t-1.4)+.21*cos(4*t+1.0)
-    col = mix('a57949','f8d587',val)
+    val = .58+.23*cos(2*t-1.4)+.24*cos(4*t+1.0)
+    col = mix('a76535','ffda81',val)
     return mix(col,'fff9d0',.84*abs(cos(3*t-.8))**18)
 
 
@@ -249,11 +249,11 @@ def _cuff(s):
     profile = [
         (4,14.2,'332843'),(-.12,16.6,'302033'),(-1.3,17.65,INK),
         (-1.35,18.25,INK),(-.62,18.66,INK),(-.42,18.83,.81),
-        (.18,19.08,1.16),(1.03,19.15,1.06),(2.55,18.88,.98),
-        (2.89,18.74,BROWN),(3.65,18.46,INK),(4.62,18.16,'p'),
+        (.18,19.08,1.16),(1.17,19.15,1.12),(3.02,18.88,.98),
+        (3.46,18.74,BROWN),(4.05,18.46,INK),(4.99,18.16,'p'),
         (9.0,17.37,'p'),(18.62,16.5,'p'),(27.86,16,'p'),
-        (34.3,16.23,'p'),(37.46,16.52,'p'),(38.15,16.78,INK),
-        (38.62,16.9,BROWN),(39.0,17.12,1.18),(39.7,17.3,1.05),
+        (34.3,16.23,'p'),(36.8,16.52,'p'),(37.47,16.78,INK),
+        (37.91,16.9,BROWN),(38.36,17.12,1.18),(39.35,17.3,1.05),
         (41.64,17.64,.96),(42.01,17.59,.82),(42.38,17.44,INK),
         (43.18,17.15,INK),(43.27,14.28,'291f35'),(42.82,13.03,INK),
         (41.4,12.3,'21172c'),(34.1,11.86,'261d34')]
@@ -267,8 +267,10 @@ def _cuff(s):
             p=_WRIST+(z+_rim(a))*_AX+r*_radial(a)
             if tint=='p':
                 g = .33+.225*cos(a-.3)+.15*cos(a*3-.8)+.08*cos(5*a+.9)
-                c = mix('1b1930','494265',g)
-                c = mix(c,'77698d',.21*abs(cos(3*a+.05))**11)
+                c = mix('1e1c31','4e4668',g)
+                # Reflejo del satén con un filo suave que acompaña la vuelta.
+                hilo = abs(cos(3*a+.19-.011*z))**12
+                c = mix(c,'8b7897',.26*hilo)
                 c = shade(c,1-.24*exp(-((z-4.)/5.)**2)-.12*exp(-((z-38.)/6.)**2))
             elif isinstance(tint,float):
                 c=shade(_metal(a),tint)
@@ -289,7 +291,7 @@ def _cuff(s):
 
 
 def _stud(s,z,r):
-    a=1.032
+    a=.917
     axis=_radial(a)
     tangent=_radial(a+pi/2)
     anchor=_WRIST+(z+_rim(a))*_AX+r*axis
@@ -306,13 +308,13 @@ def _stud(s,z,r):
             t=j*TAU/24
             p=anchor+axis*depth+rad*(sin(t)*tangent+cos(t)*_AX)
             if isinstance(col,float):
-                k = .5 - .39*cos(t-.62)*(rad/4.47)
-                c = shade(mix('ac6b38','ffdc89',k),col)
+                k = .56 - .48*cos(t-.62)*(rad/4.47)
+                c = shade(mix('8a4626','ffdc89',k),col)
                 if rad > 3:
                     c = shade(c, .94+.12*cos(3*t))
-                    c = mix(c,'fff3bf',.63*abs(cos(t+.71))**18)
+                    c = mix(c,'fff3bf',.77*abs(cos(t+.71))**12)
                 else:
-                    c = mix(c,'ffffde',.99*_dart(t,3.59,.62)*exp(-((rad-1.6)/1.2)**2))
+                    c = mix(c,'ffffde',.99*_dart(t,3.59,.85)*exp(-((rad-1.6)/1.6)**2))
             else:
                 c=col
             row.append(len(vs))

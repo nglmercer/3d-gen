@@ -49,6 +49,8 @@ class _BotinAra(_Boot):
         x0 += pala*(.56*_gauss(z,42,31) - 9.1*_s(66,133,z) + 4.3*_s(145,182,z))
         ancho += pala*(.47*_s(8,62,z) - .35*_s(77,133,z) - .06*_s(132,170,z))
         y += 3.7*_gauss(z,86,38)*_gauss(h,958,13)*_s(995,983,h)
+        # Punta de almendra. Subir el empeine dejando fija la suela y el tacón.
+        y += 9*_s(77,166,z)*_s(5,19,y)*_s(76,29,y)
         x = self.side*(x0 + ancho*u)
         # atelier.mesh convierte a metros al construir la malla. De Ara,
         # con Y arriba y frente +Z, se pasa a Blender mediante (x,-z,y).

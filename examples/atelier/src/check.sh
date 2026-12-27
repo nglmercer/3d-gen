@@ -14,11 +14,22 @@ if [[ ! -f src/core/looks/anime/index.ts || ! -f node_modules/tsx/package.json ]
   exit 1
 fi
 mkdir -p "$here"/{modelo,comprobaciones}
-node --import tsx "$here/src/ara.mts" --control
-node --import tsx "$here/src/ara.mts"
-check_blender caida "$here/comprobaciones/Control.glb" "$here/comprobaciones/falda-antes.json"
-check_blender caida "$here/modelo/Atelier.glb" "$here/comprobaciones/falda-despues.json"
-node --import tsx "$here/src/motores.mts" --control
-node --import tsx "$here/src/motores.mts" --capas
-check_blender capas
-node "$here/src/control.mjs"
+for actor in Atelier Lirio; do
+  flags=()
+  dest="$here/comprobaciones"
+  control="$dest/Control.glb"
+  if [[ $actor = Lirio ]]; then
+    flags=(--lirio)
+    control="$dest/Control-Lirio.glb"
+    dest="$dest/lirio"
+  fi
+  mkdir -p "$dest"
+  node --import tsx "$here/src/ara.mts" --control "${flags[@]}"
+  node --import tsx "$here/src/ara.mts" "${flags[@]}"
+  check_blender caida "$control" "$dest/falda-antes.json"
+  check_blender caida "$here/modelo/$actor.glb" "$dest/falda-despues.json"
+  node --import tsx "$here/src/motores.mts" --control "${flags[@]}"
+  node --import tsx "$here/src/motores.mts" --capas "${flags[@]}"
+  check_blender capas "${flags[@]}"
+  node "$here/src/control.mjs" "--${actor,,}"
+done
