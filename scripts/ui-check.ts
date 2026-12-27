@@ -211,7 +211,12 @@ try {
   await buildGownThumbnails({enabled:gownsOnly,step,evaluate,waitFor,send});
   // Quick build: new visitors start there.
   const quick = (k: string) => `document.querySelector('#quick [data-k="${k}"]')`;
-  const tap = async (k: string) => evaluate(`${quick(k)}.click()`);
+  const tap = async (k: string) => {
+    // Dynamic rows (e.g. the active vehicle's actions) can be one redraw
+    // behind the mesh stats, especially when Chromium uses SwiftShader.
+    await waitFor(`!!${quick(k)}`, `Quick build option ${k}`, 10000);
+    await evaluate(`${quick(k)}.click()`);
+  };
   const sentence = () => evaluate<string>("document.querySelector('.qb-sentence').textContent");
   await step('new visitors start in Quick build', async () => {
     await waitFor(`document.body.dataset.mode === 'quick' && !!document.querySelector('.qb-sentence') && getComputedStyle(document.querySelector('#controls')).display === 'none'`, 'Quick build', 5000);
@@ -253,7 +258,8 @@ try {
     const before = await statsNow();
     await evaluate("[...document.querySelectorAll('.qb-act')].find((b) => b.textContent.includes('Undo')).click()");
     await builtAfter(before, 'the undo');
-    if (/\b1[0-7]-year-old/.test(await sentence())) throw new Error(`still a teen after undo: ${await sentence()}`);
+    // The mesh and Quick summary finish on separate frames.
+    await waitFor(`${quick('age:teen')}?.ariaPressed === 'false' && !/\\b1[0-7]-year-old/.test(document.querySelector('.qb-sentence').textContent)`, 'the adult summary after undo');
   });
   await step('Surprise me builds a character', async () => {
     const before = await statsNow();
@@ -262,18 +268,23 @@ try {
   });
   await step('Quick build dyes every hairstyle any colour, and the colour stays when the hairstyle changes', async () => {
     const tint = () => evaluate<string>("JSON.parse(localStorage.getItem('3dgen.human')).hairTint");
+    // A software renderer can take several seconds between a swatch and a completed rebuild.
+    const dye = async (colour: string, hex: string) => {
+      const key = 'hairColour:' + colour;
+      await tap(key);
+      await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '${hex}' && ${quick(key)}?.ariaPressed === 'true'`,
+        `the ${colour} dye to be saved and selected`);
+    };
     let before = await statsNow();
     await tap('hair:long01'); await builtAfter(before, 'long hair');
     for (const c of ['blonde', 'platinum', 'red']) if ((await evaluate<string>(`${quick('hairColour:' + c)}.ariaDisabled`)) === 'true') throw Error(`long hair blocks ${c}`);
-    await tap('hairColour:black');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#16120f'`, 'black hair saved as black', 5000);
-    await tap('hairColour:blonde');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#b39563'`, 'blonde hair saved as blonde', 5000);
+    await dye('black', '#16120f');
+    await dye('blonde', '#b39563');
     before = await statsNow();
     await tap('hair:afro01'); await builtAfter(before, 'an afro');
+    await waitFor(`${quick('hair:afro01')}?.ariaPressed === 'true'`, 'the afro in the Quick panel');
     if ((await tint()) !== '#b39563' || (await evaluate<string>(`${quick('hairColour:blonde')}.ariaPressed`)) !== 'true') throw Error('the colour was lost when the hairstyle changed');
-    await tap('hairColour:natural');
-    await waitFor(`JSON.parse(localStorage.getItem('3dgen.human')).hairTint === '#ffffff'`, 'natural hair', 5000);
+    await dye('natural', '#ffffff');
   });
   await step('Quick build switches to the anime head and restores the human hairstyle, tint and beard colour', async () => {
     const saved = (key: string) => `JSON.parse(localStorage.getItem('3dgen.human')).${key}`;
@@ -281,7 +292,7 @@ try {
     // Store.setCharacter persists the last successful build. Wait for its recipe and the pressed button to agree.
     const applied = async (key: string, value: string | boolean, button: string) =>
       waitFor(`${saved(key)} === ${JSON.stringify(value)} && ${quick(button)}?.ariaPressed === 'true'`, button);
-    if (animeOnly) {
+    if (animeOnly || !(await evaluate(`${saved('hair')} === 'afro01'`))) {
       const before = await statsNow();
       await tap('hair:afro01');
       await builtAfter(before, 'setting the human cut');
