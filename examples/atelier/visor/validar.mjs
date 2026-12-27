@@ -1,5 +1,6 @@
 /** Inspecciona el GLB guardado en disco con el validador de Khronos. */
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { dirname, resolve, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +17,7 @@ for (const file of files.length ? files : ['Atelier.glb'].map(key=>resolve(root,
   const model = JSON.parse(data.subarray(20,20+data.readUInt32LE(12)))
   const report = await validator.validateBytes(new Uint8Array(data.buffer,data.byteOffset,data.byteLength),
     {uri:basename(file),maxIssues:512})
+  report.sha256 = createHash('sha256').update(data).digest('hex')
   const {numErrors,numWarnings}=report.issues
   console.log(basename(file),model.meshes[0].primitives.reduce((n,p)=>n+model.accessors[p.indices].count/3,0),'triángulos',
       model.skins?.[0].joints.length,'huesos', model.meshes[0].extras?.targetNames?.length,'formas',

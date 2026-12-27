@@ -1,4 +1,5 @@
 /** Comprobar el par de GLB y confrontar las mismas medidas de geometría. */
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { controlSkin } from './pareja.mjs'
@@ -21,6 +22,9 @@ for (const [key, control, path] of configs) {
   const load = async suffix => {
     const blender = await reports('falda-' + suffix)
     const three = await reports('motores-' + suffix)
+    const bytes = suffix==='antes' ? base : model
+    assert.equal(blender.sha256, createHash('sha256').update(bytes).digest('hex'), 'Rebuild Blender '+key+' '+suffix)
+    assert.equal(three.sha256, blender.sha256, 'Rebuild Three '+key+' '+suffix)
     assert.equal(three.edges, blender.edges)
     assert(three.edges > 25000)
     assert(Math.abs(three.limit - blender.limit) < 1e-6)
@@ -56,6 +60,7 @@ for (const [key, control, path] of configs) {
     assert(r.gap_min_mm > 0.2)
   }
   const layers = await reports('capas')
+  assert.equal(layers.sha256, createHash('sha256').update(model).digest('hex'), 'Rebuild layers '+key)
   assert(layers.rays_per_pose >= 180)
   assert.equal(layers.rows.length, 219)
   const samples = new Set(layers.rows.map(r => r.clip + '@' + r.frame))

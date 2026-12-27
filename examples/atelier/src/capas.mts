@@ -62,9 +62,9 @@ export async function sampleLayers(dir: string, three: any, ch: Character, scene
         }
       }
     },
-    async dispose() {
+    async dispose(sha256: string) {
       full.dispose();
-      await writeFile(join(path, 'frames.json'), JSON.stringify(rows) + '\n');
+      await writeFile(join(path, 'frames.json'), JSON.stringify({sha256, rows}) + '\n');
     },
   };
 }

@@ -4,6 +4,7 @@ blender -b --factory-startup --python-exit-code 1 --python src/caida.py -- model
 """
 import sys
 import json
+import hashlib
 from pathlib import Path
 
 import bpy
@@ -103,6 +104,6 @@ for name in ('Run','Walk','Idle','Wave'):
         for v in batch:
             if v['frame'] in [12,21]:
                 print('RUN',v,flush=True)
-result={'limit':float(limit),'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
+result={'sha256':hashlib.sha256(Path(args[0]).read_bytes()).hexdigest(), 'limit':float(limit),'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
 if len(args)>1 and not args[1].startswith('--'):
     Path(args[1]).write_text(json.dumps(result,indent=2)+'\n')

@@ -14,7 +14,8 @@ if "--lirio" in sys.argv:
     folder = folder / "lirio"
 p = folder / "capas"
 faces = [np.fromfile(p / f"faces-{k}", dtype="<u4").reshape(-1, 3).tolist() for k in range(4)]
-poses = json.loads((p / "frames.json").read_text())
+frames = json.loads((p / "frames.json").read_text())
+poses = frames["rows"]
 rest = np.fromfile(p / "rest-1", dtype="<f4").reshape(-1, 3)
 # Puntos del canesú por encima del festón. Se seleccionan una sola vez en reposo.
 ring = np.flatnonzero(rest[:, 1] > rest[:, 1].max() - .044)
@@ -75,7 +76,7 @@ for i, pose in enumerate(poses):
         print(row, flush=True)
 
 quick = "--rapido" in sys.argv
-report = {"triangles": [len(f) for f in faces], "rays_per_pose": len(ring), "rows": rows}
+report = {"sha256": frames["sha256"], "triangles": [len(f) for f in faces], "rays_per_pose": len(ring), "rows": rows}
 (folder / ("capas-rapido.json" if quick else "capas.json")).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 assert len(rows) == (7 if quick else 219)
 for mode in ("glb", "adjusted"):

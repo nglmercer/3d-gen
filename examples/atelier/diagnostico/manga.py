@@ -53,7 +53,10 @@ class Uniform:
         self.weights = self.read(attrs["WEIGHTS_0"]).astype(float)
         tri = self.read(dress["indices"]).reshape(-1, 3)
         uv = np.floor(ATLAS*self.read(attrs["TEXCOORD_0"])).astype(int)
-        tile = (uv[:, 0] + ATLAS*uv[:, 1])[tri]
+        # Misma convención que src/panel.mjs. El bloque inferior izquierdo
+        # del atlas de Camelia v2 es un solo panel para los pliegues de falda.
+        self.panel = np.where((uv[:, 1] >= 12) & (uv[:, 0] < 8), 82, uv[:, 0] + ATLAS*uv[:, 1])
+        tile = self.panel[tri]
         check(np.all(tile == tile[:, :1]), "Un triángulo cruza dos celdas del atlas")
         self.sleeve = tri[tile[:, 0] == SLEEVE]
         self.strap = tri[tile[:, 0] == STRAP]
@@ -65,8 +68,12 @@ class Uniform:
         w = self.weights[points]
         check(w.min() >= 0 and np.abs(w.sum(1)-1).max() < 1e-5, "Pesos de Dress incorrectos")
 
-        # Si algún correctivo nuevo ya mueve el vestido, las matrices por sí
-        # solas no reproducen la animación. Evitar una comparación incompleta.
+        # La auditoría de las sisas también requiere reproducir la piel que queda
+        # bajo la tela. Evitar comparar sólo las matrices si esa zona tiene morphs.
+        skin_parts = [p for p in mesh["primitives"] if doc["materials"][p["material"]]["name"] == "Skin"]
+        check(len(skin_parts) == 1 and skin_parts[0]["attributes"]["POSITION"] == attrs["POSITION"],
+              "Skin y Dress no comparten las posiciones")
+        inspected = np.union1d(points, self.read(skin_parts[0]["indices"]))
         self.targets = len(dress.get("targets", []))
         for target in dress.get("targets", []):
             if "POSITION" not in target:
@@ -75,7 +82,7 @@ class Uniform:
             check("bufferView" not in spec and "sparse" in spec, "Morph de posición no disperso")
             sparse = spec["sparse"]
             moved = self.array(sparse["indices"], sparse["count"], 1).ravel()
-            check(not np.isin(moved, points).any(), "Dress tiene un morph de posición que hay que evaluar")
+            check(not np.isin(moved, inspected).any(), "Skin o Dress tienen un morph de posición que hay que evaluar")
 
         skin = doc["skins"][0]
         self.nodes = doc["nodes"]
@@ -138,9 +145,10 @@ class Uniform:
             yield float(t), np.array(world)[self.bones] @ self.base
 
 
-def rings(model):
+def rings(model, sleeve=None):
     """Reunir las tres islas UV y avanzar desde el borde superior por las costuras."""
-    ids = np.unique(model.sleeve)
+    sleeve = model.sleeve if sleeve is None else sleeve
+    ids = np.unique(sleeve)
     xyz, keep, index = np.unique(model.xyz[ids], axis=0, return_index=True, return_inverse=True)
     index = index.ravel()
     ix = ids[keep]
@@ -148,7 +156,7 @@ def rings(model):
           np.array_equal(model.weights[ids], model.weights[ix[index]]), "Costura abierta o pesos distintos")
     lookup = np.full(len(model.xyz), -1, int)
     lookup[ids] = index
-    triangles = lookup[model.sleeve]
+    triangles = lookup[sleeve]
     # Cada cuadrilátero se exportó como (a,b,c), (a,c,d). Excluir las
     # diagonales del grafo permite recorrer un solo corte en cada paso.
     pairs = triangles.reshape(-1, 2, 3)
@@ -159,7 +167,11 @@ def rings(model):
         for a, b in zip(quad, quad[[1, 2, 3, 0]]):
             adjacent[a].add(b)
             adjacent[b].add(a)
-    belt = {i for i, row in enumerate(adjacent) if len(row) == 3 and xyz[i, 1] > 1.25}
+    # En la pose de enlace el extremo proximal es el más cercano al plano
+    # medio incluso al cambiar de estatura o de proporciones corporales.
+    ends = sorted((i for i, row in enumerate(adjacent) if len(row) == 3), key=lambda i: abs(xyz[i, 0]))
+    check(len(ends) == 144 and abs(xyz[ends[71], 0]) < abs(xyz[ends[72], 0]), "Bordes de manga ambiguos")
+    belt = set(ends[:72])
     seen, order = set(), []
     while belt:
         check(len(belt) == 72, "El anillo de la manga no tiene 72 puntos")

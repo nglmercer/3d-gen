@@ -1,4 +1,5 @@
 /** La misma malla y las mismas matrices para glTF y la corrección de Ara en CPU. Ejecutar desde la raíz de 3d-gen. */
+import { createHash } from 'node:crypto';
 import { hemGauge } from './orilla.mjs';
 import assert from 'node:assert/strict';
 import { sampleLayers } from './capas.mts';
@@ -80,9 +81,10 @@ for (const name of layers ? ['Run', 'Walk', 'Idle', 'Wave', 'Reference'] : ['Run
     if (name === 'Run' && (f === 12 || f === 21)) console.log(JSON.stringify(row));
   }
 }
-await layers?.dispose();
+const sha256 = createHash('sha256').update(glb).digest('hex');
+await layers?.dispose(sha256);
 legs.dispose();
-const report = { limit, three: three.REVISION, vertices: indices.size, edges: edges.size, rows };
+const report = { sha256, limit, three: three.REVISION, vertices: indices.size, edges: edges.size, rows };
 await mkdir(resolve(here, checks), { recursive: true });
 await writeFile(resolve(here, checks, 'motores-' + label + (quick ? '-rapido' : '') + '.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(label, report.edges, 'aristas', rows.length, 'poses');
