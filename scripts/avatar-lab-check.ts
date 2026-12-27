@@ -13,6 +13,16 @@ for (const key of tints) extrema.style[key] = '#Fa03aA';
 extrema.style.accessories = false;
 assert.deepEqual(readRecipe(JSON.parse(JSON.stringify(extrema))), extrema);
 assert.deepEqual(readRecipe(fresh()), original);
+const regions = [
+  { role: 'hood', material: 'Hoodie', uv: [0, 0, .5, .5] },
+  { role: 'cord', material: 'Hoodie', bounds: [-.15, -.2, .08, .15, .25, .29] },
+];
+const fitted = { ...original, profile: { regions } };
+assert.deepEqual(readRecipe(JSON.parse(JSON.stringify(fitted))), fitted);
+for (const invalid of [[], [...regions, { role: 'unrecognized', material: 'Hoodie' }],
+  [{ role: 'hood', material: 'Hoodie', uv: [1, 0, .5, .5] }], Array(33).fill(regions[0])]) {
+  assert.throws(() => readRecipe({ ...original, profile: { regions: invalid } }), /Avatar motion/);
+}
 const copy = readRecipe(extrema);
 copy.motion.hair = 0;
 copy.style.fringe = 0;

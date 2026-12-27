@@ -1,6 +1,7 @@
 /** Run after vite build, with CHROME pointing to Chromium. Only a loopback server is used. */
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -155,12 +156,17 @@ try {
   assert.equal(await js('JSON.stringify(ara.store.params) === window.original'),true);
   console.log('OK: imported Lantern, toggled springs, styled, downloaded VRM, GLB and recipe, retained builder state');
 } finally {
-  ws?.close();
-  if (child.exitCode === null && child.pid) {
+  if (child.exitCode === null && !child.signalCode && child.pid) {
     const exited = once(child, 'exit');
-    child.kill('SIGTERM');
+    if (ws?.readyState === WebSocket.OPEN) {
+      // Let Chrome flush the download history and close renderers before removing its profile.
+      void call('Browser.close').catch(() => {});
+      await Promise.race([exited, delay(3000, undefined, { ref: false })]);
+    }
+    if (child.exitCode === null && !child.signalCode) child.kill('SIGTERM');
     await exited;
   }
+  ws?.close();
   await site.close();
-  rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
+  await rm(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 });
 }
