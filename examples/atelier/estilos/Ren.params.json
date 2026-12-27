@@ -1,0 +1,66 @@
+{
+  "name": "Ren",
+  "age": 0.57,
+  "gender": 1,
+  "height": 0.44,
+  "weight": 0.48,
+  "muscle": 0.51,
+  "proportions": 0.74,
+  "african": 0.3,
+  "asian": 0.47,
+  "caucasian": 0.23,
+  "seed": 112,
+  "headStyle": "anime",
+  "animeHair": "crop",
+  "animeHairDetail": "light",
+  "animeFace": "classic",
+  "animeOrnaments": false,
+  "hairColor": "#414456",
+  "hairTint": "#414456",
+  "skinTint": "#ecbc9a",
+  "eyes": "green",
+  "modifiers": {
+    "eyes/eye-scale": -0.31,
+    "eyes/eye-height2": -0.34,
+    "eyes/eye-trans": -0.25,
+    "eyes/eye-corner1": -0.12,
+    "mouth/mouth-scale-horiz": 0.23,
+    "chin/chin-width": 0.65,
+    "chin/chin-height": 0.19
+  },
+  "outfit": "none",
+  "top": "suit_shirt_tie",
+  "bottom": "cargo_pants",
+  "shoes": "tall_boots",
+  "accessories": [
+    "gloves"
+  ],
+  "garmentStyles": {
+    "suit_shirt_tie": {
+      "pattern": "solid",
+      "color": "#edead8",
+      "color2": "#ce6c42"
+    },
+    "suit_jacket": {
+      "pattern": "suiting",
+      "color": "#235759",
+      "color2": "#316b69"
+    },
+    "cargo_pants": {
+      "pattern": "solid",
+      "color": "#383448",
+      "color2": "#383448"
+    },
+    "tall_boots": {
+      "pattern": "nappa",
+      "color": "#432c2c",
+      "color2": "#31202a"
+    },
+    "gloves": {
+      "pattern": "nappa",
+      "color": "#332833",
+      "color2": "#332833"
+    }
+  },
+  "jacket": "suit_jacket"
+}
