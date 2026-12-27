@@ -5,11 +5,15 @@ import { side } from '../../../src/core/anim/clips/helpers';
 // Register only in the example process. Stock characters keep Ara's clip list.
 const bones: Record<string, Ch> = {};
 const both = (name: string, angles: Ch) => side(bones, name, angles, angles);
-both('Arm', [-4.2, -0.85, 8.15]);
-both('ForeArm', [-6.95, -5, 3.82]);
+// Recenter the head on the neck while keeping the gaze nearly horizontal.
+bones.Neck = [-4, 0, 0];
+bones.Head = [3.5, 0, 0];
+both('Arm', [-5.32, -0.85, 8.15]);
+both('ForeArm', [-9.45, -5, 3.82]);
 both('Hand', [1, 25, 8.5]);
 both('UpLeg', [-1, 0, -0.85]);
 both('Leg', [0, 0, 0]);
+both('Foot', [0, -1.2, 0]);
 // The gloves already curl in bind pose. Open the thumb away from the palm,
 // bend the index and ease the outer fingertips to separate their silhouettes.
 function finger(name: string, knuckle: Ch, middle: number, tip: number) {

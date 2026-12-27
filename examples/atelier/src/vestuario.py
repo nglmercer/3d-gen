@@ -327,7 +327,11 @@ def coat():
             x,y,h=cape(s,u,v)
             c=grad(h,[(157,'30283f'),(164,'312d41'),(175,'4e4964'),(180,'48435e'),
                      (193,'403b57'),(219,'3f3957'),(247,'38344c')])
-            light=1.+.038*sin(2*u+3*v)+.045*cos(u*3.8+v)-.044*sin(u*6.8-.8*v)
+            light=.985+.031*sin(2*u+3*v)+.030*cos(u*3.8+v)-.021*sin(u*6.8-.8*v)
+            # Sombra de la cinta sobre el raso y pliegue plano de la espalda.
+            light-=.15*fade(u,3.49+.77*(.78-v),.28)*ease((v+.08)*5)*ease((.96-v)*6)
+            light-=.11*fade(u,17.72-.86*v,.28)*fade(v,.37,.49)
+            light+=.077*fade(u,18.15-.95*v,.32)*fade(v,.43,.4)
             light+=.076*fade(v,-.08,.19)
             light+=.10*fade(u,6+v*1.2,.41)
             light-=.16*fade(u,5.65+.78*v,.23)
@@ -362,20 +366,20 @@ def coat():
             return (x,y,h),shade(col,.86+.1*cos(1.75*u))
         grid('Esclavina · forro petróleo',us,seq(7),lining)
         # La tira exterior se prolonga al otro lado de la copa.
-        marks=[(0,4.54,.84),(1,4.65,.6),(2,4.95,.32),(3,5.75,.08),
-               (4,7.3,-.08),(5,9.55,-.12),(6,11.93,-.1),(7,13.32,-.04),
-               (8,14.48,.08),(9,15.37,.4),(10,15.66,.72),(11,15.86,.999)]
+        marks=[(0,3.42,.872),(1,3.48,.66),(2,3.68,.38),(3,4.38,.116),
+               (4,6.8,-.022),(5,9.64,-.025),(6,11.93,-.017),(7,13.83,.07),
+               (8,14.77,.19),(9,15.32,.44),(10,15.71,.72),(11,15.99,.999)]
         def strap(t,w):
             u,v=curve(marks,w)
             slope=ease((w-2.5)*.52)*ease((8.8-w)*.58)
-            du=t*(.245+.08*fade(u,4,2.4))*(1-slope)*(1 if w<5 else -1)
-            dv=t*.067*slope
-            p=cape(s,u+du,v+dv,.38+.31*cos(t*pi*.5))
+            du=t*(.161+.37*fade(w,2.94,.92)+.076*fade(w,9,2.3))*(1-slope)*(1 if w<5 else -1)
+            dv=t*(.054*slope-.022*(1-slope))
+            p=cape(s,u+du,v+dv,.77+.36*cos(t*pi*.5))
             col=grad(t,[(-1,BLACK),(-.79,'281b27'),(-.57,'c28d4f'),(-.04,'f5d593'),
                         (.33,'fff0b7'),(.59,'ce9d66'),(.73,'362338'),(1,INK)])
-            return offset(p,h=-slope*.64),shade(col,.95+.09*cos(2.33*w))
+            return offset(p,h=-slope*.26),shade(col,.99+.09*cos(2.33*w))
         grid('Hombrera · galón',[-1,-.8,-.6,-.2,.21,.58,.76,1],seq(41,0,11),strap)
-        button('Hombrera · tachuela',cape(s,4.53,.752,1.05),4.98,(s*.57,-1,-.3))
+        button('Hombrera · tachuela',cape(s,3.435,.79,1.34),4.45,(s*.41,-1,-.14))
         button('Hombrera · pasador',cape(s,12.95,.72,.71),4.3,(s,.51,-.37))
     def compass(x,h,d):
         s=1 if x>0 else -1
@@ -738,14 +742,16 @@ def bow():
         def ends(u,t,d=0):
             hh,xm,w=curve([(0,183,3.25,2.61),(.11,193,5.76,6.51),
                         (.32,208,10.,10.41),(.56,224,12.33,11.8),
-                        (.79,234,15.63,6.83),(1,247.3,19.24,.17)],t)
-            x=s*(xm+u*w+.62*sin(pi*t)*sin(u*3.55+8.18*t))
+                        (.79,234,15.21,6.43),(1,246.3,19.75,.19)],t)
+            xc=xm*(1-.14*sin(pi*t))
+            x=s*(xc+u*min(w*.89,xc-.80)+.44*sin(pi*t)*sin(u*3.55+8.18*t)*(1-u*u))
             h=hh+u*(1.09+2.26*sin(t*pi))*(1-t)+s*t*1.21
             # El revés se apoya en la camisa y las puntas se separan
             # progresivamente siguiendo la curvatura que toma el lazo.
             y=curve([(0,-45.35),(.12,-48.74),(.29,-60.12),(.45,-71.1),
                      (.6,-79.7),(.73,-81.7),(.88,-82.8),(1,-85.12)],t)[0]
-            y+=5.4*u*sin(t*pi*.78)*(1-.96*ease((t-.68)/.32))+1.19*s*t
+            y-=8.7*ease((t-.49)/.50)
+            y+=4.1*u*sin(t*pi*.78)*(1-.96*ease((t-.68)/.32))+.64*s*t
             y+=2.4*sin(pi*(1.25*u+.68*t))*fade(t,.23,.168)
             y=min(y,front(x,h)[1]-5.48)
             return x,y-d,h
@@ -763,10 +769,10 @@ def bow():
             light+=.098*fade(u,.69+.17*t,.085)*fade(t,.75,.19)
             return p,shade(c,light)
         grid('Corbatín · cola de seda',seq(20,-1,1),seq(33),tip)
-        border('Corbatín · filete de seda', [ends(-1,t,.04) for t in seq(25)]+[ends(1,t,.04) for t in seq(25,1,0)],'4d1624',.65)
+        border('Corbatín · filete de seda', [ends(-1,t,.04) for t in seq(25)]+[ends(1,t,.04) for t in seq(25,1,0)],'541a27',.49)
         # Cantos superiores y nervio de las alas frontales.
         def wing(u,t,d=0):
-            x0,ww=curve([(0,3.1,2.18),(.3,8,7.84),(.64,14.18,11.66),(.89,18.83,12.07),(1,20.4,7.77)],t)
+            x0,ww=curve([(0,3.1,2.18),(.3,8,7.34),(.64,14.86,10.76),(.89,19.26,10.95),(1,20.55,7.27)],t)
             x=s*(x0-u*t*1.64+1.65*sin(pi*u)*t**2)
             h=182.02-3.83*t+u*ww-.85*cos(pi*u)*sin(pi*t)
             y=-44.95+2.37*t+1.59*cos(2*pi*u-.43*t)-1.74*fade(u,.09,.17)-3.05*sin(pi*t)
