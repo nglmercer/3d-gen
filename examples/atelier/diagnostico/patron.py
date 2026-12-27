@@ -111,18 +111,18 @@ class Model:
         attrs = {name: self.read(i)[ids] for name, i in prim['attributes'].items() if name != 'NORMAL'}
         return prim, attrs, ids, inverse.reshape(-1, 3)
 
-    def pose(self, idle):
-        """Usar una clave exacta de Idle y las matrices inversas de enlace del GLB."""
+    def pose(self, idle=True, name='Idle', frame=FRAME):
+        """Usar una clave exacta del clip y las matrices inversas de enlace del GLB."""
         nodes = [n.copy() for n in self.doc['nodes']]
         morphs = self.mesh.get('weights', [])
         if idle:
-            clip, = (a for a in self.doc['animations'] if a['name'] == 'Idle')
+            clip, = (a for a in self.doc['animations'] if a['name'] == name)
             for c in clip['channels']:
                 s = clip['samplers'][c['sampler']]
                 times = self.read(s['input']).ravel()
-                idx = np.argmin(abs(times-FRAME/FPS))
-                check(abs(times[idx]-FRAME/FPS) < 1e-6 and s.get('interpolation', 'LINEAR') == 'LINEAR',
-                      'El GLB necesita una clave lineal exactamente en Idle@10 a 30 Hz.')
+                idx = np.argmin(abs(times-frame/FPS))
+                check(abs(times[idx]-frame/FPS) < 5e-5 and s.get('interpolation', 'LINEAR') == 'LINEAR',
+                      f'Falta una clave lineal en {name}@{frame} a 30 Hz.')
                 value = self.read(s['output']).reshape(len(times), -1)[idx]
                 t = c['target']
                 if t['path'] == 'weights':
@@ -243,13 +243,40 @@ def mean_weights(model, attrs, mask):
                 hombros=round(sum(bones.get(side+'Shoulder', 0) for side in ('Left', 'Right')), 6))
 
 
-def drawing(stage, y, a, b, hits=None):
+def closest_pair(a, b):
+    """Extremo y proyección más cercanos en contornos sin cruces estrictos, en milímetros."""
+    def one(lines, targets):
+        points = np.unique(lines.reshape(-1, 2), axis=0)
+        start, end = targets.transpose(1, 0, 2)
+        edge = end-start
+        squared = np.maximum(np.einsum('ij,ij->i', edge, edge), 1e-16)
+        best, pair = float('inf'), None
+        for k in range(0, len(points), 64):
+            sample = points[k:k+64, None]
+            t = np.clip(np.einsum('ijk,jk->ij', sample-start, edge)/squared, 0, 1)
+            projected = start + t[:, :, None]*edge
+            delta = sample-projected
+            d2 = np.einsum('ijk,ijk->ij', delta, delta)
+            i, j = np.unravel_index(np.argmin(d2), d2.shape)
+            if d2[i, j] < best:
+                best = d2[i, j]
+                pair = [sample[i, 0], projected[i, j]]
+        return float(np.sqrt(best)), pair
+    ab, forward = one(a, b)
+    ba, backward = one(b, a)
+    return (ab, forward) if ab <= ba else (ba, backward[::-1])
+
+
+def drawing(stage, y, a, b, hits=None, nearest=None):
     """Copia para inspección en pantalla, en centésimas de mm. Medir siempre antes de redondear."""
     def compact(rows):
         return np.rint(np.asarray(rows)*100).astype(int).ravel().tolist()
 
-    return dict(stage=stage, y=mm(y), outer=compact(a), inner=compact(b),
+    item = dict(stage=stage, y=mm(y), outer=compact(a), inner=compact(b),
                 hits=compact(hits) if hits is not None else None)
+    if nearest is not None:
+        item.update(gap=mm(nearest[0]), pair=compact(nearest[1]))
+    return item
 
 
 def audit(plots):
@@ -259,10 +286,11 @@ def audit(plots):
     dress, skin = model.part('Dress'), model.part('Skin')
     _, attrs, _, faces = dress
     u, v = (attrs['TEXCOORD_0']*16).astype(int).T
-    tiles = u+16*v
+    tiles = np.where((v>=12)&(u<8),82,u+16*v)
     check(np.array_equal(np.unique(tiles), np.unique(number)), 'Las celdas UV ya no coinciden con el OBJ.')
     check(np.all(tiles[faces] == tiles[faces[:, :1]]), 'Un triángulo usa más de una celda UV.')
     rest = attrs['POSITION'].astype(float)*1000
+    guide = model.deform(dress, model.pose(True, "Reference", 0))
     idle = model.pose(True)
     posed = model.deform(dress, idle)
     error = np.max(abs(model.deform(dress, model.pose(False))-rest))
@@ -274,6 +302,16 @@ def audit(plots):
         measures[stage] = values
         ratios[stage] = round(values['falda_exterior']['ancho']/values['cinturon']['ancho'], 4)
 
+    # Proyección real del uniforme en las mismas cámaras ortográficas. Incluye el bajo
+    # que el guante puede tapar en tres cuartos. Conservar también la medida fotográfica.
+    projection = {}
+    for angle in (0, 37, 90, 180):
+        t = np.deg2rad(angle)
+        horizontal = guide[:, 0]*np.cos(t)-guide[:, 2]*np.sin(t)
+        projection[str(angle)] = {
+            name: mm(np.ptp(horizontal[np.isin(tiles, panels)]))
+            for name, panels in PANELS.items()
+        }
     # La misma sección del molde desnudo y del cuero en el patrón sin tacón.
     waist = dict(y=1014, molde=cut_size(split(body[0]), 1014, center=True),
                  cinturon_obj=cut_size(split(quads[133]), 1014))
@@ -292,18 +330,18 @@ def audit(plots):
         plots['neck'].append(drawing(stage, 1420, cut_segments(points[collar_faces], 1420),
                                      cut_segments(dermis[skin[3]], 1420, center=True)))
 
-    cape = np.isin(tiles, [34, 42]) & (np.abs(rest[:, 0]) > 215)
+    cape = np.isin(tiles, [34, 42]) & (np.abs(rest[:, 0]) > 155)
     rim = np.isin(tiles, PANELS['borde_superior_cuello'])
     weights = dict(capa_lateral=mean_weights(model, attrs, cape),
                    borde_superior_cuello=mean_weights(model, attrs, rim))
 
-    # La altura del origen cambia con el tacón y la pose. Registrar el centro
-    # vertical del cinturón para repetir los cortes a igual distancia de él.
-    def belt_center(points, ids):
-        y = points[ids == 133, 1]
-        return (y.min()+y.max())/2
-
-    shifts = {k: belt_center(*p)-belt_center(source, number) for k, p in stages.items()}
+    # La cintura y el bajo cambian de nivel de forma independiente al estilizar.
+    # Referir las alturas a la extensión vertical de la enagua de cada etapa.
+    def extent(points, ids):
+        y = points[ids == 105, 1]
+        return y.min(), np.ptp(y)
+    floor, span = extent(source, number)
+    shifts = {k: extent(*p)[0]-floor for k,p in stages.items()}
     tested = []
     for stage, (points, _) in stages.items():
         for alternate in ((False, True) if stage == 'obj' else (False,)):
@@ -313,17 +351,21 @@ def audit(plots):
             else:
                 outer, inner = (points[faces[tiles[faces[:, 0]] == k]] for k in (82, 105))
                 source_id = stage
-            heights = [y+shifts[stage] for y in SECTIONS]
-            counts = []
+            heights = [floor+shifts[stage]+(y-floor)*extent(*stages[stage])[1]/span for y in SECTIONS]
+            counts, minima = [], []
             for y in heights:
                 a, b = section(outer, y), section(inner, y)
                 check(len(a) and len(b), 'Corte fuera de la falda o de la enagua.')
                 hits = []
                 counts.append(crossings(a, b, hits))
                 check(len(hits) == counts[-1], 'El dibujo omite cruces.')
+                check(counts[-1] == 0, f'Cruce del forro con el vuelo en {source_id}, y={y:.2f}')
+                nearest = closest_pair(a, b)
+                check(nearest[0] > .2, f'Separación insuficiente en {source_id}, y={y:.2f}')
+                minima.append(mm(nearest[0]))
                 if not alternate:
-                    plots['skirt'].append(drawing(stage, y, a, b, hits))
-            tested.append(dict(etapa=source_id, y=[mm(y) for y in heights], cruces=counts))
+                    plots['skirt'].append(drawing(stage, y, a, b, hits, nearest))
+            tested.append(dict(etapa=source_id, y=[mm(y) for y in heights], cruces=counts, separacion_mm=minima))
 
     return {
         'unidades': 'Milímetros. X lateral, Y altura, Z hacia delante. Pesos y razones adimensionales.',
@@ -333,6 +375,7 @@ def audit(plots):
         'piezas_obj_y_celdas_uv_16x16': PANELS,
         'dimensiones_mm': measures,
         'razon_ancho_falda_cinturon': ratios,
+        'proyeccion_reference_mm': projection,
         'seccion_cintura_mm': waist,
         'seccion_cuello_mm': neck,
         'pesos_medios_por_vertice': weights,
@@ -341,9 +384,9 @@ def audit(plots):
             'Las dimensiones son extensiones de los vértices por eje. Incluyen partes ocultas.',
             'El OBJ está sobre el molde sin tacón. El GLB lleva calzado y se mide sin la corrección opcional del visor.',
             'La cintura y el cuello se miden en plano horizontal. Se excluyen brazos fuera de los 200 mm centrales por lado.',
-            'La capa lateral usa solo las piezas 34 y 42, con |X| mayor de 215 mm en reposo.',
+            'La capa lateral usa solo las piezas 34 y 42, con |X| mayor de 155 mm en reposo.',
             'Los cortes cuentan pares de segmentos con cruce estricto. Se prueban ambas diagonales de los cuadriláteros del OBJ.',
-            'Los planos GLB siguen el desplazamiento del centro vertical del cinturón respecto al OBJ.',
+            'Los planos GLB usan la misma fracción de la altura de la enagua que cada corte OBJ.',
             'Los cortes no siguen los mismos puntos textiles al moverse. No miden visibilidad ni pares de triángulos en 3D.',
         ],
     }

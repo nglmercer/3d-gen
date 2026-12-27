@@ -94,6 +94,24 @@ try {
     await page.uncheck('#guides');
     assert.equal(await page.locator('.paper path').count(), 0);
     await page.check('#guides');
+    await page.locator('#diff').click();
+    for (const [key, scores] of Object.entries(data.iou)) {
+      await page.locator('[data-view="'+key+'"]').click();
+      assert.equal(await page.locator('#summary').textContent(), 'Silueta compartida  ·  '+
+        (100*scores.full).toFixed(1).replace('.',',') + ' %');
+      const area = await page.locator('#silhouette').evaluate(el=>{
+        const px = el.getContext('2d').getImageData(0,20,500,1000).data;
+        let union = 0, shared = 0;
+        for (let i=0; i<px.length; i+=4) {
+          if (px[i] !== 250) union++;
+          if (px[i] === 54) shared++;
+        }
+        return +(shared/union).toFixed(5);
+      });
+      assert.equal(area,scores.full);
+      await fits();
+      if ((width===1365 || width===320) && key==='frente') await shot(width+'-mapa');
+    }
     await page.locator('#pair').click();
     assert(await page.locator('#blend').isHidden());
     await page.locator('summary').click();
@@ -103,7 +121,7 @@ try {
 
   const pattern = JSON.parse(readFileSync(resolve(dir, 'patron.json'), 'utf8'));
   await page.locator('a[href="Cortes.html"]').click();
-  await page.waitForSelector('#hits circle');
+  await page.waitForSelector('#closest[d]:not([d=""])');
   const cuts = await page.evaluate(() => window.asterCuts);
   assert.equal(cuts.skirt.length, 15);
   const stageKeys = ['obj', 'glb_reposo', 'glb_idle_10'];
@@ -114,6 +132,8 @@ try {
       planes.map((p) => p.hits.length / 2),
       ref.cruces,
     );
+    assert.deepEqual(planes.map((p) => p.gap), ref.separacion_mm);
+    assert.ok(planes.every((p) => p.gap > .2 && !p.hits.length && p.pair.length === 4));
     assert.deepEqual(
       planes.map((p) => p.y),
       ref.y,
@@ -152,11 +172,15 @@ try {
         }
       }
     await page.locator('#focus').click();
-    const n = await page.locator('#hits circle').count();
-    await page.locator('#prev').click();
-    assert.equal(await page.locator('#index').textContent(), n + ' / ' + n);
-    await page.locator('#next').click();
-    assert.equal(await page.locator('#index').textContent(), '1 / ' + n);
+    assert.equal(await page.locator('#hits circle').count(), 0);
+    assert.equal(await page.locator('#stepper').isHidden(), true);
+    assert.equal(await page.locator('#zoom').textContent(), 'Detalle ×10');
+    const lineLength = await page.locator('#closest').evaluate((p) => p.getTotalLength());
+    const section = await page.evaluate(() => {
+      const stage = document.querySelector('[data-stage][aria-pressed=true]').dataset.stage;
+      return window.asterCuts.skirt.filter(c=>c.stage===stage)[Array.from(document.querySelectorAll('#levels button')).findIndex(b=>b.getAttribute('aria-pressed')==='true')];
+    });
+    assert(Math.abs(lineLength-section.gap)<.02);
     await fits();
     if (width === 1365) await shot('zoom-' + width);
     await page.locator('[data-zone=waist]').click();
@@ -166,15 +190,21 @@ try {
     await fits();
     if (width === 1365 || width === 390) await shot('waist-' + width);
     await page.locator('[data-zone=neck]').click();
-    assert.equal(await page.locator('#outerWidth').textContent(), '173,62 mm');
+    const collarWidth = (key) => {
+      const x = cuts.neck.find(c=>c.stage===key).outer.filter((_,i)=>!(i%2));
+      const width = (Math.max(...x)-Math.min(...x))/100;
+      assert(Math.abs(width-pattern.seccion_cuello_mm[key].gola.ancho)<.02);
+      return width.toFixed(2).replace('.',',')+' mm';
+    };
+    assert.equal(await page.locator('#outerWidth').textContent(), collarWidth('glb_reposo'));
     await page.locator('[data-stage=glb_idle_10]').click();
-    assert.equal(await page.locator('#outerWidth').textContent(), '215,30 mm');
+    assert.equal(await page.locator('#outerWidth').textContent(), collarWidth('glb_idle_10'));
     await fits();
   }
   await page.locator('a[href="Comparar.html"]').click();
   await page.waitForSelector('#metrics button');
   console.log(
-    'OK. 15 cuts checked against the 3D audit, intersection zoom, waist, neck, angles, desktop and mobile.',
+    'OK. 15 cuts checked against the 3D audit, minimum gap zoom, waist, neck, angles, desktop and mobile.',
   );
   await page.locator('a[href="Informe.html"]').click();
   assert.equal(await page.locator('aside a').count(), 8);

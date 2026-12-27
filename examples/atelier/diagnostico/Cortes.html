@@ -40,16 +40,17 @@
             <path id="outerPath" />
             <path id="innerPath" />
             <g id="hits"></g>
+            <path id="closest" fill="none" vector-effect="non-scaling-stroke" stroke="#ad7533" stroke-width="2" />
           </svg>
           <div class="scale"><span id="bar"></span><output id="units"></output></div>
           <div class="orient">Frente</div>
         </div>
         <div class="legend">
-          <span id="outer"></span><span id="inner"></span><span id="cross">Cruces</span
+          <span id="outer"></span><span id="inner"></span><span id="cross">Separación</span
           ><span id="target" hidden>160 mm del dibujo</span>
         </div>
         <div class="lens" id="lens">
-          <button class="action" id="focus" aria-pressed="false">Ampliar cruce</button>
+          <button class="action" id="focus" aria-pressed="false">Ampliar separación</button>
           <div id="stepper" hidden>
             <button id="prev" aria-label="Cruce anterior">←</button
             ><output aria-live="polite" id="index"></output
@@ -90,10 +91,11 @@
           <p>
             Intersección de la malla con un plano horizontal. Las líneas se dibujan a partir de sus extremos,
             redondeados a 0,01 mm. Los cruces se calculan antes de redondear. El contador incluye pares de
-            segmentos que se atraviesan. Se excluyen tangencias y extremos compartidos.
+            segmentos que se atraviesan. La línea dorada une los puntos más próximos de ambos contornos
+            en ese plano. No mide la distancia al cuerpo ni la separación en toda la malla.
           </p>
           <p>
-            Los niveles de la falda siguen la altura central del cinturón. Pueden cortar partes distintas y
+            Los cinco niveles de la falda siguen la altura y el largo de la pieza. Pueden cortar partes distintas y
             dejar tramos abiertos cerca del bajo. En el cuello se mantiene fija la altura del plano. El
             sombreado y el ajuste opcional del visor están desactivados.
           </p>

@@ -1,0 +1,266 @@
+{
+  "pack": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+  "reference": "fbf0086ac100a34c7eace1eac15dc1360a4d30fe03d5015f4dbf646be2a80b88",
+  "overlap": {
+    "frente": {
+      "head": 0.82532,
+      "jacket": 0.89469,
+      "skirtAndArms": 0.85971,
+      "legs": 0.90058,
+      "boots": 0.85657,
+      "full": 0.87213
+    },
+    "tresCuartos": {
+      "head": 0.8229,
+      "jacket": 0.8266,
+      "skirtAndArms": 0.88802,
+      "legs": 0.87122,
+      "boots": 0.75382,
+      "full": 0.85176
+    },
+    "perfil": {
+      "head": 0.79976,
+      "jacket": 0.83826,
+      "skirtAndArms": 0.90064,
+      "legs": 0.87054,
+      "boots": 0.79925,
+      "full": 0.85438
+    },
+    "espalda": {
+      "head": 0.83597,
+      "jacket": 0.88618,
+      "skirtAndArms": 0.83689,
+      "legs": 0.91385,
+      "boots": 0.84013,
+      "full": 0.86487
+    }
+  },
+  "beforeFit": [
+    {
+      "shell": "02",
+      "lining": "02",
+      "pairs": 0,
+      "nearestVertexToShellMm": 6.651
+    },
+    {
+      "shell": "02",
+      "lining": "13",
+      "pairs": 0,
+      "nearestVertexToShellMm": 6.651
+    },
+    {
+      "shell": "13",
+      "lining": "02",
+      "pairs": 0,
+      "nearestVertexToShellMm": 6.651
+    },
+    {
+      "shell": "13",
+      "lining": "13",
+      "pairs": 0,
+      "nearestVertexToShellMm": 6.651
+    }
+  ],
+  "painting": {
+    "views": [
+      0,
+      37,
+      90,
+      180
+    ],
+    "outsideThree": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "outsideBlender": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colourDelta": {
+      "median": 1,
+      "p95": 22,
+      "p99": 46,
+      "max": 161
+    },
+    "flatColourDelta": {
+      "pixels": 113175,
+      "p95": 2
+    }
+  },
+  "models": {
+    "Atelier": {
+      "release": {
+        "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+        "bytes": 19253484,
+        "warnings": 2,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+        ]
+      },
+      "control": {
+        "sha256": "07d71c0b28b35940dca07915de50a0e711c3c6e178765bd03c128e5fedcbe17f",
+        "bytes": 19253484,
+        "warnings": 2,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+        ]
+      },
+      "fullCorrection": [
+        {
+          "clip": "Run",
+          "frame": 12,
+          "intersectingPairs": 806
+        },
+        {
+          "clip": "Run",
+          "frame": 21,
+          "intersectingPairs": 122
+        }
+      ],
+      "blender": {
+        "samples": 203,
+        "edges": 34890,
+        "initialCrossed": 57,
+        "finalCrossed": 0,
+        "maxStretch": 1.664,
+        "peaks": [
+          {
+            "time": 0.4,
+            "stretchBefore": 33.425,
+            "stretchAfter": 1.656,
+            "verticalBeforeMm": 133.23,
+            "verticalAfterMm": 11.36,
+            "ara": 1.656
+          },
+          {
+            "time": 0.7,
+            "stretchBefore": 26.171,
+            "stretchAfter": 1.579,
+            "verticalBeforeMm": 116.4,
+            "verticalAfterMm": 10.98,
+            "ara": 1.579
+          }
+        ]
+      },
+      "three": {
+        "version": "186",
+        "samples": 57,
+        "maxCorrectionMm": 17.57
+      },
+      "layers": {
+        "glb": {
+          "samples": 219,
+          "crossed": 0,
+          "gapMm": 3.456,
+          "radialMm": 8.696,
+          "nearestStockingMm": 3.414
+        },
+        "adjusted": {
+          "samples": 219,
+          "crossed": 0,
+          "gapMm": 2.753,
+          "radialMm": 8.699,
+          "nearestStockingMm": 3.561
+        }
+      },
+      "shoulders": {
+        "samples": 205,
+        "coverageRays": 252784,
+        "exposedBefore": 3721,
+        "exposedAfter": 0,
+        "elbowBeforePct": 74.324,
+        "elbowAfterPct": 93.5871,
+        "minElbowPct": 90.7424
+      }
+    },
+    "Lirio": {
+      "release": {
+        "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
+        "bytes": 16900988,
+        "warnings": 2,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+        ]
+      },
+      "control": {
+        "sha256": "9c384053eb8ec2c2d961f8961b77c1140dda6111e4abff0665396ac7757bc970",
+        "bytes": 16900988,
+        "warnings": 2,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+        ]
+      },
+      "fullCorrection": [
+        {
+          "clip": "Run",
+          "frame": 12,
+          "intersectingPairs": 644
+        },
+        {
+          "clip": "Run",
+          "frame": 21,
+          "intersectingPairs": 74
+        }
+      ],
+      "blender": {
+        "samples": 203,
+        "edges": 34682,
+        "initialCrossed": 57,
+        "finalCrossed": 0,
+        "maxStretch": 1.657,
+        "peaks": [
+          {
+            "time": 0.4,
+            "stretchBefore": 42.119,
+            "stretchAfter": 1.646,
+            "verticalBeforeMm": 136.65,
+            "verticalAfterMm": 11.31,
+            "ara": 1.646
+          },
+          {
+            "time": 0.7,
+            "stretchBefore": 31.466,
+            "stretchAfter": 1.588,
+            "verticalBeforeMm": 116.24,
+            "verticalAfterMm": 10.76,
+            "ara": 1.588
+          }
+        ]
+      },
+      "three": {
+        "version": "186",
+        "samples": 57,
+        "maxCorrectionMm": 14.97
+      },
+      "layers": {
+        "glb": {
+          "samples": 219,
+          "crossed": 0,
+          "gapMm": 3.152,
+          "radialMm": 8.914,
+          "nearestStockingMm": 3.988
+        },
+        "adjusted": {
+          "samples": 219,
+          "crossed": 0,
+          "gapMm": 2.691,
+          "radialMm": 8.918,
+          "nearestStockingMm": 3.988
+        }
+      },
+      "shoulders": {
+        "samples": 205,
+        "coverageRays": 252784,
+        "exposedBefore": 5492,
+        "exposedAfter": 0,
+        "elbowBeforePct": 74.5805,
+        "elbowAfterPct": 94.2065,
+        "minElbowPct": 91.4973
+      }
+    }
+  }
+}

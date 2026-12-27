@@ -3,7 +3,7 @@
  */
 import './control.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
@@ -37,19 +37,47 @@ for (const [k,row] of Object.entries(images.current.iou)) {
   }
 }
 const main = sha('modelo/Atelier.glb');
-assert.equal(report('patron').sha256['modelo/Atelier.glb'],main);
+const pattern = report('patron');
+assert.equal(pattern.sha256['modelo/Atelier.glb'],main);
+for (const [path, expected] of Object.entries(pattern.sha256)) {
+  if (existsSync(resolve(root,path))) assert.equal(sha(path),expected,path);
+}
+const seams = report('costuras');
+assert.equal(seams.source,pattern.sha256['pack/origen/uniforme.obj']);
+assert.equal(seams.groups,sha('src/costuras.json'));
+assert.equal(seams.pairsExcluded,0);
+assert.equal(seams.probeDetected,true);
+assert.deepEqual(seams.beforeFitting.map(r=>r.shell+'/'+r.lining).sort(),['02/02','02/13','13/02','13/13']);
+assert(seams.beforeFitting.every(row=>row.pairs===0 && row.nearestVertexToShellMm>.2));
+assert.equal(pattern.cortes_falda_enagua.length,4);
+for (const cut of pattern.cortes_falda_enagua) {
+  assert.deepEqual(cut.cruces,[0,0,0,0,0]);
+  assert(cut.separacion_mm.every(mm=>mm>.2));
+}
 for (const k of ['materiales','manga','trayectoria']) assert.equal(report(k).sha256,main,k);
 for (const k of ['capeLeft','capeRight','sleeveLeft','sleeveRight','skirt']) {
   const p = report('materiales').panels[k];
   assert.equal(p.zeroUVArea,0,k);
   assert.equal(p.maxVerticalRangeAtSameUVMm,0,k);
 }
+const repaint = report('pintura');
+assert.equal(repaint.source,pack.sha256);
+assert.equal(repaint.unchangedPixels,2048*2048);
+assert.notEqual(repaint.originalRgb,repaint.editedRgb);
 const marks = report('marcas');
 assert.equal(marks.input,main);
 assert.deepEqual(marks.settings.angles,[0,37,90,180]);
 assert.equal(marks.checks.targets.length,34);
 assert(marks.checks.unlit);
 assert.deepEqual(marks.stamps.map(x=>x.panel),[82,163]);
+for (const player of [marks.players.three,marks.players.blender]) {
+  assert.deepEqual(player.views.map(r=>r.angle),marks.settings.angles);
+  assert(player.views.every(r=>r.outside===0));
+  assert(player.lights.maxDressDelta<=2 && player.lights.pixelsChangingOutsideDress>0);
+}
+const trajectories=report('trayectoria').rows;
+assert.equal(trajectories.length,8);
+assert(trajectories.every(r=>r.glbMaxVsDirectMm===0 && r.araMaxVsDirectMm===0));
 
 function inspect(path, key) {
   const digest = sha(path);
@@ -65,6 +93,17 @@ const models = {};
 for (const [name,control,dir] of profiles) {
   const info = inspect('modelo/'+name+'.glb',name);
   const base = inspect('comprobaciones/'+control+'.glb',control);
+  const bin = file('modelo/'+name+'.glb');
+  const doc = JSON.parse(bin.subarray(20,20+bin.readUInt32LE(12)));
+  const art = repaint.models[name];
+  assert.equal(art.rgb,repaint.editedRgb);
+  assert.equal(art.cut,json('modelo/'+name+'.params').animeHair);
+  assert.equal(art.joints,doc.skins[0].joints.length);
+  assert.equal(art.shapes,doc.meshes[0].extras.targetNames.length);
+  assert.deepEqual(art.clips,doc.animations.map(a=>a.name));
+  assert.equal(art.unchangedViews,doc.bufferViews.length-1);
+  assert.equal(art.triangles,doc.meshes[0].primitives.reduce((sum,p)=>sum+doc.accessors[p.indices].count/3,0));
+  assert.equal(info.sha256,json('modelo/'+name+'.ara-cloth').sha256);
   const cases = key => json(dir+key);
   const co = cases('falda-antes'), ok = cases('falda-despues');
   const layers = cases('capas');
@@ -97,14 +136,22 @@ for (const [name,control,dir] of profiles) {
       verticalBeforeMm:select(co.rows).extra_vertical_mm, verticalAfterMm:select(ok.rows).extra_vertical_mm,
       ara:select(three.rows).araCPU.stretch_max};
   });
-  models[name] = {release:info, control:base, blender:{samples:ok.rows.length, edges:ok.edges, initialCrossed:contacts(co.rows),
+  const fullCorrection = layers.rows.filter(row=>row.full)
+    .map(row=>({clip:row.clip,frame:row.frame,intersectingPairs:row.full.cloth_lining_pairs}));
+  assert.deepEqual(fullCorrection.map(x=>x.frame),[12,21]);
+  assert(fullCorrection.every(x=>x.clip==='Run' && x.intersectingPairs>0));
+  models[name] = {release:info, control:base, fullCorrection, blender:{samples:ok.rows.length, edges:ok.edges, initialCrossed:contacts(co.rows),
     finalCrossed:contacts(ok.rows), maxStretch:maximum(ok.rows,'stretch_max'), peaks},
     three:{version:three.three, samples:three.rows.length, maxCorrectionMm:maximum(three.rows,'correction_max_mm')},
     layers:modes, shoulders:{samples:cape.rows.length, coverageRays:sleeve.rayos_totales,
       exposedBefore:uncovered(bare), exposedAfter:uncovered(sleeve), elbowBeforePct:volume(bare),
       elbowAfterPct:volume(sleeve), minElbowPct:round(100*Math.min(...sides(sleeve).map(s=>s.volumen[0])))}};
 }
-const results={pack:pack.sha256, reference:images.source, overlap:images.current.iou, models};
+const results={pack:pack.sha256, reference:images.source, overlap:images.current.iou,
+  beforeFit:seams.beforeFitting,
+  painting:{views:marks.settings.angles, outsideThree:marks.players.three.views.map(r=>r.outside),
+    outsideBlender:marks.players.blender.views.map(r=>r.outside),
+    colourDelta:marks.baseColorDelta,flatColourDelta:marks.flatDelta}, models};
 const dest=resolve(root,'comprobaciones/resumen.json');
 const text=JSON.stringify(results,null,2)+'\n';
 if (process.argv.includes('--check')) assert.equal(readFileSync(dest,'utf8'),text);

@@ -46,10 +46,16 @@
             </div>
           </figure>
         </div>
+        <div id="differences" hidden>
+          <div id="summary" aria-live="polite"></div>
+          <canvas id="silhouette" width="500" height="1040" aria-label="Zonas de coincidencia y diferencias de contorno"></canvas>
+          <div id="legend"><span>Solo dibujo</span><span>En común</span><span>Solo modelo</span></div>
+        </div>
         <div class="tools">
           <div class="switch" role="group" aria-label="Comparación">
             <button id="pair" aria-pressed="true">En paralelo</button
-            ><button id="over" aria-pressed="false">Superponer</button>
+            ><button id="over" aria-pressed="false">Superponer</button
+            ><button id="diff" aria-pressed="false">Diferencias</button>
           </div>
           <label class="guides"><input id="guides" type="checkbox" checked /> Guías</label>
         </div>
@@ -68,6 +74,12 @@
           Ambas figuras miden lo mismo de la coronilla a la suela. Elige una medida para marcarla en las dos
           vistas.
         </p>
+        <section id="regions" hidden>
+          <h2>Coincidencia por zona</h2>
+          <div id="breakdown"></div>
+          <p>Se mide el área compartida entre las dos siluetas dividida por el área que ocupan en total.
+          El color, las costuras y los rasgos faciales quedan fuera de esa medida.</p>
+        </section>
         <div class="table">
           <div class="labels"><span>Medida</span><span>Dibujo</span><span>Modelo</span></div>
           <div id="metrics" role="group" aria-label="Selecciona una medida"></div>
@@ -79,13 +91,13 @@
         <details>
           <summary>Cómo se midió</summary>
           <p>
-            Los porcentajes expresan distancias en la imagen divididas por la estatura visible. El vuelo es el
+            Los porcentajes de la tabla expresan distancias en la imagen divididas por la estatura visible. El vuelo es el
             ancho del bajo dividido por el del cinturón. Las cotas verticales se miden desde arriba.
           </p>
           <p>
-            Se comparan el diseño original y una proyección ortográfica de Atelier.glb en el fotograma 10 de
-            Idle, a 30 Hz. Se alinean por altura y eje visual. Cambian la pose de brazos, los pies y el giro
-            de tres cuartos.
+            Se comparan el diseño original y una proyección ortográfica de Atelier.glb en la pose Reference.
+            Una misma cámara ortográfica mide frente, tres cuartos a 37°, perfil y espalda. Cada figura se
+            alinea por altura y centro horizontal de toda su silueta. En tres cuartos el guante puede unirse al contorno de la falda.
           </p>
           <p>
             Los contornos se detectan por contraste dentro de zonas elegidas a mano. El final visible de la
@@ -94,7 +106,7 @@
           </p>
           <p>
             <a href="../modelo/cuatro-vistas.png">Render original</a> ·
-            <a href="medidas.json">Medidas y sensibilidad</a> ·
+            <a href="registro.json">Comparación con la primera versión</a> · <a href="medidas.json">Medidas y sensibilidad</a> ·
             <a href="controles.json">Pruebas del molde</a> · <a href="patron.json">Cortes del patrón</a> ·
             <a href="manga.json">Manga en movimiento</a> · <a href="materiales.json">Materiales</a> ·
             <a href="trayectoria.json">Trayectorias</a>

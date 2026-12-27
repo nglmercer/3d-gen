@@ -15,7 +15,7 @@ const parts = {
 const phases = {
   obj: 'Patrón de Blender sobre el molde original, antes de ajustarlo en Ara.',
   glb_reposo: 'Atelier.glb en la pose A, con el calzado y el ajuste al cuerpo.',
-  glb_idle_10: 'La pose de la lámina frontal en Blender. Los brazos ya han bajado.',
+  glb_idle_10: 'Reposo animado a 0,33 s con los brazos hacia abajo.',
 };
 let zone = 'skirt',
   stage = 'obj',
@@ -40,8 +40,12 @@ function draw(cut) {
   const [, , span, center] = parts[zone];
   const w = focus ? span / 10 : span,
     h = w * 0.8;
-  const x = (focus ? cut.hits[2 * index] / 100 : 0) - w / 2;
-  const y = (focus ? cut.hits[2 * index + 1] / 100 : center) - h / 2;
+  const closest = cut.pair && !cut.hits.length;
+  const middle = i => closest ? (cut.pair[i] + cut.pair[i + 2]) / 200 : cut.hits[2 * index + i] / 100;
+  const x = (focus ? middle(0) : 0) - w / 2;
+  const y = (focus ? middle(1) : center) - h / 2;
+  $('closest').setAttribute('d', closest ? lines(cut.pair) : '');
+  $('cross').textContent = closest ? fmt(cut.gap) + ' mm' : 'Cruces';
   const step = focus ? 5 : zone === 'skirt' ? 50 : 25;
   $('plot').setAttribute('viewBox', [x, y, w, h].join(' '));
   $('zoom').textContent = focus ? 'Detalle ×10' : '';
@@ -68,9 +72,9 @@ function draw(cut) {
       group.append(dot);
     }
   const count = (cut.hits?.length ?? 0) / 2;
-  $('lens').hidden = count === 0;
-  $('stepper').hidden = !focus;
-  $('focus').textContent = focus ? 'Ver todo' : 'Ampliar cruce';
+  $('lens').hidden = !count && !closest;
+  $('stepper').hidden = !focus || !count;
+  $('focus').textContent = focus ? 'Ver todo' : closest ? 'Ampliar separación' : 'Ampliar cruce';
   press($('focus'), focus);
   $('index').textContent = focus ? index + 1 + ' / ' + count : '';
   $('plotDesc').textContent = [
@@ -79,7 +83,7 @@ function draw(cut) {
     phases[stage],
     fmt(cut.y) + ' mm',
     count ? count + ' cruces' : '',
-    focus ? 'Detalle del cruce ' + (index + 1) : '',
+    closest ? 'Separación mínima de ' + fmt(cut.gap) + ' mm' : focus ? 'Detalle del cruce ' + (index + 1) : '',
   ].join(' ');
 }
 const buttons = Array.from({ length: 5 }, (_, i) => {
@@ -119,16 +123,17 @@ function render() {
     }
     $('title').textContent = cut.hits.length / 2 + ' cruces en este corte';
     $('text').textContent =
-      stage === 'obj'
-        ? 'La enagua ya atraviesa los pliegues antes de animar. Amplía un cruce y recorre las intersecciones con las flechas. Las dos diagonales de triangulación dan el mismo recuento.'
-        : 'La altura sigue el movimiento del cinturón. Los cruces son locales a este plano. El recuento puede cambiar aunque la intersección esté oculta bajo un pliegue.';
+      (cut.pair ? 'La distancia mínima en el plano es de ' + fmt(cut.gap) + ' mm. ' : '') +
+      (stage === 'obj'
+        ? 'El forro sigue la cara interior de los pliegues. El cálculo se repite con las dos diagonales de cada cuadrilátero.'
+        : 'La sección conserva la altura relativa sobre la enagua. Comprueba también la separación durante la marcha y la carrera en el informe.');
   } else {
     $('outerWidth').textContent = fmt(width(cut.outer)) + ' mm';
     $('innerWidth').textContent = fmt(width(cut.inner)) + ' mm';
     $('title').textContent = 'Corte a ' + fmt(cut.y, 0) + ' mm';
     $('text').textContent =
       zone === 'waist'
-        ? 'Las guías marcan el ancho del cinturón dibujado al escalarlo a la altura del modelo. El torso del molde ya sobresale. Para estrechar la prenda hay que adaptar también la base.'
+        ? 'Las guías marcan el ancho del cinturón dibujado al escalarlo a la altura del modelo. Este molde usa anatomía estándar. En el GLB se estrechan juntos el cuerpo y el patrón.'
         : 'El ala del cuello se abre al bajar los brazos. El corte conserva la altura sobre el suelo y puede atravesar otro tramo de la gola. Los anchos no miden la holgura mínima.';
   }
   draw(cut);
@@ -155,6 +160,7 @@ $('focus').addEventListener('click', () => {
 for (const id of ['prev', 'next'])
   $(id).addEventListener('click', () => {
     const n = cuts.skirt.filter((c) => c.stage === stage)[level].hits.length / 2;
+    if (!n) return;
     index = (index + n + (id === 'prev' ? -1 : 1)) % n;
     render();
   });

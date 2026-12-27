@@ -15,65 +15,32 @@ const fmt = (n, d = 1) => n.toLocaleString('es-ES', { minimumFractionDigits: d, 
 const value = (m, x) => (m === 'hemToBelt' ? fmt(x, 2) + '×' : fmt(x) + ' %');
 let view = 'frente',
   metric = 'hemToBelt';
+function relative(a,b) {
+  return 'La diferencia relativa es del ' + fmt(Math.abs(100*(b/a-1))) + ' %. ';
+}
+function level(a,b) {
+  return 'Los niveles difieren en ' + fmt(Math.abs(b-a),2) + ' puntos porcentuales de la estatura. ';
+}
 const texts = {
-  beltPct: [
-    'El cinturón domina la silueta',
-    (a, b) =>
-      `En esta vista es un ` +
-      fmt(100 * (b / a - 1), 0) +
-      ' % más ancho al igualar la estatura. En el frente, el ancho dibujado equivale a unos 160 mm a escala del modelo. El torso original ya ocupa 234 mm. Hay que ajustar cuerpo y patrón juntos.',
-  ],
-  capePct: [
-    'La capa sigue a los brazos',
-    () =>
-      'El patrón se adapta a los hombros del molde. Al bajar los brazos, el ancho 3D de la capa pasa de 642 a 549 mm. El panel lateral sigue casi por completo al húmero. La caída y el corte influyen a la vez.',
-  ],
-  hemPct: [
-    'El bajo ya tiene anchura',
-    (a, b) =>
-      'La extensión visible supera a la del dibujo en un ' +
-      fmt(100 * (b / a - 1), 0) +
-      ' % al igualar la estatura. ' +
-      (view === 'perfil'
-        ? 'Aquí se mide el fondo aparente de la falda.'
-        : 'Al abrir todavía más el bajo también aumentaría el tamaño total de la falda.') +
-      (view === 'tresCuartos' ? ' El giro del dibujo es aproximado.' : ''),
-  ],
-  hemToBelt: [
-    'Por qué parece más recta',
-    (a, b) =>
-      'El cinturón creció más que el bajo. Por eso el vuelo relativo se reduce un ' +
-      fmt(100 * (1 - b / a), 0) +
-      ' %. Conviene recuperar el entalle y revisar el alto de la cintura antes de ensanchar la falda.',
-  ],
-  beltFromTopPct: [
-    'Una cintura más baja',
-    (a, b) =>
-      'El centro del cinturón cae ' +
-      fmt(b - a) +
-      ' puntos porcentuales más abajo. El control de cintura de Ara recupera alrededor de 1,6 puntos en la pose base. El resto requiere revisar las proporciones y el corte.',
-  ],
-  gapFromTopPct: [
-    'Dónde empieza la diferencia',
-    (a, b, ref, model) =>
-      'El centro del bajo cae ' +
-      fmt(b - a) +
-      ' puntos más abajo. Un ' +
-      fmt((100 * (model.beltFromTopPct - ref.beltFromTopPct)) / (b - a), 0) +
-      ' % del desfase corresponde al nivel del cinturón. El resto se reparte entre el largo visible y la forma del borde.',
-  ],
-  visibleBelowPct: [
-    'Cuánta pierna queda visible',
-    (a, b) =>
-      'Desde el centro del bajo hasta las suelas quedan ' +
-      fmt(a - b) +
-      ' puntos porcentuales menos. Esta distancia cambia también al subir la falda. Por sí sola no mide el largo de los huesos.',
-  ],
-  headPct: [
-    'El contorno del pelo',
-    () =>
-      'La guía incluye adornos y puntas en el punto más ancho de la cabeza. Para valorar la expresión conviene comparar por separado la apertura de los ojos y dónde se superpone el flequillo.',
-  ],
+  beltPct: ['Ancho de la cintura', (a,b) => relative(a,b) +
+    'El cuerpo y el cinturón se adaptan a la misma curva. El molde estándar de Ara puede verse en los cortes de la cintura.'],
+  capePct: ['Caída de la capa', (a,b) => relative(a,b) +
+    'La unión con el torso se mantiene en la clavícula. El lateral acompaña una parte del giro del brazo para dar espacio a la manga.'],
+  hemPct: ['Contorno del bajo', (a,b) => relative(a,b) +
+    (view === 'perfil' ? 'La proyección lateral permite estimar el fondo de la falda.' :
+     view === 'tresCuartos' ? 'En este ángulo el guante puede unirse al contorno visible. El giro de la ilustración es aproximado.' :
+     'La medida incluye el borde de los pliegues. El forro azul asoma entre ellos.')],
+  hemToBelt: ['Vuelo de la falda', (a,b) =>
+    'El bajo mide ' + fmt(a,2) + ' veces el ancho del cinturón en el dibujo y ' + fmt(b,2) +
+    ' veces en el GLB. La proporción depende a la vez del entalle y de la apertura de los pliegues.'],
+  beltFromTopPct: ['Altura de la cintura', (a,b) => level(a,b) +
+    'La guía horizontal pasa por el centro del cinturón. La posición de la cadera cambia junto con el largo de las piernas.'],
+  gapFromTopPct: ['Altura del bajo', (a,b) => level(a,b) +
+    'La primera abertura continua entre las piernas marca el final del forro en el centro. Las puntas laterales del encaje pueden quedar más abajo.'],
+  visibleBelowPct: ['Pierna visible', (a,b) => level(a,b) +
+    'Esta distancia cambia con el largo de la falda, el tacón y la postura. No equivale a la longitud de los huesos.'],
+  headPct: ['Contorno del pelo', (a,b) => relative(a,b) +
+    'La guía incluye adornos y mechones sueltos. La cara y el flequillo se pueden inspeccionar en el encuadre de rostro del visor 3D.'],
 };
 const choices = Object.entries(labels).map(([key, label]) => {
   const button = document.createElement('button');
@@ -171,7 +138,35 @@ function place(figure, board, v) {
       break;
   }
 }
+function difference() {
+  const {scores, bits} = window.asterContours[view];
+  const percent = n => (100*n).toFixed(1).replace('.',',') + ' %';
+  const labels = {head:'Cabeza', jacket:'Chaqueta', skirtAndArms:'Falda y brazos', legs:'Piernas', boots:'Botines'};
+  $('summary').textContent = 'Silueta compartida  ·  ' + percent(scores.full);
+  const output = $('breakdown');
+  output.replaceChildren();
+  for (const [k, label] of Object.entries(labels)) {
+    const line = document.createElement('div');
+    const bar = document.createElement('span');
+    const figure = document.createElement('b');
+    bar.style.setProperty('--amount', (100*scores[k])+'%');
+    figure.textContent = percent(scores[k]);
+    line.append(label,bar,figure);
+    output.append(line);
+  }
+  const canvas = $('silhouette'), ctx = canvas.getContext('2d');
+  const sample = atob(bits), raster = ctx.createImageData(500,1000);
+  const colors = [[250,249,247],[4,150,145],[218,48,90],[54,50,74]];
+  for (let n = 0; n < 500000; n++) {
+    const color = colors[(sample.charCodeAt(n>>2) >> (2*(n%4))) & 3];
+    raster.data.set(color,n*4);
+    raster.data[n*4+3]=255;
+  }
+  ctx.putImageData(raster,0,20);
+}
+
 function render() {
+  if (!$('differences').hidden) difference();
   const [a, b] = boards.map((x) => x.views[view].stats);
   if (a[metric] === undefined || b[metric] === undefined) metric = 'hemPct';
   for (const el of $('views').children) pressed(el, el.dataset.view === view);
@@ -205,11 +200,16 @@ function updateOpacity() {
   $('opacity').textContent = $('alpha').value + ' %';
   $('art').style.setProperty('--alpha', $('alpha').valueAsNumber / 100);
 }
-for (const el of [$('pair'), $('over')])
+const modes = [$('pair'), $('over'), $('diff')];
+for (const el of modes)
   el.addEventListener('click', () => {
     const overlay = el.id === 'over';
-    pressed($('pair'), !overlay);
-    pressed($('over'), overlay);
+    const diff = el.id === 'diff';
+    for (const item of modes) pressed(item, item === el);
+    $('art').hidden = diff;
+    $('differences').hidden = $('regions').hidden = !diff;
+    for (const item of document.querySelectorAll('.guides,.table,.note,.panel .intro')) item.hidden = diff;
+    if (diff) difference();
     $('blend').hidden = !overlay;
     $('art').classList.toggle('overlay', overlay);
     updateOpacity();
