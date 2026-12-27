@@ -126,6 +126,13 @@ def _ajustar(p, nombre, hombro):
     entalle = .132*borde*margen*((diagonal**2+.004)**.64-.004**.64)
     X *= 1-entalle
     Z -= trasero*entalle
+    if nombre.startswith(('Falda · paño de la luna', 'Bordado ·')):
+        # Mantener puntadas, cantos y nudos encima de las tablas. En la
+        # cintura el paño entra debajo del jubón y recupera menos vuelo.
+        holgura = 2.4+6*(1-_suelta((h-351)/35))+3.8*np.exp(-((h-397)/34)**2)
+        radial = np.hypot(X,Z-centro)
+        X += holgura*X/radial
+        Z += holgura*(Z-centro)/radial
     if nombre.startswith('Broche'):
         X = 2.02*x
         Y += .48*(169-h)

@@ -461,8 +461,8 @@ SKIRT=[(311,43,42,-15.5),(319,44.6,43,-15.55),(326,47.7,44.2,-15.65),
        (338,55.8,46.5,-14.65),(353,64,50.8,-12.65),(375,74.35,57.5,-9.95),
        (393,82,64.5,-8.34),(418,92.8,72.5,-6.74),(443,102,79.6,-5.2),
        (475,113.5,87.25,-3.5),(499,121.5,93.5,-2.6),(526,126,95.5,-2.55)]
-# Cada tabla se pliega sobre sí misma a ambos lados. Las luces del quiebre
-# tienen una anchura menor que el grueso del paño.
+# El primer campo gobierna el pigmento y el dibujo del bajo. Así la pintura
+# puede volver sobre el quiebre sin cruzar el tejido.
 PLEAT=[
  (0.,-6.2,.42),(-.041,-3.04,.42),(-.06,-.07,.48),(-.057,1.6,.53),
  (-.045,2.39,.7),(-.014,2.53,.86),(.022,2.5,1.05),(.096,2.27,1.1),
@@ -470,6 +470,18 @@ PLEAT=[
  (.72,1.28,1.02),(.821,1.52,1.01),(.89,1.96,1),(.92,2.09,.82),
  (.94,2.12,.52),(.951,1.46,.40),(.982,-3.36,.35)]
 COUNT=22
+# Recorrido real de la tabla, de valle a valle. El lado en sombra forma una V
+# profunda y la cara iluminada tiene un quiebre breve antes de abrirse.
+FOLD=(0.,.042,.075,.095,.114,.136,.159,.21,.30,.41,.53,.64,.74,.801,
+      .836,.856,.876,.903,.957)
+
+def fold_angle(i,j,t):
+    # Las dos tablas comparten el mismo fondo, incluso en la costura del atlas.
+    def seam(k):
+        return .025*sin(k*3.64)*tau/COUNT+.008*sin(t*pi*.84+k*1.31)+.0018*sin(k*2+t*pi*2)
+    q=FOLD[j]
+    return (i+.058+q)*tau/COUNT+lerp(seam(i),seam((i+1)%COUNT),q)
+
 def skirt(a,h,d=0):
     w,b,y=curve(SKIRT,h)
     return ((w+d)*sin(a),y-(b+d)*cos(a),h)
@@ -502,7 +514,7 @@ def skirtbase():
         t=sat((h-319)/181)
         a=base+.008*sin(t*pi*.84+i*1.31)+.0018*sin(i*2+t*pi*2)
         ripple=(.28*sin(4.13*i+u*2.8+h*.04)+.31*sin(t*4* pi+i*2))*sin(t*pi)
-        p=skirt(a,h,pad+ripple+delta*(.15+.85*t**.72)-1.4*ease((326-h)/7))
+        p=skirt(fold_angle(i,j,t),h,pad+ripple+delta*(.15+.85*t**.72)-1.4*ease((326-h)/7))
         b=.974+.047*sin(i*4.32)+.036*cos(i*2.2+.9*t)+.048*cos(a*8+t*1.5)
         if c is None:
             c=grad(t,[(0,'272337'),(.045,'39334e'),(.117,'55516c'),(.283,'494460'),(.39,'46415c'),
@@ -547,11 +559,13 @@ def skirtbase():
         col=ratio[2]
         k=.94+.338*wave+.36*cos(22*a+.86)-.19*fade(sin(a),0,.35)
         return (x,y,h),shade(col,k)
+    # En las últimas cuatro filas, recoger la vuelta hacia dentro en cada
+    # estación. Acortarla para que no atraviese la cara vista al cambiar de talla.
     grid('Falda · enagua de tafetán',circle(198),
          [(0,3,'111526'),(.47,1,'101e2b'),(.71,0,'0f2630'),(.82,0,'1a3842'),
           (.94,0,'254d59'),(.975,0,'2c5965'),(.99,-.2,'214858'),
-          (1,-.83,'080f1d'),(.994,-1.74,'0a141f'),(.941,-2.1,'1c3742'),
-          (.84,-2.3,'132c3b'),(.7,-1.2,'131627')],lining,True)
+          (1,-.83,'080f1d'),(.994,-1.83,'0a141f'),(.955,-2.44,'1c3742'),
+          (.9,-2.9,'132c3b'),(.84,-3.2,'131627')],lining,True)
 
 def coattails():
     for s in (-1,1):

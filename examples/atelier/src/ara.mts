@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { nodeLibrary } from '../../../scripts/node-assets';
 import { vestir, personaje, controlFile } from './cuerpo.mts';
 import { fitSleeves } from './mangas.mts';
+import { fitPleats } from './pliegues.mts';
 import { decodePack, encodePack } from '../../../src/core/pack';
 import { encodePNG } from '../../../src/core/garments/textures';
 import { registerPack } from '../../../src/core/packs';
@@ -56,6 +57,7 @@ if (args.includes('--construir')) {
   const prenda = pack.garments!.find((g) => g.id === 'uniforme')!;
   const { meta, arrays } = decodePack(Uint8Array.from(Buffer.from(prenda.mesh, 'base64')));
   const extra = fitSleeves(lib, arrays);
+  fitPleats(lib, arrays);
   prenda.mesh = Buffer.from(encodePack(meta, arrays)).toString('base64');
   console.log('Cobertura adicional de las mangas', extra);
   await writeFile(dst, JSON.stringify(pack));
