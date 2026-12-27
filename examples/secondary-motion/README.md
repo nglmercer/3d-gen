@@ -1,5 +1,7 @@
 # Secondary motion for rigged characters
 
+For folds, overlapping panels or touching cords, see [Cloth self-contact](CLOTH.md). The cloth pass runs after skinning. The comparison below isolates spring motion.
+
 [Compare the generated mannequin](comparison.png) or build the interactive lab below. Both views use the same chest and head rotations. The left mesh stays rigid relative to its supports. The right one runs the springs in the exported VRM. Each measurement is the 3D distance between corresponding end nodes at that instant. Camera rotation has no effect on it.
 
 ![Rigid and simulated versions of the same turn](comparison.png)
