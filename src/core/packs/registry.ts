@@ -77,7 +77,7 @@ export function registerPack(source: string | Pack, options: { url?: string; rep
   loaded.set(pack.id, entry);
   const previousHeads = setPackHeads(pack.id, (pack.heads ?? []).map((head, i) => ({
     id: entry.heads[i], name: head.name, head, bodies: HEAD_BODIES.filter((body) => head.variants[body]),
-    pack: { ...info, serial: entry.serial },
+    pack: { ...info, serial: entry.serial, author: pack.author, license: pack.license },
   })));
   try { replaceClips(replaced, clips); } catch (error) {
     loaded.delete(pack.id);

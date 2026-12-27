@@ -10,7 +10,7 @@ export interface LoadedHead {
   name: string;
   bodies: readonly Body[];
   head: PackHead;
-  pack: { id: string; name: string; serial: number };
+  pack: { id: string; name: string; serial: number; author?: string; license?: string };
 }
 
 const byPack = new Map<string, readonly LoadedHead[]>();
