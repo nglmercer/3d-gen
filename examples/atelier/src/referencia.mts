@@ -10,7 +10,7 @@ bones.Neck = [-4, 0, 0];
 bones.Head = [3.5, 0, 0];
 both('Arm', [-5.32, -0.85, 8.15]);
 both('ForeArm', [-9.45, -5, 3.82]);
-both('Hand', [1, 25, 8.5]);
+both('Hand', [1, 25, 16.5]);
 both('UpLeg', [-1, 0, -0.85]);
 both('Leg', [0, 0, 0]);
 both('Foot', [0, -1.2, 0]);
