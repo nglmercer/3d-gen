@@ -46,8 +46,8 @@ def _paint(k, col, row, rgb, xs, ys, x0, y0, w, h):
         # La parte metida de cada tabla oscurece también los dos galones.
         # Se repite por pliegue, incluso a ambos lados del corte UV.
         fold = (u*22+.37)%1-.37
-        shade+=.24*np.exp(-((fold+.119)/.079)**2)*np.clip(v*4.,0,1)
-        shade-=.046*np.exp(-((fold-.412)/.074)**2)*np.clip(v*4.,0,1)
+        shade+=0.132*np.exp(-((fold+.119)/.079)**2)*np.clip(v*4.,0,1)
+        shade-=0.034*np.exp(-((fold-.412)/.074)**2)*np.clip(v*4.,0,1)
     elif k in (157,163):
         # La luz rasante se apaga por debajo de la esclavina.
         shade=.163*np.exp(-((v-.273-.033*np.cos(2*np.pi*u))/.085)**2)

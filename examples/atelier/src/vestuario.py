@@ -241,6 +241,8 @@ def jacket():
         shadeamount-=.08*fade(abs(u),.18+.0118*(h-217),.17)*fade(h,237.,13.)
         shadeamount-=.073*fade(abs(u),.86-.0015*(h-214),.05)*fade(h,262.,26.)
         shadeamount-=.095*fade(h,293.1-4*cos(7*u+.8),2.8)
+        # Sombra de contacto en la tapeta, entre las dos colas del corbatín.
+        color=mix(color,'562438',.81*fade(x,0,2.55)*ease((h-180)/8)*ease((229-h)/6))
         return (x,y,z),shade(color,shadeamount)
     rows=sorted(set(seq(42,179,298)+[229,233,234.2,235.2,253,257,260,263,293,296]))
     grid('Pechera · marfil',seq(58,-1,1),rows,bib)
@@ -365,8 +367,9 @@ def coat():
             col=grad(t,[(0,BLACK),(.11,'11202c'),(.4,'184052'),(.72,'0b2632'),(1,'0d131f')])
             return (x,y,h),shade(col,.86+.1*cos(1.75*u))
         grid('Esclavina · forro petróleo',us,seq(7),lining)
-        # La tira exterior se prolonga al otro lado de la copa.
-        marks=[(0,3.42,.872),(1,3.48,.66),(2,3.68,.38),(3,4.38,.116),
+        # La cinta nace debajo de la tachuela, separada del vivo inferior.
+        # Abrir la diagonal hacia el hombro antes de rodear la copa.
+        marks=[(0,3.38,.762),(1,3.54,.575),(2,3.94,.345),(3,4.94,.117),
                (4,6.8,-.022),(5,9.64,-.025),(6,11.93,-.017),(7,13.83,.07),
                (8,14.77,.19),(9,15.32,.44),(10,15.71,.72),(11,15.99,.999)]
         def strap(t,w):
@@ -374,13 +377,15 @@ def coat():
             slope=ease((w-2.5)*.52)*ease((8.8-w)*.58)
             du=t*(.161+.37*fade(w,2.94,.92)+.076*fade(w,9,2.3))*(1-slope)*(1 if w<5 else -1)
             dv=t*(.054*slope-.022*(1-slope))
-            p=cape(s,u+du,v+dv,.77+.36*cos(t*pi*.5))
-            col=grad(t,[(-1,BLACK),(-.79,'281b27'),(-.57,'c28d4f'),(-.04,'f5d593'),
-                        (.33,'fff0b7'),(.59,'ce9d66'),(.73,'362338'),(1,INK)])
-            return offset(p,h=-slope*.26),shade(col,.99+.09*cos(2.33*w))
+            # Dar relieve sobre el delantero. La cinta vuelve a su altura
+            # original al pasar la cresta, donde se ve de perfil.
+            p=cape(s,u+du,v+dv,.77+.36*cos(t*pi*.5)+.43*(1-ease((w-2.5)/1.7)))
+            col=grad(t,[(-1,BLACK),(-.8,'674033'),(-.6,'daa366'),(-.2,'f5d593'),
+                        (.21,'fff0b7'),(.58,'eac080'),(.76,'825336'),(1,INK)])
+            return offset(p,h=-slope*.26),shade(col,.99+.055*cos(2.33*w))
         grid('Hombrera · galón',[-1,-.8,-.6,-.2,.21,.58,.76,1],seq(41,0,11),strap)
-        button('Hombrera · tachuela',cape(s,3.435,.79,1.34),4.45,(s*.41,-1,-.14))
-        button('Hombrera · pasador',cape(s,12.95,.72,.71),4.3,(s,.51,-.37))
+        button('Hombrera · tachuela',cape(s,3.42,.715,2.24),5.48,(s*.62,-1,-.12))
+        button('Hombrera · pasador',cape(s,12.95,.77,.94),3.6,(s,.51,-.37))
     def compass(x,h,d):
         s=1 if x>0 else -1
         lo,hi=16.0,19.
@@ -464,11 +469,11 @@ SKIRT=[(311,43,42,-15.5),(319,44.6,43,-15.55),(326,47.7,44.2,-15.65),
 # El primer campo gobierna el pigmento y el dibujo del bajo. Así la pintura
 # puede volver sobre el quiebre sin cruzar el tejido.
 PLEAT=[
- (0.,-6.2,.42),(-.041,-3.04,.42),(-.06,-.07,.48),(-.057,1.6,.53),
- (-.045,2.39,.7),(-.014,2.53,.86),(.022,2.5,1.05),(.096,2.27,1.1),
- (.2,2.08,1.045),(.34,1.66,.998),(.45,1.43,.995),(.60,1.25,1.02),
- (.72,1.28,1.02),(.821,1.52,1.01),(.89,1.96,1),(.92,2.09,.82),
- (.94,2.12,.52),(.951,1.46,.40),(.982,-3.36,.35)]
+ (0.,-6.2,0.335),(-.041,-3.04,0.69),(-.06,-.07,0.9),(-.057,1.6,0.97),
+ (-.045,2.39,0.997),(-.014,2.53,1.009),(.022,2.5,1.037),(.096,2.27,1.05),
+ (.2,2.08,1.038),(.34,1.66,0.998),(.45,1.43,0.995),(.60,1.25,1.02),
+ (.72,1.28,1.02),(.821,1.52,1.01),(.89,1.96,0.99),(.92,2.09,0.96),
+ (.94,2.12,0.951),(.951,1.46,0.88),(.982,-3.36,0.66)]
 COUNT=22
 # Recorrido real de la tabla, de valle a valle. El lado en sombra forma una V
 # profunda y la cara iluminada tiene un quiebre breve antes de abrirse.
@@ -515,10 +520,10 @@ def skirtbase():
         a=base+.008*sin(t*pi*.84+i*1.31)+.0018*sin(i*2+t*pi*2)
         ripple=(.28*sin(4.13*i+u*2.8+h*.04)+.31*sin(t*4* pi+i*2))*sin(t*pi)
         p=skirt(fold_angle(i,j,t),h,pad+ripple+delta*(.15+.85*t**.72)-1.4*ease((326-h)/7))
-        b=.974+.047*sin(i*4.32)+.036*cos(i*2.2+.9*t)+.048*cos(a*8+t*1.5)
+        b=0.961+.047*sin(i*4.32)+.036*cos(i*2.2+.9*t)+.048*cos(a*8+t*1.5)
         if c is None:
-            c=grad(t,[(0,'272337'),(.045,'39334e'),(.117,'55516c'),(.283,'494460'),(.39,'46415c'),
-                      (.73,'403a58'),(.86,'433e5b'),(1,'4b4460')])
+            c=grad(t,[(0,'272337'),(.045,'39334e'),(.117,'55516c'),(.283,'494460'),(.39,'464160'),
+                      (.73,'423c5e'),(.86,'433e5b'),(1,'4c4564')])
             # Trazos oblicuos del brillo en el raso. La posición de la
             # pincelada cambia de un pliegue al siguiente.
             b+=.105*fade(t,.242+u*.29,.066)*sin(i*2.13+2.17)
@@ -530,7 +535,7 @@ def skirtbase():
             b*=1-.16*fade(t,.052,.045)
         else:
             b+=.067*cos(4.5*a+.72*u)*fade(dr,17,12)
-        atten=.72+.28*ease((h-318)/113)
+        atten=.96+.04*ease((h-318)/113)
         return p,shade(c,b*lerp(1,brightness,atten))
     grid('Falda · veintidós tablas',[(i,j) for i in range(COUNT) for j in range(len(PLEAT))],rows,paint,True)
     for i in range(COUNT):
@@ -572,8 +577,17 @@ def coattails():
         def point(u,t,d=0):
             a=lerp(.609+.057*t,2.49+.175*t,u)
             h=lerp(318,380+8.5*sin(pi*u)-3.9*u+1.44*sin(3.9*pi*u+.6),t)
-            rise=1.5+2.2*ease(t)+1.24*sin(3.23*u+.4)*sin(t*pi)-3.6*ease((329-h)/8.)
-            dr=rise+1.22*sin(15*u+.22)*sin(t*pi)+d
+            # Sacar la tela de debajo del cinturón al borde de la primera tabla.
+            rise=2.+1.9*ease(t)-4.1*ease((325-h)/6.)
+            ripple=(1.08*sin(3.23*u+.4)+1.02*sin(15*u+.22))*sin(t*pi)
+            # El faldón izquierdo monta sobre el paño bordado. Darle holgura
+            # en la costura de la cintura y en el vuelo sobre la cadera.
+            flap=0.
+            if s>0:
+                lift=.84+1.2*fade(h,324,3.6)+2.46*ease((h-338)/42)
+                flap=lift*ease((h-319)/4)*ease((.32-u)/.14)
+            # Una vuelta corta conserva el filo sin hundirlo en los pliegues.
+            dr=rise+ripple+flap+(d*.36 if d<0 else d)
             return skirt(s*a,h,dr)
         def paint(u,v):
             t,depth,c=v
@@ -677,7 +691,7 @@ def belt():
             return leather(a+.065*t,h,.95+.88*cos(pi*t/2)),shade(c,.89+.14*fade(h,309,2.55))
         grid('Cinturón · presilla',seq(10,-1,1),seq(10,304,327),keeper)
     # Hebilla biselada, con aguja y sombra de contacto.
-    path=[(-8,-12),(11,-12),(14,-9),(14,9),(11,12),(-8,12),(-13,6),(-14,0),(-13,-6)]
+    path=[(-8.3,-12.4),(10.2,-12.4),(12.6,-10.3),(12.6,10.3),(10.2,12.4),(-8.3,12.4),(-12.43,5.3),(-12.83,0),(-12.43,-5.3)]
     def latch(x,h,d):
         return x+1.,-63+x*x/116.-d,h+316.88
     def buckle(i,v):
@@ -690,7 +704,7 @@ def belt():
          buckle,True)
     points=[]
     for t in seq(18):
-        x=lerp(-14.2,-3.4,t)
+        x=lerp(-12.6,-2.93,t)
         d=1.34+1.07*fade(t,.22,.37)-3.1*ease((t-.76)/.24)
         points.append((*latch(x,.33*sin(t*pi),d),1.31-.63*ease((t-.69)/.26)))
     tube('Hebilla · aguja',points,1.19,n=10)
@@ -754,20 +768,22 @@ def bow():
     # Dos puntas de seda con torsión, un borde exterior más largo que el otro.
     for s in (-1,1):
         def ends(u,t,d=0):
-            hh,xm,w=curve([(0,183,3.25,2.61),(.11,193,5.76,6.51),
-                        (.32,208,10.,10.41),(.56,224,12.33,11.8),
-                        (.79,234,15.21,6.43),(1,246.3,19.75,.19)],t)
-            xc=xm*(1-.14*sin(pi*t))
-            x=s*(xc+u*min(w*.89,xc-.80)+.44*sin(pi*t)*sin(u*3.55+8.18*t)*(1-u*u))
+            hh,xm,w=curve([(0,183,3.25,2.61),(.11,193,6.45,7.05),
+                        (.32,208,11.45,12.36),(.55,225.6,12.96,13.56),
+                        (.79,243.1,16.91,6.32),(1,258.2,21.42,.15)],t)
+            xc=xm*(1-.138*sin(pi*t))
+            x=s*(xc+u*min(w*.949,xc-.401)+.44*sin(pi*t)*sin(u*3.55+8.18*t)*(1-u*u))
             h=hh+u*(1.09+2.26*sin(t*pi))*(1-t)+s*t*1.21
             # El revés se apoya en la camisa y las puntas se separan
             # progresivamente siguiendo la curvatura que toma el lazo.
             y=curve([(0,-45.35),(.12,-48.74),(.29,-60.12),(.45,-71.1),
                      (.6,-79.7),(.73,-81.7),(.88,-82.8),(1,-85.12)],t)[0]
-            y-=8.7*ease((t-.49)/.50)
+            y-=2.88*ease((t-.49)/.50)
             y+=4.1*u*sin(t*pi*.78)*(1-.96*ease((t-.68)/.32))+.64*s*t
             y+=2.4*sin(pi*(1.25*u+.68*t))*fade(t,.23,.168)
-            y=min(y,front(x,h)[1]-5.48)
+            # Acompañar la curva de la pechera. Mantener la punta libre en perfil.
+            paño=front(x,h)[1]
+            y=lerp(min(y,paño-5.48),paño-5.73-.82*sin(2.2*u+t)-5.02*ease((t-.75)/.25),ease((t-.22)/.44))
             return x,y-d,h
         def tip(u,t):
             p=ends(u,t)
@@ -781,22 +797,22 @@ def bow():
             light+=.081*fade(u,-.71+.42*t,.16)*fade(t,.51-.094*u,.13)
             light-=.096*fade(u,.49-.52*t,.14)*fade(t,.71,.13)
             light+=.098*fade(u,.69+.17*t,.085)*fade(t,.75,.19)
-            return p,shade(c,light)
+            return p,shade(c,light*1.018)
         grid('Corbatín · cola de seda',seq(20,-1,1),seq(33),tip)
-        border('Corbatín · filete de seda', [ends(-1,t,.04) for t in seq(25)]+[ends(1,t,.04) for t in seq(25,1,0)],'541a27',.49)
+        border('Corbatín · filete de seda', [ends(-1,t,.04) for t in seq(25)]+[ends(1,t,.04) for t in seq(25,1,0)],'541a27',.305)
         # Cantos superiores y nervio de las alas frontales.
         def wing(u,t,d=0):
-            x0,ww=curve([(0,3.1,2.18),(.3,8,7.34),(.64,14.86,10.76),(.89,19.26,10.95),(1,20.55,7.27)],t)
-            x=s*(x0-u*t*1.64+1.65*sin(pi*u)*t**2)
-            h=182.02-3.83*t+u*ww-.85*cos(pi*u)*sin(pi*t)
+            x0,ww=curve([(0,3.1,2.18),(.3,8,7.34),(.64,14.58,11.76),(.89,18.18,11.82),(1,19.26,7.82)],t)
+            x=s*(x0-.73*u*t+.68*sin(pi*u)*t**2)
+            h=182.02-1.52*t+u*ww-.67*cos(pi*u)*sin(pi*t)
             y=-44.95+2.37*t+1.59*cos(2*pi*u-.43*t)-1.74*fade(u,.09,.17)-3.05*sin(pi*t)
-            y-=.68*(h-181.)
+            y-=.57*(h-181.)+1.84*ease((t-.61)/.39)-2.19*ease((-u-.045)/.955)
             return x,y-d,h
         def loop(u,t):
             k=u+.18*cos(pi*t)+.108*sin(pi*t*1.65)
             c=grad(k,[(-1,'571527'),(-.76,'a52b37'),(-.5,'cc4144'),(-.4,'8f242c'),
-                      (-.07,'6b1520'),(.18,'af2632'),(.36,'da524e'),(.76,'a62e39'),(1,'5c111b')])
-            val=.95+.112*fade(t,.74,.19)-.12*t**7
+                      (-.07,'6b1520'),(.18,'bd3136'),(.36,'e25a52'),(.76,'a62e39'),(1,'5c111b')])
+            val=1.064+.108*fade(t,.74,.19)-.09*t**7
             return wing(u,t),shade(c,val)
         grid('Corbatín · ala',seq(17,-1,1),seq(15),loop)
         border('Corbatín · sedal',[wing(-1,t) for t in seq(18)]+[wing(u,1.) for u in seq(10,-.85,1.)]+
@@ -806,7 +822,7 @@ def bow():
             return offset(p,y=max(.35,6*sin(pi*t)*cos(pi*u/2))),shade('631c26',.84+.12*sin(4*u))
         grid('Corbatín · reverso',seq(7,-1,1),seq(9),underside)
         border('Corbatín · reflejo',[(*wing(.337-.122*cos(pi*t)-.103*sin(pi*t*1.65),t,.19),.53*sin((t-.41)*pi/.55)) for t in seq(14,.41,.96)],'f47959',.44)
-    ball('Corbatín · nudo',(0,-48.12,182.8),(5.94,5.32,8.52),'a62a30',18,11,
+    ball('Corbatín · nudo',(0,-48.12,182.8),(5.41,5.32,8.88),'a62a30',18,11,
          lambda x,y,h:grad(.43-.22*x-.19*y-.32*h+.12*cos(x*9),[(0,'451826'),(.35,'701122'),(.59,'ad2b34'),(.87,'db5242'),(1,'f7946d')]))
 
 def build():

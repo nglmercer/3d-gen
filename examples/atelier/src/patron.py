@@ -40,17 +40,25 @@ def pigments(m):
 
 def chart(c):
     """Dos ejes de color por pieza. Las superficies que solo varían en brillo usan una única rampa."""
+    # El signo de un autovector es arbitrario. BLAS diferentes pueden
+    # invertir una isla o rotar el eje sin variación en una rampa plana.
+    # Fijar el signo por la componente dominante y anular el eje inactivo.
+    c = np.round(c, 7)
     mean = c.mean(axis=0)
-    axis = np.linalg.eigh((c-mean).T@(c-mean))[1][:,::-1][:,:2]
+    axis = np.linalg.eigh((c-mean).T@(c-mean))[1][:,::-1][:,:2].copy()
+    for column in axis.T:
+        if column[np.argmax(np.round(np.abs(column), 10))] < 0:
+            column *= -1
     t = (c-mean)@axis
     lo = t.min(axis=0)
-    step = np.maximum(.0001,t.max(axis=0)-lo)
-    uv = (t-lo)/step
-    uv[:,step<.0002]=.5
-    base = mean + lo@axis.T
-    du,dv = axis.T*step[:,None]
+    step = t.max(axis=0)-lo
+    flat = step < .0002
+    uv = (t-lo)/np.where(flat, 1., step)
+    uv[:,flat] = .5
+    base = mean + np.where(flat, 0., lo)@axis.T
+    du,dv = axis.T*np.where(flat, 0., step)[:,None]
     err = np.abs(base+uv[:,0,None]*du+uv[:,1,None]*dv-c)
-    return uv,[k.tolist() for k in (base,du,dv)],255*err.mean()
+    return np.round(uv, 9),[np.round(k, 10).tolist() for k in (base,du,dv)],255*err.mean()
 
 def obj(path,parts):
     cells = max(2,2**math.ceil(math.log2(math.sqrt(len(parts)))))

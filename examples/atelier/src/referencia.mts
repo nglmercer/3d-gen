@@ -14,18 +14,18 @@ both('Hand', [1, 25, 16.5]);
 both('UpLeg', [-1, 0, -0.85]);
 both('Leg', [0, 0, 0]);
 both('Foot', [0, -1.2, 0]);
-// The gloves already curl in bind pose. Open the thumb away from the palm,
-// bend the index and ease the outer fingertips to separate their silhouettes.
-function finger(name: string, knuckle: Ch, middle: number, tip: number) {
+// Keep the tips loosely grouped in profile. Adjust both arcs of the
+// outer fingers so that they follow the hand without curling back into it.
+function finger(name: string, knuckle: Ch, middle: Ch, tip: Ch) {
   both('Hand' + name + '1', knuckle);
-  both('Hand' + name + '2', [middle, 0, 0]);
-  both('Hand' + name + '3', [tip, 0, 0]);
+  both('Hand' + name + '2', middle);
+  both('Hand' + name + '3', tip);
 }
-finger('Thumb', [-6, 8, 17], -12, -10);
-finger('Index', [-2, 0, -2], 12, 14);
-finger('Middle', [2, 0, -1], 1, -8);
-finger('Ring', [-3, 0, 7], -5, -12);
-finger('Pinky', [-3, 0, 14], -5, -4);
+finger('Thumb', [-2, 7, 19], [-7, 0, 0], [-8, 0, 0]);
+finger('Index', [14, 0, -7], [12, 0, 4], [0, 0, 0]);
+finger('Middle', [0, 0, -21], [-11, 0, -7], [-15, 0, 23]);
+finger('Ring', [-4, 0, -27], [-21, 0, -16], [-21, 0, 22]);
+finger('Pinky', [-16, 3, -37], [-21, 0, -18], [-26, 0, -2]);
 export const reference: Clip = {
   id: 'reference', name: 'Reference', category: 'Idle & stance', duration: 1, loop: true,
   sample: () => ({ bones, root: { ground: true } }),

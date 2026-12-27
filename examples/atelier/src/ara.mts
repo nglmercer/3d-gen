@@ -98,7 +98,7 @@ if (!control && ch.mesh.hang && ch.legs && ch.rig) {
     drape: ch.drape,
     sharedHem: !!ch.mesh.materials.find((m) => m.name === 'Dress')?.sharedHem,
     legs: ch.legs,
-    rig: { type: ch.rig.type, bones: ch.rig.bones.map(({ name, head }) => ({ name, head })) },
+    rig: { type: ch.rig.type, hem: ch.rig.hem, bones: ch.rig.bones.map(({ name, head }) => ({ name, head })) },
     hang: deflateSync(Buffer.from(h.buffer, h.byteOffset, h.byteLength), { level: 9 }).toString('base64'),
   };
   await writeFile(resolve(home, 'modelo', personaje + '.ara-cloth.json'), JSON.stringify(drape) + '\n');

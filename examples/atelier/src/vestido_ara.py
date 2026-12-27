@@ -134,8 +134,16 @@ def _ajustar(p, nombre, hombro):
         X += holgura*X/radial
         Z += holgura*(Z-centro)/radial
     if nombre.startswith('Broche'):
-        X = 2.02*x
-        Y += .48*(169-h)
+        X = 2.37*x
+        Y += .62*(169-h)+1.53
+        # Centrar el engaste delante de la gola. La punta inferior
+        # oculta el arranque del nudo también de perfil.
+        Z += 6.8+7.8*_suelta((h-164)/15)
+    if nombre.startswith(('Corbatín · cola', 'Corbatín · filete')):
+        # Pasar por encima del pecho y soltar las puntas hacia delante.
+        Z += 29.8*_suelta((h-231)/28)
+    elif nombre.startswith('Corbatín'):
+        Z -= 6.91*_suelta((188-h)/19)
     if nombre.startswith(('Esclavina', 'Hombrera', 'Gola · solapa')):
         lateral = np.abs(x)-65
         avance = h-195
@@ -186,9 +194,9 @@ def _ajustar(p, nombre, hombro):
         ala = np.abs(x)
         sesgo = _suelta((h-192)/23)
         frente = _suelta((7-y)/15)
-        Y -= 13*np.exp(-((ala-81)/12)**2)*frente*sesgo
+        Y -= 7*np.exp(-((ala-81)/12)**2)*frente*sesgo
         Y += 18*np.exp(-((ala-82)/17)**2)*_suelta((y-21)/17)*sesgo
-        Y += 10*_suelta((ala-88)/29)*_suelta((h-212)/33)
+        Y += 16*_suelta((ala-88)/29)*_suelta((h-212)/33)
         Z -= .29*(Z-12)*_suelta((ala-67)/33)*_suelta((h-180)/40)*frente
         Z -= 5*_suelta((h-180)/15)*np.exp(-((ala-43)/10)**2)*frente
         # Meter el ribete posterior en la costura de la gola. Durante la zancada
@@ -212,7 +220,7 @@ def _ajustar(p, nombre, hombro):
 
 
 def _galon(puntos):
-    """Mantener un ancho físico constante después de ajustar la copa del hombro."""
+    """Ajustar el ancho del galón sobre la copa y las dos caídas del hombro."""
     cintas = puntos.reshape(42, 8, 3)
     centro = (cintas[:, 3] + cintas[:, 4]) * .5
     tangente = np.gradient(centro, axis=0)
@@ -223,7 +231,12 @@ def _galon(puntos):
     lado = unidad(lado - np.sum(lado*tangente, axis=1, keepdims=True)*tangente)
     # Alinear las secciones con el paño y conservar el relieve del bordado.
     w = np.array([-1,-.8,-.6,-.2,.21,.58,.76,1])[None,:,None]
-    base = centro[:,None,:] + .00356*lado[:,None,:]*w
+    # El entalle ilustrado estrecha la cinta al caer por delante y detrás
+    # del hombro. Conservar el ancho en la cresta para mantener el perfil.
+    tramo = np.linspace(0, 11, len(cintas))
+    cresta = _suelta((tramo-2.65)/1.75)*_suelta((8.45-tramo)/1.8)
+    semiancho = .00543-.00120*cresta
+    base = centro[:,None,:] + semiancho[:,None,None]*lado[:,None,:]*w
     return base.reshape(-1, 3)
 
 
@@ -258,6 +271,7 @@ def build():
     patron.build()
     patron.grid('Gola · entretela', [-1,1], patron.seq(12,.12,.99),
                 lambda s,t: (patron.neck(s,.075,t,-.7), patron.INK))
+    cantos = {}
     for obj in objetos:
         if obj in existentes:
             continue
@@ -265,6 +279,20 @@ def build():
         puntos = np.empty(3*len(malla.vertices), dtype=np.float32)
         malla.vertices.foreach_get('co', puntos)
         nuevos = _ajustar(puntos.reshape(-1,3), obj.name, hombro)
+        if obj.name.startswith('Esclavina · doble vivo'):
+            cantos[np.sign(nuevos[:, 0].mean())] = nuevos[:96].copy()
+        if obj.name.startswith('Esclavina · forro petróleo'):
+            # Volver desde el vivo exterior para no abrir dos puntas bajo la copa.
+            ala = np.sign(nuevos[:, 0].mean())
+            vista = nuevos.reshape(8,96,3)
+            costura = _suelta((np.abs(cantos[ala][:, 0])-.112)/.045)[:,None]
+            espalda = _suelta((cantos[ala][:, 1]-.030)/.028)[:,None]
+            vista[0] += .966*np.maximum(costura,espalda)*(cantos[ala]-vista[0])
+            # La vuelta de la espalda se recoge por debajo del pico de la capa.
+            t = np.linspace(0,1,len(vista))[:,None]
+            doblez = espalda.T*_suelta((.133-np.abs(vista[:,:,0]))/.074)*np.sin(.8*np.pi*t)
+            vista[:,:,1] -= .021*doblez
+            vista[:,:,2] -= .012*doblez
         if obj.name.startswith('Hombrera · galón'):
             nuevos = _galon(nuevos)
         malla.vertices.foreach_set('co', np.ascontiguousarray(nuevos, dtype=np.float32).ravel())
