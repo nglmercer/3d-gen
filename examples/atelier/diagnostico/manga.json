@@ -1,0 +1,2824 @@
+{
+  "file": "modelo/Atelier.glb",
+  "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "method": {
+    "reference": "Postura de enlace del GLB. Las medidas por clave son cocientes respecto a ella.",
+    "side": "Right",
+    "atlas": {
+      "grid": 16,
+      "sleeve": 157,
+      "shoulder_strap": 37
+    },
+    "rings": 107,
+    "points_per_ring": 72,
+    "zero_based": true,
+    "area": "Norma del vector de área del anillo 60.",
+    "volume": "Volumen algebraico absoluto con tapas temporales en los centroides de los bordes.",
+    "elbow_volume_rings": [
+      54,
+      66
+    ],
+    "puff_volume_rings": [
+      80,
+      98
+    ],
+    "edge_p95": "P95 de longitud animada / longitud de enlace. Aristas únicas de triángulos > 1 mm.",
+    "elbow_edge_rings": [
+      48,
+      72
+    ],
+    "limits": [
+      "LBS reproduce el GLB. DQS y los dos ensayos locales son cálculos en memoria.",
+      "Se evalúan las claves de los clips, sin interpolación entre ellas.",
+      "Un pliegue puede cancelar volumen algebraico. No se mide el volumen anatómico.",
+      "No se comprueban colisiones, continuidad visual, física ni rendimiento en reproducción."
+    ]
+  },
+  "bind": {
+    "right_sleeve_points": 7704,
+    "right_strap_points": 336,
+    "elbow_edges": 5256,
+    "strap_edges": 754,
+    "elbow_area_mm2": 5253.44,
+    "elbow_volume_cm3": 214.18,
+    "puff_volume_cm3": 460.91,
+    "elbow_weights": {
+      "RightForeArm": 0.02,
+      "RightSleeve": 0.98
+    },
+    "strap_weights": {
+      "Spine2": 0.011545,
+      "RightMantle": 0.988455
+    },
+    "morph_targets_checked": 34,
+    "dress_vertices_moved_by_morphs": 0
+  },
+  "checks": {
+    "bind_matrix_max_error": 5.800620939133694e-08,
+    "rigid_max_component_error_m": 1.0928418281430652e-07
+  },
+  "summary": {
+    "Wave": {
+      "keys": 49,
+      "duration_s": 1.6,
+      "lbs": {
+        "elbow_area": {
+          "min": 0.996962,
+          "max": 0.9989
+        },
+        "elbow_volume": {
+          "min": 0.935871,
+          "max": 0.970126
+        },
+        "puff_volume": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_edge_p95": {
+          "min": 1.117096,
+          "max": 1.185139
+        },
+        "strap_edge_p95": {
+          "min": 1.057761,
+          "max": 1.058693
+        }
+      },
+      "dqs": {
+        "elbow_area": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_volume": {
+          "min": 0.97287,
+          "max": 0.983735
+        },
+        "puff_volume": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_edge_p95": {
+          "min": 1.128643,
+          "max": 1.222804
+        },
+        "strap_edge_p95": {
+          "min": 1.054904,
+          "max": 1.055848
+        }
+      }
+    },
+    "Idle": {
+      "keys": 97,
+      "duration_s": 3.2,
+      "lbs": {
+        "elbow_area": {
+          "min": 0.999762,
+          "max": 0.999857
+        },
+        "elbow_volume": {
+          "min": 1.003992,
+          "max": 1.004461
+        },
+        "puff_volume": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_edge_p95": {
+          "min": 1.069238,
+          "max": 1.088718
+        },
+        "strap_edge_p95": {
+          "min": 1.015267,
+          "max": 1.018176
+        }
+      },
+      "dqs": {
+        "elbow_area": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_volume": {
+          "min": 1.005817,
+          "max": 1.007495
+        },
+        "puff_volume": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "elbow_edge_p95": {
+          "min": 1.072087,
+          "max": 1.093683
+        },
+        "strap_edge_p95": {
+          "min": 1.017695,
+          "max": 1.021962
+        }
+      }
+    }
+  },
+  "wave_t060": {
+    "frame": 18,
+    "t_s": 0.6,
+    "lbs": {
+      "elbow_area": 0.996962,
+      "elbow_volume": 0.935871,
+      "puff_volume": 1.0,
+      "elbow_edge_p95": 1.185139,
+      "strap_edge_p95": 1.057761
+    },
+    "dqs": {
+      "elbow_area": 1.0,
+      "elbow_volume": 0.97287,
+      "puff_volume": 1.0,
+      "elbow_edge_p95": 1.222804,
+      "strap_edge_p95": 1.055475
+    },
+    "radial_10pct": {
+      "elbow_area": 1.205777,
+      "elbow_volume": 1.112067,
+      "puff_volume": 1.0004,
+      "elbow_edge_p95": 1.232124,
+      "strap_edge_p95": 1.057761
+    },
+    "helper_half_rotation": {
+      "elbow_area": 0.996962,
+      "elbow_volume": 0.935871,
+      "puff_volume": 1.0,
+      "elbow_edge_p95": 1.185139,
+      "strap_edge_p95": 1.057761
+    }
+  },
+  "frames": {
+    "Wave": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "lbs": {
+          "elbow_area": 0.997944,
+          "elbow_volume": 0.95252,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.156245,
+          "strap_edge_p95": 1.058693
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.977734,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.179508,
+          "strap_edge_p95": 1.055846
+        }
+      },
+      {
+        "frame": 1,
+        "t_s": 0.033333,
+        "lbs": {
+          "elbow_area": 0.998198,
+          "elbow_volume": 0.957023,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.147127,
+          "strap_edge_p95": 1.058513
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.979165,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.167098,
+          "strap_edge_p95": 1.055734
+        }
+      },
+      {
+        "frame": 2,
+        "t_s": 0.066667,
+        "lbs": {
+          "elbow_area": 0.998432,
+          "elbow_volume": 0.961262,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.138157,
+          "strap_edge_p95": 1.058457
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.980572,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.15517,
+          "strap_edge_p95": 1.055513
+        }
+      },
+      {
+        "frame": 3,
+        "t_s": 0.1,
+        "lbs": {
+          "elbow_area": 0.998629,
+          "elbow_volume": 0.964926,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.129561,
+          "strap_edge_p95": 1.058372
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.981839,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.144366,
+          "strap_edge_p95": 1.055255
+        }
+      },
+      {
+        "frame": 4,
+        "t_s": 0.133333,
+        "lbs": {
+          "elbow_area": 0.998777,
+          "elbow_volume": 0.967746,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.122939,
+          "strap_edge_p95": 1.058278
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.982851,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.136018,
+          "strap_edge_p95": 1.055012
+        }
+      },
+      {
+        "frame": 5,
+        "t_s": 0.166667,
+        "lbs": {
+          "elbow_area": 0.998869,
+          "elbow_volume": 0.96952,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.118605,
+          "strap_edge_p95": 1.058206
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983508,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.130484,
+          "strap_edge_p95": 1.054931
+        }
+      },
+      {
+        "frame": 6,
+        "t_s": 0.2,
+        "lbs": {
+          "elbow_area": 0.9989,
+          "elbow_volume": 0.970126,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.117096,
+          "strap_edge_p95": 1.058179
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983735,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.128643,
+          "strap_edge_p95": 1.054904
+        }
+      },
+      {
+        "frame": 7,
+        "t_s": 0.233333,
+        "lbs": {
+          "elbow_area": 0.998869,
+          "elbow_volume": 0.96952,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.118605,
+          "strap_edge_p95": 1.058206
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983508,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.130484,
+          "strap_edge_p95": 1.054931
+        }
+      },
+      {
+        "frame": 8,
+        "t_s": 0.266667,
+        "lbs": {
+          "elbow_area": 0.998777,
+          "elbow_volume": 0.967746,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.122939,
+          "strap_edge_p95": 1.058278
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.982851,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.136018,
+          "strap_edge_p95": 1.055012
+        }
+      },
+      {
+        "frame": 9,
+        "t_s": 0.3,
+        "lbs": {
+          "elbow_area": 0.998629,
+          "elbow_volume": 0.964926,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.129561,
+          "strap_edge_p95": 1.058372
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.981839,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.144366,
+          "strap_edge_p95": 1.055255
+        }
+      },
+      {
+        "frame": 10,
+        "t_s": 0.333333,
+        "lbs": {
+          "elbow_area": 0.998432,
+          "elbow_volume": 0.961262,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.138157,
+          "strap_edge_p95": 1.058457
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.980572,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.15517,
+          "strap_edge_p95": 1.055513
+        }
+      },
+      {
+        "frame": 11,
+        "t_s": 0.366667,
+        "lbs": {
+          "elbow_area": 0.998198,
+          "elbow_volume": 0.957023,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.147127,
+          "strap_edge_p95": 1.058513
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.979165,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.167098,
+          "strap_edge_p95": 1.055734
+        }
+      },
+      {
+        "frame": 12,
+        "t_s": 0.4,
+        "lbs": {
+          "elbow_area": 0.997944,
+          "elbow_volume": 0.95252,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.156245,
+          "strap_edge_p95": 1.058693
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.977734,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.179508,
+          "strap_edge_p95": 1.055846
+        }
+      },
+      {
+        "frame": 13,
+        "t_s": 0.433333,
+        "lbs": {
+          "elbow_area": 0.997688,
+          "elbow_volume": 0.948081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.164545,
+          "strap_edge_p95": 1.058648
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.976376,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.191593,
+          "strap_edge_p95": 1.055848
+        }
+      },
+      {
+        "frame": 14,
+        "t_s": 0.466667,
+        "lbs": {
+          "elbow_area": 0.99745,
+          "elbow_volume": 0.944017,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.171987,
+          "strap_edge_p95": 1.058476
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.975174,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.202006,
+          "strap_edge_p95": 1.055789
+        }
+      },
+      {
+        "frame": 15,
+        "t_s": 0.5,
+        "lbs": {
+          "elbow_area": 0.997247,
+          "elbow_volume": 0.940592,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.177574,
+          "strap_edge_p95": 1.058228
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97419,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.210566,
+          "strap_edge_p95": 1.055691
+        }
+      },
+      {
+        "frame": 16,
+        "t_s": 0.533333,
+        "lbs": {
+          "elbow_area": 0.997092,
+          "elbow_volume": 0.938011,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.181733,
+          "strap_edge_p95": 1.057928
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973463,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.217493,
+          "strap_edge_p95": 1.055585
+        }
+      },
+      {
+        "frame": 17,
+        "t_s": 0.566667,
+        "lbs": {
+          "elbow_area": 0.996995,
+          "elbow_volume": 0.936412,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.184208,
+          "strap_edge_p95": 1.057803
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973019,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.22147,
+          "strap_edge_p95": 1.055505
+        }
+      },
+      {
+        "frame": 18,
+        "t_s": 0.6,
+        "lbs": {
+          "elbow_area": 0.996962,
+          "elbow_volume": 0.935871,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.185139,
+          "strap_edge_p95": 1.057761
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97287,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.222804,
+          "strap_edge_p95": 1.055475
+        }
+      },
+      {
+        "frame": 19,
+        "t_s": 0.633333,
+        "lbs": {
+          "elbow_area": 0.996995,
+          "elbow_volume": 0.936412,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.184208,
+          "strap_edge_p95": 1.057803
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973019,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.22147,
+          "strap_edge_p95": 1.055505
+        }
+      },
+      {
+        "frame": 20,
+        "t_s": 0.666667,
+        "lbs": {
+          "elbow_area": 0.997092,
+          "elbow_volume": 0.938011,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.181733,
+          "strap_edge_p95": 1.057928
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973463,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.217493,
+          "strap_edge_p95": 1.055585
+        }
+      },
+      {
+        "frame": 21,
+        "t_s": 0.7,
+        "lbs": {
+          "elbow_area": 0.997247,
+          "elbow_volume": 0.940592,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.177574,
+          "strap_edge_p95": 1.058228
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97419,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.210566,
+          "strap_edge_p95": 1.055691
+        }
+      },
+      {
+        "frame": 22,
+        "t_s": 0.733333,
+        "lbs": {
+          "elbow_area": 0.99745,
+          "elbow_volume": 0.944017,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.171987,
+          "strap_edge_p95": 1.058476
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.975174,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.202006,
+          "strap_edge_p95": 1.055789
+        }
+      },
+      {
+        "frame": 23,
+        "t_s": 0.766667,
+        "lbs": {
+          "elbow_area": 0.997688,
+          "elbow_volume": 0.948081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.164545,
+          "strap_edge_p95": 1.058648
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.976376,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.191593,
+          "strap_edge_p95": 1.055848
+        }
+      },
+      {
+        "frame": 24,
+        "t_s": 0.8,
+        "lbs": {
+          "elbow_area": 0.997944,
+          "elbow_volume": 0.95252,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.156245,
+          "strap_edge_p95": 1.058693
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.977734,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.179508,
+          "strap_edge_p95": 1.055846
+        }
+      },
+      {
+        "frame": 25,
+        "t_s": 0.833333,
+        "lbs": {
+          "elbow_area": 0.998198,
+          "elbow_volume": 0.957023,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.147127,
+          "strap_edge_p95": 1.058513
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.979165,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.167098,
+          "strap_edge_p95": 1.055734
+        }
+      },
+      {
+        "frame": 26,
+        "t_s": 0.866667,
+        "lbs": {
+          "elbow_area": 0.998432,
+          "elbow_volume": 0.961262,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.138157,
+          "strap_edge_p95": 1.058457
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.980572,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.15517,
+          "strap_edge_p95": 1.055513
+        }
+      },
+      {
+        "frame": 27,
+        "t_s": 0.9,
+        "lbs": {
+          "elbow_area": 0.998629,
+          "elbow_volume": 0.964926,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.129561,
+          "strap_edge_p95": 1.058372
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.981839,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.144366,
+          "strap_edge_p95": 1.055255
+        }
+      },
+      {
+        "frame": 28,
+        "t_s": 0.933333,
+        "lbs": {
+          "elbow_area": 0.998777,
+          "elbow_volume": 0.967746,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.122939,
+          "strap_edge_p95": 1.058278
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.982851,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.136018,
+          "strap_edge_p95": 1.055012
+        }
+      },
+      {
+        "frame": 29,
+        "t_s": 0.966667,
+        "lbs": {
+          "elbow_area": 0.998869,
+          "elbow_volume": 0.96952,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.118605,
+          "strap_edge_p95": 1.058206
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983508,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.130484,
+          "strap_edge_p95": 1.054931
+        }
+      },
+      {
+        "frame": 30,
+        "t_s": 1.0,
+        "lbs": {
+          "elbow_area": 0.9989,
+          "elbow_volume": 0.970126,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.117096,
+          "strap_edge_p95": 1.058179
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983735,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.128643,
+          "strap_edge_p95": 1.054904
+        }
+      },
+      {
+        "frame": 31,
+        "t_s": 1.033333,
+        "lbs": {
+          "elbow_area": 0.998869,
+          "elbow_volume": 0.96952,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.118605,
+          "strap_edge_p95": 1.058206
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.983508,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.130484,
+          "strap_edge_p95": 1.054931
+        }
+      },
+      {
+        "frame": 32,
+        "t_s": 1.066667,
+        "lbs": {
+          "elbow_area": 0.998777,
+          "elbow_volume": 0.967746,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.122939,
+          "strap_edge_p95": 1.058278
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.982851,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.136018,
+          "strap_edge_p95": 1.055012
+        }
+      },
+      {
+        "frame": 33,
+        "t_s": 1.1,
+        "lbs": {
+          "elbow_area": 0.998629,
+          "elbow_volume": 0.964926,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.129561,
+          "strap_edge_p95": 1.058372
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.981839,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.144366,
+          "strap_edge_p95": 1.055255
+        }
+      },
+      {
+        "frame": 34,
+        "t_s": 1.133333,
+        "lbs": {
+          "elbow_area": 0.998432,
+          "elbow_volume": 0.961262,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.138157,
+          "strap_edge_p95": 1.058457
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.980572,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.15517,
+          "strap_edge_p95": 1.055513
+        }
+      },
+      {
+        "frame": 35,
+        "t_s": 1.166667,
+        "lbs": {
+          "elbow_area": 0.998198,
+          "elbow_volume": 0.957023,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.147127,
+          "strap_edge_p95": 1.058513
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.979165,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.167098,
+          "strap_edge_p95": 1.055734
+        }
+      },
+      {
+        "frame": 36,
+        "t_s": 1.2,
+        "lbs": {
+          "elbow_area": 0.997944,
+          "elbow_volume": 0.95252,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.156245,
+          "strap_edge_p95": 1.058693
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.977734,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.179508,
+          "strap_edge_p95": 1.055846
+        }
+      },
+      {
+        "frame": 37,
+        "t_s": 1.233333,
+        "lbs": {
+          "elbow_area": 0.997688,
+          "elbow_volume": 0.948081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.164545,
+          "strap_edge_p95": 1.058648
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.976376,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.191593,
+          "strap_edge_p95": 1.055848
+        }
+      },
+      {
+        "frame": 38,
+        "t_s": 1.266667,
+        "lbs": {
+          "elbow_area": 0.99745,
+          "elbow_volume": 0.944017,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.171987,
+          "strap_edge_p95": 1.058476
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.975174,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.202006,
+          "strap_edge_p95": 1.055789
+        }
+      },
+      {
+        "frame": 39,
+        "t_s": 1.3,
+        "lbs": {
+          "elbow_area": 0.997247,
+          "elbow_volume": 0.940592,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.177574,
+          "strap_edge_p95": 1.058228
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97419,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.210566,
+          "strap_edge_p95": 1.055691
+        }
+      },
+      {
+        "frame": 40,
+        "t_s": 1.333333,
+        "lbs": {
+          "elbow_area": 0.997092,
+          "elbow_volume": 0.938011,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.181733,
+          "strap_edge_p95": 1.057928
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973463,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.217493,
+          "strap_edge_p95": 1.055585
+        }
+      },
+      {
+        "frame": 41,
+        "t_s": 1.366667,
+        "lbs": {
+          "elbow_area": 0.996995,
+          "elbow_volume": 0.936412,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.184208,
+          "strap_edge_p95": 1.057803
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973019,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.22147,
+          "strap_edge_p95": 1.055505
+        }
+      },
+      {
+        "frame": 42,
+        "t_s": 1.4,
+        "lbs": {
+          "elbow_area": 0.996962,
+          "elbow_volume": 0.935871,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.185139,
+          "strap_edge_p95": 1.057761
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97287,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.222804,
+          "strap_edge_p95": 1.055475
+        }
+      },
+      {
+        "frame": 43,
+        "t_s": 1.433333,
+        "lbs": {
+          "elbow_area": 0.996995,
+          "elbow_volume": 0.936412,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.184208,
+          "strap_edge_p95": 1.057803
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973019,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.22147,
+          "strap_edge_p95": 1.055505
+        }
+      },
+      {
+        "frame": 44,
+        "t_s": 1.466667,
+        "lbs": {
+          "elbow_area": 0.997092,
+          "elbow_volume": 0.938011,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.181733,
+          "strap_edge_p95": 1.057928
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.973463,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.217493,
+          "strap_edge_p95": 1.055585
+        }
+      },
+      {
+        "frame": 45,
+        "t_s": 1.5,
+        "lbs": {
+          "elbow_area": 0.997247,
+          "elbow_volume": 0.940592,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.177574,
+          "strap_edge_p95": 1.058228
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.97419,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.210566,
+          "strap_edge_p95": 1.055691
+        }
+      },
+      {
+        "frame": 46,
+        "t_s": 1.533333,
+        "lbs": {
+          "elbow_area": 0.99745,
+          "elbow_volume": 0.944017,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.171987,
+          "strap_edge_p95": 1.058476
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.975174,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.202006,
+          "strap_edge_p95": 1.055789
+        }
+      },
+      {
+        "frame": 47,
+        "t_s": 1.566667,
+        "lbs": {
+          "elbow_area": 0.997688,
+          "elbow_volume": 0.948081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.164545,
+          "strap_edge_p95": 1.058648
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.976376,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.191593,
+          "strap_edge_p95": 1.055848
+        }
+      },
+      {
+        "frame": 48,
+        "t_s": 1.6,
+        "lbs": {
+          "elbow_area": 0.997944,
+          "elbow_volume": 0.95252,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.156245,
+          "strap_edge_p95": 1.058693
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 0.977734,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.179508,
+          "strap_edge_p95": 1.055846
+        }
+      }
+    ],
+    "Idle": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "lbs": {
+          "elbow_area": 0.99983,
+          "elbow_volume": 1.004168,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075274,
+          "strap_edge_p95": 1.017409
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00633,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07871,
+          "strap_edge_p95": 1.020379
+        }
+      },
+      {
+        "frame": 1,
+        "t_s": 0.033333,
+        "lbs": {
+          "elbow_area": 0.999833,
+          "elbow_volume": 1.004152,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074691,
+          "strap_edge_p95": 1.01758
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00628,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.078064,
+          "strap_edge_p95": 1.020361
+        }
+      },
+      {
+        "frame": 2,
+        "t_s": 0.066667,
+        "lbs": {
+          "elbow_area": 0.999835,
+          "elbow_volume": 1.004136,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074128,
+          "strap_edge_p95": 1.017745
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006231,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07744,
+          "strap_edge_p95": 1.020591
+        }
+      },
+      {
+        "frame": 3,
+        "t_s": 0.1,
+        "lbs": {
+          "elbow_area": 0.999838,
+          "elbow_volume": 1.004121,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073585,
+          "strap_edge_p95": 1.017853
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006185,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07684,
+          "strap_edge_p95": 1.020752
+        }
+      },
+      {
+        "frame": 4,
+        "t_s": 0.133333,
+        "lbs": {
+          "elbow_area": 0.99984,
+          "elbow_volume": 1.004106,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073066,
+          "strap_edge_p95": 1.017894
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006141,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076266,
+          "strap_edge_p95": 1.020886
+        }
+      },
+      {
+        "frame": 5,
+        "t_s": 0.166667,
+        "lbs": {
+          "elbow_area": 0.999842,
+          "elbow_volume": 1.004092,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072573,
+          "strap_edge_p95": 1.017913
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006098,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075721,
+          "strap_edge_p95": 1.021014
+        }
+      },
+      {
+        "frame": 6,
+        "t_s": 0.2,
+        "lbs": {
+          "elbow_area": 0.999844,
+          "elbow_volume": 1.004078,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072107,
+          "strap_edge_p95": 1.017885
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006059,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075207,
+          "strap_edge_p95": 1.021136
+        }
+      },
+      {
+        "frame": 7,
+        "t_s": 0.233333,
+        "lbs": {
+          "elbow_area": 0.999846,
+          "elbow_volume": 1.004065,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.071671,
+          "strap_edge_p95": 1.01778
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006021,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074726,
+          "strap_edge_p95": 1.021251
+        }
+      },
+      {
+        "frame": 8,
+        "t_s": 0.266667,
+        "lbs": {
+          "elbow_area": 0.999848,
+          "elbow_volume": 1.004053,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.071259,
+          "strap_edge_p95": 1.01776
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005987,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074281,
+          "strap_edge_p95": 1.021358
+        }
+      },
+      {
+        "frame": 9,
+        "t_s": 0.3,
+        "lbs": {
+          "elbow_area": 0.99985,
+          "elbow_volume": 1.004042,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070882,
+          "strap_edge_p95": 1.017767
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005955,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073872,
+          "strap_edge_p95": 1.021423
+        }
+      },
+      {
+        "frame": 10,
+        "t_s": 0.333333,
+        "lbs": {
+          "elbow_area": 0.999851,
+          "elbow_volume": 1.004032,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070541,
+          "strap_edge_p95": 1.017792
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005927,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073503,
+          "strap_edge_p95": 1.021476
+        }
+      },
+      {
+        "frame": 11,
+        "t_s": 0.366667,
+        "lbs": {
+          "elbow_area": 0.999852,
+          "elbow_volume": 1.004023,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070237,
+          "strap_edge_p95": 1.017881
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005901,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073174,
+          "strap_edge_p95": 1.021561
+        }
+      },
+      {
+        "frame": 12,
+        "t_s": 0.4,
+        "lbs": {
+          "elbow_area": 0.999854,
+          "elbow_volume": 1.004014,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069971,
+          "strap_edge_p95": 1.017959
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005879,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072886,
+          "strap_edge_p95": 1.021667
+        }
+      },
+      {
+        "frame": 13,
+        "t_s": 0.433333,
+        "lbs": {
+          "elbow_area": 0.999854,
+          "elbow_volume": 1.004008,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069745,
+          "strap_edge_p95": 1.018026
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00586,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07264,
+          "strap_edge_p95": 1.021757
+        }
+      },
+      {
+        "frame": 14,
+        "t_s": 0.466667,
+        "lbs": {
+          "elbow_area": 0.999855,
+          "elbow_volume": 1.004002,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.06956,
+          "strap_edge_p95": 1.01808
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005844,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072438,
+          "strap_edge_p95": 1.021831
+        }
+      },
+      {
+        "frame": 15,
+        "t_s": 0.5,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003997,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069416,
+          "strap_edge_p95": 1.018122
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005832,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072281,
+          "strap_edge_p95": 1.021889
+        }
+      },
+      {
+        "frame": 16,
+        "t_s": 0.533333,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003994,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069314,
+          "strap_edge_p95": 1.018153
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005824,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07217,
+          "strap_edge_p95": 1.02193
+        }
+      },
+      {
+        "frame": 17,
+        "t_s": 0.566667,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003992,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069255,
+          "strap_edge_p95": 1.018171
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005819,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072105,
+          "strap_edge_p95": 1.021954
+        }
+      },
+      {
+        "frame": 18,
+        "t_s": 0.6,
+        "lbs": {
+          "elbow_area": 0.999857,
+          "elbow_volume": 1.003992,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069238,
+          "strap_edge_p95": 1.018176
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005817,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072087,
+          "strap_edge_p95": 1.021962
+        }
+      },
+      {
+        "frame": 19,
+        "t_s": 0.633333,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003993,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069264,
+          "strap_edge_p95": 1.018169
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005819,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072116,
+          "strap_edge_p95": 1.021953
+        }
+      },
+      {
+        "frame": 20,
+        "t_s": 0.666667,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003995,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069333,
+          "strap_edge_p95": 1.01815
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005825,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072191,
+          "strap_edge_p95": 1.021927
+        }
+      },
+      {
+        "frame": 21,
+        "t_s": 0.7,
+        "lbs": {
+          "elbow_area": 0.999856,
+          "elbow_volume": 1.003998,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069444,
+          "strap_edge_p95": 1.018119
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005835,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072312,
+          "strap_edge_p95": 1.021884
+        }
+      },
+      {
+        "frame": 22,
+        "t_s": 0.733333,
+        "lbs": {
+          "elbow_area": 0.999855,
+          "elbow_volume": 1.004003,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069598,
+          "strap_edge_p95": 1.018075
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005847,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072479,
+          "strap_edge_p95": 1.021825
+        }
+      },
+      {
+        "frame": 23,
+        "t_s": 0.766667,
+        "lbs": {
+          "elbow_area": 0.999854,
+          "elbow_volume": 1.004009,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.069792,
+          "strap_edge_p95": 1.018019
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005864,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072691,
+          "strap_edge_p95": 1.021749
+        }
+      },
+      {
+        "frame": 24,
+        "t_s": 0.8,
+        "lbs": {
+          "elbow_area": 0.999853,
+          "elbow_volume": 1.004016,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070027,
+          "strap_edge_p95": 1.017952
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005883,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072947,
+          "strap_edge_p95": 1.021658
+        }
+      },
+      {
+        "frame": 25,
+        "t_s": 0.833333,
+        "lbs": {
+          "elbow_area": 0.999852,
+          "elbow_volume": 1.004025,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070301,
+          "strap_edge_p95": 1.017873
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005906,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073244,
+          "strap_edge_p95": 1.021551
+        }
+      },
+      {
+        "frame": 26,
+        "t_s": 0.866667,
+        "lbs": {
+          "elbow_area": 0.999851,
+          "elbow_volume": 1.004034,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070614,
+          "strap_edge_p95": 1.017783
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005933,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073582,
+          "strap_edge_p95": 1.021486
+        }
+      },
+      {
+        "frame": 27,
+        "t_s": 0.9,
+        "lbs": {
+          "elbow_area": 0.999849,
+          "elbow_volume": 1.004044,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.070963,
+          "strap_edge_p95": 1.017777
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005962,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07396,
+          "strap_edge_p95": 1.021434
+        }
+      },
+      {
+        "frame": 28,
+        "t_s": 0.933333,
+        "lbs": {
+          "elbow_area": 0.999848,
+          "elbow_volume": 1.004056,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.071348,
+          "strap_edge_p95": 1.017772
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.005994,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074377,
+          "strap_edge_p95": 1.021358
+        }
+      },
+      {
+        "frame": 29,
+        "t_s": 0.966667,
+        "lbs": {
+          "elbow_area": 0.999846,
+          "elbow_volume": 1.004068,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.071766,
+          "strap_edge_p95": 1.01783
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00603,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07483,
+          "strap_edge_p95": 1.021252
+        }
+      },
+      {
+        "frame": 30,
+        "t_s": 1.0,
+        "lbs": {
+          "elbow_area": 0.999844,
+          "elbow_volume": 1.004081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.072208,
+          "strap_edge_p95": 1.017925
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006067,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075319,
+          "strap_edge_p95": 1.021138
+        }
+      },
+      {
+        "frame": 31,
+        "t_s": 1.033333,
+        "lbs": {
+          "elbow_area": 0.999842,
+          "elbow_volume": 1.004095,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07268,
+          "strap_edge_p95": 1.017926
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006108,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07584,
+          "strap_edge_p95": 1.021016
+        }
+      },
+      {
+        "frame": 32,
+        "t_s": 1.066667,
+        "lbs": {
+          "elbow_area": 0.99984,
+          "elbow_volume": 1.00411,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07318,
+          "strap_edge_p95": 1.017906
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00615,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076391,
+          "strap_edge_p95": 1.020888
+        }
+      },
+      {
+        "frame": 33,
+        "t_s": 1.1,
+        "lbs": {
+          "elbow_area": 0.999837,
+          "elbow_volume": 1.004124,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.073704,
+          "strap_edge_p95": 1.017856
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006195,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076971,
+          "strap_edge_p95": 1.020754
+        }
+      },
+      {
+        "frame": 34,
+        "t_s": 1.133333,
+        "lbs": {
+          "elbow_area": 0.999835,
+          "elbow_volume": 1.00414,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.074252,
+          "strap_edge_p95": 1.017737
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006242,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.077577,
+          "strap_edge_p95": 1.020579
+        }
+      },
+      {
+        "frame": 35,
+        "t_s": 1.166667,
+        "lbs": {
+          "elbow_area": 0.999832,
+          "elbow_volume": 1.004155,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07482,
+          "strap_edge_p95": 1.017573
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006291,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.078206,
+          "strap_edge_p95": 1.02035
+        }
+      },
+      {
+        "frame": 36,
+        "t_s": 1.2,
+        "lbs": {
+          "elbow_area": 0.99983,
+          "elbow_volume": 1.004171,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075406,
+          "strap_edge_p95": 1.017403
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006341,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.078856,
+          "strap_edge_p95": 1.020412
+        }
+      },
+      {
+        "frame": 37,
+        "t_s": 1.233333,
+        "lbs": {
+          "elbow_area": 0.999827,
+          "elbow_volume": 1.004187,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076007,
+          "strap_edge_p95": 1.017355
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006392,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079524,
+          "strap_edge_p95": 1.020503
+        }
+      },
+      {
+        "frame": 38,
+        "t_s": 1.266667,
+        "lbs": {
+          "elbow_area": 0.999824,
+          "elbow_volume": 1.004204,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076622,
+          "strap_edge_p95": 1.017396
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006445,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080207,
+          "strap_edge_p95": 1.02045
+        }
+      },
+      {
+        "frame": 39,
+        "t_s": 1.3,
+        "lbs": {
+          "elbow_area": 0.999821,
+          "elbow_volume": 1.00422,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.077247,
+          "strap_edge_p95": 1.017404
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006499,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080902,
+          "strap_edge_p95": 1.020206
+        }
+      },
+      {
+        "frame": 40,
+        "t_s": 1.333333,
+        "lbs": {
+          "elbow_area": 0.999818,
+          "elbow_volume": 1.004235,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07788,
+          "strap_edge_p95": 1.017285
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006553,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.081606,
+          "strap_edge_p95": 1.020046
+        }
+      },
+      {
+        "frame": 41,
+        "t_s": 1.366667,
+        "lbs": {
+          "elbow_area": 0.999815,
+          "elbow_volume": 1.004251,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.078518,
+          "strap_edge_p95": 1.017122
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006608,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082316,
+          "strap_edge_p95": 1.020006
+        }
+      },
+      {
+        "frame": 42,
+        "t_s": 1.4,
+        "lbs": {
+          "elbow_area": 0.999812,
+          "elbow_volume": 1.004267,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079154,
+          "strap_edge_p95": 1.016957
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006662,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08303,
+          "strap_edge_p95": 1.019931
+        }
+      },
+      {
+        "frame": 43,
+        "t_s": 1.433333,
+        "lbs": {
+          "elbow_area": 0.999809,
+          "elbow_volume": 1.004282,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079786,
+          "strap_edge_p95": 1.016793
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006717,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083737,
+          "strap_edge_p95": 1.019668
+        }
+      },
+      {
+        "frame": 44,
+        "t_s": 1.466667,
+        "lbs": {
+          "elbow_area": 0.999806,
+          "elbow_volume": 1.004297,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080415,
+          "strap_edge_p95": 1.016591
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006772,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.084433,
+          "strap_edge_p95": 1.019496
+        }
+      },
+      {
+        "frame": 45,
+        "t_s": 1.5,
+        "lbs": {
+          "elbow_area": 0.999803,
+          "elbow_volume": 1.004311,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.081038,
+          "strap_edge_p95": 1.016389
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006826,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085124,
+          "strap_edge_p95": 1.019368
+        }
+      },
+      {
+        "frame": 46,
+        "t_s": 1.533333,
+        "lbs": {
+          "elbow_area": 0.999799,
+          "elbow_volume": 1.004325,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.081652,
+          "strap_edge_p95": 1.016377
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006879,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085805,
+          "strap_edge_p95": 1.019197
+        }
+      },
+      {
+        "frame": 47,
+        "t_s": 1.566667,
+        "lbs": {
+          "elbow_area": 0.999796,
+          "elbow_volume": 1.004338,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082255,
+          "strap_edge_p95": 1.016405
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006932,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.086474,
+          "strap_edge_p95": 1.019038
+        }
+      },
+      {
+        "frame": 48,
+        "t_s": 1.6,
+        "lbs": {
+          "elbow_area": 0.999793,
+          "elbow_volume": 1.004351,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082844,
+          "strap_edge_p95": 1.01629
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006983,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087129,
+          "strap_edge_p95": 1.019115
+        }
+      },
+      {
+        "frame": 49,
+        "t_s": 1.633333,
+        "lbs": {
+          "elbow_area": 0.99979,
+          "elbow_volume": 1.004363,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083417,
+          "strap_edge_p95": 1.016331
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007033,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087766,
+          "strap_edge_p95": 1.019017
+        }
+      },
+      {
+        "frame": 50,
+        "t_s": 1.666667,
+        "lbs": {
+          "elbow_area": 0.999788,
+          "elbow_volume": 1.004374,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083971,
+          "strap_edge_p95": 1.016164
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007081,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088382,
+          "strap_edge_p95": 1.018915
+        }
+      },
+      {
+        "frame": 51,
+        "t_s": 1.7,
+        "lbs": {
+          "elbow_area": 0.999785,
+          "elbow_volume": 1.004385,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.084504,
+          "strap_edge_p95": 1.015989
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007127,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088975,
+          "strap_edge_p95": 1.018912
+        }
+      },
+      {
+        "frame": 52,
+        "t_s": 1.733333,
+        "lbs": {
+          "elbow_area": 0.999782,
+          "elbow_volume": 1.004395,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085013,
+          "strap_edge_p95": 1.015822
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007172,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.089543,
+          "strap_edge_p95": 1.018812
+        }
+      },
+      {
+        "frame": 53,
+        "t_s": 1.766667,
+        "lbs": {
+          "elbow_area": 0.999779,
+          "elbow_volume": 1.004404,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085497,
+          "strap_edge_p95": 1.015646
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007214,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.090082,
+          "strap_edge_p95": 1.018615
+        }
+      },
+      {
+        "frame": 54,
+        "t_s": 1.8,
+        "lbs": {
+          "elbow_area": 0.999777,
+          "elbow_volume": 1.004413,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085953,
+          "strap_edge_p95": 1.015477
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007254,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.090592,
+          "strap_edge_p95": 1.018403
+        }
+      },
+      {
+        "frame": 55,
+        "t_s": 1.833333,
+        "lbs": {
+          "elbow_area": 0.999775,
+          "elbow_volume": 1.004421,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08638,
+          "strap_edge_p95": 1.015398
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007291,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.091068,
+          "strap_edge_p95": 1.01818
+        }
+      },
+      {
+        "frame": 56,
+        "t_s": 1.866667,
+        "lbs": {
+          "elbow_area": 0.999773,
+          "elbow_volume": 1.004428,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.086776,
+          "strap_edge_p95": 1.015383
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007325,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.09151,
+          "strap_edge_p95": 1.018173
+        }
+      },
+      {
+        "frame": 57,
+        "t_s": 1.9,
+        "lbs": {
+          "elbow_area": 0.999771,
+          "elbow_volume": 1.004434,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087138,
+          "strap_edge_p95": 1.01537
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007357,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.091915,
+          "strap_edge_p95": 1.018152
+        }
+      },
+      {
+        "frame": 58,
+        "t_s": 1.933333,
+        "lbs": {
+          "elbow_area": 0.999769,
+          "elbow_volume": 1.00444,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087466,
+          "strap_edge_p95": 1.015359
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007386,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.092282,
+          "strap_edge_p95": 1.017984
+        }
+      },
+      {
+        "frame": 59,
+        "t_s": 1.966667,
+        "lbs": {
+          "elbow_area": 0.999767,
+          "elbow_volume": 1.004445,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087759,
+          "strap_edge_p95": 1.015316
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007411,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.092609,
+          "strap_edge_p95": 1.017836
+        }
+      },
+      {
+        "frame": 60,
+        "t_s": 2.0,
+        "lbs": {
+          "elbow_area": 0.999766,
+          "elbow_volume": 1.00445,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088014,
+          "strap_edge_p95": 1.015268
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007434,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.092895,
+          "strap_edge_p95": 1.017804
+        }
+      },
+      {
+        "frame": 61,
+        "t_s": 2.033333,
+        "lbs": {
+          "elbow_area": 0.999765,
+          "elbow_volume": 1.004453,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088231,
+          "strap_edge_p95": 1.015306
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007452,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093138,
+          "strap_edge_p95": 1.017778
+        }
+      },
+      {
+        "frame": 62,
+        "t_s": 2.066667,
+        "lbs": {
+          "elbow_area": 0.999764,
+          "elbow_volume": 1.004456,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088409,
+          "strap_edge_p95": 1.015444
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007468,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093337,
+          "strap_edge_p95": 1.017756
+        }
+      },
+      {
+        "frame": 63,
+        "t_s": 2.1,
+        "lbs": {
+          "elbow_area": 0.999763,
+          "elbow_volume": 1.004459,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088547,
+          "strap_edge_p95": 1.015437
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00748,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093492,
+          "strap_edge_p95": 1.017739
+        }
+      },
+      {
+        "frame": 64,
+        "t_s": 2.133333,
+        "lbs": {
+          "elbow_area": 0.999762,
+          "elbow_volume": 1.00446,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088645,
+          "strap_edge_p95": 1.015427
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007489,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093601,
+          "strap_edge_p95": 1.017715
+        }
+      },
+      {
+        "frame": 65,
+        "t_s": 2.166667,
+        "lbs": {
+          "elbow_area": 0.999762,
+          "elbow_volume": 1.004461,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088702,
+          "strap_edge_p95": 1.015421
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007494,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093665,
+          "strap_edge_p95": 1.0177
+        }
+      },
+      {
+        "frame": 66,
+        "t_s": 2.2,
+        "lbs": {
+          "elbow_area": 0.999762,
+          "elbow_volume": 1.004461,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088718,
+          "strap_edge_p95": 1.015417
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007495,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093683,
+          "strap_edge_p95": 1.017695
+        }
+      },
+      {
+        "frame": 67,
+        "t_s": 2.233333,
+        "lbs": {
+          "elbow_area": 0.999762,
+          "elbow_volume": 1.004461,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088693,
+          "strap_edge_p95": 1.015421
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007493,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093655,
+          "strap_edge_p95": 1.0177
+        }
+      },
+      {
+        "frame": 68,
+        "t_s": 2.266667,
+        "lbs": {
+          "elbow_area": 0.999763,
+          "elbow_volume": 1.00446,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088627,
+          "strap_edge_p95": 1.015427
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007487,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093581,
+          "strap_edge_p95": 1.017714
+        }
+      },
+      {
+        "frame": 69,
+        "t_s": 2.3,
+        "lbs": {
+          "elbow_area": 0.999763,
+          "elbow_volume": 1.004458,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08852,
+          "strap_edge_p95": 1.015437
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007478,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093461,
+          "strap_edge_p95": 1.017739
+        }
+      },
+      {
+        "frame": 70,
+        "t_s": 2.333333,
+        "lbs": {
+          "elbow_area": 0.999764,
+          "elbow_volume": 1.004456,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088373,
+          "strap_edge_p95": 1.015446
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007465,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093296,
+          "strap_edge_p95": 1.017756
+        }
+      },
+      {
+        "frame": 71,
+        "t_s": 2.366667,
+        "lbs": {
+          "elbow_area": 0.999765,
+          "elbow_volume": 1.004452,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088186,
+          "strap_edge_p95": 1.015313
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007449,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.093087,
+          "strap_edge_p95": 1.017777
+        }
+      },
+      {
+        "frame": 72,
+        "t_s": 2.4,
+        "lbs": {
+          "elbow_area": 0.999766,
+          "elbow_volume": 1.004449,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08796,
+          "strap_edge_p95": 1.015267
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007429,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.092835,
+          "strap_edge_p95": 1.017803
+        }
+      },
+      {
+        "frame": 73,
+        "t_s": 2.433333,
+        "lbs": {
+          "elbow_area": 0.999768,
+          "elbow_volume": 1.004444,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087697,
+          "strap_edge_p95": 1.015314
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007406,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.09254,
+          "strap_edge_p95": 1.017835
+        }
+      },
+      {
+        "frame": 74,
+        "t_s": 2.466667,
+        "lbs": {
+          "elbow_area": 0.999769,
+          "elbow_volume": 1.004439,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087396,
+          "strap_edge_p95": 1.015358
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00738,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.092204,
+          "strap_edge_p95": 1.017979
+        }
+      },
+      {
+        "frame": 75,
+        "t_s": 2.5,
+        "lbs": {
+          "elbow_area": 0.999771,
+          "elbow_volume": 1.004433,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08706,
+          "strap_edge_p95": 1.01537
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00735,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.091828,
+          "strap_edge_p95": 1.018147
+        }
+      },
+      {
+        "frame": 76,
+        "t_s": 2.533333,
+        "lbs": {
+          "elbow_area": 0.999773,
+          "elbow_volume": 1.004426,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08669,
+          "strap_edge_p95": 1.015383
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007318,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.091415,
+          "strap_edge_p95": 1.018177
+        }
+      },
+      {
+        "frame": 77,
+        "t_s": 2.566667,
+        "lbs": {
+          "elbow_area": 0.999775,
+          "elbow_volume": 1.004419,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.086288,
+          "strap_edge_p95": 1.015397
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007283,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.090965,
+          "strap_edge_p95": 1.018175
+        }
+      },
+      {
+        "frame": 78,
+        "t_s": 2.6,
+        "lbs": {
+          "elbow_area": 0.999778,
+          "elbow_volume": 1.004411,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085854,
+          "strap_edge_p95": 1.015473
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007245,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.090481,
+          "strap_edge_p95": 1.018398
+        }
+      },
+      {
+        "frame": 79,
+        "t_s": 2.633333,
+        "lbs": {
+          "elbow_area": 0.99978,
+          "elbow_volume": 1.004402,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085391,
+          "strap_edge_p95": 1.015643
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007205,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.089965,
+          "strap_edge_p95": 1.018611
+        }
+      },
+      {
+        "frame": 80,
+        "t_s": 2.666667,
+        "lbs": {
+          "elbow_area": 0.999783,
+          "elbow_volume": 1.004393,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.084902,
+          "strap_edge_p95": 1.015819
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007162,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.089419,
+          "strap_edge_p95": 1.018808
+        }
+      },
+      {
+        "frame": 81,
+        "t_s": 2.7,
+        "lbs": {
+          "elbow_area": 0.999785,
+          "elbow_volume": 1.004382,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.084387,
+          "strap_edge_p95": 1.015987
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007117,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088845,
+          "strap_edge_p95": 1.018907
+        }
+      },
+      {
+        "frame": 82,
+        "t_s": 2.733333,
+        "lbs": {
+          "elbow_area": 0.999788,
+          "elbow_volume": 1.004372,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083849,
+          "strap_edge_p95": 1.016162
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00707,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.088246,
+          "strap_edge_p95": 1.018909
+        }
+      },
+      {
+        "frame": 83,
+        "t_s": 2.766667,
+        "lbs": {
+          "elbow_area": 0.999791,
+          "elbow_volume": 1.00436,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083291,
+          "strap_edge_p95": 1.016326
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.007022,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.087625,
+          "strap_edge_p95": 1.019014
+        }
+      },
+      {
+        "frame": 84,
+        "t_s": 2.8,
+        "lbs": {
+          "elbow_area": 0.999794,
+          "elbow_volume": 1.004348,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082714,
+          "strap_edge_p95": 1.01629
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006972,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.086984,
+          "strap_edge_p95": 1.019108
+        }
+      },
+      {
+        "frame": 85,
+        "t_s": 2.833333,
+        "lbs": {
+          "elbow_area": 0.999797,
+          "elbow_volume": 1.004335,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082122,
+          "strap_edge_p95": 1.016397
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00692,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.086326,
+          "strap_edge_p95": 1.019023
+        }
+      },
+      {
+        "frame": 86,
+        "t_s": 2.866667,
+        "lbs": {
+          "elbow_area": 0.9998,
+          "elbow_volume": 1.004322,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.081516,
+          "strap_edge_p95": 1.016368
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006867,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.085654,
+          "strap_edge_p95": 1.019195
+        }
+      },
+      {
+        "frame": 87,
+        "t_s": 2.9,
+        "lbs": {
+          "elbow_area": 0.999803,
+          "elbow_volume": 1.004308,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.0809,
+          "strap_edge_p95": 1.01639
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006814,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08497,
+          "strap_edge_p95": 1.019362
+        }
+      },
+      {
+        "frame": 88,
+        "t_s": 2.933333,
+        "lbs": {
+          "elbow_area": 0.999806,
+          "elbow_volume": 1.004293,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080275,
+          "strap_edge_p95": 1.016592
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00676,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.084278,
+          "strap_edge_p95": 1.01949
+        }
+      },
+      {
+        "frame": 89,
+        "t_s": 2.966667,
+        "lbs": {
+          "elbow_area": 0.99981,
+          "elbow_volume": 1.004279,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079645,
+          "strap_edge_p95": 1.016793
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006705,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.083581,
+          "strap_edge_p95": 1.019672
+        }
+      },
+      {
+        "frame": 90,
+        "t_s": 3.0,
+        "lbs": {
+          "elbow_area": 0.999813,
+          "elbow_volume": 1.004263,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079012,
+          "strap_edge_p95": 1.016958
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00665,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.08287,
+          "strap_edge_p95": 1.019931
+        }
+      },
+      {
+        "frame": 91,
+        "t_s": 3.033333,
+        "lbs": {
+          "elbow_area": 0.999816,
+          "elbow_volume": 1.004248,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.078375,
+          "strap_edge_p95": 1.017124
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006595,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.082157,
+          "strap_edge_p95": 1.019993
+        }
+      },
+      {
+        "frame": 92,
+        "t_s": 3.066667,
+        "lbs": {
+          "elbow_area": 0.999819,
+          "elbow_volume": 1.004232,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.077738,
+          "strap_edge_p95": 1.017288
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006541,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.081448,
+          "strap_edge_p95": 1.020032
+        }
+      },
+      {
+        "frame": 93,
+        "t_s": 3.1,
+        "lbs": {
+          "elbow_area": 0.999822,
+          "elbow_volume": 1.004216,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.077107,
+          "strap_edge_p95": 1.017389
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006487,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080746,
+          "strap_edge_p95": 1.020212
+        }
+      },
+      {
+        "frame": 94,
+        "t_s": 3.133333,
+        "lbs": {
+          "elbow_area": 0.999825,
+          "elbow_volume": 1.0042,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.076484,
+          "strap_edge_p95": 1.01738
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006433,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.080053,
+          "strap_edge_p95": 1.020438
+        }
+      },
+      {
+        "frame": 95,
+        "t_s": 3.166667,
+        "lbs": {
+          "elbow_area": 0.999827,
+          "elbow_volume": 1.004184,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075872,
+          "strap_edge_p95": 1.017322
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.006381,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.079374,
+          "strap_edge_p95": 1.020472
+        }
+      },
+      {
+        "frame": 96,
+        "t_s": 3.2,
+        "lbs": {
+          "elbow_area": 0.99983,
+          "elbow_volume": 1.004168,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.075274,
+          "strap_edge_p95": 1.017409
+        },
+        "dqs": {
+          "elbow_area": 1.0,
+          "elbow_volume": 1.00633,
+          "puff_volume": 1.0,
+          "elbow_edge_p95": 1.07871,
+          "strap_edge_p95": 1.020379
+        }
+      }
+    ]
+  }
+}

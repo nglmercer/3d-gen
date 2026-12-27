@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Aster · Estudio de personaje para Ara 3D Gen</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 64 64"><path fill="currentColor" d="m32 0 4.5 21.1 15-8.6-8.6 15L64 32l-21.1 4.5 8.6 15-15-8.6L32 64l-4.5-21.1-15 8.6 8.6-15L0 32l21.1-4.5-8.6-15 15 8.6Z"/><path fill="#fff8df" d="M32 9v23L24 27l6-1zm0 46V32l8 5-6 1z"/></symbol>
+<symbol id="flower" viewBox="0 0 60 60"><g fill="#9b223e"><ellipse id="petal" cx="30" cy="16" rx="10.5" ry="14.5"/><use href="#petal" transform="rotate(60 30 30)"/><use href="#petal" transform="rotate(120 30 30)"/><use href="#petal" transform="rotate(180 30 30)"/><use href="#petal" transform="rotate(240 30 30)"/><use href="#petal" transform="rotate(300 30 30)"/></g><circle cx="30" cy="30" r="12" fill="#69172f"/><use href="#star" width="27" height="27" x="16.5" y="16.5" color="#f3c263"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3.5 5v6h6M4 10a8 8 0 1 1 .9 7"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M7 10H3V6m.5 4C5 4 21 5 21 12c0 6-16 7-18 2M12 2v2m0 16v2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#modelo"><svg aria-hidden="true"><use href="#flower"/></svg><span>Ara <i>3D Gen</i></span></a>
+<nav aria-label="Secciones"><a href="#modelo">Modelo 3D</a><a href="#comparar">Comparación</a><a href="#guia">Paso a paso</a></nav>
+<a class="download" id="save" href="modelo/Aster-fisica.glb" download="Aster-fisica.glb"><svg aria-hidden="true"><use href="#down"/></svg><span>Guardar GLB</span></a>
+</header>
+<main>
+<section id="modelo" class="page lab" aria-label="Prueba del modelo en 3D">
+<div class="stage" id="stage">
+<canvas id="scene" inert tabindex="0" aria-label="Aster en 3D. Arrastra para girar o usa las flechas. Acerca con la rueda o con el botón Rostro."></canvas>
+<div id="template" aria-hidden="true" hidden><img src="referencias/Aster.png" alt=""></div>
+<img id="fallback" src="vistas/retrato.png" alt="Aster en reposo, renderizado del GLB" hidden>
+<div id="loading" role="status">Abriendo el GLB…</div>
+<div class="topbar" inert><div class="segmented" role="group" aria-label="Encuadre">
+<button data-frame="body" aria-pressed="true">Cuerpo</button><button data-frame="face" aria-pressed="false">Rostro</button></div>
+<div class="segmented" role="group" aria-label="Superficie">
+<button data-mode="painted" aria-pressed="true">Color</button><button data-mode="clay" aria-pressed="false">Arcilla</button><button data-mode="mesh" aria-pressed="false">Malla</button></div>
+<button id="reset" title="Restablecer vista" aria-label="Restablecer vista"><svg><use href="#again"/></svg></button></div>
+<div class="azimuth" inert><div role="group" class="angles" aria-label="Ángulo del modelo">
+<button data-angle="0" aria-pressed="true">Frente</button><button data-angle="37" aria-pressed="false">Tres cuartos</button><button data-angle="90" aria-pressed="false">Perfil</button><button data-angle="180" aria-pressed="false">Espalda</button>
+</div></div>
+<div class="hint"><svg><use href="#orbit"/></svg> Arrastra para girar</div>
+</div>
+<aside>
+<div class="intro"><div class="overline">Uniforme Camelia</div>
+<h1>Aster<svg aria-hidden="true"><use href="#star"/></svg></h1>
+<p>Prueba la brisa y pausa el giro para comparar cómo se mueven los mechones, las cadenas y la capa.</p></div>
+<div class="stats"><span><b>__BONES__</b> huesos</span><span><b>__MORPHS__</b> formas faciales</span><span><b>__CLIPS__</b> clips</span></div>
+<div class="group" inert><h2>Movimiento</h2>
+<div class="options" role="group" aria-label="Movimiento">
+<button data-clip="Reference" aria-pressed="true">Pose</button><button data-clip="Idle" aria-pressed="false">Reposo</button><button data-clip="Walk" aria-pressed="false">Caminar</button><button data-clip="Run" aria-pressed="false">Correr</button><button data-clip="Wave" aria-pressed="false">Saludar</button>
+</div>
+<script type="application/json" id="motion-data">__MOTION__</script>
+<div id="sway">
+<button type="button" data-clip="Breeze" aria-pressed="false" title="Giro de cabeza y ráfagas de viento"><svg viewBox="0 0 24 24"><path d="M3 7h10a2.4 2.4 0 1 0-2.4-2.4M3 12h16a2.6 2.6 0 1 0-2.6-2.6M4 17h9a2.4 2.4 0 1 1-2.4 2.4"/></svg>Brisa</button>
+<button type="button" id="gust" title="Impulso de viento en esta misma pose" aria-label="Aplicar una ráfaga de viento">Ráfaga</button>
+<div class="options" role="group" aria-label="Física secundaria">
+<button data-motion="Hair" aria-pressed="true" title="Movimiento de las puntas y los mechones">Pelo</button>
+<button data-motion="Gem" aria-pressed="true" title="Movimiento de las cuentas, la gota y los pendientes">Joyas</button>
+<button data-motion="Cloth" aria-pressed="true" title="Movimiento de la capa y el lazo. La falda tiene controles propios.">Ropa</button>
+</div></div>
+<div class="timebar" hidden><button id="playback" aria-label="Reproducir" title="Reproducir"><svg><use href="#play"/></svg></button><input type="range" id="time" aria-label="Posición en la animación" min="0" max="4" step=".001" value=".333"><span id="stamp">0,33 s</span></div>
+<label id="play-budget" hidden title="Reduce la resolución mientras se mueve. Al pausar se recupera el detalle completo."><input id="economy" type="checkbox" checked> Ahorro al reproducir <span>Hasta 24 fps</span></label>
+<div class="drape-line" id="skin-control" hidden><span title="Cuánto mueve cada hueso los vértices de la prenda">Pesos</span><div class="options" role="group" aria-label="Pesos de la falda"><button data-skin="original" aria-pressed="false" title="Mismo patrón adaptado a la cadera, sin el soporte de los 16 huesos">Sin vuelo</button><button data-skin="shared" aria-pressed="true" title="Dieciséis articulaciones acompañan la falda completa">Con vuelo</button></div></div>
+<div class="drape-line" id="drape-control" hidden><span title="El GLB trae los pesos de la falda. El ajuste de Ara añade separación de las piernas en el visor.">Visor</span><div class="options" role="group" aria-label="Movimiento de la falda"><button data-cloth="glb" aria-pressed="true" title="Pesos guardados en el archivo">Solo GLB</button><button data-cloth="ara" aria-pressed="false" title="Añade la corrección del editor sobre la misma pose">Ajuste de Ara</button></div></div>
+<details id="inspection" hidden>
+<summary>Medir el bajo</summary>
+<div class="steps"><span>En carrera</span><button type="button" data-step="0.4">0,40 s</button><button type="button" data-step="0.7">0,70 s</button></div>
+<div id="joint-study" hidden>
+<div class="steps" role="group" aria-label="Soporte del bajo">
+<button type="button" data-response="baked" aria-pressed="true">Con inercia</button>
+<button type="button" data-response="instant" aria-pressed="false">Inmediato</button>
+<button type="button" data-response="fixed" aria-pressed="false">Fijo</button>
+</div>
+<p id="response-note" aria-live="polite"></p>
+</div>
+<div id="measurement" role="status" aria-atomic="true" aria-busy="false">
+<p id="measure-tip">Pausa el movimiento para medir la falda.</p>
+<div id="sample" hidden>
+<dl><div><dt>Estiramiento máximo</dt><dd id="stretch"></dd></div>
+<div><dt>Desplazamiento por Ara</dt><dd id="push"></dd></div>
+<div id="joint-reading" hidden><dt title="Mayor diferencia de giro local entre los 16 huesos del bajo y los del GLB guardado">Giro respecto al GLB</dt><dd id="joint-angle"></dd></div></dl>
+<p id="hem-note"></p>
+</div>
+</div>
+</details>
+</div>
+<div class="group" inert><h2>Expresión</h2>
+<div class="options" role="group" aria-label="Expresión">
+<button data-mood="base" aria-pressed="true">Natural</button><button data-mood="smile" aria-pressed="false">Sonrisa</button><button data-mood="wink" aria-pressed="false">Guiño</button><button data-mood="aa" aria-pressed="false">Vocal A</button>
+</div></div>
+<div class="study">
+<div class="ruler"><button id="trace" inert aria-pressed="false" aria-controls="template mix"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="7" y="7" width="12" height="12" rx="2"/></svg> Superponer dibujo</button><a href="diagnostico/Comparar.html">Medidas <svg><use href="#go"/></svg></a></div>
+<label id="mix" hidden>3D <input id="opacity" aria-label="Opacidad del dibujo" type="range" min="0" max="100" step="1" value="50"> Dibujo</label>
+<a class="sample" href="referencias/Aster.png" target="_blank" rel="noopener" title="Abrir la lámina a tamaño completo"><img src="referencias/Aster.png" alt="Ilustración de referencia desde cuatro ángulos"></a>
+</div>
+</aside>
+</section>
+<section id="comparar" class="page reading" hidden>
+<div class="lead"><div class="overline">Prueba controlada</div><h1>Una receta, dos estilos</h1>
+<p>Ara generó ambos GLB con la misma ropa, cuerpo, semilla y colores. La única diferencia entre las recetas es <code>headStyle</code>. Cada fila muestra un solo archivo desde cuatro ángulos.</p></div>
+<figure><figcaption><b>Human</b><span>Generador original</span><a href="modelo/Humano.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/humano.png"><img src="vistas/humano.png" alt="Rostro original renderizado en cuatro vistas"></a></figure>
+<figure><figcaption><b>Anime</b><span>Ropa incluida en Ara</span><a href="../anime/aster.params.json" download>Receta JSON <svg><use href="#down"/></svg></a></figcaption><a href="vistas/anime.png"><img src="vistas/anime.png" alt="Rostro generado con el parámetro anime"></a></figure>
+<div class="lead"><h2>La falda en carrera</h2>
+<p>El borde formaba un escalón al cambiar de pierna. Ajustar las tablas a la cadera suavizó el escalón, pero aún se veía el muslo a través de la tela. Estas dos pruebas usan el mismo patrón ajustado y el mismo movimiento. Solo cambian los pesos de la falda.</p><p class="drape-note">Con <b>Solo GLB</b>, cambia de <b>Sin vuelo</b> a <b>Con vuelo</b>. Las 16 articulaciones del bajo levantan las tablas sobre la rodilla. En <b>Medir el bajo</b> prueba <b>Inmediato</b> para quitar la inercia y <b>Fijo</b> para quitar también el apoyo. <b>Ajuste de Ara</b> añade la corrección del editor. La descarga siempre entrega el GLB corregido.</p></div>
+<div class="jump"><a href="#carrera-040">Ver en 3D a 0,40 s <svg><use href="#go"/></svg></a><a href="#carrera-070">Ver en 3D a 0,70 s <svg><use href="#go"/></svg></a><a href="https://github.com/nglmercer/3d-gen/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 <svg><use href="#go"/></svg></a></div>
+<figure><figcaption><b>Sin vuelo</b><span>Mismo patrón, sin apoyo de los muslos</span></figcaption><a href="vistas/falda-antes.png"><img src="vistas/falda-antes.png" alt="Cruces de la pierna y la falda en dos momentos de la carrera y vistas lateral y posterior"></a></figure>
+<figure><figcaption><b>Con vuelo</b><span>Apoyo de los muslos e inercia</span></figcaption><a href="vistas/falda-despues.png"><img src="vistas/falda-despues.png" alt="Dobladillo continuo en los mismos seis encuadres"></a></figure>
+<div class="lead"><h2>Del dibujo al uniforme</h2><p>Usé el dibujo como guía para modelar la cabeza y trazar las prendas. Las vistas inferiores salen de la malla exportada. Fíjate en la forma del flequillo, la altura del cuello, el largo de la falda y el bordado de la espalda.</p></div>
+<div class="jump"><a href="diagnostico/Comparar.html">Superponer siluetas <svg><use href="#go"/></svg></a><a href="diagnostico/Cortes.html">Ver cortes del patrón <svg><use href="#go"/></svg></a><a href="diagnostico/Informe.html">Leer el diagnóstico <svg><use href="#go"/></svg></a></div>
+<div class="paired">
+<figure><figcaption><b>Referencia</b><span>Ilustración 2D</span></figcaption><a href="referencias/Aster.png"><img src="referencias/Aster.png" alt="Lámina de diseño original de Aster"></a></figure>
+<figure><figcaption><b>Atelier</b><span>GLB con el paquete</span></figcaption><a href="modelo/cuatro-vistas.png"><img src="modelo/cuatro-vistas.png" alt="Render 3D del uniforme en cuatro vistas"></a></figure>
+</div>
+<div class="lead"><h2>El retrato</h2><p>Elige <b>Rostro</b> y luego <b>Superponer dibujo</b> en el visor. El dibujo se alinea por la coronilla, el mentón y la nariz. En la espalda se usa el centro de la nuca.</p></div>
+<div class="jump"><a href="diagnostico/Rasgos.html">Comparar el retrato por rasgos <svg><use href="#go"/></svg></a></div>
+<div class="paired">
+<figure><figcaption><b>Referencia facial</b><span>Ilustración</span></figcaption><a href="referencias/Rostro.png"><img loading="lazy" src="referencias/Rostro.png" alt="Frente, tres cuartos, perfil y espalda del retrato original"></a></figure>
+<figure><figcaption><b>Rostro de Aster</b><span>Render del GLB</span></figcaption><a href="modelo/rostro.png"><img loading="lazy" src="modelo/rostro.png" alt="Vista del pelo, ojos y pendientes en las cuatro cámaras"></a></figure>
+</div>
+<figure><figcaption><b>Lirio</b><span>El mismo patrón en otro cuerpo adulto</span><a href="modelo/Lirio.params.json" download>Receta <svg><use href="#down"/></svg></a></figcaption><a href="modelo/lirio.png"><img src="modelo/lirio.png" alt="Cuatro vistas de Lirio con el uniforme Camelia"></a></figure>
+<div class="lead"><h2>Otros estilos</h2><p>Dos personajes generados con el vestuario incluido en Ara. El corte, el color y la densidad del pelo se guardan con cada receta.</p></div>
+<div class="paired">
+<figure><figcaption><b>Aster</b><span>Mechones al viento</span><a href="estilos/Aster.params.json" download>Receta <svg><use href="#down"/></svg></a></figcaption><a href="estilos/Aster-face.png"><img src="estilos/Aster-full.png" alt="Cuatro vistas de Aster. Pulsa para ver el peinado en detalle."></a></figure>
+<figure><figcaption><b>Ren</b><span>Corte corto</span><a href="estilos/Ren.params.json" download>Receta <svg><use href="#down"/></svg></a></figcaption><a href="estilos/Ren-face.png"><img src="estilos/Ren-full.png" alt="Cuatro vistas de Ren. Pulsa para ver el peinado en detalle."></a></figure>
+</div>
+<div class="summary"><a class="next" href="#guia">Cómo reproducir la prueba <svg><use href="#go"/></svg></a></div>
+</section>
+<section id="guia" class="page reading" hidden>
+<div class="lead"><div class="overline">Guía de validación</div><h1>Pruébalo en Ara</h1><p>Usa la rama <a href="https://github.com/nglmercer/3d-gen/tree/demo/aster" rel="noopener noreferrer" target="_blank">demo/aster del fork</a> de <a href="https://github.com/olatunde85/3d-gen" rel="noopener noreferrer" target="_blank">olatunde85/3d-gen</a>. El paquete de vestuario usa las nuevas opciones <code>unlit</code>, <code>flared</code> y <code>swingHem</code>.</p></div>
+<div class="lead"><h2>Abre Aster con el uniforme</h2><p>Con la <a href="README.md">instalación preparada</a>, ejecuta este comando desde el repositorio. Abre el editor de Ara en una dirección local propia y carga el paquete en ese navegador. Usa <code>--lirio</code> para el segundo cuerpo. Para probar la instalación manual, sigue los pasos de abajo.</p><pre><code>node examples/atelier/visor/editar.mjs</code></pre></div>
+<article><div><h2>Abre el generador</h2><p>En el equipo preparado, ejecuta el siguiente comando desde la carpeta <code>3d-gen</code>. Abre la dirección local que aparece y entra en <code>/app/</code>.</p><pre><code>npm run dev -- --host 127.0.0.1</code></pre><p>Elige <b>Open character</b> y abre <a href="../anime/aster.params.json" download>Aster.params.json</a>. Activa <b>Face close-up</b>. Todavía no hace falta instalar el paquete.</p></div><a href="vistas/ara-anime.png"><img src="vistas/ara-anime.png" alt="Rostro anime en el editor de Ara"></a></article>
+<article><div><h2>Comprueba qué cambia</h2><p>En <b>Quick build → Hair &amp; face → Head style</b>, cambia entre <b>Human</b> y <b>Anime</b>. Prueba <b>New face</b> y <b>Undo</b>. En <b>Detailed → Anime face</b> puedes modificar los ojos, la nariz, la boca y el mentón.</p><p>Gira la cámara. La flor, las cadenas y el pelo tienen volumen. Con <b>Jewellery → None</b> se retiran los adornos. En esta página, <a href="#modelo">Arcilla y Malla</a> permiten inspeccionar el relieve sin la textura.</p></div><a href="vistas/ara-humano.png"><img src="vistas/ara-humano.png" alt="Misma receta en modo humano"></a></article>
+<article><div><h2>Añade el vestuario</h2><p>Ve a <b>Detailed → Clothing → Add clothing pack… → Choose files…</b> y selecciona <a download href="pack/Aster.ara-pack.json">Aster.ara-pack.json</a>. También puedes abrir la misma ventana desde <b>All animations → Add animations…</b>.</p><p>Espera el aviso que confirma dos prendas. Cierra el cuadro y vuelve a <b>Open character</b> para abrir <a href="modelo/Atelier.params.json" download>Atelier.params.json</a>.</p></div><a href="vistas/ara-pack.png"><img src="vistas/ara-pack.png" alt="Ara confirma la instalación de las dos prendas"></a></article>
+<article><div><h2>Revisa y exporta</h2><p>Prueba <b>Idle</b>, <b>Walk</b> y <b>Run</b>. Revisa el cuello, los codos y el borde de la falda. El GLB usa pesos del esqueleto y puede mostrar cruces de tela en poses amplias.</p><p>Usa <b>Save character</b> para los ajustes o selecciona <b>GLB</b> en la barra de descarga para obtener la malla y las animaciones. Al compartir la receta del uniforme incluye también el paquete.</p></div><a href="vistas/ara-atelier.png"><img src="vistas/ara-atelier.png" alt="Uniforme instalado en la aplicación original modificada"></a></article>
+<article><div><h2>Pinta tu versión</h2><p>Abre <code>pack/Pintura.blend</code> en Blender. La falda, las dos mangas y la capa admiten pinceladas locales. Prueba una puntada en un pliegue y guarda el atlas con otro nombre.</p><p>La <a href="diagnostico/PINTURA.md">guía de pintura</a> explica cómo convertirlo en otro paquete para Ara y dos GLB. Las manchas de color de la imagen solo pertenecen a la <a href="diagnostico/marcas.md">prueba de textura</a>.</p></div><a href="diagnostico/marcas-detalle.png"><img loading="lazy" src="diagnostico/marcas-detalle.png" alt="Prueba de pintura en dos zonas del uniforme, vista en Three.js y en Blender"></a></article>
+<div class="summary"><a href="https://github.com/nglmercer/3d-gen/issues" target="_blank" rel="noopener noreferrer">Backlog en GitHub</a><a href="README.md">Guía técnica</a><a href="BACKLOG.md">Seguimiento</a><a href="players/README.md">Comparación entre visores</a><a href="diagnostico/MANGAS.md">Hombros y codos</a><a href="diagnostico/marcas.md">Pintura local</a><a href="comprobaciones/resumen.json">Resultados de ambos cuerpos</a><a href="comprobaciones/capas.json">Medición del forro</a><a href="comprobaciones/mangas.png">Prueba de mangas</a><a href="comprobaciones/Atelier.glb.validation.json">Informe glTF</a></div>
+</section>
+</main>
+<script type="application/json" id="alignment">__ALIGNMENT__</script>
+<script type="application/json" id="cloth">__CLOTH__</script>
+<script type="application/octet-stream" id="binary">__GLB__</script>
+<script>__BUNDLE__</script>
+</body>
+</html>

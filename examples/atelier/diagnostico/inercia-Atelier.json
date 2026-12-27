@@ -1,0 +1,191 @@
+{
+  "archivo": "Atelier.glb",
+  "sha256": {
+    "original": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+    "instantaneo": "03fb7709eaa867d9f73269728f19a42ad34b511252541e51c91c2ba4954744ed",
+    "fijo": "e9068220bbb485915154c1f72deea3d3538baa907e79b32295323564d93cb87f"
+  },
+  "pistas_reemplazables": 80,
+  "pistas_modificadas": {
+    "instantaneo": 58,
+    "fijo": 64
+  },
+  "aristas": 34756,
+  "clips": {
+    "Idle": {
+      "claves": 97,
+      "duracion_s": 3.2,
+      "sobre_apoyo_grados": 0.011954,
+      "sector": "Hem01",
+      "pico_s": 0.0,
+      "original": {
+        "apertura_grados": 0.849458,
+        "estiramiento_max": 1.019576
+      },
+      "instantaneo": {
+        "apertura_grados": 0.849458,
+        "estiramiento_max": 1.0196,
+        "distancia_max_original_mm": 0.055958,
+        "distancia_pico_s": 0.0
+      },
+      "fijo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051,
+        "distancia_max_original_mm": 3.52763,
+        "distancia_pico_s": 1.066667
+      }
+    },
+    "Walk": {
+      "claves": 34,
+      "duracion_s": 1.075,
+      "sobre_apoyo_grados": 4.583666,
+      "sector": "Hem09",
+      "pico_s": 0.733333,
+      "retardo_retorno": {
+        "sectores": 16,
+        "minimo_ms": 25.178911,
+        "mediana_ms": 38.762643,
+        "maximo_ms": 44.928205,
+        "mediana_pct_ciclo": 3.605827
+      },
+      "original": {
+        "apertura_grados": 33.887919,
+        "estiramiento_max": 1.708621,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "9": 0,
+          "24": 0
+        },
+        "velocidad_pico_grados_s": 209.284819,
+        "salto_velocidad_cierre_grados_s": 37.49962
+      },
+      "instantaneo": {
+        "apertura_grados": 33.854571,
+        "estiramiento_max": 1.708089,
+        "distancia_max_original_mm": 21.47909,
+        "distancia_pico_s": 0.2,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "9": 0,
+          "24": 0
+        },
+        "velocidad_pico_grados_s": 209.284777,
+        "salto_velocidad_cierre_grados_s": 50.67851
+      },
+      "fijo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051,
+        "distancia_max_original_mm": 148.730439,
+        "distancia_pico_s": 0.0,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "9": 663,
+          "24": 1169
+        },
+        "velocidad_pico_grados_s": 0.0,
+        "salto_velocidad_cierre_grados_s": 0.0
+      }
+    },
+    "Run": {
+      "claves": 23,
+      "duracion_s": 0.7333,
+      "sobre_apoyo_grados": 4.583664,
+      "sector": "Hem16",
+      "pico_s": 0.2,
+      "retardo_retorno": {
+        "sectores": 16,
+        "minimo_ms": 24.13836,
+        "mediana_ms": 39.823052,
+        "maximo_ms": 50.389256,
+        "mediana_pct_ciclo": 5.430663
+      },
+      "original": {
+        "apertura_grados": 36.100108,
+        "estiramiento_max": 1.731967,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "12": 0,
+          "21": 0
+        },
+        "velocidad_pico_grados_s": 327.730498,
+        "salto_velocidad_cierre_grados_s": 64.205041
+      },
+      "instantaneo": {
+        "apertura_grados": 35.914227,
+        "estiramiento_max": 1.742844,
+        "distancia_max_original_mm": 21.545386,
+        "distancia_pico_s": 0.133333,
+        "a_040_mm": 12.450814,
+        "a_070_mm": 1.181202,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "12": 0,
+          "21": 0
+        },
+        "velocidad_pico_grados_s": 327.730475,
+        "salto_velocidad_cierre_grados_s": 94.899302
+      },
+      "fijo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000053,
+        "distancia_max_original_mm": 156.943699,
+        "distancia_pico_s": 0.0,
+        "a_040_mm": 152.691273,
+        "a_070_mm": 152.073929,
+        "cierre_grados": 0.0,
+        "pares_con_medias_por_cuadro": {
+          "12": 986,
+          "21": 563
+        },
+        "velocidad_pico_grados_s": 0.0,
+        "salto_velocidad_cierre_grados_s": 0.0
+      }
+    },
+    "Wave": {
+      "claves": 49,
+      "duracion_s": 1.6,
+      "sobre_apoyo_grados": 0.0,
+      "sector": "Hem01",
+      "pico_s": 0.0,
+      "original": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051
+      },
+      "instantaneo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051,
+        "distancia_max_original_mm": 0.0,
+        "distancia_pico_s": 0.0
+      },
+      "fijo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051,
+        "distancia_max_original_mm": 0.0,
+        "distancia_pico_s": 0.0
+      }
+    },
+    "Reference": {
+      "claves": 31,
+      "duracion_s": 1.0,
+      "sobre_apoyo_grados": 0.000593,
+      "sector": "Hem09",
+      "pico_s": 0.0,
+      "original": {
+        "apertura_grados": 0.032147,
+        "estiramiento_max": 1.000937
+      },
+      "instantaneo": {
+        "apertura_grados": 0.032147,
+        "estiramiento_max": 1.000948,
+        "distancia_max_original_mm": 0.002763,
+        "distancia_pico_s": 0.0
+      },
+      "fijo": {
+        "apertura_grados": 0.0,
+        "estiramiento_max": 1.000051,
+        "distancia_max_original_mm": 0.142578,
+        "distancia_pico_s": 0.0
+      }
+    }
+  }
+}

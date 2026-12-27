@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Aster.glb",
+    "sha256": "c32dbeb7d26b5c540f0c70787311e45b4cea1c2a8ee8706da9d46945f95e33a5",
+    "bytes": 8756832,
+    "rig": 69,
+    "targets": 34,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Wave"
+    ],
+    "triangles": 120992,
+    "validator": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 11
+  },
+  {
+    "name": "Ren.glb",
+    "sha256": "8d4644712cfec829eaa7fc62f93fda4edb7d528e21ba65aa19ba9f52c773b13d",
+    "bytes": 5485816,
+    "rig": 69,
+    "targets": 34,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Wave"
+    ],
+    "triangles": 63912,
+    "validator": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 8
+  }
+]

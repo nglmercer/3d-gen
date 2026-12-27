@@ -1,0 +1,2072 @@
+{
+  "Atelier": {
+    "three": "186",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "packMs": 609.8,
+    "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
+    "browser": "161.0.8219.4",
+    "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+    "method": "WebGL2 transform feedback",
+    "vertexCount": 190418,
+    "panelVertices": 25978,
+    "traces": [
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "skinMaxMm": 0.00027789338727550244,
+        "clothMaxMm": 0.00027789338727550244,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70286,
+            "medianMm": 17.78237,
+            "signedMinMm": 10.02275
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70286,
+            "medianMm": 17.78237,
+            "signedMinMm": 10.02271
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.0002402740065008402,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 0.0002402740065008402,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.005022753495723009,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "skinMaxMm": 0.0001946488746357223,
+        "clothMaxMm": 0.0001946488746357223,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70943,
+            "medianMm": 17.71657,
+            "signedMinMm": 10.02411
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70943,
+            "medianMm": 17.71657,
+            "signedMinMm": 10.02411
+          }
+        },
+        "rawTraceMaxMm": 0.00023853541642893106,
+        "builderTraceMaxMm": 0.00023853541642893106,
+        "threeTraceMaxMm": 0.00024030287750065327,
+        "threeFinalTraceMaxMm": 0.00024030287750065327,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.0,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "skinMaxMm": 0.0003054362057429641,
+        "clothMaxMm": 0.0018620346952148905,
+        "movementMaxMm": 5.680290616074993,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.30507,
+            "medianMm": 19.31439,
+            "signedMinMm": 11.19328
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.12524,
+            "medianMm": 18.64295,
+            "signedMinMm": 11.19246
+          }
+        },
+        "rawTraceMaxMm": 0.0003577054594643414,
+        "builderTraceMaxMm": 0.0018615868175402284,
+        "threeTraceMaxMm": 0.0003580157062970102,
+        "threeFinalTraceMaxMm": 5.680307865142822,
+        "pointsOver1mm": 1053,
+        "maxAllMm": 9.023015022277832,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "skinMaxMm": 0.00026560935132157284,
+        "clothMaxMm": 0.00026560935132157284,
+        "movementMaxMm": 0.2031576675642438,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.56504,
+            "medianMm": 18.56302,
+            "signedMinMm": 10.34711
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.56504,
+            "medianMm": 18.56302,
+            "signedMinMm": 10.34711
+          }
+        },
+        "rawTraceMaxMm": 0.00023934808268677443,
+        "builderTraceMaxMm": 0.00024114601546898484,
+        "threeTraceMaxMm": 0.0002428306470392272,
+        "threeFinalTraceMaxMm": 0.20319031178951263,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.20315766334533691,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "skinMaxMm": 0.00028041423318129707,
+        "clothMaxMm": 0.00028041423318129707,
+        "movementMaxMm": 0.3793382704822333,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.51515,
+            "medianMm": 18.57426,
+            "signedMinMm": 10.51595
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.51515,
+            "medianMm": 18.57424,
+            "signedMinMm": 10.51595
+          }
+        },
+        "rawTraceMaxMm": 0.00024028122425079346,
+        "builderTraceMaxMm": 0.0002585254842415452,
+        "threeTraceMaxMm": 0.00035793849383480847,
+        "threeFinalTraceMaxMm": 0.3793211877346039,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.37933826446533203,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "skinMaxMm": 0.00025143301191037787,
+        "clothMaxMm": 0.0018480489162142836,
+        "movementMaxMm": 6.042453228830787,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.24685,
+            "medianMm": 19.48868,
+            "signedMinMm": 11.1629
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.24685,
+            "medianMm": 18.93883,
+            "signedMinMm": 11.15302
+          }
+        },
+        "rawTraceMaxMm": 0.0002408797008683905,
+        "builderTraceMaxMm": 0.0018521250458434224,
+        "threeTraceMaxMm": 0.0002507870376575738,
+        "threeFinalTraceMaxMm": 6.042447566986084,
+        "pointsOver1mm": 1118,
+        "maxAllMm": 9.878704071044922,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "skinMaxMm": 0.0002779538188199614,
+        "clothMaxMm": 0.0018619825232403353,
+        "movementMaxMm": 8.366808581433824,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.41939,
+            "medianMm": 19.62964,
+            "signedMinMm": 11.00983
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.3848,
+            "medianMm": 19.00416,
+            "signedMinMm": 10.99364
+          }
+        },
+        "rawTraceMaxMm": 0.0002413114270893857,
+        "builderTraceMaxMm": 0.001868120743893087,
+        "threeTraceMaxMm": 0.0003578218456823379,
+        "threeFinalTraceMaxMm": 8.366847038269043,
+        "pointsOver1mm": 1622,
+        "maxAllMm": 12.649256706237793,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "skinMaxMm": 0.00026163764471748253,
+        "clothMaxMm": 0.0018674682800049035,
+        "movementMaxMm": 5.664882200521183,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.49136,
+            "medianMm": 19.59777,
+            "signedMinMm": 10.96918
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.1757,
+            "medianMm": 19.06708,
+            "signedMinMm": 10.96043
+          }
+        },
+        "rawTraceMaxMm": 0.00024079327704384923,
+        "builderTraceMaxMm": 0.001868848572485149,
+        "threeTraceMaxMm": 0.00035946766729466617,
+        "threeFinalTraceMaxMm": 5.664892196655273,
+        "pointsOver1mm": 630,
+        "maxAllMm": 9.629500389099121,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "skinMaxMm": 0.0002728544659594787,
+        "clothMaxMm": 0.0017536265245776629,
+        "movementMaxMm": 3.5956856461908093,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.52729,
+            "medianMm": 19.52366,
+            "signedMinMm": 10.92537
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.23955,
+            "medianMm": 19.19786,
+            "signedMinMm": 10.92053
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0017510608304291964,
+        "threeTraceMaxMm": 0.0003604543162509799,
+        "threeFinalTraceMaxMm": 3.5957090854644775,
+        "pointsOver1mm": 296,
+        "maxAllMm": 6.7834672927856445,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "skinMaxMm": 0.00027166805624995004,
+        "clothMaxMm": 0.001718537723269916,
+        "movementMaxMm": 2.4997859907860853,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.58166,
+            "medianMm": 19.27871,
+            "signedMinMm": 10.84531
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.54601,
+            "medianMm": 19.14262,
+            "signedMinMm": 10.84308
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0017277959268540144,
+        "threeTraceMaxMm": 0.00024620757903903723,
+        "threeFinalTraceMaxMm": 2.499812602996826,
+        "pointsOver1mm": 187,
+        "maxAllMm": 5.146728515625,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "skinMaxMm": 0.0002825614246616081,
+        "clothMaxMm": 0.0018021503953582374,
+        "movementMaxMm": 1.1472037260197334,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.63013,
+            "medianMm": 19.03446,
+            "signedMinMm": 10.37549
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.63013,
+            "medianMm": 18.94726,
+            "signedMinMm": 10.37646
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0018087119096890092,
+        "threeTraceMaxMm": 0.0002441699616611004,
+        "threeFinalTraceMaxMm": 1.1472231149673462,
+        "pointsOver1mm": 183,
+        "maxAllMm": 2.673412561416626,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "skinMaxMm": 0.00026691608675871286,
+        "clothMaxMm": 0.0005310133618003451,
+        "movementMaxMm": 0.4817724394108349,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6375,
+            "medianMm": 18.80522,
+            "signedMinMm": 10.19244
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6375,
+            "medianMm": 18.71788,
+            "signedMinMm": 10.19339
+          }
+        },
+        "rawTraceMaxMm": 0.00023949300521053374,
+        "builderTraceMaxMm": 0.0005400000954978168,
+        "threeTraceMaxMm": 0.0002422369725536555,
+        "threeFinalTraceMaxMm": 0.481772243976593,
+        "pointsOver1mm": 91,
+        "maxAllMm": 3.688136339187622,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "skinMaxMm": 0.00025105470583824203,
+        "clothMaxMm": 0.0008161502388656524,
+        "movementMaxMm": 0.8964410022993777,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.66101,
+            "medianMm": 18.64346,
+            "signedMinMm": 11.61008
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.66101,
+            "medianMm": 18.61976,
+            "signedMinMm": 11.61028
+          }
+        },
+        "rawTraceMaxMm": 0.00023957989469636232,
+        "builderTraceMaxMm": 0.0008149535278789699,
+        "threeTraceMaxMm": 0.00024225309607572854,
+        "threeFinalTraceMaxMm": 0.896440327167511,
+        "pointsOver1mm": 156,
+        "maxAllMm": 2.107827663421631,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "skinMaxMm": 0.00026253406528396246,
+        "clothMaxMm": 0.0007162034316247886,
+        "movementMaxMm": 0.9800642748629654,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67221,
+            "medianMm": 18.60014,
+            "signedMinMm": 11.68607
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67221,
+            "medianMm": 18.59475,
+            "signedMinMm": 11.68607
+          }
+        },
+        "rawTraceMaxMm": 0.00024027579638641328,
+        "builderTraceMaxMm": 0.0007294343085959554,
+        "threeTraceMaxMm": 0.00024260194913949817,
+        "threeFinalTraceMaxMm": 0.98007732629776,
+        "pointsOver1mm": 125,
+        "maxAllMm": 1.8079051971435547,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "skinMaxMm": 0.0002659572063470213,
+        "clothMaxMm": 0.0007158426629288405,
+        "movementMaxMm": 1.8282407573882296,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.65425,
+            "medianMm": 18.82129,
+            "signedMinMm": 11.26929
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.65425,
+            "medianMm": 18.79297,
+            "signedMinMm": 11.27193
+          }
+        },
+        "rawTraceMaxMm": 0.00024027511244639754,
+        "builderTraceMaxMm": 0.0007056451286189258,
+        "threeTraceMaxMm": 0.0002423483965685591,
+        "threeFinalTraceMaxMm": 1.8283257484436035,
+        "pointsOver1mm": 114,
+        "maxAllMm": 1.9229766130447388,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "skinMaxMm": 0.00027667969548014824,
+        "clothMaxMm": 0.0017433090895975474,
+        "movementMaxMm": 3.9074106325172626,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.64839,
+            "medianMm": 19.14679,
+            "signedMinMm": 11.3474
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.54744,
+            "medianMm": 18.96037,
+            "signedMinMm": 11.33501
+          }
+        },
+        "rawTraceMaxMm": 0.00023957989469636232,
+        "builderTraceMaxMm": 0.001754069933667779,
+        "threeTraceMaxMm": 0.0003578218456823379,
+        "threeFinalTraceMaxMm": 3.9074547290802,
+        "pointsOver1mm": 417,
+        "maxAllMm": 6.878565788269043,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "skinMaxMm": 0.0002779734456730062,
+        "clothMaxMm": 0.0018571835540153272,
+        "movementMaxMm": 7.358077215965652,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.8949,
+            "medianMm": 19.47883,
+            "signedMinMm": 11.58745
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.5653,
+            "medianMm": 19.00707,
+            "signedMinMm": 11.59296
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.001868432736955583,
+        "threeTraceMaxMm": 0.00035793817369267344,
+        "threeFinalTraceMaxMm": 7.358133792877197,
+        "pointsOver1mm": 1197,
+        "maxAllMm": 11.271520614624023,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "skinMaxMm": 0.0002684021482826159,
+        "clothMaxMm": 0.0018443861407145112,
+        "movementMaxMm": 7.401924618803654,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.88432,
+            "medianMm": 19.57944,
+            "signedMinMm": 11.22754
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.45809,
+            "medianMm": 19.04045,
+            "signedMinMm": 11.1828
+          }
+        },
+        "rawTraceMaxMm": 0.00024263770319521427,
+        "builderTraceMaxMm": 0.0018435482634231448,
+        "threeTraceMaxMm": 0.00035795755684375763,
+        "threeFinalTraceMaxMm": 7.401982307434082,
+        "pointsOver1mm": 1163,
+        "maxAllMm": 11.57486629486084,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "skinMaxMm": 0.00027503116916926667,
+        "clothMaxMm": 0.0018066831556003758,
+        "movementMaxMm": 3.8813079422381245,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.88488,
+            "medianMm": 19.46487,
+            "signedMinMm": 11.15421
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.60755,
+            "medianMm": 19.22007,
+            "signedMinMm": 11.13455
+          }
+        },
+        "rawTraceMaxMm": 0.00024257511540781707,
+        "builderTraceMaxMm": 0.0018040408613160253,
+        "threeTraceMaxMm": 0.00024586915969848633,
+        "threeFinalTraceMaxMm": 3.8813600540161133,
+        "pointsOver1mm": 308,
+        "maxAllMm": 7.747236728668213,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "skinMaxMm": 0.00027227416638040953,
+        "clothMaxMm": 0.0017737248228647385,
+        "movementMaxMm": 2.779234177813856,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.88331,
+            "medianMm": 19.41853,
+            "signedMinMm": 11.16806
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.58235,
+            "medianMm": 19.20203,
+            "signedMinMm": 11.15862
+          }
+        },
+        "rawTraceMaxMm": 0.00024073563690762967,
+        "builderTraceMaxMm": 0.0017686146311461926,
+        "threeTraceMaxMm": 0.0003577054594643414,
+        "threeFinalTraceMaxMm": 2.779261589050293,
+        "pointsOver1mm": 208,
+        "maxAllMm": 6.299873352050781,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "skinMaxMm": 0.0003027823064585447,
+        "clothMaxMm": 0.0017368666339449962,
+        "movementMaxMm": 1.8789824157647357,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.7956,
+            "medianMm": 19.22415,
+            "signedMinMm": 11.11299
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.7054,
+            "medianMm": 19.12661,
+            "signedMinMm": 11.11046
+          }
+        },
+        "rawTraceMaxMm": 0.00035793817369267344,
+        "builderTraceMaxMm": 0.001729578129015863,
+        "threeTraceMaxMm": 0.0003577054594643414,
+        "threeFinalTraceMaxMm": 1.8790086507797241,
+        "pointsOver1mm": 144,
+        "maxAllMm": 4.615139484405518,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "skinMaxMm": 0.00027989260753763257,
+        "clothMaxMm": 0.0013739472058873108,
+        "movementMaxMm": 0.7364394339902937,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70551,
+            "medianMm": 18.99559,
+            "signedMinMm": 11.01004
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.70551,
+            "medianMm": 18.96705,
+            "signedMinMm": 11.00972
+          }
+        },
+        "rawTraceMaxMm": 0.00024257332552224398,
+        "builderTraceMaxMm": 0.0013764833565801382,
+        "threeTraceMaxMm": 0.0003578800242394209,
+        "threeFinalTraceMaxMm": 0.7364583611488342,
+        "pointsOver1mm": 77,
+        "maxAllMm": 2.352952718734741,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "skinMaxMm": 0.00025212037821046804,
+        "clothMaxMm": 0.0005044809603340994,
+        "movementMaxMm": 0.5118128313084194,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.57462,
+            "medianMm": 18.7468,
+            "signedMinMm": 10.67671
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.57462,
+            "medianMm": 18.74054,
+            "signedMinMm": 10.67671
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.0005129550117999315,
+        "threeTraceMaxMm": 0.00024268771812785417,
+        "threeFinalTraceMaxMm": 0.5118446946144104,
+        "pointsOver1mm": 12,
+        "maxAllMm": 1.2527564764022827,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "skinMaxMm": 0.0002486039615334943,
+        "clothMaxMm": 0.0008001730314826124,
+        "movementMaxMm": 0.9249954059554641,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.32221,
+            "medianMm": 18.55768,
+            "signedMinMm": 10.21156
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.32221,
+            "medianMm": 18.53751,
+            "signedMinMm": 10.21156
+          }
+        },
+        "rawTraceMaxMm": 0.00024028122425079346,
+        "builderTraceMaxMm": 0.0007876852760091424,
+        "threeTraceMaxMm": 0.0003596653987187892,
+        "threeFinalTraceMaxMm": 0.9249547123908997,
+        "pointsOver1mm": 137,
+        "maxAllMm": 2.447205066680908,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "skinMaxMm": 0.0003007466984784996,
+        "clothMaxMm": 0.000664045545704085,
+        "movementMaxMm": 0.9180182154436198,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.12058,
+            "medianMm": 18.68357,
+            "signedMinMm": 10.76033
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.12058,
+            "medianMm": 18.65312,
+            "signedMinMm": 10.76033
+          }
+        },
+        "rawTraceMaxMm": 0.00035793817369267344,
+        "builderTraceMaxMm": 0.0006698896177113056,
+        "threeTraceMaxMm": 0.00024053377273958176,
+        "threeFinalTraceMaxMm": 0.9180606603622437,
+        "pointsOver1mm": 110,
+        "maxAllMm": 2.1555542945861816,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "skinMaxMm": 0.0002849542901996565,
+        "clothMaxMm": 0.0015662060104086224,
+        "movementMaxMm": 1.765993053048062,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.08493,
+            "medianMm": 18.94997,
+            "signedMinMm": 10.74054
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.08493,
+            "medianMm": 18.83341,
+            "signedMinMm": 10.74362
+          }
+        },
+        "rawTraceMaxMm": 0.00024027445761021227,
+        "builderTraceMaxMm": 0.0015652603469789028,
+        "threeTraceMaxMm": 0.00024257735640276223,
+        "threeFinalTraceMaxMm": 1.766021728515625,
+        "pointsOver1mm": 223,
+        "maxAllMm": 3.1711862087249756,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "skinMaxMm": 0.00027267399487587794,
+        "clothMaxMm": 0.0018093238382206756,
+        "movementMaxMm": 3.808947659836948,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.12727,
+            "medianMm": 19.23896,
+            "signedMinMm": 11.23189
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.12727,
+            "medianMm": 18.87776,
+            "signedMinMm": 11.22469
+          }
+        },
+        "rawTraceMaxMm": 0.00024195932201109827,
+        "builderTraceMaxMm": 0.0018082053866237402,
+        "threeTraceMaxMm": 0.0003581174532882869,
+        "threeFinalTraceMaxMm": 3.80897855758667,
+        "pointsOver1mm": 541,
+        "maxAllMm": 6.413496017456055,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "skinMaxMm": 0.00024186758212831739,
+        "clothMaxMm": 0.00025152528654001107,
+        "movementMaxMm": 0.07717233912554576,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.71114,
+            "medianMm": 17.71711,
+            "signedMinMm": 10.02084
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.71114,
+            "medianMm": 17.71695,
+            "signedMinMm": 10.02032
+          }
+        },
+        "rawTraceMaxMm": 0.00023888378927949816,
+        "builderTraceMaxMm": 0.0002538669796194881,
+        "threeTraceMaxMm": 0.00024177106388378888,
+        "threeFinalTraceMaxMm": 0.07720498740673065,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.17822527885437012,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      }
+    ],
+    "liningVertices": 2376,
+    "liningTriangles": 4356,
+    "upperRingVertices": 275,
+    "blender": "5.3.1",
+    "triangles": {
+      "Dress": 194860,
+      "Skin": 3276,
+      "Shoes": 66368,
+      "Briefs": 604,
+      "Gloves": 6792
+    },
+    "outerTriangles": 50996,
+    "testedTriangles": 67102,
+    "testedVertices": 34622
+  },
+  "Lirio": {
+    "three": "186",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "packMs": 308.4,
+    "packSHA256": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
+    "browser": "161.0.8219.4",
+    "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
+    "method": "WebGL2 transform feedback",
+    "vertexCount": 160119,
+    "panelVertices": 25978,
+    "traces": [
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "skinMaxMm": 0.00030045548093072307,
+        "clothMaxMm": 0.00030045548093072307,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.66922,
+            "medianMm": 17.81129,
+            "signedMinMm": 10.80728
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.66922,
+            "medianMm": 17.81129,
+            "signedMinMm": 10.80728
+          }
+        },
+        "rawTraceMaxMm": 0.0003576281887944788,
+        "builderTraceMaxMm": 0.0003576281887944788,
+        "threeTraceMaxMm": 0.00024038947594817728,
+        "threeFinalTraceMaxMm": 0.00024038947594817728,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.005865832325071096,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "skinMaxMm": 0.0002113495180701584,
+        "clothMaxMm": 0.0002113495180701584,
+        "movementMaxMm": 0,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67562,
+            "medianMm": 17.77133,
+            "signedMinMm": 10.77771
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67562,
+            "medianMm": 17.77133,
+            "signedMinMm": 10.77771
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.00023899994266685098,
+        "threeTraceMaxMm": 0.00023992720525711775,
+        "threeFinalTraceMaxMm": 0.00023992720525711775,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.0,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "skinMaxMm": 0.00022963668560517527,
+        "clothMaxMm": 0.002142783761970176,
+        "movementMaxMm": 5.828603196948073,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.28216,
+            "medianMm": 19.41144,
+            "signedMinMm": 11.40482
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 5.74717,
+            "medianMm": 18.71871,
+            "signedMinMm": 11.39729
+          }
+        },
+        "rawTraceMaxMm": 0.00023856404004618526,
+        "builderTraceMaxMm": 0.002148779109120369,
+        "threeTraceMaxMm": 0.00023957989469636232,
+        "threeFinalTraceMaxMm": 5.828608989715576,
+        "pointsOver1mm": 997,
+        "maxAllMm": 9.562475204467773,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "skinMaxMm": 0.0003067232498938918,
+        "clothMaxMm": 0.0003067232498938918,
+        "movementMaxMm": 0.1949402991047874,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.53537,
+            "medianMm": 18.60821,
+            "signedMinMm": 11.28571
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.53537,
+            "medianMm": 18.60821,
+            "signedMinMm": 11.28571
+          }
+        },
+        "rawTraceMaxMm": 0.00035794300492852926,
+        "builderTraceMaxMm": 0.00035794300492852926,
+        "threeTraceMaxMm": 0.00024073563690762967,
+        "threeFinalTraceMaxMm": 0.19496037065982819,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.19494029879570007,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "skinMaxMm": 0.00027337013932571914,
+        "clothMaxMm": 0.00027337013932571914,
+        "movementMaxMm": 0.34724513337484486,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.48357,
+            "medianMm": 18.59969,
+            "signedMinMm": 11.51999
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.48357,
+            "medianMm": 18.59969,
+            "signedMinMm": 11.51999
+          }
+        },
+        "rawTraceMaxMm": 0.00023899994266685098,
+        "builderTraceMaxMm": 0.00023899994266685098,
+        "threeTraceMaxMm": 0.00024027579638641328,
+        "threeFinalTraceMaxMm": 0.34727951884269714,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.34724512696266174,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "skinMaxMm": 0.00023565236143083953,
+        "clothMaxMm": 0.0013539752805421929,
+        "movementMaxMm": 6.272728916364716,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.2253,
+            "medianMm": 19.58965,
+            "signedMinMm": 11.35741
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.2253,
+            "medianMm": 19.01134,
+            "signedMinMm": 11.34343
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.0013404627097770572,
+        "threeTraceMaxMm": 0.00024260194913949817,
+        "threeFinalTraceMaxMm": 6.27274227142334,
+        "pointsOver1mm": 1074,
+        "maxAllMm": 10.315759658813477,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "skinMaxMm": 0.0002736182930790721,
+        "clothMaxMm": 0.001327872714655157,
+        "movementMaxMm": 8.794325168852946,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.39882,
+            "medianMm": 19.79856,
+            "signedMinMm": 11.15926
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.29656,
+            "medianMm": 19.0966,
+            "signedMinMm": 11.13773
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.0013381624594330788,
+        "threeTraceMaxMm": 0.00024338009825441986,
+        "threeFinalTraceMaxMm": 8.794337272644043,
+        "pointsOver1mm": 1604,
+        "maxAllMm": 13.199640274047852,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "skinMaxMm": 0.0002719719461719262,
+        "clothMaxMm": 0.0013109164228094431,
+        "movementMaxMm": 5.936513684576977,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.47131,
+            "medianMm": 19.76734,
+            "signedMinMm": 11.10739
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.07455,
+            "medianMm": 19.15361,
+            "signedMinMm": 11.09383
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.0013265591114759445,
+        "threeTraceMaxMm": 0.00024260194913949817,
+        "threeFinalTraceMaxMm": 5.936516284942627,
+        "pointsOver1mm": 660,
+        "maxAllMm": 10.126302719116211,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "skinMaxMm": 0.00024361232719706508,
+        "clothMaxMm": 0.001326096876667165,
+        "movementMaxMm": 3.6352396419377655,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.50686,
+            "medianMm": 19.62646,
+            "signedMinMm": 11.05498
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.13796,
+            "medianMm": 19.32151,
+            "signedMinMm": 11.04756
+          }
+        },
+        "rawTraceMaxMm": 0.00024142638721968979,
+        "builderTraceMaxMm": 0.0013370626838877797,
+        "threeTraceMaxMm": 0.00024586915969848633,
+        "threeFinalTraceMaxMm": 3.635223627090454,
+        "pointsOver1mm": 311,
+        "maxAllMm": 7.273364543914795,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "skinMaxMm": 0.00028681731627726406,
+        "clothMaxMm": 0.00131353932941455,
+        "movementMaxMm": 2.5961134411078346,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.5602,
+            "medianMm": 19.38633,
+            "signedMinMm": 10.95189
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.45123,
+            "medianMm": 19.20885,
+            "signedMinMm": 10.94771
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0013159082736819983,
+        "threeTraceMaxMm": 0.0002413401671219617,
+        "threeFinalTraceMaxMm": 2.5961101055145264,
+        "pointsOver1mm": 200,
+        "maxAllMm": 5.6165008544921875,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "skinMaxMm": 0.00023605387464422278,
+        "clothMaxMm": 0.0011435266901608022,
+        "movementMaxMm": 1.395334062749902,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.60746,
+            "medianMm": 19.14486,
+            "signedMinMm": 11.05574
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.60746,
+            "medianMm": 19.05494,
+            "signedMinMm": 11.05406
+          }
+        },
+        "rawTraceMaxMm": 0.0002402740065008402,
+        "builderTraceMaxMm": 0.001144288806244731,
+        "threeTraceMaxMm": 0.00024586915969848633,
+        "threeFinalTraceMaxMm": 1.3953382968902588,
+        "pointsOver1mm": 186,
+        "maxAllMm": 3.0974507331848145,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "skinMaxMm": 0.00023392588072818283,
+        "clothMaxMm": 0.00029141486028576633,
+        "movementMaxMm": 0.5619140130280605,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6118,
+            "medianMm": 18.87345,
+            "signedMinMm": 11.22672
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6118,
+            "medianMm": 18.80007,
+            "signedMinMm": 11.22792
+          }
+        },
+        "rawTraceMaxMm": 0.0002390071895206347,
+        "builderTraceMaxMm": 0.00030135735869407654,
+        "threeTraceMaxMm": 0.00024029026099015027,
+        "threeFinalTraceMaxMm": 0.5618732571601868,
+        "pointsOver1mm": 91,
+        "maxAllMm": 3.4854249954223633,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "skinMaxMm": 0.00023168083047475212,
+        "clothMaxMm": 0.0004115598391528909,
+        "movementMaxMm": 1.005263952117055,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.63205,
+            "medianMm": 18.68301,
+            "signedMinMm": 11.95567
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.63205,
+            "medianMm": 18.64562,
+            "signedMinMm": 11.95543
+          }
+        },
+        "rawTraceMaxMm": 0.00023912329925224185,
+        "builderTraceMaxMm": 0.000414362148148939,
+        "threeTraceMaxMm": 0.00024142638721968979,
+        "threeFinalTraceMaxMm": 1.0053250789642334,
+        "pointsOver1mm": 186,
+        "maxAllMm": 2.2611818313598633,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "skinMaxMm": 0.00019944294376571134,
+        "clothMaxMm": 0.00040071913666110573,
+        "movementMaxMm": 0.8279056569526748,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.64078,
+            "medianMm": 18.67943,
+            "signedMinMm": 11.47661
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.64078,
+            "medianMm": 18.66728,
+            "signedMinMm": 11.47661
+          }
+        },
+        "rawTraceMaxMm": 0.0002387317072134465,
+        "builderTraceMaxMm": 0.0003908537910319865,
+        "threeTraceMaxMm": 0.0002420292148599401,
+        "threeFinalTraceMaxMm": 0.8279315233230591,
+        "pointsOver1mm": 139,
+        "maxAllMm": 2.0212841033935547,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "skinMaxMm": 0.00024316810413814127,
+        "clothMaxMm": 0.0003948819174851027,
+        "movementMaxMm": 1.3246676804056612,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6209,
+            "medianMm": 18.90492,
+            "signedMinMm": 11.86586
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.6209,
+            "medianMm": 18.88518,
+            "signedMinMm": 11.86356
+          }
+        },
+        "rawTraceMaxMm": 0.00023955274082254618,
+        "builderTraceMaxMm": 0.0003900185110978782,
+        "threeTraceMaxMm": 0.000239869361394085,
+        "threeFinalTraceMaxMm": 1.3246736526489258,
+        "pointsOver1mm": 92,
+        "maxAllMm": 1.9494097232818604,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "skinMaxMm": 0.00025906734903698836,
+        "clothMaxMm": 0.001412959999121747,
+        "movementMaxMm": 4.274528133276882,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.61776,
+            "medianMm": 19.23329,
+            "signedMinMm": 11.97797
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.14912,
+            "medianMm": 18.96805,
+            "signedMinMm": 11.95969
+          }
+        },
+        "rawTraceMaxMm": 0.0002394862094661221,
+        "builderTraceMaxMm": 0.0014078443637117743,
+        "threeTraceMaxMm": 0.0002408581058261916,
+        "threeFinalTraceMaxMm": 4.274548053741455,
+        "pointsOver1mm": 358,
+        "maxAllMm": 7.198266983032227,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "skinMaxMm": 0.0002570973066847892,
+        "clothMaxMm": 0.0013027401511835626,
+        "movementMaxMm": 7.678028199826129,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.9151,
+            "medianMm": 19.62387,
+            "signedMinMm": 12.01414
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.05201,
+            "medianMm": 19.08636,
+            "signedMinMm": 11.98119
+          }
+        },
+        "rawTraceMaxMm": 0.00024030287750065327,
+        "builderTraceMaxMm": 0.0013096289476379752,
+        "threeTraceMaxMm": 0.00024260194913949817,
+        "threeFinalTraceMaxMm": 7.6780781745910645,
+        "pointsOver1mm": 1152,
+        "maxAllMm": 11.82515811920166,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "skinMaxMm": 0.00026778723344580985,
+        "clothMaxMm": 0.001288255986378385,
+        "movementMaxMm": 7.725637751357138,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.96947,
+            "medianMm": 19.73004,
+            "signedMinMm": 12.35893
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.02158,
+            "medianMm": 19.16674,
+            "signedMinMm": 12.34308
+          }
+        },
+        "rawTraceMaxMm": 0.00024260194913949817,
+        "builderTraceMaxMm": 0.0012888642959296703,
+        "threeTraceMaxMm": 0.00024586915969848633,
+        "threeFinalTraceMaxMm": 7.7256364822387695,
+        "pointsOver1mm": 1161,
+        "maxAllMm": 12.123058319091797,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "skinMaxMm": 0.0002606619397632707,
+        "clothMaxMm": 0.0012920798641930763,
+        "movementMaxMm": 4.238212839466305,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.9701,
+            "medianMm": 19.65279,
+            "signedMinMm": 12.25298
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.007,
+            "medianMm": 19.33769,
+            "signedMinMm": 12.24324
+          }
+        },
+        "rawTraceMaxMm": 0.00024260194913949817,
+        "builderTraceMaxMm": 0.0013018703320994973,
+        "threeTraceMaxMm": 0.0002457844966556877,
+        "threeFinalTraceMaxMm": 4.23821496963501,
+        "pointsOver1mm": 310,
+        "maxAllMm": 8.100557327270508,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "skinMaxMm": 0.00024117272395932776,
+        "clothMaxMm": 0.0013040626245917999,
+        "movementMaxMm": 3.271063465425297,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.87305,
+            "medianMm": 19.51644,
+            "signedMinMm": 12.10939
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.07443,
+            "medianMm": 19.33377,
+            "signedMinMm": 12.11635
+          }
+        },
+        "rawTraceMaxMm": 0.00024260194913949817,
+        "builderTraceMaxMm": 0.0012972785625606775,
+        "threeTraceMaxMm": 0.00024073563690762967,
+        "threeFinalTraceMaxMm": 3.2710940837860107,
+        "pointsOver1mm": 232,
+        "maxAllMm": 6.75027322769165,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "skinMaxMm": 0.0002279390365954943,
+        "clothMaxMm": 0.001240076414723567,
+        "movementMaxMm": 2.323178491719415,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.76765,
+            "medianMm": 19.31708,
+            "signedMinMm": 11.88383
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.22922,
+            "medianMm": 19.2472,
+            "signedMinMm": 11.87782
+          }
+        },
+        "rawTraceMaxMm": 0.00024038947594817728,
+        "builderTraceMaxMm": 0.0012419024715200067,
+        "threeTraceMaxMm": 0.0002441699616611004,
+        "threeFinalTraceMaxMm": 2.3231801986694336,
+        "pointsOver1mm": 156,
+        "maxAllMm": 5.052809715270996,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "skinMaxMm": 0.00023129292134123794,
+        "clothMaxMm": 0.0007478567252478189,
+        "movementMaxMm": 1.0696458031812082,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67594,
+            "medianMm": 19.08794,
+            "signedMinMm": 11.67406
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.5355,
+            "medianMm": 19.05791,
+            "signedMinMm": 11.67282
+          }
+        },
+        "rawTraceMaxMm": 0.00023964505817275494,
+        "builderTraceMaxMm": 0.0007488574483431876,
+        "threeTraceMaxMm": 0.00024085855693556368,
+        "threeFinalTraceMaxMm": 1.0696511268615723,
+        "pointsOver1mm": 99,
+        "maxAllMm": 2.679464101791382,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "skinMaxMm": 0.0002054927523241508,
+        "clothMaxMm": 0.0002753880377215157,
+        "movementMaxMm": 0.6623807964105334,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.54212,
+            "medianMm": 18.80631,
+            "signedMinMm": 11.3089
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.54212,
+            "medianMm": 18.80751,
+            "signedMinMm": 11.3089
+          }
+        },
+        "rawTraceMaxMm": 0.00023891283490229398,
+        "builderTraceMaxMm": 0.0002673917915672064,
+        "threeTraceMaxMm": 0.00023879662330728024,
+        "threeFinalTraceMaxMm": 0.6623807549476624,
+        "pointsOver1mm": 41,
+        "maxAllMm": 1.4802581071853638,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "skinMaxMm": 0.00023809835925619427,
+        "clothMaxMm": 0.00046955640294064677,
+        "movementMaxMm": 1.1085313481112054,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.29211,
+            "medianMm": 18.58721,
+            "signedMinMm": 10.93143
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.29211,
+            "medianMm": 18.5819,
+            "signedMinMm": 10.93143
+          }
+        },
+        "rawTraceMaxMm": 0.00024004151055123657,
+        "builderTraceMaxMm": 0.00046217627823352814,
+        "threeTraceMaxMm": 0.00024016569659579545,
+        "threeFinalTraceMaxMm": 1.1085445880889893,
+        "pointsOver1mm": 207,
+        "maxAllMm": 2.789923906326294,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "skinMaxMm": 0.00020525580548225853,
+        "clothMaxMm": 0.0004002113079366196,
+        "movementMaxMm": 0.9385245087085943,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.09307,
+            "medianMm": 18.80412,
+            "signedMinMm": 11.18694
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.09307,
+            "medianMm": 18.79432,
+            "signedMinMm": 11.18694
+          }
+        },
+        "rawTraceMaxMm": 0.0002397160860709846,
+        "builderTraceMaxMm": 0.00040971420821733773,
+        "threeTraceMaxMm": 0.00023995613446459174,
+        "threeFinalTraceMaxMm": 0.9385233521461487,
+        "pointsOver1mm": 140,
+        "maxAllMm": 2.380439519882202,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "skinMaxMm": 0.00021981345379078502,
+        "clothMaxMm": 0.001269228912853745,
+        "movementMaxMm": 1.8852659558241542,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.05898,
+            "medianMm": 19.03325,
+            "signedMinMm": 11.39691
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.05898,
+            "medianMm": 18.93496,
+            "signedMinMm": 11.39253
+          }
+        },
+        "rawTraceMaxMm": 0.00023960885300766677,
+        "builderTraceMaxMm": 0.0012725451961159706,
+        "threeTraceMaxMm": 0.00023946401779539883,
+        "threeFinalTraceMaxMm": 1.8852877616882324,
+        "pointsOver1mm": 212,
+        "maxAllMm": 3.4176039695739746,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "skinMaxMm": 0.0002551606078568354,
+        "clothMaxMm": 0.0013506822708652878,
+        "movementMaxMm": 3.8733317479604064,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.10206,
+            "medianMm": 19.29803,
+            "signedMinMm": 11.46672
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.10206,
+            "medianMm": 18.94598,
+            "signedMinMm": 11.45634
+          }
+        },
+        "rawTraceMaxMm": 0.00023907431750558317,
+        "builderTraceMaxMm": 0.0013493780279532075,
+        "threeTraceMaxMm": 0.00024160595785360783,
+        "threeFinalTraceMaxMm": 3.8733694553375244,
+        "pointsOver1mm": 503,
+        "maxAllMm": 6.837862968444824,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "skinMaxMm": 0.00019644900027210866,
+        "clothMaxMm": 0.0004311314343582466,
+        "movementMaxMm": 0.07495898543064239,
+        "layers": {
+          "before": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67741,
+            "medianMm": 17.77346,
+            "signedMinMm": 10.77611
+          },
+          "after": {
+            "pairs": 0,
+            "under02mm": 0,
+            "shellSelfPairs": 0,
+            "liningSelfPairs": 0,
+            "minMm": 6.67741,
+            "medianMm": 17.76596,
+            "signedMinMm": 10.77574
+          }
+        },
+        "rawTraceMaxMm": 0.00023854224127717316,
+        "builderTraceMaxMm": 0.00043271135655231774,
+        "threeTraceMaxMm": 0.0002402740065008402,
+        "threeFinalTraceMaxMm": 0.07497458159923553,
+        "pointsOver1mm": 0,
+        "maxAllMm": 0.17707453668117523,
+        "turnedOver90": 0,
+        "fellBelowAreaCutoff": 0,
+        "contacts": {}
+      }
+    ],
+    "liningVertices": 2376,
+    "liningTriangles": 4356,
+    "upperRingVertices": 242,
+    "blender": "5.3.1",
+    "triangles": {
+      "Dress": 194860,
+      "Skin": 3278,
+      "Shoes": 66368,
+      "Briefs": 612,
+      "Gloves": 6792
+    },
+    "outerTriangles": 50996,
+    "testedTriangles": 67273,
+    "testedVertices": 34710
+  }
+}

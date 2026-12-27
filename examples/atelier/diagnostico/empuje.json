@@ -1,0 +1,112 @@
+{
+  "Atelier": {
+    "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+    "rows": [
+      {
+        "clip": "Run",
+        "frame": 12,
+        "maxFullErrorMm": 0.0003605,
+        "maxOffsetMm": 7.4036,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 0,
+          "100": 351
+        }
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "maxFullErrorMm": 0.0003604,
+        "maxOffsetMm": 3.8091,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 20,
+          "100": 250
+        }
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "maxOffsetMm": 5.6806,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 16,
+          "100": 817
+        }
+      },
+      {
+        "clip": "Walk",
+        "frame": 32.25,
+        "maxOffsetMm": 5.6805,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 16,
+          "100": 817
+        }
+      }
+    ]
+  },
+  "Lirio": {
+    "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
+    "rows": [
+      {
+        "clip": "Run",
+        "frame": 12,
+        "maxFullErrorMm": 0.0003583,
+        "maxOffsetMm": 7.7256,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 0,
+          "100": 317
+        }
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "maxFullErrorMm": 0.0002,
+        "maxOffsetMm": 3.8744,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 0,
+          "75": 24,
+          "100": 277
+        }
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "maxOffsetMm": 5.8295,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 4,
+          "75": 16,
+          "100": 732
+        }
+      },
+      {
+        "clip": "Walk",
+        "frame": 32.25,
+        "maxOffsetMm": 5.8295,
+        "selfPairsByPushPercent": {
+          "0": 0,
+          "25": 0,
+          "50": 4,
+          "75": 16,
+          "100": 727
+        }
+      }
+    ]
+  }
+}

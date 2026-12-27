@@ -1,0 +1,262 @@
+main {
+  grid-template-columns: minmax(0, 1fr) clamp(354px, 33vw, 462px);
+}
+.drawing {
+  position: relative;
+  width: min(100%, 850px, max(480px, calc(125svh - 420px)));
+  background: var(--sand);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--edge);
+  padding: 36px 12px 40px;
+}
+#plot {
+  display: block;
+  aspect-ratio: 1.25;
+  width: 100%;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  overflow: hidden;
+}
+#plot path,
+#hits circle {
+  vector-effect: non-scaling-stroke;
+}
+#gridlines {
+  stroke: #e9e6e5;
+  stroke-width: 0.7;
+}
+#midline {
+  stroke: #c7c2ca;
+  stroke-dasharray: 4 6;
+}
+#outerPath {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+#innerPath {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+#limit {
+  stroke: var(--wine);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+#hits circle {
+  stroke: var(--wine);
+  stroke-width: 1.65;
+  fill: #fff3f4;
+  fill-opacity: 0.86;
+}
+#hits circle.current {
+  stroke-width: 2.5;
+  fill-opacity: 0;
+}
+.viewInfo,
+.orient,
+.scale {
+  font-size: 12px;
+  color: var(--muted);
+  position: absolute;
+  text-align: center;
+}
+.orient,
+.viewInfo {
+  left: 0;
+  right: 0;
+}
+.orient {
+  bottom: 10px;
+}
+.viewInfo {
+  top: 11px;
+}
+#zoom {
+  position: absolute;
+  right: 16px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.scale {
+  bottom: 7px;
+  left: 12px;
+  text-align: left;
+  width: calc(100% - 24px);
+  font-size: 11px;
+}
+#bar {
+  display: block;
+  border: solid var(--ink);
+  border-width: 0 1px 1px;
+  height: 6px;
+}
+.legend,
+.lens,
+#stepper,
+.datum {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.legend {
+  color: var(--muted);
+  font-size: 13px;
+}
+.legend span:before {
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  border-top: 3px solid var(--ink);
+  content: '';
+  margin-right: 6px;
+}
+.legend #inner:before {
+  border-color: var(--teal);
+}
+.legend #cross:before {
+  border: 2px solid #ad7533;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.legend #target:before {
+  border-top: 2px dashed var(--wine);
+}
+.gallery {
+  min-height: calc(100svh - 65px);
+  padding: 28px 22px 22px;
+  gap: 17px;
+}
+.group {
+  margin: 20px 0;
+}
+.group h2 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#stages {
+  width: fit-content;
+}
+#stages button {
+  padding-inline: 11px;
+}
+.helper {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+#levels {
+  border-bottom: 1px solid var(--edge);
+}
+#levels button,
+.datum {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+#levels [aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--wine);
+  background: var(--pale);
+  color: var(--wine);
+  border-radius: 6px;
+  font-weight: bold;
+}
+.action,
+#stepper button {
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 7px;
+  background: var(--sand);
+  border: 1px solid var(--edge);
+  font-size: 13px;
+}
+.action[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+#stepper {
+  gap: 6px;
+}
+#stepper output {
+  font-size: 13px;
+  width: 54px;
+  text-align: center;
+}
+#stepper button {
+  font-size: 18px;
+}
+@media (max-width: 855px) {
+  main {
+    display: block;
+  }
+  .drawing {
+    max-width: 632px;
+  }
+  .gallery {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+  .panel {
+    padding: 22px 18px;
+  }
+}
+@media (max-width: 520px) {
+  .drawing {
+    padding: 32px 6px 37px;
+  }
+  .scale {
+    width: calc(100% - 12px);
+    left: 6px;
+  }
+  .legend,
+  .lens {
+    gap: 10px;
+  }
+  .legend {
+    font-size: 12px;
+  }
+  .gallery {
+    gap: 12px;
+    padding-inline: 10px;
+  }
+  .legend span:before {
+    width: 12px;
+    margin-right: 4px;
+  }
+  .panel {
+    padding-inline: 14px;
+  }
+  #outerPath,
+  #innerPath {
+    stroke-width: 1.55;
+  }
+  #hits circle {
+    stroke-width: 1.25;
+  }
+  .action,
+  #stepper button {
+    padding-inline: 9px;
+  }
+  #stepper output {
+    width: 46px;
+  }
+  #stages button {
+    padding-inline: 9px;
+  }
+}
+@media (pointer: coarse) {
+  #levels button,
+  .action,
+  #stepper button {
+    min-height: 44px;
+  }
+}

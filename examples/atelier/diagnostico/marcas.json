@@ -1,0 +1,560 @@
+{
+  "input": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "marked": "6e1d36f3534d86191e932af39efcbad7c2dd453c5fd03da56af5d093f3c6242d",
+  "settings": {
+    "angles": [
+      0,
+      37,
+      90,
+      180
+    ],
+    "clip": "Reference",
+    "frame": 0,
+    "height": 1000,
+    "panel": 408,
+    "span": 1.79,
+    "z": 0.84
+  },
+  "checks": {
+    "unlit": true,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "atlas": [
+      2048,
+      2048
+    ],
+    "targets": [
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "jawOpen",
+      "mouthSmile",
+      "mouthFrown",
+      "mouthPucker",
+      "mouthPress",
+      "mouthStretch",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "mouthUpperUp",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+    ],
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Wave",
+      "Reference"
+    ],
+    "unchangedBufferViews": 547
+  },
+  "stamps": [
+    {
+      "name": "falda",
+      "panel": 82,
+      "x": 911,
+      "y": 1624,
+      "rx": 12,
+      "ry": 20,
+      "rgb": [
+        0,
+        221,
+        168
+      ],
+      "before": [
+        79,
+        75,
+        102
+      ],
+      "texels": 503,
+      "surface": {
+        "panels": [
+          82
+        ],
+        "triangles": 150,
+        "vertices": 96,
+        "centreMm": [
+          -13.3,
+          1098.04,
+          131.75
+        ],
+        "maxRadiusMm": 23.96,
+        "deltaUMm": [
+          17,
+          0.02,
+          -0.04
+        ],
+        "deltaVMm": [
+          -1.09,
+          -14.88,
+          2.73
+        ],
+        "pleat": 22,
+        "columns": [
+          896,
+          926
+        ]
+      }
+    },
+    {
+      "name": "manga",
+      "panel": 163,
+      "x": 433,
+      "y": 1324,
+      "rx": 5,
+      "ry": 7,
+      "rgb": [
+        227,
+        33,
+        123
+      ],
+      "before": [
+        180,
+        162,
+        161
+      ],
+      "texels": 72,
+      "surface": {
+        "panels": [
+          163
+        ],
+        "triangles": 384,
+        "vertices": 221,
+        "centreMm": [
+          197.2,
+          1233.91,
+          50.39
+        ],
+        "maxRadiusMm": 44.17,
+        "deltaUMm": [
+          8.5,
+          7.53,
+          -8.92
+        ],
+        "deltaVMm": [
+          21.66,
+          -9.39,
+          -1.82
+        ]
+      }
+    }
+  ],
+  "players": {
+    "three": {
+      "version": "186",
+      "material": "MeshBasicMaterial",
+      "map": "srgb",
+      "bounds": [
+        [
+          {
+            "centre": [
+              196.57,
+              354.88
+            ],
+            "box": [
+              188.97,
+              345.5,
+              203.71,
+              365.96
+            ]
+          },
+          {
+            "centre": [
+              285.67,
+              294.81
+            ],
+            "box": [
+              272.56,
+              277.88,
+              303.44,
+              310.78
+            ]
+          }
+        ],
+        [
+          {
+            "centre": [
+              561.77,
+              354.88
+            ],
+            "box": [
+              554.57,
+              345.5,
+              568.42,
+              365.96
+            ]
+          },
+          {
+            "centre": [
+              663.68,
+              294.81
+            ],
+            "box": [
+              651.2,
+              277.88,
+              679.83,
+              310.78
+            ]
+          }
+        ],
+        [
+          {
+            "centre": [
+              946.4,
+              354.88
+            ],
+            "box": [
+              943.78,
+              345.5,
+              949.29,
+              365.96
+            ]
+          },
+          {
+            "centre": [
+              997.49,
+              294.81
+            ],
+            "box": [
+              992.66,
+              277.88,
+              1003.26,
+              310.78
+            ]
+          }
+        ],
+        [
+          {
+            "centre": [
+              1435.43,
+              354.88
+            ],
+            "box": [
+              1428.29,
+              345.5,
+              1443.03,
+              365.96
+            ]
+          },
+          {
+            "centre": [
+              1346.33,
+              294.81
+            ],
+            "box": [
+              1328.56,
+              277.88,
+              1359.44,
+              310.78
+            ]
+          }
+        ]
+      ],
+      "lights": {
+        "maxDressDelta": 0,
+        "highlights": 20025,
+        "maxHighlightDelta": 0,
+        "pixelsChangingOutsideDress": 15553
+      },
+      "views": [
+        {
+          "angle": 0,
+          "outside": 0,
+          "maxOutsideDelta": 3,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 192,
+              "before": [
+                80,
+                76,
+                103
+              ],
+              "after": [
+                0,
+                221,
+                168
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 212,
+              "before": [
+                179,
+                161,
+                160
+              ],
+              "after": [
+                227,
+                33,
+                123
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            }
+          ]
+        },
+        {
+          "angle": 37,
+          "outside": 0,
+          "maxOutsideDelta": 1,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 149,
+              "before": [
+                80,
+                76,
+                103
+              ],
+              "after": [
+                0,
+                221,
+                168
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 239,
+              "before": [
+                179,
+                161,
+                160
+              ],
+              "after": [
+                227,
+                33,
+                123
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            }
+          ]
+        },
+        {
+          "angle": 90,
+          "outside": 0,
+          "maxOutsideDelta": 1,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 118,
+              "before": [
+                179,
+                162,
+                161
+              ],
+              "after": [
+                227,
+                33,
+                123
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            }
+          ]
+        },
+        {
+          "angle": 180,
+          "outside": 0,
+          "maxOutsideDelta": 1,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 0
+            }
+          ]
+        }
+      ]
+    },
+    "blender": {
+      "version": "5.3.1",
+      "view": "Standard",
+      "nodes": [
+        "BSDF_TRANSPARENT",
+        "EMISSION",
+        "LIGHT_PATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "samples": 8,
+      "lights": {
+        "maxDressDelta": 0,
+        "highlights": 19669,
+        "maxHighlightDelta": 0,
+        "pixelsChangingOutsideDress": 14991
+      },
+      "views": [
+        {
+          "angle": 0,
+          "outside": 0,
+          "maxOutsideDelta": 0,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 166,
+              "before": [
+                79,
+                75,
+                102
+              ],
+              "after": [
+                0,
+                220,
+                167
+              ],
+              "atlasBeforeDelta": 0,
+              "atlasAfterDelta": 1
+            },
+            {
+              "name": "manga",
+              "pixels": 231,
+              "before": [
+                180,
+                163,
+                162
+              ],
+              "after": [
+                227,
+                33,
+                123
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            }
+          ]
+        },
+        {
+          "angle": 37,
+          "outside": 0,
+          "maxOutsideDelta": 0,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 135,
+              "before": [
+                80,
+                75,
+                102
+              ],
+              "after": [
+                0,
+                221,
+                168
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 259,
+              "before": [
+                179,
+                162,
+                160
+              ],
+              "after": [
+                227,
+                33,
+                123
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 0
+            }
+          ]
+        },
+        {
+          "angle": 90,
+          "outside": 0,
+          "maxOutsideDelta": 0,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 135,
+              "before": [
+                179,
+                161,
+                160
+              ],
+              "after": [
+                226,
+                32,
+                122
+              ],
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 1
+            }
+          ]
+        },
+        {
+          "angle": 180,
+          "outside": 0,
+          "maxOutsideDelta": 0,
+          "marks": [
+            {
+              "name": "falda",
+              "pixels": 0
+            },
+            {
+              "name": "manga",
+              "pixels": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interiorPixels": 222515,
+  "threshold": 12,
+  "baseColorDelta": {
+    "median": 1,
+    "p95": 22,
+    "p99": 46,
+    "max": 161
+  },
+  "flatDelta": {
+    "pixels": 105748,
+    "p95": 2
+  }
+}

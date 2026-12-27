@@ -1,0 +1,138 @@
+{
+  "sha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "three": "186",
+  "clip": "Run",
+  "panel": 82,
+  "vertices": 25978,
+  "method": "Direct sample vs different pose histories ending at identical joint matrices. Distances in mesh space. SkirtLegs CPU, no GPU readback. Held means repeated evaluation of one pose. No wall-clock integration.",
+  "rows": [
+    {
+      "t": 0.4,
+      "history": "ascending",
+      "times": [
+        0.23333333333333336,
+        0.2666666666666667,
+        0.30000000000000004,
+        0.33333333333333337,
+        0.3666666666666667,
+        0.4
+      ],
+      "approachMaxMm": 23.2115119,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 7.4036656
+    },
+    {
+      "t": 0.4,
+      "history": "descending",
+      "times": [
+        0.43000000000000005,
+        0.42000000000000004,
+        0.41000000000000003,
+        0.4
+      ],
+      "approachMaxMm": 4.2698819,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 7.4036656
+    },
+    {
+      "t": 0.4,
+      "history": "jump",
+      "times": [
+        0.6,
+        0.2,
+        0.5,
+        0.15,
+        0.4
+      ],
+      "approachMaxMm": 79.3007348,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 7.4036656
+    },
+    {
+      "t": 0.4,
+      "history": "held",
+      "times": [
+        0.30000000000000004,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4
+      ],
+      "approachMaxMm": 0,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 7.4036656
+    },
+    {
+      "t": 0.7,
+      "history": "ascending",
+      "times": [
+        0.5333333333333333,
+        0.5666666666666667,
+        0.6,
+        0.6333333333333333,
+        0.6666666666666666,
+        0.7
+      ],
+      "approachMaxMm": 37.1870089,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 3.8090954
+    },
+    {
+      "t": 0.7,
+      "history": "descending",
+      "times": [
+        0.73,
+        0.72,
+        0.71,
+        0.7
+      ],
+      "approachMaxMm": 10.4392151,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 3.8090954
+    },
+    {
+      "t": 0.7,
+      "history": "jump",
+      "times": [
+        0.6,
+        0.2,
+        0.5,
+        0.15,
+        0.7
+      ],
+      "approachMaxMm": 52.0372538,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 3.8090954
+    },
+    {
+      "t": 0.7,
+      "history": "held",
+      "times": [
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ],
+      "approachMaxMm": 0,
+      "glbMaxVsDirectMm": 0,
+      "araMaxVsDirectMm": 0,
+      "araVsGlbMaxMm": 3.8090954
+    }
+  ]
+}

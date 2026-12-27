@@ -1,0 +1,50 @@
+{
+  "name": "Aster",
+  "seed": 117,
+  "gender": 0,
+  "age": 0.5,
+  "muscle": 0.4,
+  "weight": 0.38,
+  "height": 0.54,
+  "proportions": 0.84,
+  "african": 0.12,
+  "asian": 0.6,
+  "caucasian": 0.28,
+  "breastSize": 0.49,
+  "breastFirmness": 0.55,
+  "outfit": "none",
+  "top": "uniform_camp_shirt",
+  "bottom": "fitted_mini_skirt",
+  "accessories": [
+    "neck_scarf"
+  ],
+  "hair": "toigo_inverted_bob",
+  "eyes": "bluegreen",
+  "eyebrows": "eyebrow010",
+  "eyelashes": "eyelashes02",
+  "hairColor": "#e8e1f0",
+  "hairTint": "#e8e1f0",
+  "shoes": "heels",
+  "garmentStyles": {
+    "neck_scarf": {
+      "pattern": "solid",
+      "color": "#b92338",
+      "color2": "#71172d"
+    },
+    "uniform_camp_shirt": {
+      "pattern": "solid",
+      "color": "#f8eadb",
+      "color2": "#d0a267"
+    },
+    "fitted_mini_skirt": {
+      "pattern": "suiting",
+      "color": "#302e53",
+      "color2": "#28233d"
+    },
+    "heels": {
+      "pattern": "nappa",
+      "color": "#292742",
+      "color2": "#29233c"
+    }
+  }
+}

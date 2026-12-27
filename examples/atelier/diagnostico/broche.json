@@ -1,0 +1,25 @@
+{
+  "before": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "after": "91a9a7622286a79ba3a99ab779e8403f887d41ef2c6501a25ba5648f3c1f1f31",
+  "changedHairVertices": 6422,
+  "otherVerticesChanged": 0,
+  "unchangedViews": 542,
+  "cameras": [
+    [
+      180,
+      82
+    ],
+    [
+      151,
+      29
+    ],
+    [
+      180,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}

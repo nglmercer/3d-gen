@@ -1,0 +1,32 @@
+{
+  "name": "Atelier",
+  "gender": 0,
+  "age": 0.5,
+  "headStyle": "anime",
+  "animeProportions": 1,
+  "animeHair": "windswept",
+  "animeFace": "soft",
+  "animeHairDetail": "auto",
+  "animeOrnaments": true,
+  "eyes": "bluegreen",
+  "hairColor": "#e8ddec",
+  "outfit": "none",
+  "top": "aster/uniforme",
+  "bottom": "none",
+  "shoes": "aster/botines",
+  "accessories": [
+    "gloves"
+  ],
+  "garmentStyles": {
+    "gloves": {
+      "pattern": "nappa",
+      "color": "#393449",
+      "color2": "#27233b"
+    }
+  },
+  "detail": "medium",
+  "rig": "game",
+  "faceShapes": true,
+  "speechShapes": true,
+  "animations": true
+}

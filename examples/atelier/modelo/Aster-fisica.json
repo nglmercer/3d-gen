@@ -1,0 +1,910 @@
+{
+  "sourceSha256": "1e92c631c9b0f7374c465b904d58c1d2e8c0777fb7b527b5b55921e456a9c553",
+  "groups": {
+    "HairSideR": {
+      "parent": "Head",
+      "pivot": [
+        -0.08964250552654267,
+        1.5350011721849441,
+        0.026407933612664542
+      ],
+      "vertices": 2498,
+      "note": "Puntas laterales detrás de la oreja",
+      "mergedWeightMax": 0,
+      "axis": [
+        0.33871946827274163,
+        0,
+        -0.9408874118687268
+      ],
+      "length": 0.07968222713470459,
+      "minRad": -0.03491,
+      "maxRad": 0.10472
+    },
+    "HairNapeR": {
+      "parent": "Head",
+      "pivot": [
+        -0.07082864634195964,
+        1.5355545209844907,
+        -0.05272094472249349
+      ],
+      "vertices": 853,
+      "note": "Laterales de la nuca",
+      "mergedWeightMax": 0,
+      "axis": [
+        0.8289644412686112,
+        0,
+        -0.5593013097715932
+      ],
+      "length": 0.08189562233289083,
+      "minRad": -0.04363,
+      "maxRad": 0.09599
+    },
+    "HairTempleR": {
+      "parent": "Head",
+      "pivot": [
+        -0.05754827515284221,
+        1.5034602906107903,
+        0.09446983595689137
+      ],
+      "vertices": 336,
+      "note": "Mechón largo junto a la mandíbula",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.577464720626807,
+        0,
+        -0.816415639506865
+      ],
+      "length": 0.1056896207133929,
+      "minRad": -0.05236,
+      "maxRad": 0.15708
+    },
+    "GemEarR": {
+      "parent": "Head",
+      "pivot": [
+        -0.06640185594558716,
+        1.50512033700943,
+        0.06956913997729619
+      ],
+      "vertices": 99,
+      "note": "Pendiente con perno fijo",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.14834045293024462,
+        0,
+        -0.9889363528682975
+      ],
+      "length": 0.033754276772340136,
+      "minRad": -0.13963,
+      "maxRad": 0.13963
+    },
+    "HairSideL": {
+      "parent": "Head",
+      "pivot": [
+        0.08964250552654267,
+        1.5350011721849441,
+        0.026407933612664542
+      ],
+      "vertices": 2022,
+      "note": "Puntas laterales detrás de la oreja",
+      "mergedWeightMax": 0,
+      "axis": [
+        0.33871946827274163,
+        0,
+        0.9408874118687268
+      ],
+      "length": 0.07968222713470459,
+      "minRad": -0.03491,
+      "maxRad": 0.05236
+    },
+    "HairNapeL": {
+      "parent": "Head",
+      "pivot": [
+        0.07082864634195964,
+        1.5355545209844907,
+        -0.05272094472249349
+      ],
+      "vertices": 916,
+      "note": "Laterales de la nuca",
+      "mergedWeightMax": 0,
+      "axis": [
+        0.8289644412686112,
+        0,
+        0.5593013097715932
+      ],
+      "length": 0.08189562233289083,
+      "minRad": -0.04363,
+      "maxRad": 0.09599
+    },
+    "HairTempleL": {
+      "parent": "Head",
+      "pivot": [
+        0.05754827515284221,
+        1.5034602906107903,
+        0.09446983595689137
+      ],
+      "vertices": 213,
+      "note": "Mechón largo junto a la mandíbula",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.577464720626807,
+        0,
+        0.816415639506865
+      ],
+      "length": 0.07912887833515803,
+      "minRad": -0.05236,
+      "maxRad": 0.15708
+    },
+    "GemEarL": {
+      "parent": "Head",
+      "pivot": [
+        0.06640185594558716,
+        1.50512033700943,
+        0.06956913997729619
+      ],
+      "vertices": 99,
+      "note": "Pendiente con perno fijo",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.14834045293024462,
+        0,
+        0.9889363528682975
+      ],
+      "length": 0.033754276772340136,
+      "minRad": -0.13963,
+      "maxRad": 0.13963
+    },
+    "HairNape": {
+      "parent": "Head",
+      "pivot": [
+        0,
+        1.5294676841894785,
+        -0.07430154790480932
+      ],
+      "vertices": 2610,
+      "note": "Puntas centrales de la nuca",
+      "mergedWeightMax": 0,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 0.09019585432608923,
+      "minRad": -0.03491,
+      "maxRad": 0.08727
+    },
+    "HairSweepR": {
+      "parent": "Head",
+      "pivot": [
+        -0.07580878553787868,
+        1.584249215344588,
+        0.11715713673830033
+      ],
+      "vertices": 998,
+      "note": "Mechones sobre la sien",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.5218558884741837,
+        0,
+        -0.8530336638520312
+      ],
+      "length": 0.07027529754241307,
+      "minRad": -0.03491,
+      "maxRad": 0.08727
+    },
+    "HairFringe": {
+      "parent": "Head",
+      "pivot": [
+        -0.014940417587757111,
+        1.5864626105427742,
+        0.15644490150610607
+      ],
+      "vertices": 500,
+      "note": "Hebras exteriores del flequillo",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.9903417466743302,
+        0,
+        -0.13864784453440623
+      ],
+      "length": 0.04814134556055069,
+      "minRad": -0.02618,
+      "maxRad": 0.06981
+    },
+    "GemChain": {
+      "parent": "Head",
+      "pivot": [
+        0.08239363625248274,
+        1.5670954025586445,
+        0.05209438488761584
+      ],
+      "vertices": 1266,
+      "note": "Cadena corta de cuentas",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.9403762257505053,
+        0,
+        0.3401360816544381
+      ],
+      "length": 0.11675659670432409,
+      "minRad": -0.05236,
+      "maxRad": 0.22689
+    },
+    "GemDrop": {
+      "parent": "Head",
+      "pivot": [
+        0.0903109508763949,
+        1.5670954025586445,
+        0.03976577363371849
+      ],
+      "vertices": 1925,
+      "note": "Cadena larga y gota turquesa",
+      "mergedWeightMax": 0,
+      "axis": [
+        -0.9403762257505053,
+        0,
+        0.3401360816544381
+      ],
+      "length": 0.14165729268391927,
+      "minRad": -0.05236,
+      "maxRad": 0.22689
+    },
+    "ClothCapeBack": {
+      "parent": "Spine2",
+      "pivot": [
+        0,
+        1.3701361846923827,
+        -0.07519987940788268
+      ],
+      "vertices": 836,
+      "note": "Pico trasero de la esclavina, forro y bordado.",
+      "mergedWeightMax": 0,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 0.1146110725402832,
+      "minRad": -0.0084,
+      "maxRad": 0.07
+    },
+    "ClothCapeRight": {
+      "parent": "RightMantle",
+      "pivot": [
+        -0.13288641929626466,
+        1.3656120634078979,
+        0.0220024511218071
+      ],
+      "vertices": 1622,
+      "note": "Ala de la esclavina sobre el brazo, con galón y forro.",
+      "mergedWeightMax": 0,
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.10523544972652771,
+      "minRad": -0.012,
+      "maxRad": 0.1
+    },
+    "ClothCapeLeft": {
+      "parent": "LeftMantle",
+      "pivot": [
+        0.13288641929626466,
+        1.3656120634078979,
+        0.0220024511218071
+      ],
+      "vertices": 1622,
+      "note": "Ala de la esclavina sobre el brazo, con galón y forro.",
+      "mergedWeightMax": 0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 0.10523544972652771,
+      "minRad": -0.012,
+      "maxRad": 0.1
+    },
+    "ClothBowRight": {
+      "parent": "Spine2",
+      "pivot": [
+        -0.020982956513762474,
+        1.2969398474693299,
+        0.1470672395080328
+      ],
+      "vertices": 468,
+      "note": "Punta del corbatín y su filete de seda.",
+      "mergedWeightMax": 0.00549,
+      "axis": [
+        -0.96,
+        0,
+        -0.28
+      ],
+      "length": 0.05782266090941311,
+      "minRad": -0.0216,
+      "maxRad": 0.18
+    },
+    "ClothBowLeft": {
+      "parent": "Spine2",
+      "pivot": [
+        0.02088950201869011,
+        1.2946260571479797,
+        0.14657189771533014
+      ],
+      "vertices": 469,
+      "note": "Punta del corbatín y su filete de seda.",
+      "mergedWeightMax": 0.00546,
+      "axis": [
+        -0.96,
+        0,
+        0.28
+      ],
+      "length": 0.05929272071601928,
+      "minRad": -0.0216,
+      "maxRad": 0.18
+    }
+  },
+  "clips": {
+    "Idle": {
+      "HairSideR": {
+        "minDeg": -0.09525,
+        "maxDeg": 0.09622,
+        "travelMm": 0.16625
+      },
+      "HairNapeR": {
+        "minDeg": -0.25123,
+        "maxDeg": 0.2502,
+        "travelMm": 0.42616
+      },
+      "HairTempleR": {
+        "minDeg": -0.14544,
+        "maxDeg": 0.14939,
+        "travelMm": 0.27586
+      },
+      "GemEarR": {
+        "minDeg": -0.63222,
+        "maxDeg": 0.74288,
+        "travelMm": 0.43641
+      },
+      "HairSideL": {
+        "minDeg": -0.12907,
+        "maxDeg": 0.12177,
+        "travelMm": 0.22566
+      },
+      "HairNapeL": {
+        "minDeg": -0.27343,
+        "maxDeg": 0.26905,
+        "travelMm": 0.49736
+      },
+      "HairTempleL": {
+        "minDeg": -0.17774,
+        "maxDeg": 0.17343,
+        "travelMm": 0.24592
+      },
+      "GemEarL": {
+        "minDeg": -0.39936,
+        "maxDeg": 0.40963,
+        "travelMm": 0.24227
+      },
+      "HairNape": {
+        "minDeg": -0.28194,
+        "maxDeg": 0.28008,
+        "travelMm": 0.54328
+      },
+      "HairSweepR": {
+        "minDeg": -0.18584,
+        "maxDeg": 0.20181,
+        "travelMm": 0.28104
+      },
+      "HairFringe": {
+        "minDeg": -0.55883,
+        "maxDeg": 0.57883,
+        "travelMm": 0.59769
+      },
+      "GemChain": {
+        "minDeg": -1.95281,
+        "maxDeg": 2.23647,
+        "travelMm": 4.58319
+      },
+      "GemDrop": {
+        "minDeg": -1.95281,
+        "maxDeg": 2.23647,
+        "travelMm": 5.56873
+      },
+      "ClothCapeBack": {
+        "minDeg": -0.08664,
+        "maxDeg": 0.08806,
+        "travelMm": 0.17617
+      },
+      "ClothCapeRight": {
+        "minDeg": 0.43549,
+        "maxDeg": 0.46708,
+        "travelMm": 0.88676
+      },
+      "ClothCapeLeft": {
+        "minDeg": 0.38348,
+        "maxDeg": 0.4287,
+        "travelMm": 0.81389
+      },
+      "ClothBowRight": {
+        "minDeg": -0.08029,
+        "maxDeg": 0.10291,
+        "travelMm": 0.1062
+      },
+      "ClothBowLeft": {
+        "minDeg": -0.09784,
+        "maxDeg": 0.08598,
+        "travelMm": 0.10279
+      }
+    },
+    "Walk": {
+      "HairSideR": {
+        "minDeg": -1.3126,
+        "maxDeg": 1.26609,
+        "travelMm": 2.26791
+      },
+      "HairNapeR": {
+        "minDeg": -1.58458,
+        "maxDeg": 1.53796,
+        "travelMm": 2.6879
+      },
+      "HairTempleR": {
+        "minDeg": -0.54488,
+        "maxDeg": 1.72871,
+        "travelMm": 3.19206
+      },
+      "GemEarR": {
+        "minDeg": -1.80773,
+        "maxDeg": 7.50311,
+        "travelMm": 4.40464
+      },
+      "HairSideL": {
+        "minDeg": -1.66697,
+        "maxDeg": 0.65101,
+        "travelMm": 2.91448
+      },
+      "HairNapeL": {
+        "minDeg": -1.90983,
+        "maxDeg": 1.14559,
+        "travelMm": 3.47382
+      },
+      "HairTempleL": {
+        "minDeg": -1.51483,
+        "maxDeg": 1.66314,
+        "travelMm": 2.30105
+      },
+      "GemEarL": {
+        "minDeg": -6.00586,
+        "maxDeg": 3.92405,
+        "travelMm": 3.55052
+      },
+      "HairNape": {
+        "minDeg": -1.23967,
+        "maxDeg": 1.37088,
+        "travelMm": 2.64153
+      },
+      "HairSweepR": {
+        "minDeg": -0.94745,
+        "maxDeg": 2.79374,
+        "travelMm": 3.8902
+      },
+      "HairFringe": {
+        "minDeg": -1.45376,
+        "maxDeg": 2.1256,
+        "travelMm": 2.19475
+      },
+      "GemChain": {
+        "minDeg": -2.97774,
+        "maxDeg": 2.97576,
+        "travelMm": 6.10199
+      },
+      "GemDrop": {
+        "minDeg": -2.97774,
+        "maxDeg": 2.97576,
+        "travelMm": 7.41411
+      },
+      "ClothCapeBack": {
+        "minDeg": -0.48048,
+        "maxDeg": 1.05091,
+        "travelMm": 2.10232
+      },
+      "ClothCapeRight": {
+        "minDeg": -0.4925,
+        "maxDeg": 1.95868,
+        "travelMm": 3.7184
+      },
+      "ClothCapeLeft": {
+        "minDeg": -0.50481,
+        "maxDeg": 2.43812,
+        "travelMm": 4.62846
+      },
+      "ClothBowRight": {
+        "minDeg": -1.05989,
+        "maxDeg": 3.00031,
+        "travelMm": 3.09586
+      },
+      "ClothBowLeft": {
+        "minDeg": -1.02116,
+        "maxDeg": 2.6421,
+        "travelMm": 2.77548
+      }
+    },
+    "Run": {
+      "HairSideR": {
+        "minDeg": -2,
+        "maxDeg": 2.25316,
+        "travelMm": 3.89286
+      },
+      "HairNapeR": {
+        "minDeg": -2.44756,
+        "maxDeg": 2.85531,
+        "travelMm": 4.84307
+      },
+      "HairTempleR": {
+        "minDeg": -1.66447,
+        "maxDeg": 2.7695,
+        "travelMm": 5.11356
+      },
+      "GemEarR": {
+        "minDeg": -4.28983,
+        "maxDeg": 5.69714,
+        "travelMm": 3.34547
+      },
+      "HairSideL": {
+        "minDeg": -1.6309,
+        "maxDeg": 1.82829,
+        "travelMm": 3.19651
+      },
+      "HairNapeL": {
+        "minDeg": -2.17218,
+        "maxDeg": 1.67726,
+        "travelMm": 3.95096
+      },
+      "HairTempleL": {
+        "minDeg": -1.89931,
+        "maxDeg": 4.13019,
+        "travelMm": 5.71332
+      },
+      "GemEarL": {
+        "minDeg": -4.4797,
+        "maxDeg": 7.55073,
+        "travelMm": 4.46263
+      },
+      "HairNape": {
+        "minDeg": -1.82456,
+        "maxDeg": 1.82432,
+        "travelMm": 3.51567
+      },
+      "HairSweepR": {
+        "minDeg": -1.98657,
+        "maxDeg": 4.1526,
+        "travelMm": 5.78167
+      },
+      "HairFringe": {
+        "minDeg": -1.3906,
+        "maxDeg": 3.23696,
+        "travelMm": 3.342
+      },
+      "GemChain": {
+        "minDeg": 2.52744,
+        "maxDeg": 8.19092,
+        "travelMm": 16.77242
+      },
+      "GemDrop": {
+        "minDeg": 2.52744,
+        "maxDeg": 8.19092,
+        "travelMm": 20.37904
+      },
+      "ClothCapeBack": {
+        "minDeg": -0.48128,
+        "maxDeg": 1.24883,
+        "travelMm": 2.49823
+      },
+      "ClothCapeRight": {
+        "minDeg": -0.64214,
+        "maxDeg": 3.53066,
+        "travelMm": 6.70194
+      },
+      "ClothCapeLeft": {
+        "minDeg": -0.68469,
+        "maxDeg": 3.10291,
+        "travelMm": 5.89019
+      },
+      "ClothBowRight": {
+        "minDeg": -1.10911,
+        "maxDeg": 5.84735,
+        "travelMm": 6.03165
+      },
+      "ClothBowLeft": {
+        "minDeg": -1.09189,
+        "maxDeg": 5.5766,
+        "travelMm": 5.85632
+      }
+    },
+    "Wave": {
+      "HairSideR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNapeR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairTempleR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemEarR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairSideL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNapeL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairTempleL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemEarL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNape": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairSweepR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairFringe": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemChain": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemDrop": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothCapeBack": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothCapeRight": {
+        "minDeg": -0.53697,
+        "maxDeg": -0.44218,
+        "travelMm": 1.01944
+      },
+      "ClothCapeLeft": {
+        "minDeg": 0.43212,
+        "maxDeg": 0.43212,
+        "travelMm": 0.82038
+      },
+      "ClothBowRight": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothBowLeft": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      }
+    },
+    "Reference": {
+      "HairSideR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNapeR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairTempleR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemEarR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairSideL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNapeL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairTempleL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemEarL": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairNape": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairSweepR": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "HairFringe": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemChain": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "GemDrop": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothCapeBack": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothCapeRight": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothCapeLeft": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothBowRight": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      },
+      "ClothBowLeft": {
+        "minDeg": 0,
+        "maxDeg": 0,
+        "travelMm": 0
+      }
+    },
+    "Breeze": {
+      "HairSideR": {
+        "minDeg": -0.08112,
+        "maxDeg": 4.85628,
+        "travelMm": 8.38839
+      },
+      "HairNapeR": {
+        "minDeg": -0.169,
+        "maxDeg": 4.7434,
+        "travelMm": 8.04411
+      },
+      "HairTempleR": {
+        "minDeg": -0.06277,
+        "maxDeg": 3.26396,
+        "travelMm": 6.02628
+      },
+      "GemEarR": {
+        "minDeg": -0.34528,
+        "maxDeg": 6.61081,
+        "travelMm": 3.88144
+      },
+      "HairSideL": {
+        "minDeg": -0.34725,
+        "maxDeg": 1.64223,
+        "travelMm": 2.87124
+      },
+      "HairNapeL": {
+        "minDeg": -0.14743,
+        "maxDeg": 3.65791,
+        "travelMm": 6.6526
+      },
+      "HairTempleL": {
+        "minDeg": -1.03908,
+        "maxDeg": 0.13587,
+        "travelMm": 1.43765
+      },
+      "GemEarL": {
+        "minDeg": -0.37803,
+        "maxDeg": 5.91578,
+        "travelMm": 3.49731
+      },
+      "HairNape": {
+        "minDeg": -0.16991,
+        "maxDeg": 4.09256,
+        "travelMm": 7.88444
+      },
+      "HairSweepR": {
+        "minDeg": -0.11245,
+        "maxDeg": 3.90285,
+        "travelMm": 5.43408
+      },
+      "HairFringe": {
+        "minDeg": -0.07846,
+        "maxDeg": 2.56545,
+        "travelMm": 2.64883
+      },
+      "GemChain": {
+        "minDeg": -0.8951,
+        "maxDeg": 5.1259,
+        "travelMm": 10.50167
+      },
+      "GemDrop": {
+        "minDeg": -0.8951,
+        "maxDeg": 5.1259,
+        "travelMm": 12.75988
+      },
+      "ClothCapeBack": {
+        "minDeg": -0.06674,
+        "maxDeg": 3.92564,
+        "travelMm": 7.8517
+      },
+      "ClothCapeRight": {
+        "minDeg": 0.35704,
+        "maxDeg": 5.07462,
+        "travelMm": 9.63108
+      },
+      "ClothCapeLeft": {
+        "minDeg": 0.35957,
+        "maxDeg": 5.11085,
+        "travelMm": 9.6998
+      },
+      "ClothBowRight": {
+        "minDeg": -0.05756,
+        "maxDeg": 7.04625,
+        "travelMm": 7.26691
+      },
+      "ClothBowLeft": {
+        "minDeg": -0.05079,
+        "maxDeg": 6.96778,
+        "travelMm": 7.31565
+      }
+    }
+  },
+  "sha256": "91a9a7622286a79ba3a99ab779e8403f887d41ef2c6501a25ba5648f3c1f1f31",
+  "joints": 107,
+  "validation": {
+    "errors": 0,
+    "warnings": 2,
+    "codes": [
+      "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+    ]
+  }
+}

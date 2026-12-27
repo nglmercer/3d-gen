@@ -1,0 +1,571 @@
+{
+  "archivo": "Lirio.glb",
+  "sha256": "5effc302cdebfd9bfb024d53aedcb4f8b6d37aa59c9f825fba3d4fc14bf3b089",
+  "huesos": 89,
+  "morfos": 34,
+  "distancia_hombros_mm": 226.288,
+  "rayos_por_lado_y_clave": 488,
+  "rayos_por_zona": {
+    "axila": 170,
+    "sisa_frontal": 234,
+    "cuello": 84
+  },
+  "animaciones": {
+    "Idle": {
+      "claves": 97,
+      "Right": {
+        "area": [
+          0.999774,
+          0.999866
+        ],
+        "volumen": [
+          1.002364,
+          1.002448
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.939927,
+          0.953895
+        ],
+        "codo_p95": [
+          1.070232,
+          1.090911
+        ],
+        "galon_p95": [
+          1.019859,
+          1.023053
+        ],
+        "elevacion_mm": [
+          -381.420415,
+          -377.191432
+        ],
+        "elevacion_codo_mm": [
+          -208.809278,
+          -207.460342
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.999774,
+          0.999866
+        ],
+        "volumen": [
+          1.002364,
+          1.002448
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.93988,
+          0.953775
+        ],
+        "codo_p95": [
+          1.069996,
+          1.090912
+        ],
+        "galon_p95": [
+          1.01979,
+          1.023079
+        ],
+        "elevacion_mm": [
+          -379.454038,
+          -372.771555
+        ],
+        "elevacion_codo_mm": [
+          -207.539244,
+          -205.498741
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      }
+    },
+    "Walk": {
+      "claves": 34,
+      "Right": {
+        "area": [
+          0.99938,
+          0.999781
+        ],
+        "volumen": [
+          1.00023,
+          1.003493
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.912942,
+          0.974838
+        ],
+        "codo_p95": [
+          1.062626,
+          1.140109
+        ],
+        "galon_p95": [
+          1.00438,
+          1.051349
+        ],
+        "elevacion_mm": [
+          -364.385944,
+          -295.062669
+        ],
+        "elevacion_codo_mm": [
+          -189.828878,
+          -176.373687
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.998969,
+          0.999787
+        ],
+        "volumen": [
+          0.995771,
+          1.003436
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.877696,
+          0.975829
+        ],
+        "codo_p95": [
+          1.060131,
+          1.182718
+        ],
+        "galon_p95": [
+          1.00496,
+          1.098582
+        ],
+        "elevacion_mm": [
+          -363.494737,
+          -265.518357
+        ],
+        "elevacion_codo_mm": [
+          -188.141421,
+          -171.087622
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      }
+    },
+    "Run": {
+      "claves": 23,
+      "Right": {
+        "area": [
+          0.996784,
+          0.998895
+        ],
+        "volumen": [
+          0.958801,
+          0.987788
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.715977,
+          0.835742
+        ],
+        "codo_p95": [
+          1.136816,
+          1.21954
+        ],
+        "galon_p95": [
+          1.004805,
+          1.074548
+        ],
+        "elevacion_mm": [
+          -291.015657,
+          -202.818617
+        ],
+        "elevacion_codo_mm": [
+          -205.859761,
+          -130.977117
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.995003,
+          0.997287
+        ],
+        "volumen": [
+          0.9357,
+          0.966434
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.646432,
+          0.73452
+        ],
+        "codo_p95": [
+          1.203854,
+          1.264219
+        ],
+        "galon_p95": [
+          1.006591,
+          1.082559
+        ],
+        "elevacion_mm": [
+          -252.824996,
+          -127.761393
+        ],
+        "elevacion_codo_mm": [
+          -210.30485,
+          -137.90771
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      }
+    },
+    "Wave": {
+      "claves": 49,
+      "Right": {
+        "area": [
+          0.996811,
+          0.99876
+        ],
+        "volumen": [
+          0.942065,
+          0.972648
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.680595,
+          0.788206
+        ],
+        "codo_p95": [
+          1.130017,
+          1.200923
+        ],
+        "galon_p95": [
+          1.060302,
+          1.061584
+        ],
+        "elevacion_mm": [
+          194.443434,
+          194.443462
+        ],
+        "elevacion_codo_mm": [
+          -1.032203,
+          5.832103
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.999823,
+          0.999823
+        ],
+        "volumen": [
+          1.002438,
+          1.002438
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.946858,
+          0.946858
+        ],
+        "codo_p95": [
+          1.08057,
+          1.08057
+        ],
+        "galon_p95": [
+          1.023885,
+          1.023885
+        ],
+        "elevacion_mm": [
+          -374.081021,
+          -374.081021
+        ],
+        "elevacion_codo_mm": [
+          -206.849608,
+          -206.849608
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      }
+    },
+    "Reference": {
+      "claves": 31,
+      "Right": {
+        "area": [
+          0.998954,
+          0.998954
+        ],
+        "volumen": [
+          0.999738,
+          0.999738
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.87361,
+          0.87361
+        ],
+        "codo_p95": [
+          1.193298,
+          1.193298
+        ],
+        "galon_p95": [
+          1.027511,
+          1.027511
+        ],
+        "elevacion_mm": [
+          -392.585522,
+          -392.585522
+        ],
+        "elevacion_codo_mm": [
+          -207.218851,
+          -207.218851
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.998954,
+          0.998954
+        ],
+        "volumen": [
+          0.999737,
+          0.999737
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.87353,
+          0.87353
+        ],
+        "codo_p95": [
+          1.194097,
+          1.194097
+        ],
+        "galon_p95": [
+          1.02751,
+          1.02751
+        ],
+        "elevacion_mm": [
+          -392.585522,
+          -392.585522
+        ],
+        "elevacion_codo_mm": [
+          -207.218851,
+          -207.218851
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      }
+    },
+    "Cheer": {
+      "claves": 25,
+      "Right": {
+        "area": [
+          0.994937,
+          0.996853
+        ],
+        "volumen": [
+          0.914973,
+          0.942699
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.615037,
+          0.682622
+        ],
+        "codo_p95": [
+          1.199734,
+          1.245256
+        ],
+        "galon_p95": [
+          1.031932,
+          1.059985
+        ],
+        "elevacion_mm": [
+          85.864426,
+          192.353378
+        ],
+        "elevacion_codo_mm": [
+          -68.024135,
+          17.096379
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "Left": {
+        "area": [
+          0.994937,
+          0.996853
+        ],
+        "volumen": [
+          0.914973,
+          0.942699
+        ],
+        "abullonado": [
+          1.0,
+          1.0
+        ],
+        "codo_p05": [
+          0.614545,
+          0.681609
+        ],
+        "codo_p95": [
+          1.199943,
+          1.246268
+        ],
+        "galon_p95": [
+          1.031934,
+          1.059972
+        ],
+        "elevacion_mm": [
+          85.864426,
+          192.353378
+        ],
+        "elevacion_codo_mm": [
+          -68.024135,
+          17.096379
+        ],
+        "sin_tela": 0,
+        "piel_visible": 0,
+        "sin_tela_axila": 0,
+        "piel_visible_axila": 0,
+        "sin_tela_sisa_frontal": 0,
+        "piel_visible_sisa_frontal": 0,
+        "sin_tela_cuello": 0,
+        "piel_visible_cuello": 0
+      },
+      "elevacion_conjunta_mm": 192.353,
+      "codos_en_maximo_mm": 17.096,
+      "maximo_s": 0.166667
+    }
+  },
+  "entrega": {
+    "archivo": "Lirio.glb",
+    "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
+    "clips_compartidos": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Wave",
+      "Reference"
+    ],
+    "bytes_bin_compartidos": 16766024
+  },
+  "wave_060": {
+    "area": 0.996811,
+    "volumen": 0.942065,
+    "abullonado": 1.0,
+    "codo_p05": 0.680595,
+    "codo_p95": 1.200923,
+    "galon_p95": 1.060302,
+    "elevacion_mm": 194.443445,
+    "elevacion_codo_mm": 5.832103,
+    "sin_tela": 0.0,
+    "piel_visible": 0.0,
+    "sin_tela_axila": 0.0,
+    "piel_visible_axila": 0.0,
+    "sin_tela_sisa_frontal": 0.0,
+    "piel_visible_sisa_frontal": 0.0,
+    "sin_tela_cuello": 0.0,
+    "piel_visible_cuello": 0.0
+  },
+  "rayos_totales": 252784
+}

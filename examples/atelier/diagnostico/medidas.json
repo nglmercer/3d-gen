@@ -1,0 +1,599 @@
+{
+  "threshold": 22,
+  "boards": [
+    {
+      "file": "../referencias/Aster.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fbf0086ac100a34c7eace1eac15dc1360a4d30fe03d5015f4dbf646be2a80b88",
+      "bg": [
+        254,
+        254,
+        254
+      ],
+      "views": {
+        "frente": {
+          "axis": 220.016527,
+          "searchAxis": 221,
+          "bounds": [
+            0,
+            410
+          ],
+          "first": 6,
+          "end": 1003,
+          "H": 997,
+          "head": {
+            "y": 101,
+            "left": 141,
+            "right": 289,
+            "width": 148
+          },
+          "cape": {
+            "y": 250,
+            "left": 111,
+            "right": 334,
+            "width": 223
+          },
+          "belt": {
+            "y": 316,
+            "left": 175,
+            "right": 270,
+            "width": 95
+          },
+          "hem": {
+            "y": 495,
+            "left": 95,
+            "right": 344,
+            "width": 249
+          },
+          "gap": 524,
+          "stats": {
+            "headPct": 14.844534,
+            "hemPct": 24.974925,
+            "capePct": 22.367101,
+            "beltPct": 9.528586,
+            "hemToBelt": 2.621053,
+            "beltFromTopPct": 31.09328,
+            "gapFromTopPct": 51.955868,
+            "lengthPct": 20.862588,
+            "visibleBelowPct": 48.044132
+          }
+        },
+        "tresCuartos": {
+          "axis": 581.059959,
+          "searchAxis": 573,
+          "bounds": [
+            410,
+            780
+          ],
+          "first": 7,
+          "end": 1003,
+          "H": 996,
+          "head": {
+            "y": 90,
+            "left": 502,
+            "right": 658,
+            "width": 156
+          },
+          "cape": null,
+          "belt": null,
+          "hem": {
+            "y": 492,
+            "left": 465,
+            "right": 683,
+            "width": 218
+          },
+          "gap": null,
+          "stats": {
+            "headPct": 15.662651,
+            "hemPct": 21.88755
+          }
+        },
+        "perfil": {
+          "axis": 929.746861,
+          "searchAxis": 923,
+          "bounds": [
+            780,
+            1064
+          ],
+          "first": 6,
+          "end": 999,
+          "H": 993,
+          "head": {
+            "y": 81,
+            "left": 859,
+            "right": 1020,
+            "width": 161
+          },
+          "cape": null,
+          "belt": null,
+          "hem": {
+            "y": 500,
+            "left": 824,
+            "right": 1022,
+            "width": 198
+          },
+          "gap": null,
+          "stats": {
+            "headPct": 16.213494,
+            "hemPct": 19.939577
+          }
+        },
+        "espalda": {
+          "axis": 1290.891954,
+          "searchAxis": 1290,
+          "bounds": [
+            1064,
+            1536
+          ],
+          "first": 4,
+          "end": 998,
+          "H": 994,
+          "head": {
+            "y": 104,
+            "left": 1219,
+            "right": 1368,
+            "width": 149
+          },
+          "cape": {
+            "y": 251,
+            "left": 1180,
+            "right": 1400,
+            "width": 220
+          },
+          "belt": {
+            "y": 316,
+            "left": 1243,
+            "right": 1334,
+            "width": 91
+          },
+          "hem": {
+            "y": 495,
+            "left": 1172,
+            "right": 1415,
+            "width": 243
+          },
+          "gap": 526,
+          "stats": {
+            "headPct": 14.98994,
+            "hemPct": 24.44668,
+            "capePct": 22.132797,
+            "beltPct": 9.15493,
+            "hemToBelt": 2.67033,
+            "beltFromTopPct": 31.38833,
+            "gapFromTopPct": 52.515091,
+            "lengthPct": 21.126761,
+            "visibleBelowPct": 47.484909
+          }
+        }
+      }
+    },
+    {
+      "file": "../modelo/cuatro-vistas.png",
+      "width": 1893,
+      "height": 1160,
+      "sha256": "098ce680f74a507b9c1052b760bb3518afcbf93c2683bebd9ecbe79fcf7a0c49",
+      "bg": [
+        240,
+        243,
+        248
+      ],
+      "views": {
+        "frente": {
+          "axis": 236.411679,
+          "searchAxis": 237,
+          "bounds": [
+            0,
+            473
+          ],
+          "first": 31,
+          "end": 1126,
+          "H": 1095,
+          "head": {
+            "y": 142,
+            "left": 153,
+            "right": 313,
+            "width": 160
+          },
+          "cape": {
+            "y": 296,
+            "left": 118,
+            "right": 355,
+            "width": 237
+          },
+          "belt": {
+            "y": 375,
+            "left": 184,
+            "right": 289,
+            "width": 105
+          },
+          "hem": {
+            "y": 566,
+            "left": 101,
+            "right": 373,
+            "width": 272
+          },
+          "gap": 601,
+          "stats": {
+            "headPct": 14.611872,
+            "hemPct": 24.840183,
+            "capePct": 21.643836,
+            "beltPct": 9.589041,
+            "hemToBelt": 2.590476,
+            "beltFromTopPct": 31.415525,
+            "gapFromTopPct": 52.054795,
+            "lengthPct": 20.639269,
+            "visibleBelowPct": 47.945205
+          }
+        },
+        "tresCuartos": {
+          "axis": 705.44624,
+          "searchAxis": 710,
+          "bounds": [
+            473,
+            947
+          ],
+          "first": 32,
+          "end": 1126,
+          "H": 1094,
+          "head": {
+            "y": 140,
+            "left": 608,
+            "right": 788,
+            "width": 180
+          },
+          "cape": null,
+          "belt": null,
+          "hem": {
+            "y": 571,
+            "left": 575,
+            "right": 823,
+            "width": 248
+          },
+          "gap": null,
+          "stats": {
+            "headPct": 16.453382,
+            "hemPct": 22.669104
+          }
+        },
+        "perfil": {
+          "axis": 1165.271903,
+          "searchAxis": 1183,
+          "bounds": [
+            947,
+            1420
+          ],
+          "first": 32,
+          "end": 1126,
+          "H": 1094,
+          "head": {
+            "y": 116,
+            "left": 1074,
+            "right": 1255,
+            "width": 181
+          },
+          "cape": null,
+          "belt": null,
+          "hem": {
+            "y": 579,
+            "left": 1046,
+            "right": 1273,
+            "width": 227
+          },
+          "gap": null,
+          "stats": {
+            "headPct": 16.54479,
+            "hemPct": 20.749543
+          }
+        },
+        "espalda": {
+          "axis": 1656.726488,
+          "searchAxis": 1656,
+          "bounds": [
+            1420,
+            1893
+          ],
+          "first": 32,
+          "end": 1126,
+          "H": 1094,
+          "head": {
+            "y": 142,
+            "left": 1580,
+            "right": 1740,
+            "width": 160
+          },
+          "cape": {
+            "y": 296,
+            "left": 1538,
+            "right": 1775,
+            "width": 237
+          },
+          "belt": {
+            "y": 375,
+            "left": 1604,
+            "right": 1709,
+            "width": 105
+          },
+          "hem": {
+            "y": 565,
+            "left": 1520,
+            "right": 1792,
+            "width": 272
+          },
+          "gap": 601,
+          "stats": {
+            "headPct": 14.625229,
+            "hemPct": 24.862888,
+            "capePct": 21.66362,
+            "beltPct": 9.597806,
+            "hemToBelt": 2.590476,
+            "beltFromTopPct": 31.352834,
+            "gapFromTopPct": 52.010969,
+            "lengthPct": 20.658135,
+            "visibleBelowPct": 47.989031
+          }
+        }
+      }
+    }
+  ],
+  "sensitivity": {
+    "14": [
+      {
+        "frente": {
+          "headPct": 14.844534,
+          "hemPct": 24.974925,
+          "capePct": 22.367101,
+          "beltPct": 9.528586,
+          "hemToBelt": 2.621053,
+          "beltFromTopPct": 31.09328,
+          "gapFromTopPct": 51.955868,
+          "lengthPct": 20.862588,
+          "visibleBelowPct": 48.044132
+        },
+        "tresCuartos": {
+          "headPct": 16.449348,
+          "hemPct": 21.865597
+        },
+        "perfil": {
+          "headPct": 16.197183,
+          "hemPct": 19.919517
+        },
+        "espalda": {
+          "headPct": 14.98994,
+          "hemPct": 24.44668,
+          "capePct": 22.2334,
+          "beltPct": 9.255533,
+          "hemToBelt": 2.641304,
+          "beltFromTopPct": 31.38833,
+          "gapFromTopPct": 52.515091,
+          "lengthPct": 21.126761,
+          "visibleBelowPct": 47.484909
+        }
+      },
+      {
+        "frente": {
+          "headPct": 14.611872,
+          "hemPct": 24.840183,
+          "capePct": 21.643836,
+          "beltPct": 9.589041,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.415525,
+          "gapFromTopPct": 52.054795,
+          "lengthPct": 20.639269,
+          "visibleBelowPct": 47.945205
+        },
+        "tresCuartos": {
+          "headPct": 16.52968,
+          "hemPct": 22.648402
+        },
+        "perfil": {
+          "headPct": 16.52968,
+          "hemPct": 20.730594
+        },
+        "espalda": {
+          "headPct": 14.611872,
+          "hemPct": 24.840183,
+          "capePct": 21.643836,
+          "beltPct": 9.589041,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.415525,
+          "gapFromTopPct": 52.054795,
+          "lengthPct": 20.639269,
+          "visibleBelowPct": 47.945205
+        }
+      }
+    ],
+    "22": [
+      {
+        "frente": {
+          "headPct": 14.844534,
+          "hemPct": 24.974925,
+          "capePct": 22.367101,
+          "beltPct": 9.528586,
+          "hemToBelt": 2.621053,
+          "beltFromTopPct": 31.09328,
+          "gapFromTopPct": 51.955868,
+          "lengthPct": 20.862588,
+          "visibleBelowPct": 48.044132
+        },
+        "tresCuartos": {
+          "headPct": 15.662651,
+          "hemPct": 21.88755
+        },
+        "perfil": {
+          "headPct": 16.213494,
+          "hemPct": 19.939577
+        },
+        "espalda": {
+          "headPct": 14.98994,
+          "hemPct": 24.44668,
+          "capePct": 22.132797,
+          "beltPct": 9.15493,
+          "hemToBelt": 2.67033,
+          "beltFromTopPct": 31.38833,
+          "gapFromTopPct": 52.515091,
+          "lengthPct": 21.126761,
+          "visibleBelowPct": 47.484909
+        }
+      },
+      {
+        "frente": {
+          "headPct": 14.611872,
+          "hemPct": 24.840183,
+          "capePct": 21.643836,
+          "beltPct": 9.589041,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.415525,
+          "gapFromTopPct": 52.054795,
+          "lengthPct": 20.639269,
+          "visibleBelowPct": 47.945205
+        },
+        "tresCuartos": {
+          "headPct": 16.453382,
+          "hemPct": 22.669104
+        },
+        "perfil": {
+          "headPct": 16.54479,
+          "hemPct": 20.749543
+        },
+        "espalda": {
+          "headPct": 14.625229,
+          "hemPct": 24.862888,
+          "capePct": 21.66362,
+          "beltPct": 9.597806,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.352834,
+          "gapFromTopPct": 52.010969,
+          "lengthPct": 20.658135,
+          "visibleBelowPct": 47.989031
+        }
+      }
+    ],
+    "32": [
+      {
+        "frente": {
+          "headPct": 14.844534,
+          "hemPct": 24.974925,
+          "capePct": 22.2668,
+          "beltPct": 9.528586,
+          "hemToBelt": 2.621053,
+          "beltFromTopPct": 31.09328,
+          "gapFromTopPct": 51.955868,
+          "lengthPct": 20.862588,
+          "visibleBelowPct": 48.044132
+        },
+        "tresCuartos": {
+          "headPct": 15.662651,
+          "hemPct": 21.88755
+        },
+        "perfil": {
+          "headPct": 16.213494,
+          "hemPct": 19.939577
+        },
+        "espalda": {
+          "headPct": 14.70292,
+          "hemPct": 24.471299,
+          "capePct": 22.155086,
+          "beltPct": 9.164149,
+          "hemToBelt": 2.67033,
+          "beltFromTopPct": 31.319235,
+          "gapFromTopPct": 52.467271,
+          "lengthPct": 21.148036,
+          "visibleBelowPct": 47.532729
+        }
+      },
+      {
+        "frente": {
+          "headPct": 14.638609,
+          "hemPct": 24.885636,
+          "capePct": 21.68344,
+          "beltPct": 9.606587,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.381519,
+          "gapFromTopPct": 52.058554,
+          "lengthPct": 20.677036,
+          "visibleBelowPct": 47.941446
+        },
+        "tresCuartos": {
+          "headPct": 16.468435,
+          "hemPct": 22.689844
+        },
+        "perfil": {
+          "headPct": 16.468435,
+          "hemPct": 20.768527
+        },
+        "espalda": {
+          "headPct": 14.638609,
+          "hemPct": 24.885636,
+          "capePct": 21.68344,
+          "beltPct": 9.606587,
+          "hemToBelt": 2.590476,
+          "beltFromTopPct": 31.381519,
+          "gapFromTopPct": 52.058554,
+          "lengthPct": 20.677036,
+          "visibleBelowPct": 47.941446
+        }
+      }
+    ]
+  },
+  "iou": {
+    "frente": {
+      "head": 0.84295,
+      "jacket": 0.89175,
+      "skirtAndArms": 0.87396,
+      "legs": 0.90296,
+      "boots": 0.86232,
+      "full": 0.88002
+    },
+    "tresCuartos": {
+      "head": 0.82,
+      "jacket": 0.82184,
+      "skirtAndArms": 0.88549,
+      "legs": 0.87106,
+      "boots": 0.76064,
+      "full": 0.85026
+    },
+    "perfil": {
+      "head": 0.80395,
+      "jacket": 0.83938,
+      "skirtAndArms": 0.9016,
+      "legs": 0.86937,
+      "boots": 0.79908,
+      "full": 0.85517
+    },
+    "espalda": {
+      "head": 0.83573,
+      "jacket": 0.87522,
+      "skirtAndArms": 0.85045,
+      "legs": 0.91144,
+      "boots": 0.83569,
+      "full": 0.86706
+    }
+  },
+  "relativeWidthsAndLevelPoints": {
+    "frente": {
+      "beltPct": 0.634,
+      "capePct": -3.234,
+      "hemPct": -0.54,
+      "headPct": -1.567,
+      "beltFromTopPct": 0.322,
+      "gapFromTopPct": 0.099
+    },
+    "tresCuartos": {
+      "hemPct": 3.571,
+      "headPct": 5.049
+    },
+    "perfil": {
+      "hemPct": 4.062,
+      "headPct": 2.043
+    },
+    "espalda": {
+      "beltPct": 4.838,
+      "capePct": -2.12,
+      "hemPct": 1.703,
+      "headPct": -2.433,
+      "beltFromTopPct": -0.035,
+      "gapFromTopPct": -0.504
+    }
+  }
+}

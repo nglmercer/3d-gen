@@ -1,0 +1,210 @@
+{
+  "source": "fbf0086ac100a34c7eace1eac15dc1360a4d30fe03d5015f4dbf646be2a80b88",
+  "baseline": {
+    "revision": "a7d6edf2c7ecfa340683d06983bd8c280ac10718",
+    "sha256": "4d7f300086fe38bf510c1b9980006e36ac939920f341fb020eb21a71079a8e88",
+    "iou": {
+      "frente": {
+        "head": 0.73888,
+        "jacket": 0.62246,
+        "skirtAndArms": 0.76981,
+        "legs": 0.61504,
+        "boots": 0.69696,
+        "full": 0.68637
+      },
+      "tresCuartos": {
+        "head": 0.75317,
+        "jacket": 0.58892,
+        "skirtAndArms": 0.76075,
+        "legs": 0.61642,
+        "boots": 0.58508,
+        "full": 0.66627
+      },
+      "perfil": {
+        "head": 0.60785,
+        "jacket": 0.71656,
+        "skirtAndArms": 0.82437,
+        "legs": 0.63462,
+        "boots": 0.81841,
+        "full": 0.71497
+      },
+      "espalda": {
+        "head": 0.74098,
+        "jacket": 0.63694,
+        "skirtAndArms": 0.76619,
+        "legs": 0.6487,
+        "boots": 0.79871,
+        "full": 0.70399
+      }
+    }
+  },
+  "current": {
+    "sha256": "098ce680f74a507b9c1052b760bb3518afcbf93c2683bebd9ecbe79fcf7a0c49",
+    "iou": {
+      "frente": {
+        "head": 0.84295,
+        "jacket": 0.89175,
+        "skirtAndArms": 0.87396,
+        "legs": 0.90296,
+        "boots": 0.86232,
+        "full": 0.88002
+      },
+      "tresCuartos": {
+        "head": 0.82,
+        "jacket": 0.82184,
+        "skirtAndArms": 0.88549,
+        "legs": 0.87106,
+        "boots": 0.76064,
+        "full": 0.85026
+      },
+      "perfil": {
+        "head": 0.80395,
+        "jacket": 0.83938,
+        "skirtAndArms": 0.9016,
+        "legs": 0.86937,
+        "boots": 0.79908,
+        "full": 0.85517
+      },
+      "espalda": {
+        "head": 0.83573,
+        "jacket": 0.87522,
+        "skirtAndArms": 0.85045,
+        "legs": 0.91144,
+        "boots": 0.83569,
+        "full": 0.86706
+      }
+    }
+  },
+  "delta": {
+    "frente": 0.19365,
+    "tresCuartos": 0.18399,
+    "perfil": 0.1402,
+    "espalda": 0.16307
+  },
+  "camera": {
+    "chosen": 37,
+    "span": 1.79,
+    "centre": 0.84,
+    "height": 812,
+    "sha256": "1344cf5c436eb80676d26439567f3fd82882e069edfbe329de9702a969bf1587",
+    "sweep": [
+      {
+        "angle": 22,
+        "head": 0.83344,
+        "jacket": 0.76695,
+        "skirtAndArms": 0.74467,
+        "legs": 0.74355,
+        "boots": 0.59304,
+        "full": 0.74538
+      },
+      {
+        "angle": 24,
+        "head": 0.83113,
+        "jacket": 0.77884,
+        "skirtAndArms": 0.76188,
+        "legs": 0.76783,
+        "boots": 0.61533,
+        "full": 0.76148
+      },
+      {
+        "angle": 26,
+        "head": 0.82862,
+        "jacket": 0.78983,
+        "skirtAndArms": 0.78327,
+        "legs": 0.79507,
+        "boots": 0.64461,
+        "full": 0.78028
+      },
+      {
+        "angle": 28,
+        "head": 0.82332,
+        "jacket": 0.79776,
+        "skirtAndArms": 0.80502,
+        "legs": 0.82149,
+        "boots": 0.67247,
+        "full": 0.79788
+      },
+      {
+        "angle": 30,
+        "head": 0.82349,
+        "jacket": 0.80938,
+        "skirtAndArms": 0.82709,
+        "legs": 0.84907,
+        "boots": 0.69822,
+        "full": 0.81694
+      },
+      {
+        "angle": 32,
+        "head": 0.82315,
+        "jacket": 0.81479,
+        "skirtAndArms": 0.84973,
+        "legs": 0.87157,
+        "boots": 0.72778,
+        "full": 0.83406
+      },
+      {
+        "angle": 34,
+        "head": 0.82371,
+        "jacket": 0.81832,
+        "skirtAndArms": 0.86922,
+        "legs": 0.88322,
+        "boots": 0.752,
+        "full": 0.84666
+      },
+      {
+        "angle": 36,
+        "head": 0.82368,
+        "jacket": 0.82365,
+        "skirtAndArms": 0.88256,
+        "legs": 0.87701,
+        "boots": 0.75988,
+        "full": 0.85149
+      },
+      {
+        "angle": 37,
+        "head": 0.82152,
+        "jacket": 0.8229,
+        "skirtAndArms": 0.88556,
+        "legs": 0.87268,
+        "boots": 0.75816,
+        "full": 0.85083
+      },
+      {
+        "angle": 38,
+        "head": 0.8214,
+        "jacket": 0.8211,
+        "skirtAndArms": 0.88476,
+        "legs": 0.86449,
+        "boots": 0.75074,
+        "full": 0.84739
+      },
+      {
+        "angle": 40,
+        "head": 0.81818,
+        "jacket": 0.81746,
+        "skirtAndArms": 0.87991,
+        "legs": 0.84325,
+        "boots": 0.73062,
+        "full": 0.83721
+      },
+      {
+        "angle": 42,
+        "head": 0.81691,
+        "jacket": 0.81193,
+        "skirtAndArms": 0.87128,
+        "legs": 0.81844,
+        "boots": 0.69658,
+        "full": 0.82309
+      },
+      {
+        "angle": 44,
+        "head": 0.81853,
+        "jacket": 0.8075,
+        "skirtAndArms": 0.85866,
+        "legs": 0.7899,
+        "boots": 0.65481,
+        "full": 0.80621
+      }
+    ]
+  }
+}

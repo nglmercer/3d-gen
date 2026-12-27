@@ -1,0 +1,30 @@
+{
+  "82": {
+    "columns": 418,
+    "rows": 62,
+    "groups": {
+      "Oro superior": [
+        38,
+        41
+      ],
+      "Oro inferior": [
+        46,
+        50
+      ],
+      "Vuelta del bajo": [
+        56,
+        61
+      ]
+    }
+  },
+  "105": {
+    "columns": 198,
+    "rows": 12,
+    "groups": {
+      "Fijación de la enagua": [
+        0,
+        0
+      ]
+    }
+  }
+}
