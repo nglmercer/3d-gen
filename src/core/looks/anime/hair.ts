@@ -15,21 +15,35 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
   let count = 0;
   // A lock follows a space curve. Its two arched faces meet along the edges and the tip.
   function lock(knots: Knot[], deep = false, thin = false) {
-    const path = curve(knots);
+    const sample = curve(knots);
+    // Smooth the key points of the longer cut before constructing a frame.
+    // This takes the corners off the part and the tight turns below the ear.
+    const path = cut !== 'windswept' ? sample : (t: number): Knot => {
+      const radius = 0.52 / (knots.length - 1);
+      const reach = Math.min(radius, t, 1 - t);
+      const p = sample(t);
+      const left = sample(t - reach), right = sample(t + reach);
+      return p.map((v, i) => v + 0.29 * (left[i] + right[i] - 2 * v)) as Knot;
+    };
     const phase = sin((count++ + 1) * 5.71);
     const center = (t: number) => path(t).slice(0, 3) as Vec3;
+    // The entire cross-section and its underside share a frame.
+    const h = (knots.length - 1) * (low ? 3 : 5);
+    const frames = Array.from({ length: h + 1 }, (_, i) => {
+      const t = i / h;
+      const [x, y, z, r, a] = path(t);
+      const dir = normalize(sub(center(Math.min(1, t + 0.001)), center(Math.max(0, t - 0.001))));
+      const side = normalize(cross(dir, [sin(a), -clamp((160 - y) / 100, 0, 1.6), cos(a)]));
+      const normal = cross(side, dir);
+      return { x, y, z, a, side, normal, radius: Math.max(0.07, r) };
+    });
     for (const under of [false, true]) {
       const w = under || low || thin ? 4 : 8;
-      const h = (knots.length - 1) * (low ? 3 : 5);
       s.grid(
         w,
         h,
         (u, t) => {
-          const [x, y, z, r, a] = path(t);
-          const dir = normalize(sub(center(Math.min(1, t + 0.001)), center(Math.max(0, t - 0.001))));
-          const side = normalize(cross(dir, [sin(a), -clamp((160 - y) / 100, 0, 1.6), cos(a)]));
-          const normal = cross(side, dir);
-          const radius = Math.max(0.07, r);
+          const { x, y, z, a, side, normal, radius } = frames[Math.round(t * h)];
           const lift = (under ? -0.14 : 0.275) * Math.min(35, radius) * sin(PI * u) ** 0.78;
           const p = add(add([x, y, z], scale(side, radius * (2 * u - 1))), scale(normal, lift));
           // Shape the two faces together so the edges stay joined.
@@ -40,11 +54,21 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
             p[2] *= 1 + (0.045 + 0.155 * wave) * clamp(-p[2] / 135, 0, 1);
           }
           if (cut === 'windswept' && p[1] < 80) {
-            const offset = p[0] - 21 + 0.00028 * (p[2] - 45) ** 2;
-            const crease = 9 * Math.exp(-((offset / 15) ** 2));
-            const left = 22 * Math.exp(-(((offset + 42) / 41) ** 2));
-            const right = 14 * Math.exp(-(((offset - 32) / 34) ** 2));
+            const offset = p[0] - 26 + 0.00028 * (p[2] - 45) ** 2;
+            const crease = 7 * Math.exp(-((offset / 15) ** 2));
+            const left = 16 * Math.exp(-(((offset + 42) / 41) ** 2));
+            const right = 12 * Math.exp(-(((offset - 32) / 34) ** 2));
+            const dome = 4 + (p[0] - 9) ** 2 / 376 + p[2] ** 2 / 352;
+            p[1] += (dome - p[1]) * 0.64 * clamp((60 - p[1]) / 46, 0, 1);
             p[1] += (crease - left - right) * (1 - p[1] / 80) ** 2;
+          }
+          if (cut === 'windswept' && !under && !deep) {
+            const sweep = sin(PI * u);
+            const across = u - 0.014 * sin(2 * PI * u) + 0.023 * sin(4 * PI * u) + 0.04 * phase * sweep;
+            const silver = 0.11 + 0.275 * clamp((abs(a) - 0.85) * 2.4, 0, 1);
+            const shine = Math.exp(-(((y - 274 - 24 * phase + 39 * (u - 0.35)) / 48) ** 2)) * sweep ** 3;
+            const band = (y + 22 * phase) / 426 + 0.062 * phase * (2 * u - 1);
+            return { p, uv: strandUV(across, clamp(band - shine * silver, 0, 1)) };
           }
           // The new cuts catch the same light at the same height, even on locks of different lengths.
           const v = cut === 'bob' ? t : clamp((y + 21 * phase) / 405 + 0.072 * phase * (2 * u - 1), 0, 1);
@@ -56,7 +80,7 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
   }
 
   if (cut === 'crop') return drawCrop(s, low, lock);
-  if (cut === 'windswept') return drawWindswept(s, low, lock);
+  if (cut === 'windswept') return drawWindswept(s, low, lock, pin);
 
   // The violet lining shows through gaps left by the longer, brighter locks.
   s.grid(low ? 40 : 72, low ? 16 : 30, (u, t) => {
