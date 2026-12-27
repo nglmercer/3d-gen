@@ -66,6 +66,10 @@ The report records medians and individual samples from three passes in rotating 
 
 ### Measured on Linux
 
+The table preserves the three-pass medians recorded in `9274d59` for six Classic variants using the hair generator from `2621553`. The update in `603c8fb` affects only Soft paired with Windswept. We checked that portrait separately for size, geometry and glTF validity without repeating the timing runs.
+
+A separate re-export of the Soft recipe above with the same four clips and automatic hair detail grew from 8,767,756 to 8,772,160 bytes (+4,404). The refined iris and camellia keep the total at 120,992 triangles, including 60,082 for hair and jewellery. All 34 facial targets and four clips retained their original data.
+
 The table reports medians from three passes on a shared AMD BC-250 Linux host, restricted to two logical CPUs. The order rotates by one cut per pass. Each cut uses automatic detail followed by Light. Node.js v26.15.0 measured generation. Chromium 161 ran Three.js r186 with ANGLE SwiftShader. The last column gives the lowest and highest measured frame rates for each file.
 
 | Cut | Hair and jewellery triangles | Total triangles | GLB bytes | Build ms | Parse ms | Idle FPS | FPS range |
