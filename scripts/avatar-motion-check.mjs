@@ -5,12 +5,14 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { bindAvatarMotion } from '../packages/secondary-motion/avatar.mjs';
+import { bindAvatarMotion, readMotionProfile } from '../packages/secondary-motion/avatar.mjs';
 import { readGLB, writeGLB } from '../packages/secondary-motion/binary.mjs';
 import { createMotion } from '../packages/secondary-motion/runtime.mjs';
 
 export async function checkAvatarMotion(glb) {
   const profile = JSON.parse(await readFile(new URL('../examples/head-packs/lantern.motion.json', import.meta.url)));
+  assert.deepEqual(readMotionProfile(profile), profile);
+  assert.throws(() => readMotionProfile({ regions: [] }), /regions/);
   const saved = new Uint8Array(glb);
   assert.equal(bindAvatarMotion(glb, { hair: 0, cloth: 0, accessories: 0 }), glb);
   assert.equal(bindAvatarMotion(glb, { profile: { regions: [{ role: 'hair', material: 'absent' }] } }), glb);

@@ -33,7 +33,7 @@ function check(ok, reason) {
 /** Reuse the binder's limits when reading a saved project or a local region file. */
 export function readMotionProfile(profile) {
   check(profile !== undefined, 'missing profile');
-  return options({ profile }).profile;
+  return { regions: options({ profile }).regions };
 }
 
 function options(input) {
