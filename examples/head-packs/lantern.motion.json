@@ -1,0 +1,7 @@
+{
+  "regions": [
+    { "material": "Head · Hair", "role": "accessory", "uv": [0.5, 0.85927, 1, 0.85948] },
+    { "material": "Head · Hair", "role": "hair" },
+    { "material": "Outfit", "role": "hem", "waist": true }
+  ]
+}
