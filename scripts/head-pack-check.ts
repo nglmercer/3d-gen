@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { decodeCharacter, encodeCharacter } from '../src/app/share';
 import { buildHuman } from '../src/core/human';
 import { DEFAULT_PARAMS, sanitizeParams, type HumanParams } from '../src/core/params';
-import { registerPack, syncPacks, unregisterPack, type HeadVariant, type Pack } from '../src/core/packs';
+import { setHeadShape } from '../src/core/packs/heads';
+import { MAX_HEAD_SHAPES, registerPack, syncPacks, unregisterPack, type HeadVariant, type Pack } from '../src/core/packs';
 import { exportCharacter } from '../src/export';
 import { nodeLibrary } from './node-assets';
 
@@ -22,6 +23,12 @@ const roundTrip = (p: HumanParams) => decodeCharacter(encodeCharacter(p), p.deta
 assert.equal(roundTrip(params).headStyle, 'faces/mask');
 assert.equal(sanitizeParams({ headStyle: '../x' }).headStyle, undefined);
 
+// A variant switch must leave room for a new control even if the previous variant filled the recipe.
+const oldValues = Object.fromEntries(Array.from({ length: MAX_HEAD_SHAPES }, (_, i) => ['old_' + i, 0.5]));
+const updated = setHeadShape(variant.shapes!, oldValues, 'width', -0.25);
+assert.equal(Object.keys(updated).length, MAX_HEAD_SHAPES);
+assert.equal(roundTrip({ ...params, headShapes: updated }).headShapes?.width, -0.25);
+assert.equal(Object.keys(oldValues).length, MAX_HEAD_SHAPES);
 const loaded = registerPack(pack);
 const wide = roundTrip({ ...params, headShapes: { width: 1 } });
 assert.deepEqual(wide.headShapes, { width: 1 });

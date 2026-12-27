@@ -1,5 +1,5 @@
 import type { HeadVariant } from '../../core/packs/format';
-import { headShapeValue, type LoadedHead } from '../../core/packs/heads';
+import { headShapeValue, setHeadShape, type LoadedHead } from '../../core/packs/heads';
 import { onPacksChange } from '../../core/packs/registry';
 import type { Ctx } from './context';
 import { sliderControl } from './controls';
@@ -26,9 +26,10 @@ export function packHeadPanel({ store }: Ctx) {
       return;
     }
     variant = next;
-    sliders = (variant?.shapes ?? []).map((shape) => sliderControl(
+    const controls = variant?.shapes ?? [];
+    sliders = controls.map((shape) => sliderControl(
       shape.name, () => headShapeValue(shape, store.params.headShapes),
-      (value) => store.set({ headShapes: { ...store.params.headShapes, [shape.id]: value } }),
+      (value) => store.set({ headShapes: setHeadShape(controls, store.params.headShapes, shape.id, value) }),
       shape.min, shape.max, 'any', undefined, shape.default,
     ));
     shapes.replaceChildren();
