@@ -9,7 +9,7 @@ import { buildHuman } from '../src/core/human';
 import { DEFAULT_PARAMS } from '../src/core/params';
 import { registerPack } from '../src/core/packs';
 import { exportCharacter } from '../src/export';
-import { styleAvatar } from '../src/export/avatar-style';
+import { avatarStyleSupport, styleAvatar } from '../src/export/avatar-style';
 import { nodeLibrary } from './node-assets';
 
 const folder = process.env.AVATAR_INPUT_DIR;
@@ -46,6 +46,7 @@ for (const gender of [0, 1]) {
     }), 'glb')).data;
   const backup = new Uint8Array(raw);
   const before = inspect(raw);
+  assert.ok(Object.values(avatarStyleSupport(raw)).every(Boolean));
   assert.equal(styleAvatar(raw, { fringe: 0, outfitColor: '', accessories: true }), raw);
   assert.throws(() => styleAvatar(raw, { hairColor: 'pink' }), /colour/);
   assert.throws(() => styleAvatar(raw, { volume: NaN }), /control/);
@@ -90,8 +91,68 @@ for (const gender of [0, 1]) {
   assert.deepEqual(new Uint8Array(raw), backup);
   // An unrelated pack could store its own art in the same UV ranges.
   for (const image of before.doc.images) image.name = 'other.png';
-  const other = inspect(styleAvatar(writeGLB(before.doc, before.data), { accessories: false, eyeColor: '#badace' }));
+  const unknown = writeGLB(before.doc, before.data);
+  assert.equal(avatarStyleSupport(unknown).accessories, false);
+  const other = inspect(styleAvatar(unknown, { accessories: false, eyeColor: '#badace' }));
   assert.deepEqual(other.indices, before.indices);
   assert.deepEqual(other.pixels(), original);
   console.log('OK', sex, 'shape, seams, palette, jewellery, garment, 34 morphs and unknown atlas fallback');
+}
+
+// Exercise authored vertex paint without distributing an artist's source.
+{
+  const accessors: object[] = [], bufferViews: object[] = [], values: number[] = [];
+  function attr(v: number[], width = 3) {
+    const start = values.length * 4;
+    values.push(...v);
+    bufferViews.push({ buffer: 0, byteOffset: start, byteLength: v.length * 4, byteStride: width * 4 });
+    return accessors.push({ bufferView: bufferViews.length - 1, type: 'VEC' + width, count: 3, componentType: 5126 }) - 1;
+  }
+  const nodes = ['Top', 'Ends', 'Pupil', 'Coat', 'Face'].map((name, mesh) => ({ name, mesh, skin: 0 }));
+  const meshes = nodes.map(({ mesh }) => {
+    const attributes = {
+      POSITION: attr([.02, .1, .15, 0, .2 + mesh * .1, -.12, .2, 0, .05]),
+      NORMAL: attr([0, 0, 1, 0, 0, 1, 0, 0, 1]),
+      COLOR_0: attr([.03, .02, .01, .7, 0, 0, 0, 1, 1, 1, 1, .6], 4),
+    };
+    const p = { attributes, material: 0 };
+    return { primitives: mesh === 0 ? [p, p] : [p] };
+  });
+  const data = new Uint8Array(new Float32Array(values).buffer);
+  const raw = writeGLB({
+    asset: { version: '2.0' }, accessors, bufferViews, buffers: [{ byteLength: data.length }],
+    materials: [{ name: 'Paint' }], meshes, nodes, skins: [{ joints: [0] }],
+    extensions: { VRMC_springBone: { springs: [{ joints: [{ node: 0 }, { node: 1 }] }] } },
+  }, data);
+  const profile = { hair: ['Top', 'Ends'], iris: ['Pupil'], outfit: ['Coat'] };
+  const { accessories, accessoryColor, ...controls } = avatarStyleSupport(raw, profile);
+  assert.ok(!accessories && !accessoryColor && Object.values(controls).every(Boolean));
+  assert.equal(styleAvatar(raw, { accessories: false }, profile), raw);
+  const original = readGLB(raw);
+  const result = readGLB(styleAvatar(raw, {
+    hairColor: '#9042d6', eyeColor: '#01fafa', outfitColor: '#771133', fringe: .8, back: .4,
+  }, profile));
+  for (const key of ['materials', 'nodes', 'meshes', 'skins', 'extensions'])
+    assert.deepEqual(result.doc[key], original.doc[key]);
+  const field = (src: ReturnType<typeof readGLB>, id: number) => {
+    const v = src.doc.bufferViews[id];
+    return new Float32Array(src.data.buffer, src.data.byteOffset + v.byteOffset, v.byteLength / 4);
+  };
+  for (const { mesh } of nodes) {
+    const { POSITION, NORMAL, COLOR_0 } = meshes[mesh].primitives[0].attributes;
+    const a = field(original, COLOR_0), b = field(result, COLOR_0);
+    assert.equal(!a.every((x, i) => x === b[i]), mesh !== 4);
+    assert.deepEqual(a.slice(3), b.slice(3)); // alpha, ink and highlights
+    if (mesh >= 2) for (const id of [POSITION, NORMAL]) assert.deepEqual(field(original, id), field(result, id));
+  }
+  assert.notDeepEqual(field(original, 0), field(result, 0));
+  assert.deepEqual(field(result, 0).slice(0, 3), field(result, 3).slice(0, 3)); // coincident seam
+  const shared = structuredClone(original.doc);
+  shared.meshes[4].primitives[0].attributes.COLOR_0 = meshes[3].primitives[0].attributes.COLOR_0;
+  shared.nodes[1].skin = 1;
+  const unsafe = writeGLB(shared, original.data);
+  assert.equal(avatarStyleSupport(unsafe, profile).outfitColor, false);
+  assert.equal(avatarStyleSupport(unsafe, profile).back, false);
+  assert.equal(styleAvatar(unsafe, { outfitColor: '#770011', back: .6 }, profile), unsafe);
+  console.log('OK vertex colours, shared materials, multi-mesh cut, seam, alpha, skin and authored springs');
 }

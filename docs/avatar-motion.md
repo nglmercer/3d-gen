@@ -43,3 +43,36 @@ The [movement test](../scripts/avatar-motion-check.mjs) uses real Dawn exports. 
 ```sh
 node scripts/avatar-motion-check.mjs path/to/Dawn-female.glb path/to/Dawn-male.glb
 ```
+
+## Measuring a finished VRM in Avatar Lab
+
+Use the [VRM response check](../scripts/avatar-response.mjs) with one or more self-contained VRM 1.0 avatars. Each spring needs a unique name, a terminal joint and a weighted skinned mesh. The test uses the native three-vrm solver without a renderer. Run the fixture test independently of any exported avatars.
+
+```sh
+node --test scripts/avatar-response-check.mjs
+node scripts/avatar-response.mjs --out motion.json path/to/avatar.vrm
+```
+
+By default each spring is measured separately. To group chains, require a named mesh or verify that fixed attachments stay pinned, add `--profile zones.json`. This measurement profile is separate from the binder profile. Key each entry by the input filename, including its extension.
+
+```json
+{
+  "avatar.vrm": {
+    "zones": {
+      "front": { "mesh": "Hood", "chains": ["Left panel", "Right panel"] },
+      "cord": { "chains": ["Left cord"] }
+    },
+    "anchors": ["Eyelet"],
+    "maxOverlapMm": 0.5
+  }
+}
+```
+
+The check runs at 60 Hz. After two seconds of settling, it drives the preview's hips, spine, neck and head for two seconds and then returns to rest for three seconds. At each sample, it compares the live mesh with the identical humanoid pose using the settled spring rotations. Every third frame is sampled, along with every frame of the final quarter second. Only vertices with positive weights on the selected joints contribute to a moving zone. A vertex can contribute to more than one zone.
+
+- `gesturePeakMm` is the largest vertex displacement during playback. `peakMm` includes the sudden stop and recovery. `peakRmsMm` captures the largest root mean square displacement across the zone.
+- `chainTipsMm` measures each terminal joint separately. A static tip or a zone moving less than 0.05 mm fails the check. The test also rejects peaks above 300 mm, fixed anchor drift above 0.01 mm and any spring weights on fixed anchors.
+- `residualMm` is the largest remaining displacement over the last 15 frames. It must be within 0.1 mm or 5% of the peak, whichever is larger.
+- `overlapMm` measures residual penetration of joint tips against assigned VRM colliders on every simulation frame. Setting `maxOverlapMm` requires collider checks for each moving zone and fails on excess penetration. These measurements cannot certify triangle clearance or cloth self-collision.
+
+The report includes each input's SHA-256 and failures. The command exits with a nonzero status on a failed measurement or invalid input.

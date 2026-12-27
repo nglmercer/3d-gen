@@ -14,7 +14,18 @@ The fork's character builder can open a second view of a generated avatar. It bu
 6. Under **Face**, preview emotions and speech vowels. For real-time input choose **Use camera** or **Connect local**. Leave this tab, hide the document, click **Stop tracking** or close the lab to stop capture.
 7. Under **Export**, review the avatar name and author. Choose **Save JSON** to retain the cut, palette, motion values and any custom selection profile. **Open JSON** reapplies these settings to the current base character. Use Ara’s **Save character** separately for the original body and face. The lab's JSON omits the mesh, identity, video and tracker connection.
 
-The lab runs on characters built by Ara. Imported model files use their own rigs and retain the normal import tools. The GLB button downloads the styled rig without clips. The VRM button adds the humanoid, expressions, contacts and spring chains. The scene's temporary preview poses are never baked into a download. VRM springs approximate fabric movement. For cloth surface self-contact, use the [separate offline baker](../packages/secondary-motion/README.md).
+The builder opens the lab on an Ara character. Use **Open VRM** inside the lab to add a local rig without replacing the builder character. The GLB button exports the design and skeleton. Use **Download VRM** for the humanoid, expressions, contacts and spring chains. The scene's temporary preview poses are never baked into a download. VRM springs approximate fabric movement. For cloth surface self-contact, use the [separate offline baker](../packages/secondary-motion/README.md).
+
+## Inspect an existing rig
+
+Open a self-contained VRM 1.0 file up to 96 MiB. It needs one embedded buffer and embedded images. The **Local** slot replaces the last local import. All other variants retain their settings. The original credits and permissions stay in the VRM. **Natural** with the original style returns the original bytes. The separate GLB strips humanoid, spring and node-constraint metadata and retains the source mesh, skin and any existing clips.
+
+1. Choose **Physics → Test motion**. Hips, torso and head move together. The preview integrates springs at 60 Hz and bounds catch-up work after dropped frames. Dragging or zooming the camera does not drive the joints.
+2. Select a detail button to frame the hair, hood, drawstrings or skirt. Skirt rigs offer an additional short-step test with a 0.18 radian thigh swing. A separately named rear hair mesh can be hidden when inspecting the hood. This affects only rendering. The springs, colliders and exports remain intact.
+3. Compare **Off** and **Natural**. On an authored rig, 100 retains a region's own coefficients. Reducing it adds damping and stiffness, and scales down gravity. Zero removes only that region's spring chains. Global stiffness, drag and gravity fine-tune the remaining chains. For a fresh neutral rig, the original settings are 50, 50 and 40 respectively. A gravity setting above 40 can introduce gravity even on initially weightless springs.
+4. **Save JSON** stores region strengths by function, never by file path. Reopen on the same base rig to restore them. Import profiles for generating new weights are only available on Ara exports. Existing rigs keep their original skinning, collision groups and joint assignments.
+
+Region controls follow spring and root names, including Hair, Bang, Tail, Hood, Drawstring, Cord, Skirt, Hem, Cape, Gem, Bow and common left/right suffixes. Unrecognized names appear together under **Other**. A rig without springs stays rigid. Use [Atelier](atelier-avatar.md) for a reproducible example, or [measure the response](avatar-motion.md) of your own files.
 
 ## Local tracker
 
@@ -39,6 +50,22 @@ npm run avatar:demo
 ```
 
 Open `out/avatars/Ver.html`. It includes two real GLBs, the Spanish editor and a dedicated worker. Both variants work without a network connection. To add camera support, run `npm run avatar:camera` and then `npm run avatar:demo -- --camera`. Keep `avatar-camera.js` beside the HTML. Check the distribution terms of the camera model, the character assets and the code licenses before sharing. Some browsers restrict cameras on local file URLs.
+
+To bundle additional VRMs, keep a local JSON manifest outside the repository. Paths resolve relative to the manifest. Use an optional [style profile](avatar-style.md) for models that use vertex colours on named meshes.
+
+```json
+[
+  { "label": "Atelier", "path": "out/atelier-avatar/Aster.vrm" },
+  { "label": "Guest", "path": "models/guest.vrm",
+    "styleProfile": { "hair": ["Fringe", "Hair_Back"], "iris": ["Iris"], "outfit": ["Sweater"] } }
+]
+```
+
+```sh
+AVATAR_MANIFEST=local-avatars.json OUTPUT_DIR=out/avatars npm run avatar:demo
+```
+
+The generated HTML embeds the actual models along with the two Dawn exports. Keep it private when your models are private.
 
 For browser integration tests, set `CHROME` if necessary, then run the following.
 
