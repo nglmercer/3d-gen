@@ -29,6 +29,9 @@ for (const [i, mark] of marks.entries()) {
   const weights = skin.w.slice(4*i, 4*i + 4);
   assert.ok(weights.every(w => w >= 0 && w <= 1));
   assert.ok(Math.abs(weights.reduce((a,b) => a+b, 0) - 1) < 1e-6);
+  for (const [slot, weight] of weights.entries()) {
+    if (!weight) assert.equal(skin.j[4*i + slot], 0, 'Unused channels must point to joint zero');
+  }
   const bone = skin.j[4*i + weights.indexOf(1)];
   if (!mark) assert.equal(bone, 0);
   if (mark === SLEEVE.cuff) assert.equal(names[bone], side + 'ForeArm');
