@@ -40,7 +40,7 @@ export function sidebar(ctx: Ctx): void {
     ),
     section('Skin & eyes', true,
       selectRow(ctx, 'Head style', [['human', 'Human'], ['anime', 'Anime']], () => p().headStyle ?? 'human', (v) => store.replaceAll({ ...p(), headStyle: v as HumanParams['headStyle'] })),
-      ...forHead('anime', el('div', { className: 'hint', textContent: 'Adjust the features under Anime face. Change the bob colour and jewellery under Hair. Switch back to Human to restore the other settings.' })),
+      ...forHead('anime', el('div', { className: 'hint', textContent: 'Adjust features under Anime face. Choose a cut, colour and jewellery under Hair. Switch back to Human for your previous hairstyle.' })),
       ...human(picker(ctx, cat.skins, 'skin', [{ id: 'auto', name: 'Auto', src: thumb('picker-thumbs/skin-auto.png') }])), color(ctx, 'Skin tint', 'skinTint'),
       ...human(macro(ctx, 'Makeup', 'makeup'),
       selectRow(ctx, 'Lipstick', LIPSTICKS.map((l) => [l, LIPSTICK_LABELS[l]]), () => ctx.store.params.lipstick, (v) => ctx.store.set({ lipstick: v as Lipstick })),
@@ -111,5 +111,9 @@ export function sidebar(ctx: Ctx): void {
   detail.addEventListener('change', () => store.set({ detail: detail.value as HumanParams['detail'] }));
   store.on('sync', () => (detail.value = p().detail));
   detail.value = p().detail;
-  controls.append(section('Output', true, el('div', { className: 'ctl wide' }, el('span', { textContent: 'Detail' }), detail), reset));
+  controls.append(section('Output', true,
+    el('div', { className: 'ctl wide' }, el('span', { textContent: 'Detail' }), detail),
+    el('div', { className: 'hint', textContent: 'Triangle estimates cover the body only. The viewer shows the total.' }),
+    reset,
+  ));
 }
