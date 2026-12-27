@@ -156,13 +156,24 @@ export function exportGLB(
   if (skinned && rig) {
     const B = rig.bones;
     const first = 2;
+    // The closed hem solves trigonometric constraints. Different CPU math
+    // libraries can disagree in the last digits, even between two builds
+    // of the same JS runtime. Keep sub-picometre noise out of the manifest
+    // and float32 tracks without changing existing rigs or timing.
+    const stable = (values: number[]) => rig.hem ? values.map(x => Math.round(x * 1e12) / 1e12) : values;
+    const clean = (data: Float32Array) => {
+      if (rig.hem) {
+        for (let k = 0; k < data.length; k++) if (Math.abs(data[k]) < 1e-12) data[k] = 0;
+      }
+      return data;
+    };
     const roots = B.map((b, i) => (b.parent < 0 ? first + i : -1)).filter((i) => i >= 0);
     nodes.push({ name: 'Armature', children: roots });
     sceneNodes.push(1);
     B.forEach((b, i) => {
       const { t, R } = localTransform(B, i);
       const children = B.map((c, k) => (c.parent === i ? first + k : -1)).filter((k) => k >= 0);
-      nodes.push({ name: b.name, translation: t, rotation: quatOf(R), ...(children.length ? { children } : {}) });
+      nodes.push({ name: b.name, translation: stable(t), rotation: stable(quatOf(R)), ...(children.length ? { children } : {}) });
     });
     const ibm = new Float32Array(B.length * 16);
     B.forEach((b, i) => {
@@ -170,7 +181,7 @@ export function exportGLB(
       const t = mulMV(Rt, b.head).map((x) => -x);
       ibm.set([Rt[0], Rt[1], Rt[2], 0, Rt[3], Rt[4], Rt[5], 0, Rt[6], Rt[7], Rt[8], 0, t[0], t[1], t[2], 1], i * 16);
     });
-    accessors.push({ bufferView: addView(bytes(ibm)), componentType: FLOAT, count: B.length, type: 'MAT4' });
+    accessors.push({ bufferView: addView(bytes(clean(ibm))), componentType: FLOAT, count: B.length, type: 'MAT4' });
     skins = [{ name: 'Armature', joints: B.map((_, i) => first + i), inverseBindMatrices: accessors.length - 1, skeleton: roots.length===1?roots[0]:1 }];
 
     // Animations: one glTF animation per clip, rotation channels per bone + root translation.
@@ -182,13 +193,13 @@ export function exportGLB(
       B.forEach((_, i) => {
         const q = new Float32Array(c.frames.length * 4);
         c.frames.forEach((f, k) => q.set(f.rot[i], k * 4));
-        accessors.push({ bufferView: addView(bytes(q)), componentType: FLOAT, count: c.frames.length, type: 'VEC4' });
+        accessors.push({ bufferView: addView(bytes(clean(q))), componentType: FLOAT, count: c.frames.length, type: 'VEC4' });
         samplers.push({ input, output: accessors.length - 1, interpolation: 'LINEAR' });
         channels.push({ sampler: samplers.length - 1, target: { node: first + i, path: 'rotation' } });
         if (B[i].parent < 0) {
           const t = new Float32Array(c.frames.length * 3);
           c.frames.forEach((f, k) => t.set(f.rootPos.get(i)!, k * 3));
-          accessors.push({ bufferView: addView(bytes(t)), componentType: FLOAT, count: c.frames.length, type: 'VEC3' });
+          accessors.push({ bufferView: addView(bytes(clean(t))), componentType: FLOAT, count: c.frames.length, type: 'VEC3' });
           samplers.push({ input, output: accessors.length - 1, interpolation: 'LINEAR' });
           channels.push({ sampler: samplers.length - 1, target: { node: first + i, path: 'translation' } });
         }
