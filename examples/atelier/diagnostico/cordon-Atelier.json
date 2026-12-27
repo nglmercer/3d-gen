@@ -1,0 +1,7069 @@
+{
+  "archivo": "Atelier.glb",
+  "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+  "superficies": [
+    82,
+    105
+  ],
+  "paneles": [
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155
+  ],
+  "poses": [
+    {
+      "clip": "Reference",
+      "cuadro": 0.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 0.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 1.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 2.0,
+      "pares": {
+        "82-106": 301,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 3.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 4.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 5.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 6.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 20,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 7.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 8.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 9.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 10.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 11.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 12.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 13.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 14.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 15.0,
+      "pares": {
+        "82-106": 297,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 16.0,
+      "pares": {
+        "82-106": 297,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 17.0,
+      "pares": {
+        "82-106": 297,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 18.0,
+      "pares": {
+        "82-106": 297,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 19.0,
+      "pares": {
+        "82-106": 298,
+        "82-107": 6,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 18,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 20.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 21.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Run",
+      "cuadro": 22.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 7,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 27,
+        "82-114": 19,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 0.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 1.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 2.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 3.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 4.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 5.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 6.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 7.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 8.0,
+      "pares": {
+        "82-106": 303,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 9.0,
+      "pares": {
+        "82-106": 301,
+        "82-107": 3,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 10.0,
+      "pares": {
+        "82-106": 300,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 18,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 11.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 12.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 13.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 20,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 14.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 15.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 16.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 17.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 18.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 19.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 22,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 20.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 20,
+        "82-111": 309,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 21.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 26,
+        "82-109": 19,
+        "82-110": 20,
+        "82-111": 309,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 22.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 26,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 309,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 23.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 26,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 309,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 24.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 26,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 308,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 25.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 26,
+        "82-109": 18,
+        "82-110": 18,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 91
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 26.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 18,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 27.0,
+      "pares": {
+        "82-106": 300,
+        "82-107": 2,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 28.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 22,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 29.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 30.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 31.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 32.0,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Walk",
+      "cuadro": 32.25,
+      "pares": {
+        "82-106": 302,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 16,
+        "82-111": 306,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 0.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 1.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 2.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 3.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 4.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 5.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 6.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 7.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 8.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 9.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 10.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 11.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 12.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 13.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 14.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 15.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 16.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 17.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 18.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 19.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 20.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 21.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 22.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 23.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 24.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 25.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 26.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 27.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 28.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 29.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 30.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 31.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 32.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 33.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 34.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 35.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 36.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 37.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 38.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 39.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 40.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 41.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 42.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 43.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 44.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 45.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 46.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 47.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 48.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 49.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 50.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 51.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 52.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 53.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 54.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 55.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 56.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 57.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 58.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 59.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 60.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 61.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 62.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 63.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 64.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 65.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 66.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 67.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 68.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 69.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 70.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 71.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 72.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 73.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 74.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 75.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 76.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 77.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 78.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 79.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 80.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 81.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 82.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 83.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 84.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 3,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 85.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 86.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 87.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 88.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 89.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 90.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 91.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 92.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 93.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 94.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 95.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Idle",
+      "cuadro": 96.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 0.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 1.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 2.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 3.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 4.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 5.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 6.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 7.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 8.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 9.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 10.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 11.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 12.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 13.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 14.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 15.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 16.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 17.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 18.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 19.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 20.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 21.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 22.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 23.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 24.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 25.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 26.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 27.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 28.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 29.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 30.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 31.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 32.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 33.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 34.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 35.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 36.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 37.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 38.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 39.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 40.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 41.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 42.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 43.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 44.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 45.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 46.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 47.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    },
+    {
+      "clip": "Wave",
+      "cuadro": 48.0,
+      "pares": {
+        "82-106": 299,
+        "82-107": 2,
+        "82-108": 24,
+        "82-109": 18,
+        "82-110": 20,
+        "82-111": 307,
+        "82-113": 25,
+        "82-114": 20,
+        "82-115": 18,
+        "82-145": 89
+      },
+      "autocruces": {
+        "82": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        },
+        "105": {
+          "pares": 0,
+          "sin_vertice_comun": 0,
+          "frente_vuelta": 0,
+          "vuelta_vuelta": 0,
+          "frente_frente": 0,
+          "frente_distante": 0
+        }
+      }
+    }
+  ],
+  "base": {
+    "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4",
+    "vertices_modificados": 40948
+  },
+  "maximos": {
+    "82-106": 303,
+    "82-107": 7,
+    "82-108": 26,
+    "82-109": 19,
+    "82-110": 22,
+    "82-111": 309,
+    "82-112": 0,
+    "82-113": 27,
+    "82-114": 20,
+    "82-115": 18,
+    "82-116": 0,
+    "82-117": 0,
+    "82-118": 0,
+    "82-119": 0,
+    "82-120": 0,
+    "82-121": 0,
+    "82-122": 0,
+    "82-123": 0,
+    "82-124": 0,
+    "82-125": 0,
+    "82-126": 0,
+    "82-127": 0,
+    "82-128": 0,
+    "82-129": 0,
+    "82-130": 0,
+    "82-131": 0,
+    "82-132": 0,
+    "82-145": 91,
+    "82-146": 0,
+    "82-147": 0,
+    "82-148": 0,
+    "82-149": 0,
+    "82-150": 0,
+    "82-151": 0,
+    "82-152": 0,
+    "82-153": 0,
+    "82-154": 0,
+    "82-155": 0,
+    "105-106": 0,
+    "105-107": 0,
+    "105-108": 0,
+    "105-109": 0,
+    "105-110": 0,
+    "105-111": 0,
+    "105-112": 0,
+    "105-113": 0,
+    "105-114": 0,
+    "105-115": 0,
+    "105-116": 0,
+    "105-117": 0,
+    "105-118": 0,
+    "105-119": 0,
+    "105-120": 0,
+    "105-121": 0,
+    "105-122": 0,
+    "105-123": 0,
+    "105-124": 0,
+    "105-125": 0,
+    "105-126": 0,
+    "105-127": 0,
+    "105-128": 0,
+    "105-129": 0,
+    "105-130": 0,
+    "105-131": 0,
+    "105-132": 0,
+    "105-145": 0,
+    "105-146": 0,
+    "105-147": 0,
+    "105-148": 0,
+    "105-149": 0,
+    "105-150": 0,
+    "105-151": 0,
+    "105-152": 0,
+    "105-153": 0,
+    "105-154": 0,
+    "105-155": 0,
+    "82-105": 0
+  }
+}

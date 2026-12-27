@@ -33,3 +33,6 @@ for actor in Atelier Lirio; do
   check_blender capas "${flags[@]}"
   node "$here/src/control.mjs" "--${actor,,}"
 done
+# Aislar la respuesta del motor con la caché de posiciones de ambos cuerpos.
+python3 -B "$here/diagnostico/empuje.py" > "$here/diagnostico/empuje.json.tmp"
+mv "$here/diagnostico/empuje.json.tmp" "$here/diagnostico/empuje.json"

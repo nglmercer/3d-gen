@@ -21,9 +21,17 @@ PANELS = {
     "facing": [36, 44],
     "sleeve": [157, 158, 159, 163, 164, 165],
     "bodice": [0],
+    # Colas con sus dos filetes. Las alas se cosen al nudo y el engaste al
+    # cuello. Revisar el paño libre contra levita, pechera, botones y capa.
+    "bib": list(range(1, 34)),
+    "tailA": [65, 66],
+    "tailB": [71, 72],
+    "wings": [67, 68, 69, 70, 73, 74, 75, 76],
 }
 TESTS = [("cape", "sleeve"), ("braid", "sleeve"), ("facing", "sleeve"),
-         ("cape", "facing"), ("cape", "bodice")]
+         ("cape", "facing"), ("cape", "bodice"), ("tailA", "tailB")]
+TESTS.extend((part, layer) for part in ("tailA", "tailB", "wings")
+             for layer in ("bodice", "bib", "cape", "braid", "facing"))
 
 
 def assembly(model):
@@ -94,5 +102,5 @@ if __name__ == "__main__":
     if not quick and not paths:
         (HERE/"capa.json").write_text(json.dumps(results, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
         for name, report in results.items():
-            for key in ("cape_sleeve", "braid_sleeve", "facing_sleeve", "cape_facing", "cape_bodice"):
-                assert report["peak_pairs"][key] == 0, (name, key, report["peak_pairs"][key])
+            for key, pairs in report["peak_pairs"].items():
+                assert pairs == 0, (name, key, pairs)

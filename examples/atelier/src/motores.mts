@@ -11,12 +11,16 @@ import { nodeLibrary } from '../../../scripts/node-assets';
 import { vestir, personaje, checks, controlFile } from './cuerpo.mts';
 import { SkirtLegs } from '../../../src/three/skirt-legs';
 
+const args = process.argv.slice(2);
+const base = args.includes('--control');
+const quick = args.includes('--rapido');
+assert(new Set(args).size === args.length && args.every(arg => ['--control', '--capas', '--rapido', '--lirio'].includes(arg))
+  && !(base && args.includes('--capas')), 'Uso: motores.mts [--control | --capas] [--lirio] [--rapido]');
 const here = resolve(import.meta.dirname, '..');
 const require = createRequire(resolve('package.json'));
 const three = await import(pathToFileURL(resolve(dirname(require.resolve('three')), 'three.module.js')).href);
 const { GLTFLoader } = await import(pathToFileURL(require.resolve('three/addons/loaders/GLTFLoader.js')).href);
 const load = (name: string) => readFile(resolve(here, name), 'utf8');
-const base = process.argv.includes('--control');
 const label = base ? 'antes' : 'despues';
 const lib = await nodeLibrary();
 const ch = await vestir(lib, await load('pack/Aster.ara-pack.json'), await load('modelo/' + personaje + '.params.json'), base);
@@ -52,9 +56,10 @@ assert(edges.size > 5000);
 for (const i of indices)
   for (let d = 0; d < 3; d++) assert(Math.abs(pos.array[i * 3 + d] - ch.mesh.positions[i * 3 + d]) < 1e-6);
 const skeleton = new three.AnimationMixer(model.scene);
-const layers = !base && process.argv.includes('--capas') ? await sampleLayers(resolve(here, checks), three, ch, model.scene, mesh, legs) : undefined;
+const layers = args.includes('--capas')
+  ? await sampleLayers(resolve(here, checks, quick ? 'capas-rapido' : 'capas'), three, ch, model.scene, mesh, legs)
+  : undefined;
 const rows = [];
-const quick = process.argv.includes('--rapido');
 for (const name of layers ? ['Run', 'Walk', 'Idle', 'Wave', 'Reference'] : ['Run', 'Walk']) {
   const anim = model.animations.find((a: any) => a.name === name);
   assert(anim);

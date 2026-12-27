@@ -154,6 +154,7 @@ if (( superficies )); then
     json "faldones-$body.json" python3 -B "$G/faldones.py" "$file" "${frames[@]}" --validar --json
     if (( ! rapido )); then json "inercia-$body.json" python3 -B "$G/inercia.py" "$file"; fi
   done
+  if (( ! rapido )); then run node --import tsx "$G/comprobar-inercia.mjs"; fi
 fi
 
 if (( mangas )); then

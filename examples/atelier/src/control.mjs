@@ -2,15 +2,19 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { controlSkin } from './pareja.mjs'
 import assert from 'node:assert/strict'
 
+// El resumen importa este módulo para comprobar siempre los dos cuerpos.
+const args = import.meta.url === pathToFileURL(process.argv[1] ?? '').href ? process.argv.slice(2) : []
+assert(args.length === 0 || (args.length === 1 && ['--atelier','--lirio'].includes(args[0])),
+  'Uso: node control.mjs [--atelier | --lirio]')
 const root = resolve(import.meta.dirname, '..')
 const file = name => readFile(resolve(root, name))
 const configs = [['Atelier','Control','comprobaciones'], ['Lirio','Control-Lirio','comprobaciones/lirio']]
 for (const [key, control, path] of configs) {
-  if (process.argv.includes('--lirio') && key !== 'Lirio') continue
-  if (process.argv.includes('--atelier') && key !== 'Atelier') continue
+  if (args.length && args[0] !== '--' + key.toLowerCase()) continue
   const base = await file('comprobaciones/' + control + '.glb')
   const model = await file('modelo/' + key + '.glb')
   controlSkin(base, model)
@@ -27,7 +31,8 @@ for (const [key, control, path] of configs) {
     assert.equal(three.sha256, blender.sha256, 'Rebuild Three '+key+' '+suffix)
     assert.equal(three.edges, blender.edges)
     assert(three.edges > 25000)
-    assert(Math.abs(three.limit - blender.limit) < 1e-6)
+    assert.equal(three.limit, blender.limit, key+' rest band')
+    assert(blender.rest_import_max_m < 1e-6, key+' glTF corner mapping')
     assert.equal(blender.rows.length, 203)
     assert.equal(three.rows.length, 57)
     for (const [clip, total] of Object.entries({Idle:97, Walk:33, Run:23, Wave:49})) {
@@ -50,12 +55,18 @@ for (const [key, control, path] of configs) {
     const sample = report => report.three.find(r => r.clip === 'Run' && r.frame === frame)
     const a = sample(original), b = sample(fixed)
     console.log(key, a.time + 's', a.glb.stretch_max, '→', b.glb.stretch_max, 'Ara', a.araCPU.stretch_max, '→', b.araCPU.stretch_max)
-    assert(b.glb.stretch_max < a.glb.stretch_max * .15)
-    assert(b.araCPU.stretch_max < 2.5)
+    // Ambos usan ya el nuevo ajuste del patrón a la cadera. El control
+    // anterior partía de dos mitades separadas (26–42×). Comparar con esa
+    // proporción premiaría empeorar el control. Exigir también cotas físicas.
+    const raw = original.blender.find(r => r.clip === 'Run' && r.frame === frame)
+    assert(raw.outer_pairs + raw.lining_pairs > 0, key + ' control must reproduce the leg contact')
+    assert(b.glb.stretch_max < a.glb.stretch_max, key + ' stretch vs same fitted pattern')
+    assert(b.araCPU.stretch_max < 2 && b.araCPU.extra_vertical_mm < 15, key + ' adjusted hem')
+    assert(b.correction_max_mm < a.correction_max_mm, key + ' runtime compensation')
   }
   for (const r of fixed.blender) {
     const pose = key + ' ' + r.clip + '@' + r.frame
-    assert(r.stretch_max < 2.5 && r.extra_vertical_mm < 45, pose + ' hem distortion')
+    assert(r.stretch_max < 2 && r.extra_vertical_mm < 15, pose + ' hem distortion')
     assert.equal(r.outer_pairs + r.lining_pairs + r.cloth_lining_pairs + r.glove_pairs, 0, pose + ' contact')
     assert(r.gap_min_mm > 0.2)
   }
@@ -66,11 +77,17 @@ for (const [key, control, path] of configs) {
   const samples = new Set(layers.rows.map(r => r.clip + '@' + r.frame))
   assert.equal(samples.size, 219)
   for (const r of fixed.blender) assert(samples.has(r.clip + '@' + r.frame))
-  for (const f of [11.5, 12.5, 20.5, 21.5]) assert(samples.has('Run@' + f))
+  for (const f of [10.5, 11.5, 12.5, 13.5, 19.5, 20.5, 21.5]) assert(samples.has('Run@' + f))
+  for (const f of [7.5, 8.5, 9.5, 10.5, 23.5, 24.5, 25.5, 26.5]) assert(samples.has('Walk@' + f))
   assert(samples.has('Reference@0'))
   for (const {clip,frame,adjusted,glb} of layers.rows) {
     for (const result of [adjusted,glb]) {
       assert.equal(result.lining_points, 2376)
+      assert(result.cord_points > 4800 && result.cord_min_mm > 0.2, key + ' ' + clip + '@' + frame + ' cord gap')
+      for (const k of ['cloth_self', 'lining_self', 'cord_cloth', 'cord_lining', 'cord_glove', 'embroidery_cloth',
+        'embroidery_lining', 'cloth_lining', 'cloth_stocking', 'lining_stocking', 'cloth_glove', 'lining_glove'])
+        assert.equal(result[k+'_pairs'], 0, key + ' ' + clip + '@' + frame + ' ' + k)
+      assert.equal(result.under_0_2mm, 0)
       assert(result.signed_radial_min_mm > 0.2 && result.min_mm > 0.2)
       for (const [k,v] of Object.entries(result))
         if (k.endsWith('_pairs')) assert.equal(v, 0, key + ' ' + clip + '@' + frame + ' ' + k)

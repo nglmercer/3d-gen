@@ -1,38 +1,38 @@
 {
-  "pack": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+  "pack": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
   "reference": "fbf0086ac100a34c7eace1eac15dc1360a4d30fe03d5015f4dbf646be2a80b88",
   "overlap": {
     "frente": {
-      "head": 0.82532,
-      "jacket": 0.89469,
-      "skirtAndArms": 0.85971,
-      "legs": 0.90058,
-      "boots": 0.85657,
-      "full": 0.87213
+      "head": 0.84119,
+      "jacket": 0.89181,
+      "skirtAndArms": 0.8737,
+      "legs": 0.90276,
+      "boots": 0.86232,
+      "full": 0.87971
     },
     "tresCuartos": {
-      "head": 0.8229,
-      "jacket": 0.8266,
-      "skirtAndArms": 0.88802,
-      "legs": 0.87122,
-      "boots": 0.75382,
-      "full": 0.85176
+      "head": 0.82313,
+      "jacket": 0.82524,
+      "skirtAndArms": 0.88486,
+      "legs": 0.86974,
+      "boots": 0.75991,
+      "full": 0.85071
     },
     "perfil": {
-      "head": 0.79976,
-      "jacket": 0.83826,
-      "skirtAndArms": 0.90064,
+      "head": 0.7965,
+      "jacket": 0.84132,
+      "skirtAndArms": 0.90364,
       "legs": 0.87054,
-      "boots": 0.79925,
-      "full": 0.85438
+      "boots": 0.79717,
+      "full": 0.8549
     },
     "espalda": {
-      "head": 0.83597,
-      "jacket": 0.88618,
-      "skirtAndArms": 0.83689,
-      "legs": 0.91385,
-      "boots": 0.84013,
-      "full": 0.86487
+      "head": 0.84688,
+      "jacket": 0.88048,
+      "skirtAndArms": 0.85414,
+      "legs": 0.91353,
+      "boots": 0.83503,
+      "full": 0.87124
     }
   },
   "beforeFit": [
@@ -40,25 +40,25 @@
       "shell": "02",
       "lining": "02",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "02",
       "lining": "13",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "13",
       "lining": "02",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "13",
       "lining": "13",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     }
   ],
   "painting": {
@@ -87,23 +87,23 @@
       "max": 161
     },
     "flatColourDelta": {
-      "pixels": 113175,
+      "pixels": 105748,
       "p95": 2
     }
   },
   "models": {
     "Atelier": {
       "release": {
-        "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
-        "bytes": 19253484,
+        "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+        "bytes": 19240812,
         "warnings": 2,
         "codes": [
           "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
         ]
       },
       "control": {
-        "sha256": "07d71c0b28b35940dca07915de50a0e711c3c6e178765bd03c128e5fedcbe17f",
-        "bytes": 19253484,
+        "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4",
+        "bytes": 19240812,
         "warnings": 2,
         "codes": [
           "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
@@ -113,64 +113,174 @@
         {
           "clip": "Run",
           "frame": 12,
-          "intersectingPairs": 806
+          "intersectingPairs": 530
         },
         {
           "clip": "Run",
           "frame": 21,
-          "intersectingPairs": 122
+          "intersectingPairs": 84
         }
       ],
       "blender": {
         "samples": 203,
-        "edges": 34890,
+        "edges": 34756,
         "initialCrossed": 57,
         "finalCrossed": 0,
-        "maxStretch": 1.664,
+        "maxStretch": 1.732,
         "peaks": [
           {
             "time": 0.4,
-            "stretchBefore": 33.425,
-            "stretchAfter": 1.656,
-            "verticalBeforeMm": 133.23,
-            "verticalAfterMm": 11.36,
-            "ara": 1.656
+            "stretchBefore": 4.063,
+            "stretchAfter": 1.707,
+            "verticalBeforeMm": 7.64,
+            "verticalAfterMm": 10.46,
+            "ara": 1.707
           },
           {
             "time": 0.7,
-            "stretchBefore": 26.171,
-            "stretchAfter": 1.579,
-            "verticalBeforeMm": 116.4,
-            "verticalAfterMm": 10.98,
-            "ara": 1.579
+            "stretchBefore": 2.557,
+            "stretchAfter": 1.699,
+            "verticalBeforeMm": 8.22,
+            "verticalAfterMm": 10.26,
+            "ara": 1.699
           }
         ]
       },
       "three": {
         "version": "186",
         "samples": 57,
-        "maxCorrectionMm": 17.57
+        "maxCorrectionMm": 9.74
       },
       "layers": {
         "glb": {
           "samples": 219,
           "crossed": 0,
-          "gapMm": 3.456,
-          "radialMm": 8.696,
-          "nearestStockingMm": 3.414
+          "gapMm": 6.085,
+          "radialMm": 10.021,
+          "nearestStockingMm": 2.46,
+          "cordGapMm": 2.57
         },
         "adjusted": {
           "samples": 219,
           "crossed": 0,
-          "gapMm": 2.753,
-          "radialMm": 8.699,
-          "nearestStockingMm": 3.561
+          "gapMm": 6.085,
+          "radialMm": 10.02,
+          "nearestStockingMm": 3.582,
+          "cordGapMm": 2.57
+        }
+      },
+      "pushStudy": [
+        {
+          "clip": "Run",
+          "frame": 12,
+          "maxFullErrorMm": 0.0003605,
+          "maxOffsetMm": 7.4036,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 0,
+            "100": 351
+          }
+        },
+        {
+          "clip": "Run",
+          "frame": 21,
+          "maxFullErrorMm": 0.0003604,
+          "maxOffsetMm": 3.8091,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 20,
+            "100": 250
+          }
+        },
+        {
+          "clip": "Walk",
+          "frame": 0,
+          "maxOffsetMm": 5.6806,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 16,
+            "100": 817
+          }
+        },
+        {
+          "clip": "Walk",
+          "frame": 32.25,
+          "maxOffsetMm": 5.6805,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 16,
+            "100": 817
+          }
+        }
+      ],
+      "details": {
+        "samples": 204,
+        "flapGapMm": [
+          0.44898,
+          1.39932
+        ],
+        "maxSelfCrossings": 0,
+        "maxFreeCordCrossings": 0,
+        "maxFreeFlapCrossings": 0,
+        "motion": {
+          "Walk": {
+            "returnDelayMs": 38.762643,
+            "frames": [
+              9,
+              24
+            ],
+            "contacts": {
+              "original": [
+                0,
+                0
+              ],
+              "instant": [
+                0,
+                0
+              ],
+              "fixed": [
+                663,
+                1169
+              ]
+            },
+            "maxInstantShiftMm": 21.47909
+          },
+          "Run": {
+            "returnDelayMs": 39.823052,
+            "frames": [
+              12,
+              21
+            ],
+            "contacts": {
+              "original": [
+                0,
+                0
+              ],
+              "instant": [
+                0,
+                0
+              ],
+              "fixed": [
+                986,
+                563
+              ]
+            },
+            "maxInstantShiftMm": 21.545386
+          }
         }
       },
       "shoulders": {
         "samples": 205,
         "coverageRays": 252784,
-        "exposedBefore": 3721,
+        "exposedBefore": 5606,
         "exposedAfter": 0,
         "elbowBeforePct": 74.324,
         "elbowAfterPct": 93.5871,
@@ -179,16 +289,16 @@
     },
     "Lirio": {
       "release": {
-        "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890",
-        "bytes": 16900988,
+        "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae",
+        "bytes": 16903720,
         "warnings": 2,
         "codes": [
           "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
         ]
       },
       "control": {
-        "sha256": "9c384053eb8ec2c2d961f8961b77c1140dda6111e4abff0665396ac7757bc970",
-        "bytes": 16900988,
+        "sha256": "0f823a8513363db64c9b627b28dfe9f9fbc15fd0de074d1bc0072fc72dc149a5",
+        "bytes": 16903720,
         "warnings": 2,
         "codes": [
           "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
@@ -198,64 +308,174 @@
         {
           "clip": "Run",
           "frame": 12,
-          "intersectingPairs": 644
+          "intersectingPairs": 526
         },
         {
           "clip": "Run",
           "frame": 21,
-          "intersectingPairs": 74
+          "intersectingPairs": 118
         }
       ],
       "blender": {
         "samples": 203,
-        "edges": 34682,
+        "edges": 35087,
         "initialCrossed": 57,
         "finalCrossed": 0,
-        "maxStretch": 1.657,
+        "maxStretch": 1.738,
         "peaks": [
           {
             "time": 0.4,
-            "stretchBefore": 42.119,
-            "stretchAfter": 1.646,
-            "verticalBeforeMm": 136.65,
-            "verticalAfterMm": 11.31,
-            "ara": 1.646
+            "stretchBefore": 3.625,
+            "stretchAfter": 1.715,
+            "verticalBeforeMm": 7.08,
+            "verticalAfterMm": 10.39,
+            "ara": 1.715
           },
           {
             "time": 0.7,
-            "stretchBefore": 31.466,
-            "stretchAfter": 1.588,
-            "verticalBeforeMm": 116.24,
-            "verticalAfterMm": 10.76,
-            "ara": 1.588
+            "stretchBefore": 2.284,
+            "stretchAfter": 1.704,
+            "verticalBeforeMm": 8.05,
+            "verticalAfterMm": 10.32,
+            "ara": 1.704
           }
         ]
       },
       "three": {
         "version": "186",
         "samples": 57,
-        "maxCorrectionMm": 14.97
+        "maxCorrectionMm": 10.21
       },
       "layers": {
         "glb": {
           "samples": 219,
           "crossed": 0,
-          "gapMm": 3.152,
-          "radialMm": 8.914,
-          "nearestStockingMm": 3.988
+          "gapMm": 6.059,
+          "radialMm": 10.776,
+          "nearestStockingMm": 4.088,
+          "cordGapMm": 0.836
         },
         "adjusted": {
           "samples": 219,
           "crossed": 0,
-          "gapMm": 2.691,
-          "radialMm": 8.918,
-          "nearestStockingMm": 3.988
+          "gapMm": 5.731,
+          "radialMm": 10.776,
+          "nearestStockingMm": 4.088,
+          "cordGapMm": 0.836
+        }
+      },
+      "pushStudy": [
+        {
+          "clip": "Run",
+          "frame": 12,
+          "maxFullErrorMm": 0.0003583,
+          "maxOffsetMm": 7.7256,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 0,
+            "100": 317
+          }
+        },
+        {
+          "clip": "Run",
+          "frame": 21,
+          "maxFullErrorMm": 0.0002,
+          "maxOffsetMm": 3.8744,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 0,
+            "75": 24,
+            "100": 277
+          }
+        },
+        {
+          "clip": "Walk",
+          "frame": 0,
+          "maxOffsetMm": 5.8295,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 4,
+            "75": 16,
+            "100": 732
+          }
+        },
+        {
+          "clip": "Walk",
+          "frame": 32.25,
+          "maxOffsetMm": 5.8295,
+          "selfPairsByPushPercent": {
+            "0": 0,
+            "25": 0,
+            "50": 4,
+            "75": 16,
+            "100": 727
+          }
+        }
+      ],
+      "details": {
+        "samples": 204,
+        "flapGapMm": [
+          0.34073,
+          1.32393
+        ],
+        "maxSelfCrossings": 0,
+        "maxFreeCordCrossings": 0,
+        "maxFreeFlapCrossings": 0,
+        "motion": {
+          "Walk": {
+            "returnDelayMs": 38.675714,
+            "frames": [
+              9,
+              24
+            ],
+            "contacts": {
+              "original": [
+                0,
+                0
+              ],
+              "instant": [
+                0,
+                0
+              ],
+              "fixed": [
+                579,
+                944
+              ]
+            },
+            "maxInstantShiftMm": 21.865059
+          },
+          "Run": {
+            "returnDelayMs": 39.822212,
+            "frames": [
+              12,
+              21
+            ],
+            "contacts": {
+              "original": [
+                0,
+                0
+              ],
+              "instant": [
+                0,
+                0
+              ],
+              "fixed": [
+                950,
+                550
+              ]
+            },
+            "maxInstantShiftMm": 21.747502
+          }
         }
       },
       "shoulders": {
         "samples": 205,
         "coverageRays": 252784,
-        "exposedBefore": 5492,
+        "exposedBefore": 7496,
         "exposedAfter": 0,
         "elbowBeforePct": 74.5805,
         "elbowAfterPct": 94.2065,

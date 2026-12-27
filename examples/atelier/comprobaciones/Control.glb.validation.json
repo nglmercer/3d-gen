@@ -2,7 +2,7 @@
   "uri": "Control.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-27T01:00:21.155Z",
+  "validatedAt": "2026-12-27T03:02:35.703Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 2,
@@ -35,7 +35,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 19111820
+        "byteLength": 19102808
       },
       {
         "pointer": "/images/0",
@@ -136,11 +136,11 @@
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 7,
-    "totalVertexCount": 1332562,
-    "totalTriangleCount": 354966,
+    "totalVertexCount": 1332926,
+    "totalTriangleCount": 355030,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 5
   },
-  "sha256": "07d71c0b28b35940dca07915de50a0e711c3c6e178765bd03c128e5fedcbe17f"
+  "sha256": "7679ea205d50de6e96bd4cb4b44ca363de23ecb08063c133e422e69eac8346c4"
 }

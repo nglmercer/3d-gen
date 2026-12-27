@@ -2,7 +2,7 @@
   "uri": "Lirio.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-27T01:00:05.156Z",
+  "validatedAt": "2026-12-27T03:02:33.783Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 2,
@@ -35,7 +35,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 16759696
+        "byteLength": 16766024
       },
       {
         "pointer": "/images/0",
@@ -136,11 +136,11 @@
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 7,
-    "totalVertexCount": 1120602,
-    "totalTriangleCount": 304878,
+    "totalVertexCount": 1120833,
+    "totalTriangleCount": 304942,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 5
   },
-  "sha256": "4e29b309bf5e6fa844c718cf6758eb50864721a2cfa1ada79891adb7735cb890"
+  "sha256": "2966bf128659e67afe900857332b6173e8fc666905db003b6bbaf776681a43ae"
 }

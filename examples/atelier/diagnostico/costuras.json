@@ -1,5 +1,5 @@
 {
-  "source": "e89a0bdbd73070e26b409f461190bc33cbdc7457c527030a068d0f97c5ce7b20",
+  "source": "48ab46ece7aa253cd77662df9cc6afc2f1214e37d9316eb87865f7a8f016e03e",
   "groups": "481b42dec2f3e31f357d715d7b4eeb5e1f21ae0b6f1145e990ed33bf5e9dcc98",
   "panels": {
     "82": {
@@ -40,25 +40,25 @@
       "shell": "02",
       "lining": "02",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "02",
       "lining": "13",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "13",
       "lining": "02",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     },
     {
       "shell": "13",
       "lining": "13",
       "pairs": 0,
-      "nearestVertexToShellMm": 6.651
+      "nearestVertexToShellMm": 8.217
     }
   ],
   "method": "All shell 82 and lining 105 triangles, both diagonals, no seam exceptions. Distances sample all lining vertices against the shell. The gold bands belong to 82."

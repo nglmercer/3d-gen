@@ -1,6 +1,6 @@
 {
-  "input": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
-  "marked": "ba157339f29be579085adc13181d037eb2c8255d77daa01ac43ca93fe260919d",
+  "input": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
+  "marked": "6cfd62bc6e7cf97328a546068c3f09e5118884d1b4c8b2d11ce4c22e06e037ce",
   "settings": {
     "angles": [
       0,
@@ -86,9 +86,9 @@
         168
       ],
       "before": [
-        81,
-        76,
-        104
+        79,
+        75,
+        102
       ],
       "texels": 503,
       "surface": {
@@ -98,20 +98,20 @@
         "triangles": 150,
         "vertices": 96,
         "centreMm": [
-          -12.08,
-          1098.25,
-          131.16
+          -13.3,
+          1098.04,
+          131.75
         ],
-        "maxRadiusMm": 26.93,
+        "maxRadiusMm": 23.96,
         "deltaUMm": [
-          20.92,
-          0.09,
-          0.13
+          17,
+          0.02,
+          -0.04
         ],
         "deltaVMm": [
-          -1.13,
-          -15.38,
-          2.56
+          -1.09,
+          -14.88,
+          2.73
         ],
         "pleat": 22,
         "columns": [
@@ -172,14 +172,14 @@
         [
           {
             "centre": [
-              197.25,
-              354.77
+              196.57,
+              354.88
             ],
             "box": [
-              188.36,
-              345.08,
-              206.53,
-              366.46
+              188.97,
+              345.5,
+              203.71,
+              365.96
             ]
           },
           {
@@ -198,14 +198,14 @@
         [
           {
             "centre": [
-              562.51,
-              354.77
+              561.77,
+              354.88
             ],
             "box": [
-              553.75,
-              345.08,
-              570.45,
-              366.46
+              554.57,
+              345.5,
+              568.42,
+              365.96
             ]
           },
           {
@@ -224,14 +224,14 @@
         [
           {
             "centre": [
-              946.73,
-              354.77
+              946.4,
+              354.88
             ],
             "box": [
-              943.65,
-              345.08,
-              949.26,
-              366.46
+              943.78,
+              345.5,
+              949.29,
+              365.96
             ]
           },
           {
@@ -250,14 +250,14 @@
         [
           {
             "centre": [
-              1434.75,
-              354.77
+              1435.43,
+              354.88
             ],
             "box": [
-              1425.47,
-              345.08,
-              1443.64,
-              366.46
+              1428.29,
+              345.5,
+              1443.03,
+              365.96
             ]
           },
           {
@@ -276,23 +276,23 @@
       ],
       "lights": {
         "maxDressDelta": 0,
-        "highlights": 20296,
+        "highlights": 20025,
         "maxHighlightDelta": 0,
-        "pixelsChangingOutsideDress": 16315
+        "pixelsChangingOutsideDress": 15553
       },
       "views": [
         {
           "angle": 0,
           "outside": 0,
-          "maxOutsideDelta": 2,
+          "maxOutsideDelta": 3,
           "marks": [
             {
               "name": "falda",
-              "pixels": 246,
+              "pixels": 192,
               "before": [
-                82,
-                77,
-                104
+                80,
+                76,
+                103
               ],
               "after": [
                 0,
@@ -327,11 +327,11 @@
           "marks": [
             {
               "name": "falda",
-              "pixels": 192,
+              "pixels": 149,
               "before": [
-                82,
-                77,
-                104
+                80,
+                76,
+                103
               ],
               "after": [
                 0,
@@ -362,7 +362,7 @@
         {
           "angle": 90,
           "outside": 0,
-          "maxOutsideDelta": 3,
+          "maxOutsideDelta": 1,
           "marks": [
             {
               "name": "falda",
@@ -417,9 +417,9 @@
       "samples": 8,
       "lights": {
         "maxDressDelta": 0,
-        "highlights": 19906,
+        "highlights": 19669,
         "maxHighlightDelta": 0,
-        "pixelsChangingOutsideDress": 15732
+        "pixelsChangingOutsideDress": 14992
       },
       "views": [
         {
@@ -429,19 +429,19 @@
           "marks": [
             {
               "name": "falda",
-              "pixels": 223,
+              "pixels": 166,
               "before": [
-                81,
-                77,
-                104
+                79,
+                75,
+                102
               ],
               "after": [
                 0,
-                221,
-                168
+                220,
+                167
               ],
-              "atlasBeforeDelta": 1,
-              "atlasAfterDelta": 0
+              "atlasBeforeDelta": 0,
+              "atlasAfterDelta": 1
             },
             {
               "name": "manga",
@@ -468,19 +468,19 @@
           "marks": [
             {
               "name": "falda",
-              "pixels": 179,
+              "pixels": 135,
               "before": [
-                82,
-                77,
-                105
+                80,
+                75,
+                102
               ],
               "after": [
-                1,
-                222,
-                169
+                0,
+                221,
+                168
               ],
               "atlasBeforeDelta": 1,
-              "atlasAfterDelta": 1
+              "atlasAfterDelta": 0
             },
             {
               "name": "manga",
@@ -545,7 +545,7 @@
       ]
     }
   },
-  "interiorPixels": 222932,
+  "interiorPixels": 222509,
   "threshold": 12,
   "baseColorDelta": {
     "median": 1,
@@ -554,7 +554,7 @@
     "max": 161
   },
   "flatDelta": {
-    "pixels": 113175,
+    "pixels": 105748,
     "p95": 2
   }
 }

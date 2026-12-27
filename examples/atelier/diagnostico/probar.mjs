@@ -235,6 +235,30 @@ try {
       url.hash = '';
       assert(readFileSync(url).length > 0, 'Missing local file');
     }
+  const face = JSON.parse(readFileSync(resolve(dir, 'rasgos.json'), 'utf8'));
+  await page.locator('a[href="Rasgos.html"]').click();
+  for (const width of [1365, 390, 320]) {
+    await page.setViewportSize({ width, height: 840 });
+    for (const set of [0, 1]) {
+      await page.check('input[name=s][value="'+set+'"]');
+      for (const view of [0,1,2,3]) {
+        await page.check('input[name=v][value="'+view+'"]');
+        const active = page.locator('section:visible');
+        assert.equal(await active.count(),1);
+        assert.equal(await active.getAttribute('class'),'s'+set+' v'+view);
+        const pair=face.boards.slice(2*set,2*set+2);
+        assert.deepEqual(await active.locator('svg image').evaluateAll(els=>els.map(i=>i.getAttribute('href'))),
+          pair.map(b=>'../'+b.file));
+        assert.equal(await active.locator('svg g:visible').count(),2);
+        assert((await active.locator('tbody tr').count())>1);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+        if(view===0 && width===1365 && set===0) await shot('rostro');
+      }
+    }
+    await page.uncheck('#marks');
+    assert.equal(await page.locator('section:visible svg g:visible').count(),0);
+    await page.check('#marks');
+  }
   assert.deepEqual(errors, []);
   console.log(
     'OK. Two source hashes, four views, all available measurements, overlay, guides and responsive widths 1365, 965, 768, 390, 320. Offline.',

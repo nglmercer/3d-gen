@@ -1,5 +1,5 @@
 {
-  "source": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+  "source": "33f4be71d22e7a1665ec02d6c15253ec9d0339fec73c97b36ccadb06d9fe4b43",
   "mark": {
     "x": 911,
     "y": 1624,
@@ -13,7 +13,7 @@
   "models": {
     "Atelier": {
       "cut": "windswept",
-      "triangles": 354966,
+      "triangles": 355030,
       "joints": 89,
       "shapes": 34,
       "clips": [
@@ -24,11 +24,11 @@
         "Reference"
       ],
       "unchangedViews": 547,
-      "rgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046"
+      "rgb": "5969cb5d9316d0d2cf0eaf1317eb9c512a9bf3467cca70168c0fe69c874b053c"
     },
     "Lirio": {
       "cut": "crop",
-      "triangles": 304878,
+      "triangles": 304942,
       "joints": 89,
       "shapes": 34,
       "clips": [
@@ -39,13 +39,13 @@
         "Reference"
       ],
       "unchangedViews": 547,
-      "rgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046"
+      "rgb": "5969cb5d9316d0d2cf0eaf1317eb9c512a9bf3467cca70168c0fe69c874b053c"
     }
   },
   "unchangedPixels": 4194304,
-  "originalRgb": "f9768327d6cbb695544365bd98a75a99902e0447ce78eccaf194ff808f691f56",
-  "editedRgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046",
-  "id": "aster-pintura-241a80cbe59bf1e3",
-  "pngBytes": 1852757,
-  "packBytes": 8169645
+  "originalRgb": "77689aa2961ec4866f5ee692bf429df86a9c7c10eb6f282f7e2d7ed859e43ad2",
+  "editedRgb": "5969cb5d9316d0d2cf0eaf1317eb9c512a9bf3467cca70168c0fe69c874b053c",
+  "id": "aster-pintura-c9d69353a1e2eee8",
+  "pngBytes": 1855222,
+  "packBytes": 8125801
 }

@@ -10,6 +10,9 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'diagnostico'))
+from patron import Model
 
 args = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -45,6 +48,28 @@ outer = tri[dress & (tiles == 82)]
 inner = tri[dress & (tiles == 105)]
 legs = tri[(mats == names.index('Shoes')) & (rest[tri,2].max(axis=1) > .44)]
 assert len(outer)>25000 and len(inner)>2000 and len(legs)>100
+# La importación de Blender vuelve a evaluar la postura de reposo según
+# los pesos. Un error inferior a un micrómetro decide de qué lado de la
+# cota de 117 mm cae una arista. Seleccionar y medir el reposo en POSITION
+# como GLTFLoader, sin sustituir los resultados animados de Blender.
+def glb_rest(path, imported):
+    model = Model(path)
+    _, attrs, _, faces = model.part('Dress')
+    vertices = attrs['POSITION'].astype(np.float64)[:, [0, 2, 1]]
+    vertices[:, 1] *= -1
+    # Verificar la correspondencia de todas las esquinas de este material
+    # sin presuponer que el importador conserva los índices de los vértices.
+    source = vertices[faces]
+    target = tri[dress]
+    assert source.shape == imported[target].shape
+    error = float(np.abs(source-imported[target]).max())
+    assert error < 1e-6, f'Revisar correspondencia de esquinas, error {error:g} m'
+    result = imported.astype(np.float64)
+    result[target] = source
+    assert np.array_equal(result[target], source), 'El importador fusionó posiciones distintas'
+    return result, error
+
+rest, deviation = glb_rest(Path(args[0]), rest)
 edges = np.unique(np.sort(np.concatenate([outer[:,[0,1]],outer[:,[1,2]],outer[:,[2,0]]]),axis=1),axis=0)
 length = lambda points,ab: np.linalg.norm(points[ab[:,0]]-points[ab[:,1]], axis=1)
 limit = rest[outer, 2].min() + .117
@@ -104,6 +129,6 @@ for name in ('Run','Walk','Idle','Wave'):
         for v in batch:
             if v['frame'] in [12,21]:
                 print('RUN',v,flush=True)
-result={'sha256':hashlib.sha256(Path(args[0]).read_bytes()).hexdigest(), 'limit':float(limit),'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
+result={'sha256':hashlib.sha256(Path(args[0]).read_bytes()).hexdigest(), 'limit':float(limit),'rest_import_max_m':deviation,'edges':len(edges),'outer_faces':len(outer),'lining_faces':len(inner),'leg_faces':len(legs),'rows':rows}
 if len(args)>1 and not args[1].startswith('--'):
     Path(args[1]).write_text(json.dumps(result,indent=2)+'\n')

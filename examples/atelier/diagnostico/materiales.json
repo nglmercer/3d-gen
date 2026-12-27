@@ -1,10 +1,10 @@
 {
-  "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+  "sha256": "791094dedbf86fd107d38256ecc8b70033d3a656838ebadd6b01b9d7d4d2808f",
   "materials": [
     {
       "name": "Skin",
       "unlit": true,
-      "triangles": 3212
+      "triangles": 3276
     },
     {
       "name": "Camellia face",
@@ -37,8 +37,8 @@
       "triangles": 6792
     }
   ],
-  "triangles": 354966,
-  "unlitTriangles": 347570,
+  "triangles": 355030,
+  "unlitTriangles": 347634,
   "atlas": {
     "width": 2048,
     "height": 2048,
@@ -74,13 +74,13 @@
       "cell": 105,
       "points": 2376,
       "uniqueUV": 356,
-      "exactUVSpanningOver100mm": 0,
-      "maxVerticalRangeAtSameUVMm": 82.49,
+      "exactUVSpanningOver100mm": 1,
+      "maxVerticalRangeAtSameUVMm": 101.5,
       "triangles": 4356,
       "zeroUVArea": 326,
       "binsAtVertices": 297,
-      "binsSpanningOver100mm": 0,
-      "maxVerticalRangeWithinBinMm": 92.92
+      "binsSpanningOver100mm": 2,
+      "maxVerticalRangeWithinBinMm": 109.65
     },
     "belt": {
       "cell": 133,
@@ -92,7 +92,7 @@
       "zeroUVArea": 349,
       "binsAtVertices": 255,
       "binsSpanningOver100mm": 0,
-      "maxVerticalRangeWithinBinMm": 33.09
+      "maxVerticalRangeWithinBinMm": 33.12
     },
     "sleeveRight": {
       "cell": 157,

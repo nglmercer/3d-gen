@@ -2,7 +2,7 @@
   "uri": "Aster.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-27T00:59:38.416Z",
+  "validatedAt": "2026-12-27T03:03:25.827Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 11,
@@ -262,5 +262,5 @@
     "maxInfluences": 4,
     "maxAttributes": 5
   },
-  "sha256": "fc33c6d7a966f96efd2f11ca4b684123cab43031eaf1534b33128e2623540320"
+  "sha256": "f2ea45fbf0993790ca016f607dfd9f4822c39c318c8638bb05cebf4dced80cba"
 }

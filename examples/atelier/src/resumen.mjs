@@ -1,11 +1,14 @@
 /** Check the correspondence between exported files and the independent reports, offline.
  * Run after check.sh, image studies, sleeve tests and visor/validar.mjs.
  */
-import './control.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+
+const args = process.argv.slice(2);
+assert(args.length === 0 || (args.length === 1 && args[0] === '--check'), 'Uso: node resumen.mjs [--check]');
+await import('./control.mjs');
 
 const root = resolve(import.meta.dirname, '..');
 const file = key => readFileSync(resolve(root,key));
@@ -89,6 +92,72 @@ function inspect(path, key) {
   return { sha256:digest, bytes:file(path).length, warnings:validation.issues.numWarnings, codes:warnings };
 }
 
+function inspectLayers(name, hash, animation, controlHash) {
+  const bow = report('cordon-'+name), flaps = report('faldones-'+name);
+  const response = report('inercia-'+name);
+  const keys = rows => rows.map(row=>row.clip+'@'+(row.cuadro??row.frame)).sort();
+  const expected = keys([...animation.rows,{clip:'Reference',frame:0}]);
+  assert.equal(expected.length,204);
+  for (const source of [bow,flaps]) {
+    assert.equal(source.sha256,hash);
+    assert.deepEqual(keys(source.poses),expected,name+' keyframes');
+  }
+  const maxSelfCrossings = Math.max(...bow.poses.flatMap(r=>[r.autocruces['82'].pares,r.autocruces['105'].pares]));
+  assert.deepEqual(bow.superficies,[82,105]);
+  assert.deepEqual(bow.paneles,[
+    ...Array.from({length:27},(_,i)=>106+i), ...Array.from({length:11},(_,i)=>145+i)
+  ],name+' paneles de faldones, bordado y lazada');
+  const freePairs = [];
+  for (const layer of bow.superficies) for (const k of bow.paneles) {
+    const key = layer+'-'+k;
+    const peak = Math.max(...bow.poses.map(r=>r.pares[key]??0));
+    assert.equal(bow.maximos[key],peak,name+' máximo de '+key);
+    if (k>=116 && k<=132) assert.equal(peak,0,name+' cruce con bordado '+key);
+    if (k>=146) freePairs.push(peak);
+  }
+  const maxFreeCordCrossings = Math.max(...freePairs);
+  assert.equal(bow.base.sha256,controlHash);
+  assert(bow.base.vertices_modificados>0);
+  assert.equal(maxSelfCrossings,0);
+  assert.equal(maxFreeCordCrossings,0);
+  assert.equal(bow.maximos['82-105'],0);
+  assert(bow.poses.every(r=>!r.pares['82-105']));
+  const maxFreeFlapCrossings = Math.max(0,...flaps.poses.flatMap(row=>Object.values(row.pares)));
+  assert.equal(maxFreeFlapCrossings,0);
+  for (const row of flaps.poses) {
+    assert.deepEqual(row.pares,{});
+    const [a,b]=row.costura_111_116_mm;
+    assert(a>0 && a<=b && b<=2,name+' flap seam '+row.clip+'@'+row.cuadro);
+  }
+  assert.deepEqual(flaps.maximos,{});
+  assert.deepEqual(flaps.costura_111_116_mm,[
+    Math.min(...flaps.poses.map(row=>row.costura_111_116_mm[0])),
+    Math.max(...flaps.poses.map(row=>row.costura_111_116_mm[1]))]);
+  assert.equal(response.sha256.original,hash);
+  assert.equal(new Set(Object.values(response.sha256)).size,3);
+  assert.equal(response.pistas_reemplazables,80);
+  const motion = {};
+  for (const [clip,frames] of [['Walk',[9,24]],['Run',[12,21]]]) {
+    const r=response.clips[clip];
+    assert(r.retardo_retorno.sectores>0 && r.retardo_retorno.mediana_ms>0);
+    const count = mode => frames.map(f=>r[mode].pares_con_medias_por_cuadro[f]);
+    assert.deepEqual(count('original'),[0,0]);
+    assert(count('fijo').every(n=>n>0));
+    motion[clip]={returnDelayMs:r.retardo_retorno.mediana_ms,frames,
+      contacts:{original:count('original'),instant:count('instantaneo'),fixed:count('fijo')},
+      maxInstantShiftMm:r.instantaneo.distancia_max_original_mm};
+  }
+  return {samples:expected.length,flapGapMm:flaps.costura_111_116_mm.map(round),
+    maxSelfCrossings,maxFreeCordCrossings,maxFreeFlapCrossings,motion};
+}
+
+const portraits = report('rasgos');
+assert.deepEqual(portraits.boards.map(r=>r.file),['referencias/Rostro.png','modelo/rostro.png','referencias/Aster.png','modelo/cuatro-vistas.png']);
+for (const board of portraits.boards) assert.equal(board.sha256,sha(board.file));
+const push = report('empuje');
+const ornaments = report('adornos').actual;
+assert.equal(ornaments.sha256,main);
+assert.equal(ornaments.poses.length,73);
 const models = {};
 for (const [name,control,dir] of profiles) {
   const info = inspect('modelo/'+name+'.glb',name);
@@ -103,7 +172,21 @@ for (const [name,control,dir] of profiles) {
   assert.deepEqual(art.clips,doc.animations.map(a=>a.name));
   assert.equal(art.unchangedViews,doc.bufferViews.length-1);
   assert.equal(art.triangles,doc.meshes[0].primitives.reduce((sum,p)=>sum+doc.accessors[p.indices].count/3,0));
-  assert.equal(info.sha256,json('modelo/'+name+'.ara-cloth').sha256);
+  const correction = json('modelo/'+name+'.ara-cloth');
+  assert.equal(info.sha256,correction.sha256);
+  assert(correction.sharedHem && correction.rig.hem);
+  const first = correction.rig.hem.first;
+  assert.deepEqual(correction.rig.bones.slice(first, first+16).map(b=>b.name),
+    Array.from({length:16},(_,i)=>'Hem'+String(i+1).padStart(2,'0')));
+  const survey = push[name];
+  assert.equal(survey.sha256,info.sha256);
+  assert.deepEqual(survey.rows.map(r=>r.clip+'@'+r.frame).sort(),['Run@12','Run@21','Walk@0','Walk@32.25']);
+  for (const sample of survey.rows) {
+    const counts = sample.selfPairsByPushPercent;
+    assert.equal(counts[0]+counts[25],0);
+    if (sample.clip==='Run') assert(sample.maxFullErrorMm<.001 && counts[100]>0);
+    if (sample.clip==='Walk' && name==='Lirio') assert(counts[50]>0, 'Walk control must exercise the pleat contact');
+  }
   const cases = key => json(dir+key);
   const co = cases('falda-antes'), ok = cases('falda-despues');
   const layers = cases('capas');
@@ -128,7 +211,8 @@ for (const [name,control,dir] of profiles) {
     const values = layers.rows.map(x=>x[key]);
     assert.equal(contacts(values),0);
     modes[key]={ samples:values.length, crossed:contacts(values), gapMm:minimum(values,'min_mm'),
-      radialMm:minimum(values,'signed_radial_min_mm'), nearestStockingMm:minimum(values,'stocking_min_mm') };
+      radialMm:minimum(values,'signed_radial_min_mm'), nearestStockingMm:minimum(values,'stocking_min_mm'),
+      cordGapMm:minimum(values,'cord_min_mm') };
   }
   const peaks = [12,21].map(frame=>{
     const select = rows => rows.find(x=>x.frame===frame && x.clip==='Run');
@@ -143,7 +227,8 @@ for (const [name,control,dir] of profiles) {
   models[name] = {release:info, control:base, fullCorrection, blender:{samples:ok.rows.length, edges:ok.edges, initialCrossed:contacts(co.rows),
     finalCrossed:contacts(ok.rows), maxStretch:maximum(ok.rows,'stretch_max'), peaks},
     three:{version:three.three, samples:three.rows.length, maxCorrectionMm:maximum(three.rows,'correction_max_mm')},
-    layers:modes, shoulders:{samples:cape.rows.length, coverageRays:sleeve.rayos_totales,
+    layers:modes, pushStudy:survey.rows, details:inspectLayers(name,info.sha256,ok,base.sha256),
+    shoulders:{samples:cape.rows.length, coverageRays:sleeve.rayos_totales,
       exposedBefore:uncovered(bare), exposedAfter:uncovered(sleeve), elbowBeforePct:volume(bare),
       elbowAfterPct:volume(sleeve), minElbowPct:round(100*Math.min(...sides(sleeve).map(s=>s.volumen[0])))}};
 }
@@ -154,7 +239,7 @@ const results={pack:pack.sha256, reference:images.source, overlap:images.current
     colourDelta:marks.baseColorDelta,flatColourDelta:marks.flatDelta}, models};
 const dest=resolve(root,'comprobaciones/resumen.json');
 const text=JSON.stringify(results,null,2)+'\n';
-if (process.argv.includes('--check')) assert.equal(readFileSync(dest,'utf8'),text);
+if (args.includes('--check')) assert.equal(readFileSync(dest,'utf8'),text);
 else writeFileSync(dest,text);
 for (const [key, data] of Object.entries(models))
   console.log(key, data.release.sha256, data.layers.glb.samples,'poses por modo, distancia al forro ≥',

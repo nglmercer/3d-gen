@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster · Puntos del rostro</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4f0;color:#25243f;font:16px/1.45 system-ui,sans-serif}main{width:min(1510px,96%);margin:2rem auto}
+a{color:#784058}header,form,.photos,figcaption{display:flex;justify-content:space-between;align-items:center;gap:.8rem}header,form{flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(1.8rem,4vw,3rem);margin:0}h2{font-size:1.5rem;margin:.7rem 0}p,small{font-size:.89rem;color:#535268}
+form{margin:1.4rem 0;background:#e9e6e1;border-radius:.6rem;padding:.5rem .8rem}fieldset{border:0;padding:0;margin:0;display:flex;gap:.35rem;flex-wrap:wrap}
+label{padding:.38rem .54rem;border-radius:.34rem;cursor:pointer}label:has(:checked){background:#293048;color:white}input{accent-color:#996a39}
+section{display:none;grid-template-columns:1.45fr 1fr;gap:2rem;align-items:start}
+form:has([name=s][value="0"]:checked):has([name=v][value="0"]:checked)~.s0.v0,
+form:has([name=s][value="0"]:checked):has([name=v][value="1"]:checked)~.s0.v1,
+form:has([name=s][value="0"]:checked):has([name=v][value="2"]:checked)~.s0.v2,
+form:has([name=s][value="0"]:checked):has([name=v][value="3"]:checked)~.s0.v3,
+form:has([name=s][value="1"]:checked):has([name=v][value="0"]:checked)~.s1.v0,
+form:has([name=s][value="1"]:checked):has([name=v][value="1"]:checked)~.s1.v1,
+form:has([name=s][value="1"]:checked):has([name=v][value="2"]:checked)~.s1.v2,
+form:has([name=s][value="1"]:checked):has([name=v][value="3"]:checked)~.s1.v3{display:grid}
+form:not(:has(#marks:checked))~section svg g{display:none}.photos{position:sticky;top:.8rem}figure{margin:0;width:50%;background:white;box-shadow:0 2px 9px #28233610}
+figcaption{padding:.6rem;font-weight:600;flex-wrap:wrap}svg{width:100%;display:block;color:#037572}figure+figure svg{color:#8b2449}circle{fill:#fff9}rect{stroke-dasharray:4 3}
+.scroll{overflow:auto}table{width:100%;font-size:.86rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{padding:.42rem;text-align:right;border-bottom:1px solid #d7d4db;white-space:nowrap}th:first-child{text-align:left}i{display:inline-block;width:.95rem;height:.95rem;vertical-align:middle;border-radius:50%;margin-right:.38rem}
+@media(max-width:1030px){section{grid-template-columns:minmax(0,1fr);gap:.5rem}.photos{position:static}small{display:none}}
+</style><main>
+<header><h1>Aster · Puntos del rostro</h1><nav><a href="RASGOS.md">Método</a> · <a href="rasgos.json">Datos</a> · <a href="Comparar.html">Siluetas</a></nav></header>
+<form><fieldset aria-label="Lámina"><label><input name="s" value="0" type="radio" checked> Retrato</label><label><input name="s" value="1" type="radio" > Figura completa</label></fieldset>
+<fieldset aria-label="Vista"><label><input name="v" value="0" type="radio" checked> Frente</label><label><input name="v" value="1" type="radio" > Tres cuartos</label><label><input name="v" value="2" type="radio" > Perfil</label><label><input name="v" value="3" type="radio" > Espalda</label></fieldset><label><input id="marks" type="checkbox" checked> Marcas</label></form>
+<section class="s0 v0"><div class="photos"><figure><figcaption>Dibujo <small>415 px de altura</small></figcaption>
+    <svg viewBox="88.99000000000001 -2.375 576.02 517.09" role="img" aria-label="Dibujo, Frente">
+    <image href="../referencias/Rostro.png" width="1312" height="1199"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.245">
+    <path stroke-dasharray="7.055000000000001 4.5649999999999995" d="M103.09999999999997 8h547.8000000000001 M103.09999999999997 423h547.8000000000001"/>
+    <path d="M308.625 266.552 L437.419 263.657"/><path d="M437.419 263.657 L377 359.197"/><path d="M437.419 263.657 L519.304 161.283"/><path d="M519.304 161.283 L544.39 418.213"/><circle cx="437.419" cy="263.657" r="4.98"><title>iris · 437,42, 263,66 px</title></circle><circle cx="308.625" cy="266.552" r="4.98"><title>lejano · 308,63, 266,55 px</title></circle><circle cx="377" cy="359.197" r="4.98"><title>boca · 377,00, 359,20 px</title></circle><rect x="467" y="97" width="103" height="136"/><circle cx="519.304" cy="161.283" r="4.98"><title>centro · 519,30, 161,28 px</title></circle><circle cx="544.39" cy="418.213" r="4.98"><title>gota · 544,39, 418,21 px</title></circle><rect x="300" y="49" width="154" height="71"/></g></svg></figure><figure><figcaption>Modelo <small>398 px de altura</small></figcaption>
+    <svg viewBox="43.78800000000001 25.049999999999997 552.424 495.908" role="img" aria-label="Modelo, Frente">
+    <image href="../modelo/rostro.png" width="2560" height="640"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.194">
+    <path stroke-dasharray="6.766000000000001 4.378" d="M57.31999999999999 35h525.36 M57.31999999999999 433h525.36"/>
+    <path d="M258.277 284.307 L380.657 284.26"/><path d="M380.657 284.26 L319.5 373.132"/><path d="M380.657 284.26 L474.049 186.824"/><path d="M474.049 186.824 L491.448 443.657"/><circle cx="380.657" cy="284.26" r="4.776"><title>iris · 380,66, 284,26 px</title></circle><circle cx="258.277" cy="284.307" r="4.776"><title>lejano · 258,28, 284,31 px</title></circle><circle cx="319.5" cy="373.132" r="4.776"><title>boca · 319,50, 373,13 px</title></circle><rect x="425" y="132" width="90" height="121"/><circle cx="474.049" cy="186.824" r="4.776"><title>centro · 474,05, 186,82 px</title></circle><circle cx="491.448" cy="443.657" r="4.776"><title>gota · 491,45, 443,66 px</title></circle><rect x="246" y="75" width="148" height="68"/></g></svg></figure></div>
+    <div><h2>Frente · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Separación entre iris</th><td>31,04</td><td>30,75</td>
+      <td>-0,29</td><td>-0,94 … 0,40</td></tr><tr><th>Desnivel entre iris</th><td>-0,70</td><td>-0,01</td>
+      <td>+0,69</td><td>0,66 … 0,73</td></tr><tr><th>Coronilla → iris</th><td>61,60</td><td>62,63</td>
+      <td>+1,02</td><td>-0,20 … 2,29</td></tr><tr><th>Ancho azul del iris</th><td>7,71</td><td>7,54</td>
+      <td>-0,17</td><td>-0,32 … -0,02</td></tr><tr><th>Iris → boca · Y</th><td>23,02</td><td>22,33</td>
+      <td>-0,69</td><td>-1,27 … -0,17</td></tr><tr><th>Ancho de la línea labial</th><td>13,73</td><td>13,06</td>
+      <td>-0,67</td><td>-0,93 … -0,41</td></tr><tr><th>Iris → flor · X</th><td>19,73</td><td>23,46</td>
+      <td>+3,73</td><td>3,25 … 4,18</td></tr><tr><th>Iris → flor · Y</th><td>-24,67</td><td>-24,48</td>
+      <td>+0,19</td><td>-0,33 … 0,70</td></tr><tr><th>Ancho rojo visible</th><td>25,06</td><td>22,86</td>
+      <td>-2,20</td><td>-2,91 … -1,49</td></tr><tr><th>Flor → gota · X</th><td>6,04</td><td>4,37</td>
+      <td>-1,67</td><td>-1,79 … -1,53</td></tr><tr><th>Flor → gota · Y</th><td>61,91</td><td>64,53</td>
+      <td>+2,62</td><td>1,31 … 3,90</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(47,102,128)"></i>#2f6680</td><td><i style="background:rgb(48,105,132)"></i>#306984</td><td>1,33</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(213,194,207)"></i>#d5c2cf</td><td><i style="background:rgb(216,199,209)"></i>#d8c7d1</td><td>2,36</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(174,44,56)"></i>#ae2c38</td><td><i style="background:rgb(176,37,53)"></i>#b02535</td><td>3,07</td></tr><tr><th>Gota</th><td><i style="background:rgb(31,164,174)"></i>#1fa4ae</td><td><i style="background:rgb(58,168,169)"></i>#3aa8a9</td><td>5,48</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 43,39 → 29,83 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s0 v1"><div class="photos"><figure><figcaption>Dibujo <small>400 px de altura</small></figcaption>
+    <svg viewBox="679.4000000000001 3 555.1999999999999 498.4" role="img" aria-label="Dibujo, Tres cuartos">
+    <image href="../referencias/Rostro.png" width="1312" height="1199"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+    <path stroke-dasharray="6.800000000000001 4.3999999999999995" d="M693 13h528 M693 413h528"/>
+    <path d="M838.166 269.947 L939.423 251.287"/><path d="M939.423 251.287 L889.5 349.515"/><path d="M939.423 251.287 L1054.584 163.003"/><path d="M1054.584 163.003 L1085.238 436.18"/><circle cx="939.423" cy="251.287" r="4.8"><title>iris · 939,42, 251,29 px</title></circle><circle cx="838.166" cy="269.947" r="4.8"><title>lejano · 838,17, 269,95 px</title></circle><circle cx="889.5" cy="349.515" r="4.8"><title>boca · 889,50, 349,51 px</title></circle><rect x="991" y="99" width="125" height="132"/><circle cx="1054.584" cy="163.003" r="4.8"><title>centro · 1054,58, 163,00 px</title></circle><circle cx="1085.238" cy="436.18" r="4.8"><title>gota · 1085,24, 436,18 px</title></circle><rect x="883" y="53" width="148" height="68"/></g></svg></figure><figure><figcaption>Modelo <small>398 px de altura</small></figcaption>
+    <svg viewBox="665.788 25.049999999999997 552.424 495.908" role="img" aria-label="Modelo, Tres cuartos">
+    <image href="../modelo/rostro.png" width="2560" height="640"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.194">
+    <path stroke-dasharray="6.766000000000001 4.378" d="M679.3199999999999 35h525.36 M679.3199999999999 433h525.36"/>
+    <path d="M799.252 284.566 L896.933 284.22"/><path d="M896.933 284.22 L843.5 373.144"/><path d="M896.933 284.22 L1026.768 186.863"/><path d="M1026.768 186.863 L1058.782 443.404"/><circle cx="896.933" cy="284.22" r="4.776"><title>iris · 896,93, 284,22 px</title></circle><circle cx="799.252" cy="284.566" r="4.776"><title>lejano · 799,25, 284,57 px</title></circle><circle cx="843.5" cy="373.144" r="4.776"><title>boca · 843,50, 373,14 px</title></circle><rect x="939" y="131" width="137" height="121"/><circle cx="1026.768" cy="186.863" r="4.776"><title>centro · 1026,77, 186,86 px</title></circle><circle cx="1058.782" cy="443.404" r="4.776"><title>gota · 1058,78, 443,40 px</title></circle><rect x="868" y="75" width="148" height="68"/></g></svg></figure></div>
+    <div><h2>Tres cuartos · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Separación entre iris</th><td>25,31</td><td>24,54</td>
+      <td>-0,77</td><td>-1,34 … -0,27</td></tr><tr><th>Desnivel entre iris</th><td>-4,67</td><td>-0,09</td>
+      <td>+4,58</td><td>4,48 … 4,63</td></tr><tr><th>Coronilla → iris</th><td>59,57</td><td>62,62</td>
+      <td>+3,05</td><td>1,81 … 4,29</td></tr><tr><th>Ancho azul del iris</th><td>7,75</td><td>7,79</td>
+      <td>+0,04</td><td>-0,12 … 0,20</td></tr><tr><th>Iris → boca · Y</th><td>24,56</td><td>22,34</td>
+      <td>-2,21</td><td>-2,81 … -1,68</td></tr><tr><th>Ancho de la línea labial</th><td>11,50</td><td>10,55</td>
+      <td>-0,95</td><td>-1,17 … -0,73</td></tr><tr><th>Iris → flor · X</th><td>28,79</td><td>32,62</td>
+      <td>+3,83</td><td>3,20 … 4,49</td></tr><tr><th>Iris → flor · Y</th><td>-22,07</td><td>-24,46</td>
+      <td>-2,39</td><td>-2,86 … -1,87</td></tr><tr><th>Ancho rojo visible</th><td>31,50</td><td>34,67</td>
+      <td>+3,17</td><td>0,74 … 4,08</td></tr><tr><th>Flor → gota · X</th><td>7,66</td><td>8,04</td>
+      <td>+0,38</td><td>0,22 … 0,56</td></tr><tr><th>Flor → gota · Y</th><td>68,29</td><td>64,46</td>
+      <td>-3,84</td><td>-5,27 … -2,50</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(51,95,116)"></i>#335f74</td><td><i style="background:rgb(48,105,132)"></i>#306984</td><td>5,61</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(217,199,211)"></i>#d9c7d3</td><td><i style="background:rgb(214,197,208)"></i>#d6c5d0</td><td>1,04</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(175,46,57)"></i>#af2e39</td><td><i style="background:rgb(177,36,53)"></i>#b12435</td><td>4,03</td></tr><tr><th>Gota</th><td><i style="background:rgb(28,154,166)"></i>#1c9aa6</td><td><i style="background:rgb(60,176,175)"></i>#3cb0af</td><td>10,93</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 40,81 → 30,96 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s0 v2"><div class="photos"><figure><figcaption>Dibujo <small>415 px de altura</small></figcaption>
+    <svg viewBox="77.99000000000001 570.625 576.02 517.09" role="img" aria-label="Dibujo, Perfil">
+    <image href="../referencias/Rostro.png" width="1312" height="1199"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.245">
+    <path stroke-dasharray="7.055000000000001 4.5649999999999995" d="M92.09999999999997 581h547.8000000000001 M92.09999999999997 996h547.8000000000001"/>
+    <path d="M233.216 831.588 L207 933.661"/><path d="M233.216 831.588 L343.212 740.132"/><path d="M343.212 740.132 L367.922 1024.647"/><path d="M163 888 L116 820"/><circle cx="233.216" cy="831.588" r="4.98"><title>iris · 233,22, 831,59 px</title></circle><circle cx="207" cy="933.661" r="4.98"><title>boca · 207,00, 933,66 px</title></circle><rect x="276" y="674" width="141" height="142"/><circle cx="343.212" cy="740.132" r="4.98"><title>centro · 343,21, 740,13 px</title></circle><circle cx="367.922" cy="1024.647" r="4.98"><title>gota · 367,92, 1024,65 px</title></circle><rect x="289" y="622" width="154" height="71"/><circle cx="163" cy="888" r="4.98"><title>nariz · 163,00, 888,00 px</title></circle><circle cx="116" cy="820" r="4.98"><title>flequillo · 116,00, 820,00 px</title></circle></g></svg></figure><figure><figcaption>Modelo <small>398 px de altura</small></figcaption>
+    <svg viewBox="1292.788 25.049999999999997 552.424 495.908" role="img" aria-label="Modelo, Perfil">
+    <image href="../modelo/rostro.png" width="2560" height="640"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.194">
+    <path stroke-dasharray="6.766000000000001 4.378" d="M1306.32 35h525.36 M1306.32 433h525.36"/>
+    <path d="M1414.584 283.843 L1395.5 372.108"/><path d="M1414.584 283.843 L1505.973 186.651"/><path d="M1505.973 186.651 L1536.373 443.447"/><path d="M1360 326 L1314 258"/><circle cx="1414.584" cy="283.843" r="4.776"><title>iris · 1414,58, 283,84 px</title></circle><circle cx="1395.5" cy="372.108" r="4.776"><title>boca · 1395,50, 372,11 px</title></circle><rect x="1421" y="130" width="129" height="122"/><circle cx="1505.973" cy="186.651" r="4.776"><title>centro · 1505,97, 186,65 px</title></circle><circle cx="1536.373" cy="443.447" r="4.776"><title>gota · 1536,37, 443,45 px</title></circle><rect x="1495" y="75" width="148" height="68"/><circle cx="1360" cy="326" r="4.776"><title>nariz · 1360,00, 326,00 px</title></circle><circle cx="1314" cy="258" r="4.776"><title>flequillo · 1314,00, 258,00 px</title></circle></g></svg></figure></div>
+    <div><h2>Perfil · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Coronilla → iris</th><td>60,38</td><td>62,52</td>
+      <td>+2,14</td><td>0,93 … 3,42</td></tr><tr><th>Ancho azul del iris</th><td>2,89</td><td>2,51</td>
+      <td>-0,38</td><td>-0,43 … -0,07</td></tr><tr><th>Iris → boca · Y</th><td>24,60</td><td>22,18</td>
+      <td>-2,42</td><td>-3,00 … -1,85</td></tr><tr><th>Ancho de la línea labial</th><td>6,02</td><td>5,53</td>
+      <td>-0,50</td><td>-0,61 … -0,13</td></tr><tr><th>Punta nasal → iris · X</th><td>16,92</td><td>13,71</td>
+      <td>-3,21</td><td>-3,54 … -2,88</td></tr><tr><th>Flequillo por delante de nariz</th><td>11,32</td><td>11,56</td>
+      <td>+0,23</td><td>-0,48 … 1,17</td></tr><tr><th>Iris → flor · X</th><td>26,50</td><td>22,96</td>
+      <td>-3,54</td><td>-4,06 … -3,03</td></tr><tr><th>Iris → flor · Y</th><td>-22,04</td><td>-24,42</td>
+      <td>-2,38</td><td>-2,92 … -1,92</td></tr><tr><th>Ancho rojo visible</th><td>34,22</td><td>32,66</td>
+      <td>-1,55</td><td>-3,67 … -0,42</td></tr><tr><th>Flor → gota · X</th><td>5,95</td><td>7,64</td>
+      <td>+1,68</td><td>1,54 … 1,84</td></tr><tr><th>Flor → gota · Y</th><td>68,56</td><td>64,52</td>
+      <td>-4,04</td><td>-5,36 … -2,65</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(51,109,124)"></i>#336d7c</td><td><i style="background:rgb(55,107,130)"></i>#376b82</td><td>5,61</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(219,200,211)"></i>#dbc8d3</td><td><i style="background:rgb(216,200,210)"></i>#d8c8d2</td><td>1,25</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(180,47,58)"></i>#b42f3a</td><td><i style="background:rgb(171,33,51)"></i>#ab2133</td><td>3,75</td></tr><tr><th>Gota</th><td><i style="background:rgb(20,147,164)"></i>#1493a4</td><td><i style="background:rgb(51,163,164)"></i>#33a3a4</td><td>11,06</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 32,30 → 34,95 L* entre percentiles 10 y 90</p><p><b>Contraste del perfil</b> · 48,36 → 31,07 L*</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s0 v3"><div class="photos"><figure><figcaption>Dibujo <small>415 px de altura</small></figcaption>
+    <svg viewBox="668.99 570.625 576.02 517.09" role="img" aria-label="Dibujo, Espalda">
+    <image href="../referencias/Rostro.png" width="1312" height="1199"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.245">
+    <path stroke-dasharray="7.055000000000001 4.5649999999999995" d="M683.0999999999999 581h547.8000000000001 M683.0999999999999 996h547.8000000000001"/>
+    <rect x="741" y="681" width="60" height="130"/><circle cx="751.516" cy="1011.582" r="4.98"><title>gota · 751,52, 1011,58 px</title></circle><rect x="880" y="622" width="154" height="71"/></g></svg></figure><figure><figcaption>Modelo <small>398 px de altura</small></figcaption>
+    <svg viewBox="1963.788 25.049999999999997 552.424 495.908" role="img" aria-label="Modelo, Espalda">
+    <image href="../modelo/rostro.png" width="2560" height="640"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.194">
+    <path stroke-dasharray="6.766000000000001 4.378" d="M1977.32 35h525.36 M1977.32 433h525.36"/>
+    <rect x="2043" y="130" width="61" height="109"/><circle cx="2067.144" cy="443.595" r="4.776"><title>gota · 2067,14, 443,60 px</title></circle><rect x="2166" y="75" width="148" height="68"/></g></svg></figure></div>
+    <div><h2>Espalda · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Ancho rojo visible</th><td>14,70</td><td>15,58</td>
+      <td>+0,88</td><td>0,58 … 1,18</td></tr><tr><th>Gota → eje · X</th><td>49,51</td><td>43,43</td>
+      <td>-6,08</td><td>-7,00 … -5,16</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Coronilla</th><td><i style="background:rgb(219,200,211)"></i>#dbc8d3</td><td><i style="background:rgb(215,198,209)"></i>#d7c6d1</td><td>1,15</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(142,34,52)"></i>#8e2234</td><td><i style="background:rgb(168,31,51)"></i>#a81f33</td><td>12,77</td></tr><tr><th>Gota</th><td><i style="background:rgb(28,161,171)"></i>#1ca1ab</td><td><i style="background:rgb(51,161,163)"></i>#33a1a3</td><td>4,77</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 28,50 → 39,05 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s1 v0"><div class="photos"><figure><figcaption>Dibujo <small>129 px de altura</small></figcaption>
+    <svg viewBox="132.474 3.775 179.052 160.734" role="img" aria-label="Dibujo, Frente">
+    <image href="../referencias/Aster.png" width="1536" height="1024"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.387">
+    <path stroke-dasharray="2.193 1.4189999999999998" d="M136.86 7h170.28 M136.86 136h170.28"/>
+    <path d="M198.804 88.217 L238.952 86.024"/><path d="M238.952 86.024 L221 117.273"/><path d="M238.952 86.024 L265.465 54.485"/><path d="M265.465 54.485 L273.622 137.649"/><circle cx="238.952" cy="86.024" r="1.548"><title>iris · 238,95, 86,02 px</title></circle><circle cx="198.804" cy="88.217" r="1.548"><title>lejano · 198,80, 88,22 px</title></circle><circle cx="221" cy="117.273" r="1.548"><title>boca · 221,00, 117,27 px</title></circle><rect x="245" y="35" width="36" height="40"/><circle cx="265.465" cy="54.485" r="1.548"><title>centro · 265,46, 54,48 px</title></circle><circle cx="273.622" cy="137.649" r="1.548"><title>gota · 273,62, 137,65 px</title></circle><rect x="198" y="20" width="48" height="22"/></g></svg></figure><figure><figcaption>Modelo <small>152 px de altura</small></figcaption>
+    <svg viewBox="130.512 27.2 210.976 189.392" role="img" aria-label="Modelo, Frente">
+    <image href="../modelo/cuatro-vistas.png" width="1893" height="1160"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.456">
+    <path stroke-dasharray="2.584 1.672" d="M135.68 31h200.64000000000001 M135.68 183h200.64000000000001"/>
+    <path d="M213 125.368 L259.447 125.263"/><path d="M259.447 125.263 L236.5 159.357"/><path d="M259.447 125.263 L295.306 88.289"/><path d="M295.306 88.289 L301.775 186.45"/><circle cx="259.447" cy="125.263" r="1.824"><title>iris · 259,45, 125,26 px</title></circle><circle cx="213" cy="125.368" r="1.824"><title>lejano · 213,00, 125,37 px</title></circle><circle cx="236.5" cy="159.357" r="1.824"><title>boca · 236,50, 159,36 px</title></circle><rect x="277" y="67" width="33" height="45"/><circle cx="295.306" cy="88.289" r="1.824"><title>centro · 295,31, 88,29 px</title></circle><circle cx="301.775" cy="186.45" r="1.824"><title>gota · 301,77, 186,45 px</title></circle><rect x="207" y="46" width="58" height="26"/></g></svg></figure></div>
+    <div><h2>Frente · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Separación entre iris</th><td>31,12</td><td>30,56</td>
+      <td>-0,56</td><td>-1,58 … 0,43</td></tr><tr><th>Desnivel entre iris</th><td>-1,70</td><td>-0,07</td>
+      <td>+1,63</td><td>1,42 … 1,73</td></tr><tr><th>Coronilla → iris</th><td>61,26</td><td>62,02</td>
+      <td>+0,76</td><td>-1,10 … 2,58</td></tr><tr><th>Ancho azul del iris</th><td>8,53</td><td>7,89</td>
+      <td>-0,63</td><td>-0,87 … -0,40</td></tr><tr><th>Iris → boca · Y</th><td>24,22</td><td>22,43</td>
+      <td>-1,79</td><td>-2,55 … -0,83</td></tr><tr><th>Ancho de la línea labial</th><td>10,08</td><td>11,84</td>
+      <td>+1,76</td><td>0,01 … 4,37</td></tr><tr><th>Iris → flor · X</th><td>20,55</td><td>23,59</td>
+      <td>+3,04</td><td>2,33 … 3,79</td></tr><tr><th>Iris → flor · Y</th><td>-24,45</td><td>-24,32</td>
+      <td>+0,12</td><td>-0,71 … 0,93</td></tr><tr><th>Ancho rojo visible</th><td>28,68</td><td>22,37</td>
+      <td>-6,31</td><td>-10,21 … -2,52</td></tr><tr><th>Flor → gota · X</th><td>6,32</td><td>4,26</td>
+      <td>-2,07</td><td>-2,54 … -1,76</td></tr><tr><th>Flor → gota · Y</th><td>64,47</td><td>64,58</td>
+      <td>+0,11</td><td>-1,84 … 2,02</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(67,111,141)"></i>#436f8d</td><td><i style="background:rgb(57,101,127)"></i>#39657f</td><td>4,71</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(215,202,212)"></i>#d7cad4</td><td><i style="background:rgb(215,199,208)"></i>#d7c7d0</td><td>1,51</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(167,53,57)"></i>#a73539</td><td><i style="background:rgb(180,42,55)"></i>#b42a37</td><td>8,68</td></tr><tr><th>Gota</th><td><i style="background:rgb(63,162,168)"></i>#3fa2a8</td><td><i style="background:rgb(71,184,182)"></i>#47b8b6</td><td>9,63</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 35,19 → 23,46 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s1 v1"><div class="photos"><figure><figcaption>Dibujo <small>126 px de altura</small></figcaption>
+    <svg viewBox="489.55600000000004 4.85 174.88799999999998 156.996" role="img" aria-label="Dibujo, Tres cuartos">
+    <image href="../referencias/Aster.png" width="1536" height="1024"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.378">
+    <path stroke-dasharray="2.1420000000000003 1.386" d="M493.84 8h166.32000000000002 M493.84 134h166.32000000000002"/>
+    <path d="M540.828 87.552 L574 82.395"/><path d="M574 82.395 L557 114.444"/><path d="M574 82.395 L611.094 55.118"/><path d="M611.094 55.118 L618.667 142.487"/><circle cx="574" cy="82.395" r="1.512"><title>iris · 574,00, 82,39 px</title></circle><circle cx="540.828" cy="87.552" r="1.512"><title>lejano · 540,83, 87,55 px</title></circle><circle cx="557" cy="114.444" r="1.512"><title>boca · 557,00, 114,44 px</title></circle><rect x="591" y="35" width="39" height="39"/><circle cx="611.094" cy="55.118" r="1.512"><title>centro · 611,09, 55,12 px</title></circle><circle cx="618.667" cy="142.487" r="1.512"><title>gota · 618,67, 142,49 px</title></circle><rect x="553" y="20" width="48" height="22"/></g></svg></figure><figure><figcaption>Modelo <small>152 px de altura</small></figcaption>
+    <svg viewBox="597.512 27.2 210.976 189.392" role="img" aria-label="Modelo, Tres cuartos">
+    <image href="../modelo/cuatro-vistas.png" width="1893" height="1160"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.456">
+    <path stroke-dasharray="2.584 1.672" d="M602.68 31h200.64000000000001 M602.68 183h200.64000000000001"/>
+    <path d="M648.136 125.5 L685.439 125.293"/><path d="M685.439 125.293 L665 159.348"/><path d="M685.439 125.293 L735.136 88.164"/><path d="M735.136 88.164 L747.188 186.354"/><circle cx="685.439" cy="125.293" r="1.824"><title>iris · 685,44, 125,29 px</title></circle><circle cx="648.136" cy="125.5" r="1.824"><title>lejano · 648,14, 125,50 px</title></circle><circle cx="665" cy="159.348" r="1.824"><title>boca · 665,00, 159,35 px</title></circle><rect x="701" y="67" width="53" height="45"/><circle cx="735.136" cy="88.164" r="1.824"><title>centro · 735,14, 88,16 px</title></circle><circle cx="747.188" cy="186.354" r="1.824"><title>gota · 747,19, 186,35 px</title></circle><rect x="674" y="46" width="58" height="26"/></g></svg></figure></div>
+    <div><h2>Tres cuartos · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Separación entre iris</th><td>26,33</td><td>24,54</td>
+      <td>-1,79</td><td>-2,57 … -0,76</td></tr><tr><th>Desnivel entre iris</th><td>-4,09</td><td>-0,14</td>
+      <td>+3,96</td><td>3,87 … 4,23</td></tr><tr><th>Coronilla → iris</th><td>59,04</td><td>62,03</td>
+      <td>+2,99</td><td>1,12 … 4,91</td></tr><tr><th>Ancho azul del iris</th><td>8,73</td><td>7,89</td>
+      <td>-0,83</td><td>-1,89 … -0,59</td></tr><tr><th>Iris → boca · Y</th><td>25,44</td><td>22,41</td>
+      <td>-3,03</td><td>-3,91 … -2,30</td></tr><tr><th>Ancho de la línea labial</th><td>10,32</td><td>9,87</td>
+      <td>-0,45</td><td>-2,20 … 0,63</td></tr><tr><th>Iris → flor · X</th><td>29,44</td><td>32,70</td>
+      <td>+3,25</td><td>2,12 … 4,17</td></tr><tr><th>Iris → flor · Y</th><td>-21,65</td><td>-24,43</td>
+      <td>-2,78</td><td>-3,63 … -1,86</td></tr><tr><th>Ancho rojo visible</th><td>31,75</td><td>35,53</td>
+      <td>+3,78</td><td>2,81 … 4,75</td></tr><tr><th>Flor → gota · X</th><td>6,01</td><td>7,93</td>
+      <td>+1,92</td><td>1,58 … 2,31</td></tr><tr><th>Flor → gota · Y</th><td>69,34</td><td>64,60</td>
+      <td>-4,74</td><td>-6,71 … -2,45</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(72,117,139)"></i>#48758b</td><td><i style="background:rgb(59,100,128)"></i>#3b6480</td><td>7,84</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(215,202,211)"></i>#d7cad3</td><td><i style="background:rgb(213,196,207)"></i>#d5c4cf</td><td>2,56</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(170,51,56)"></i>#aa3338</td><td><i style="background:rgb(179,40,55)"></i>#b32837</td><td>6,82</td></tr><tr><th>Gota</th><td><i style="background:rgb(70,167,181)"></i>#46a7b5</td><td><i style="background:rgb(77,180,176)"></i>#4db4b0</td><td>11,64</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 36,86 → 26,94 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s1 v2"><div class="photos"><figure><figcaption>Dibujo <small>127 px de altura</small></figcaption>
+    <svg viewBox="852.862 2.8249999999999997 176.27599999999998 158.242" role="img" aria-label="Dibujo, Perfil">
+    <image href="../referencias/Aster.png" width="1536" height="1024"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.381">
+    <path stroke-dasharray="2.1590000000000003 1.397" d="M857.18 6h167.64000000000001 M857.18 133h167.64000000000001"/>
+    <path d="M897.667 84 L888.5 115.143"/><path d="M897.667 84 L929.918 53.199"/><path d="M929.918 53.199 L938.938 141.594"/><path d="M875 102 L864 84"/><circle cx="897.667" cy="84" r="1.524"><title>iris · 897,67, 84,00 px</title></circle><circle cx="888.5" cy="115.143" r="1.524"><title>boca · 888,50, 115,14 px</title></circle><rect x="908" y="33" width="44" height="39"/><circle cx="929.918" cy="53.199" r="1.524"><title>centro · 929,92, 53,20 px</title></circle><circle cx="938.938" cy="141.594" r="1.524"><title>gota · 938,94, 141,59 px</title></circle><rect x="917" y="18" width="48" height="23"/><circle cx="875" cy="102" r="1.524"><title>nariz · 875,00, 102,00 px</title></circle><circle cx="864" cy="84" r="1.524"><title>flequillo · 864,00, 84,00 px</title></circle></g></svg></figure><figure><figcaption>Modelo <small>152 px de altura</small></figcaption>
+    <svg viewBox="1065.512 27.2 210.976 189.392" role="img" aria-label="Modelo, Perfil">
+    <image href="../modelo/cuatro-vistas.png" width="1893" height="1160"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.456">
+    <path stroke-dasharray="2.584 1.672" d="M1070.68 31h200.64000000000001 M1070.68 183h200.64000000000001"/>
+    <path d="M1111.833 125 L1104.5 159.2"/><path d="M1111.833 125 L1146.852 88.148"/><path d="M1146.852 88.148 L1158.488 186.049"/><path d="M1092 143 L1074 115"/><circle cx="1111.833" cy="125" r="1.824"><title>iris · 1111,83, 125,00 px</title></circle><circle cx="1104.5" cy="159.2" r="1.824"><title>boca · 1104,50, 159,20 px</title></circle><rect x="1115" y="66" width="48" height="47"/><circle cx="1146.852" cy="88.148" r="1.824"><title>centro · 1146,85, 88,15 px</title></circle><circle cx="1158.488" cy="186.049" r="1.824"><title>gota · 1158,49, 186,05 px</title></circle><rect x="1142" y="46" width="58" height="26"/><circle cx="1092" cy="143" r="1.824"><title>nariz · 1092,00, 143,00 px</title></circle><circle cx="1074" cy="115" r="1.824"><title>flequillo · 1074,00, 115,00 px</title></circle></g></svg></figure></div>
+    <div><h2>Perfil · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Coronilla → iris</th><td>61,42</td><td>61,84</td>
+      <td>+0,42</td><td>-1,52 … 2,25</td></tr><tr><th>Ancho azul del iris</th><td>3,15</td><td>2,63</td>
+      <td>-0,52</td><td>-2,05 … -0,43</td></tr><tr><th>Iris → boca · Y</th><td>24,52</td><td>22,50</td>
+      <td>-2,02</td><td>-2,77 … -1,23</td></tr><tr><th>Ancho de la línea labial</th><td>4,72</td><td>5,26</td>
+      <td>+0,54</td><td>-0,41 … 0,68</td></tr><tr><th>Punta nasal → iris · X</th><td>17,85</td><td>13,05</td>
+      <td>-4,80</td><td>-5,28 … -4,24</td></tr><tr><th>Flequillo por delante de nariz</th><td>8,66</td><td>11,84</td>
+      <td>+3,18</td><td>2,24 … 3,47</td></tr><tr><th>Iris → flor · X</th><td>25,39</td><td>23,04</td>
+      <td>-2,35</td><td>-3,10 … -1,57</td></tr><tr><th>Iris → flor · Y</th><td>-24,25</td><td>-24,25</td>
+      <td>+0,01</td><td>-0,74 … 0,90</td></tr><tr><th>Ancho rojo visible</th><td>35,43</td><td>32,24</td>
+      <td>-3,20</td><td>-4,18 … -2,22</td></tr><tr><th>Flor → gota · X</th><td>7,10</td><td>7,66</td>
+      <td>+0,55</td><td>0,21 … 0,79</td></tr><tr><th>Flor → gota · Y</th><td>69,60</td><td>64,41</td>
+      <td>-5,19</td><td>-7,16 … -3,12</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Zona azul del iris</th><td><i style="background:rgb(79,128,147)"></i>#4f8093</td><td><i style="background:rgb(84,109,132)"></i>#546d84</td><td>10,10</td></tr><tr><th>Coronilla</th><td><i style="background:rgb(222,210,218)"></i>#ded2da</td><td><i style="background:rgb(215,199,209)"></i>#d7c7d1</td><td>4,02</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(173,53,58)"></i>#ad353a</td><td><i style="background:rgb(173,37,53)"></i>#ad2535</td><td>5,83</td></tr><tr><th>Gota</th><td><i style="background:rgb(43,156,161)"></i>#2b9ca1</td><td><i style="background:rgb(51,156,157)"></i>#339c9d</td><td>2,36</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 28,87 → 33,08 L* entre percentiles 10 y 90</p><p><b>Contraste del perfil</b> · 27,23 → 7,48 L*</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<section class="s1 v3"><div class="photos"><figure><figcaption>Dibujo <small>129 px de altura</small></figcaption>
+    <svg viewBox="1203.474 1.775 179.052 160.734" role="img" aria-label="Dibujo, Espalda">
+    <image href="../referencias/Aster.png" width="1536" height="1024"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.387">
+    <path stroke-dasharray="2.193 1.4189999999999998" d="M1207.86 5h170.28 M1207.86 134h170.28"/>
+    <rect x="1223" y="36" width="19" height="36"/><circle cx="1228.625" cy="141.075" r="1.548"><title>gota · 1228,63, 141,07 px</title></circle><rect x="1269" y="18" width="48" height="22"/></g></svg></figure><figure><figcaption>Modelo <small>152 px de altura</small></figcaption>
+    <svg viewBox="1550.512 27.2 210.976 189.392" role="img" aria-label="Modelo, Espalda">
+    <image href="../modelo/cuatro-vistas.png" width="1893" height="1160"/>
+    <g fill="none" stroke="currentColor" stroke-width="0.456">
+    <path stroke-dasharray="2.584 1.672" d="M1555.68 31h200.64000000000001 M1555.68 183h200.64000000000001"/>
+    <rect x="1581" y="67" width="23" height="42"/><circle cx="1590.205" cy="186.341" r="1.824"><title>gota · 1590,20, 186,34 px</title></circle><rect x="1627" y="46" width="58" height="26"/></g></svg></figure></div>
+    <div><h2>Espalda · distancias</h2><p>Porcentaje de la altura de cabeza. X crece a la derecha, Y hacia abajo. Δ indica modelo menos dibujo.</p>
+    <div class="scroll"><table><thead><tr><th>Rasgo</th><th>Dibujo</th><th>Modelo</th><th>Δ</th><th>Variación de Δ</th></tr></thead><tbody><tr><th>Ancho rojo visible</th><td>15,50</td><td>15,79</td>
+      <td>+0,28</td><td>-0,16 … 1,50</td></tr><tr><th>Gota → eje · X</th><td>49,90</td><td>43,29</td>
+      <td>-6,62</td><td>-8,00 … -5,25</td></tr></tbody></table></div>
+    <h2>Colores</h2><div class="scroll"><table><thead><tr><th>Muestra</th><th>Dibujo</th><th>Modelo</th><th>ΔE76</th></tr></thead><tbody><tr><th>Coronilla</th><td><i style="background:rgb(217,204,213)"></i>#d9ccd5</td><td><i style="background:rgb(215,199,209)"></i>#d7c7d1</td><td>1,97</td></tr><tr><th>Pétalos</th><td><i style="background:rgb(135,39,46)"></i>#87272e</td><td><i style="background:rgb(170,36,53)"></i>#aa2435</td><td>15,21</td></tr><tr><th>Gota</th><td><i style="background:rgb(63,171,174)"></i>#3fabae</td><td><i style="background:rgb(53,164,165)"></i>#35a4a5</td><td>2,96</td></tr></tbody></table></div>
+    <p><b>Contraste del pelo</b> · 27,37 → 36,13 L* entre percentiles 10 y 90</p>
+    <p>El ojo principal es el más cercano a la flor. El rectángulo superior muestra la zona de muestreo del cabello.</p></div></section>
+<p>Variación por umbral de color y altura de cabeza. Este intervalo describe sensibilidad de la medición. No estima un porcentaje de parecido.</p>
+</main></html>
