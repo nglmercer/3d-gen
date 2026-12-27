@@ -1,0 +1,3732 @@
+{
+  "Atelier": {
+    "sha256": "85821fd76607f0c3746e5d0face41d0dc8c3070bcbc2d751e8b4043252bd9795",
+    "triangles": {
+      "cape": 9120,
+      "braid": 4940,
+      "facing": 2660,
+      "sleeve": 34792,
+      "bodice": 10840
+    },
+    "peak_pairs": {
+      "cape_sleeve": 0,
+      "braid_sleeve": 0,
+      "facing_sleeve": 0,
+      "cape_facing": 0,
+      "cape_bodice": 0
+    },
+    "bind_bounds_mm_abs_x": {},
+    "rows": [
+      {
+        "clip": "Bind",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 33,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 34,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 35,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 36,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 37,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 38,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 39,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 40,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 41,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 42,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 43,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 44,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 45,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 46,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 47,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 48,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 49,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 50,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 51,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 52,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 53,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 54,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 55,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 56,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 57,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 58,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 59,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 60,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 61,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 62,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 63,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 64,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 65,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 66,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 67,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 68,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 69,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 70,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 71,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 72,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 73,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 74,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 75,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 76,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 77,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 78,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 79,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 80,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 81,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 82,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 83,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 84,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 85,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 86,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 87,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 88,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 89,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 90,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 91,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 92,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 93,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 94,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 95,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 96,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 33,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 34,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 35,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 36,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 37,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 38,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 39,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 40,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 41,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 42,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 43,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 44,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 45,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 46,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 47,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 48,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 32.25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      }
+    ]
+  },
+  "Lirio": {
+    "sha256": "8a2d7d26483d93b2a6937b38e19106807921101aec33e212f758a25c86287014",
+    "triangles": {
+      "cape": 9120,
+      "braid": 4940,
+      "facing": 2660,
+      "sleeve": 34792,
+      "bodice": 10840
+    },
+    "peak_pairs": {
+      "cape_sleeve": 0,
+      "braid_sleeve": 0,
+      "facing_sleeve": 0,
+      "cape_facing": 0,
+      "cape_bodice": 0
+    },
+    "bind_bounds_mm_abs_x": {},
+    "rows": [
+      {
+        "clip": "Bind",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Reference",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 33,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 34,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 35,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 36,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 37,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 38,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 39,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 40,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 41,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 42,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 43,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 44,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 45,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 46,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 47,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 48,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 49,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 50,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 51,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 52,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 53,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 54,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 55,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 56,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 57,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 58,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 59,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 60,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 61,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 62,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 63,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 64,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 65,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 66,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 67,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 68,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 69,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 70,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 71,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 72,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 73,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 74,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 75,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 76,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 77,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 78,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 79,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 80,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 81,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 82,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 83,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 84,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 85,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 86,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 87,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 88,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 89,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 90,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 91,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 92,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 93,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 94,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 95,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Idle",
+        "frame": 96,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Run",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 0,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 1,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 2,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 3,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 4,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 5,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 6,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 7,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 8,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 9,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 10,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 11,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 12,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 13,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 14,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 15,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 16,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 17,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 18,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 19,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 20,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 21,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 22,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 23,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 24,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 26,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 27,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 28,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 29,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 30,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 31,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 32,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 33,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 34,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 35,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 36,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 37,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 38,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 39,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 40,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 41,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 42,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 43,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 44,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 45,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 46,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 47,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Wave",
+        "frame": 48,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      },
+      {
+        "clip": "Walk",
+        "frame": 32.25,
+        "cape_sleeve": 0,
+        "braid_sleeve": 0,
+        "facing_sleeve": 0,
+        "cape_facing": 0,
+        "cape_bodice": 0
+      }
+    ]
+  }
+}
