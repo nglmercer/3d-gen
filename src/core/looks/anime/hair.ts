@@ -51,7 +51,7 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
           // The long cut fans out behind the ear and curls back in at the nape.
           if (cut === 'windswept' && p[2] < 0) {
             const wave = Math.exp(-(((p[1] - 271) / 135) ** 2));
-            p[2] *= 1 + (0.045 + 0.155 * wave) * clamp(-p[2] / 135, 0, 1);
+            p[2] *= 1 + (portrait ? 0.04 + 0.074 * wave : 0.045 + 0.155 * wave) * clamp(-p[2] / 135, 0, 1);
           }
           if (cut === 'windswept' && p[1] < 80) {
             const offset = p[0] - 26 + 0.00028 * (p[2] - 45) ** 2;
@@ -59,7 +59,7 @@ export function drawHair(s: Surface, low: boolean, cut: AnimeHair = 'bob', pin =
             const left = 16 * Math.exp(-(((offset + 42) / 41) ** 2));
             const right = 12 * Math.exp(-(((offset - 32) / 34) ** 2));
             const dome = 4 + (p[0] - 9) ** 2 / 376 + p[2] ** 2 / 352;
-            p[1] += (dome - p[1]) * 0.64 * clamp((60 - p[1]) / 46, 0, 1);
+            p[1] += (dome - p[1]) * (portrait ? 0.32 : 0.64) * clamp((60 - p[1]) / 46, 0, 1);
             p[1] += (crease - left - right) * (1 - p[1] / 80) ** 2;
           }
           if (cut === 'windswept' && !under && !deep) {

@@ -113,8 +113,8 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
         lock([
           polar(a + 0.11, 179, 130, 19),
           polar(a + 0.03, 284, 157, 42),
-          polar(a + 0.24, 349, 165 + k * 5, 36),
-          polar(a + 0.21 + bend, 393 + 12 * depth, 141 + 7 * k, 17),
+          polar(a + 0.24, 349, 165 + 16 * depth + k * 5, 38),
+          polar(a + 0.21 + bend, 393 + 12 * depth, 141 + 21 * depth + 7 * k, 21),
           polar(a - 0.12 + bend, 419 + 13 * k + 17 * depth, 106 + 20 * depth, 0.14),
         ], true);
         continue;
@@ -127,6 +127,12 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
         polar(a + 0.12 * k - 0.27, 412 + 12 * k + 20 * (i / 6), 105 + 8 * k, 0.14),
       ], true);
     }
+    // Spread the roots along a curved part instead of stacking all sixteen
+    // sections on one point. The locks overlap on the far side of the crown.
+    const root = (i: number, a: number, offset = 0): Knot => {
+      const z = 89 - 20 * i + offset;
+      return [21 + 0.1 * z - 0.001 * z ** 2 - 3 * d, 18 + z * z / 315, z, 7, d * a];
+    };
     for (let i = 0; i < 8; i++) {
       const a = 1.13 + 0.276 * i;
       const k = sin(i * 2.48 + d * 0.62);
@@ -134,8 +140,8 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
       const tuck = (i === 0 && d > 0) ? 0.27 : 0;
       if (portrait && d > 0 && i < 5) {
         lock([
-          [19, 11, -8, 6, a],
-          polar(a + 0.09, 54, 105, 30),
+          root(i, a),
+          polar(a - 0.13, 42, 116, 37),
           polar(a - 0.03, 148, 164, 46),
           polar(a + 0.06 + tuck * 0.6, 226, 182 + 6 * k, 36),
           polar(a + 0.24 + tuck, 298, (i === 0 ? 168 : 201) + 8 * k, 36),
@@ -145,12 +151,12 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
         continue;
       }
       lock([
-        [19, 11, -8, 6, d * a],
-        polar(a + 0.09, 54, 105, 30),
+        portrait ? root(i, a) : [19, 11, -8, 6, d * a],
+        portrait ? polar(a - 0.13, 42, 114, 36) : polar(a + 0.09, 54, 105, 30),
         polar(a - 0.03, 148, 164, 46),
         polar(a + 0.07 + tuck * 0.6, 222, 187 + 6 * k, 40),
         polar(a + 0.25 + tuck, 286, 197 + 9 * k - Math.max(0, i - 4) * 4, 38),
-        polar(a + 0.22 + tuck, end - 30, 187 + 8 * k, 19),
+        polar(a + 0.22 + tuck, end - 30, 187 + 8 * k, portrait && i >= 5 ? 27 : 19),
         polar(a + 0.03 + tuck, end, 143 + 11 * k, 0.12),
       ]);
     }
@@ -159,8 +165,8 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
       const k = sin(3.3 * i + 0.6 * d);
       if (portrait && d > 0) {
         lock([
-          [16, 13, 0, 5, a],
-          polar(a - 0.08, 51, 109, 19),
+          root(i * 1.48, a, -2),
+          polar(a + 0.02, 35, 118, 28),
           polar(a, 143, 177, 32),
           polar(a + 0.2, 216, 199 + 4 * k, 27),
           polar(a + 0.42, 266, (i === 2 ? 211 : 200) + 6 * k, 29),
@@ -169,40 +175,67 @@ export function drawWindswept(s: Surface, low: boolean, lock: Lock, pin: boolean
         continue;
       }
       lock([
-        [16, 13, 0, 5, d * a],
-        polar(a - 0.08, 51, 109, 19),
+        portrait ? root(i * 1.48, a, 3) : [16, 13, 0, 5, d * a],
+        portrait ? polar(a - 0.01, 34, 119, 28) : polar(a - 0.08, 51, 109, 19),
         polar(a, 143, 177, 32),
         polar(a + 0.26, 211, 205 + 6 * k, 35),
         polar(a + 0.46, 279, 217 + 9 * k, 24),
         polar(a + 0.33, 346 + 22 * k, 177 + 18 * k, 0.1),
       ]);
     }
-    // The inner wave changes direction as it crosses the back parting.
-    lock([
-      [21, 12, -28, 5, d * 3],
-      [24 * d, 44, -115, 26, d * 2.9],
-      [32 * d, 134, -196, 42, d * 2.87],
-      [21 * d, 222, -216 + d * 4, 43, d * 2.95],
-      [-9 * d, 307, -219, 24, d * 3.2],
-      [-9 * d, 384 + 19 * d, -193, 0.11, d * 3.12],
-    ]);
-    // Two curved wings meet over the central point of the dark nape.
-    lock([
-      [15, 10, -43, 8, 3 * d],
-      [86 * d, 55, -132, 33, 2.64 * d],
-      [116 * d, 157, -181, 44, 2.62 * d],
-      [97 * d, 242, -214, 37, 2.6 * d],
-      [51 * d, 298, -229, 25, 2.85 * d],
-      [5 + 3 * d, 371 - d * 22, -211, 0.1, 3 * d],
-    ]);
-    lock([
-      [21, 14, -52, 6, 2.94 * d],
-      [104 * d, 86, -131, 19, 2.54 * d],
-      [163 * d, 186, -147, 32, 2.3 * d],
-      [159 * d, 267, -172, 26, 2.26 * d],
-      [126 * d, 340, -160, 16, 2.63 * d],
-      [71 * d, 381, -111, 0.15, 3 * d],
-    ]);
+    if (portrait) {
+      lock([
+        [14, 17, 12 - 13 * d, 6, d * 2.8],
+        [30 * d, 31, -118, 35, d * 2.83],
+        [44 * d, 116, -193, 53, d * 2.78],
+        [21 * d, 218, -219 + d * 4, 47, d * 2.99],
+        [-5 * d, 312, -226, 26, d * 3.22],
+        [-25 * d, 389 + 20 * d, -181, 0.13, d * 3.29],
+      ]);
+      lock([
+        [18, 13, 35 + d * 13, 6, 2.13 * d],
+        [81 * d, 39, -121, 39, 2.42 * d],
+        [116 * d, 149, -183, 43, 2.52 * d],
+        [98 * d, 245, -213, 40, 2.7 * d],
+        [52 * d, 301, -226, 22, 2.8 * d],
+        [10 + 8 * d, 386 - d * 15, -190, 0.13, 3 * d],
+      ]);
+      lock([
+        [18, 15, 47 + d * 10, 6, 1.85 * d],
+        [118 * d, 63, -96, 30, 2.16 * d],
+        [160 * d, 160, -142, 35, 2.26 * d],
+        [164 * d, 266, -160, 33, 2.25 * d],
+        [120 * d, 338, -170, 17, 2.5 * d],
+        [56 * d, 397, -138, 0.15, 3 * d],
+      ]);
+    } else {
+      // The inner wave changes direction as it crosses the back parting.
+      lock([
+        [21, 12, -28, 5, d * 3],
+        [24 * d, 44, -115, 26, d * 2.9],
+        [32 * d, 134, -196, 42, d * 2.87],
+        [21 * d, 222, -216 + d * 4, 43, d * 2.95],
+        [-9 * d, 307, -219, 24, d * 3.2],
+        [-9 * d, 384 + 19 * d, -193, 0.11, d * 3.12],
+      ]);
+      // Two curved wings meet over the central point of the dark nape.
+      lock([
+        [15, 10, -43, 8, 3 * d],
+        [86 * d, 55, -132, 33, 2.64 * d],
+        [116 * d, 157, -181, 44, 2.62 * d],
+        [97 * d, 242, -214, 37, 2.6 * d],
+        [51 * d, 298, -229, 25, 2.85 * d],
+        [5 + 3 * d, 371 - d * 22, -211, 0.1, 3 * d],
+      ]);
+      lock([
+        [21, 14, -52, 6, 2.94 * d],
+        [104 * d, 86, -131, 19, 2.54 * d],
+        [163 * d, 186, -147, 32, 2.3 * d],
+        [159 * d, 267, -172, 26, 2.26 * d],
+        [126 * d, 340, -160, 16, 2.63 * d],
+        [71 * d, 381, -111, 0.15, 3 * d],
+      ]);
+    }
     // Narrow flyaways outside the main silhouette.
     for (const [index, path] of waves.entries()) {
       const strand = d < 0 ? path : (portrait ? portraitSide[index] : flowerSide[index] ?? path);
