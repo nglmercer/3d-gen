@@ -787,6 +787,12 @@ await check('animated short hems are opt-in, seekable, cyclic and limited to com
         assert.ok(Math.abs(w - 1) < 1e-5);
       }
       assert.equal(used.size, 16);
+      const fitted = SkirtLegs.for(hero)!;
+      const geo = new BufferGeometry();
+      fitted.dress(geo, mesh.hang!, []);
+      for (const i of points) assert.equal(geo.getAttribute('sharedHem').getX(i), 2, 'bound hem retains its own motion');
+      fitted.dispose();
+      geo.dispose();
       const actor = new Animator(skeleton, hero.face);
       const run = clipById.get('run')!, walk = clipById.get('walk')!;
       const sample = (t: number) => actor.frame(run, t).rot.slice(first);
