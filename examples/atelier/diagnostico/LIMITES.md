@@ -180,6 +180,6 @@ bash "$D/src/angulos.sh"
 node "$D/src/resumen.mjs" --check
 ```
 
-[mediciones.sh](mediciones.sh) permite repetir un módulo concreto. Por ejemplo, `--superficies --rapido` guarda un sondeo parcial en `out/` y deja intactos los informes completos. Para examinar el ensayo con Cheer, consulta [MANGAS.md](MANGAS.md). Para repetir las comparaciones entre reproductores, sigue las [instrucciones de la prueba](../players/README.md).
+[mediciones.sh](mediciones.sh) permite repetir un módulo concreto. Por ejemplo, `--superficies --rapido` guarda un sondeo parcial en `out/` y deja intactos los informes completos. El módulo `--mangas` incluye la prueba de los adornos de ambos hombros en 73 poses. Para examinar el ensayo con Cheer, consulta [MANGAS.md](MANGAS.md). Para repetir las comparaciones entre reproductores, sigue las [instrucciones de la prueba](../players/v2/README.md).
 
 El último comando contrasta las huellas y las mediciones con el resumen publicado. Si has cambiado la prenda, genera primero el resumen con `node "$D/src/resumen.mjs"` y revísalo antes de repetir `--check`. Los paneles, las ventanas de búsqueda y los límites numéricos pertenecen a esta versión de Camelia.

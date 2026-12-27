@@ -13,7 +13,7 @@ Combina los módulos que necesites. Se ejecutan una vez y en este orden.
   --patron        Cortes, costuras del OBJ, paquete, materiales y controles
   --capas         Esclavina, guantes y trayectoria de la corrección del visor
   --superficies   Cordón, autocruces, forro y faldones en 204 poses e inercia
-  --mangas        Manga de Atelier y ensayos de ambos cuerpos con Cheer y control
+  --mangas        Manga y adornos de Atelier, ambos cuerpos con Cheer y control
   --pintura       Ida y vuelta del PNG y marcas en Three.js y Blender
   --rostro        Siluetas y rasgos de las cuatro láminas, sin renderizar
   --informe       Validación Khronos de los cuatro GLB, Informe.html y prueba web
@@ -158,7 +158,10 @@ if (( superficies )); then
 fi
 
 if (( mangas )); then
-  if (( ! rapido )); then run python3 -B "$G/manga.py"; fi
+  if (( ! rapido )); then
+    run python3 -B "$G/manga.py"
+    json "adornos.json" python3 -B "$G/adornos.py" "$M/Atelier.glb" --todo --json
+  fi
   (
     run cd "$work"
     for body in "${bodies[@]}"; do
