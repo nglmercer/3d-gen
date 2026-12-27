@@ -9,6 +9,8 @@ const usage = [
   'npm run physics -- vrm input.vrm profile.json output.vrm [--replace]',
   'npm run physics -- bake animated.glb profile.json output.glb [--loop]',
   'npm run physics -- demo out/motion',
+  'npm run physics -- cloth animated.glb cloth.json output.glb',
+  'npm run physics -- fold out/fold',
 ].join('\n');
 const readJSON = async path => JSON.parse(await readFile(path, 'utf8'));
 const save = (path, data) => writeFile(path, data, { flag: 'wx' });
@@ -16,6 +18,23 @@ const save = (path, data) => writeFile(path, data, { flag: 'wx' });
 async function main(args) {
   const [mode, input, settings, output, option] = args;
   if (mode === '--help' || !mode) return console.log(usage);
+  if (mode === 'cloth' && args.length === 4) {
+    const { bakeClothGLB } = await import('./cloth-glb.mjs');
+    const { clothProfile } = await import('./cloth-profile.mjs');
+    const result = await bakeClothGLB(await readFile(input), clothProfile(await readJSON(settings)));
+    await save(output, result.bytes);
+    console.log(output, result.targetCount, 'new morphs');
+    for (const { name, frames } of result.clips) {
+      const peak = key => frames.reduce((n, f) => Math.max(n, f[key]), 0);
+      console.log(name, frames.length, 'frames, peak contacts', peak('before'), 'peak residual', peak('after'));
+    }
+    return;
+  }
+  if (mode === 'fold' && args.length === 2) {
+    const { exportComparison } = await import('../../examples/secondary-motion/contact-example.mjs');
+    await exportComparison(input);
+    return;
+  }
   if (mode === 'demo' && args.length === 2) {
     const { fixture } = await import('../../examples/secondary-motion/fixture.mjs');
     const { buildLab } = await import('../../examples/secondary-motion/build.mjs');
