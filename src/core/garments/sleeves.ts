@@ -75,6 +75,9 @@ export function bindSleeves(
         w[k] = 1 - amount;
         w[k + 1] = amount;
       }
+      // At the endpoints of a blend one influence can vanish. glTF expects
+      // unused slots in JOINTS_0 to be zero, including on fully rigid rings.
+      for (let i = k; i < k + 3; i++) if (w[i] === 0) j[i] = 0;
     }
   }
 }
