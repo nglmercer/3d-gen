@@ -4,7 +4,8 @@ import type { AvatarStyleProfile, AvatarStyle } from '../../export/avatar-style'
 import { describeRig } from './native';
 import type { Job } from './convert';
 import { fresh, lengths, readRecipe, strengths, tints, type Part, type Recipe } from './recipe';
-import { createPreview, type Detail } from './preview';
+import type { ContactFrame, Garment } from '../../../packages/secondary-motion/live-contact.mjs';
+import { createPreview, movements, type Detail } from './preview';
 import { connectLocal, startCamera } from './tracking';
 import css from './lab.css?inline';
 
@@ -76,7 +77,31 @@ export function openLab(options: Options) {
           <p id="design-info">${t('Colours use the pack’s material layout. Earring controls require the Lantern atlas.','Los colores dependen de los materiales del paquete. Los pendientes requieren el atlas de Lantern.')}</p>
         </section>
         <section id="motion" hidden>
+          <div class="choices" id="gaits"></div>
+          <div class="timeline">
+            <output id="clock">0,00 s</output>
+            <button id="next">${t('+1 frame','+1 fotograma')}</button>
+            <button id="rest">↺ ${t('Rest pose','Reposo')}</button>
+          </div>
           <div class="choices" id="detail"></div>
+          <div id="contacts" hidden>
+            <div class="contact-title">
+              <strong>${t('Cloth self-contact','Autocolisión de ropa')}</strong>
+              <button id="collision" role="switch" aria-checked="true" aria-label="${t('Cloth self-contact','Autocolisión de ropa')}"></button>
+            </div>
+            <table>
+              <thead><tr><th>${t('Region','Zona')}</th><th>${t('Input','Antes')}</th><th>${t('Shown','Vista')}</th><th>${t('Offset','Ajuste')}</th></tr></thead>
+              <tbody id="pairs"></tbody>
+            </table>
+            <div class="contact-foot">
+              <button id="force" aria-pressed="false">${t('Force fold','Forzar pliegue')}</button>
+              <span>${t('Solver','Cálculo')} <output id="cost"></output></span>
+            </div>
+            <details><summary>${t('What is measured?','¿Qué se mide?')}</summary>
+              <p>${t('Pairs closer than the simulation thickness before and after correction. Offset includes fitted body contact. Pause to compare the exact same frame. Force fold adds an artificial test load.', 'Pares por debajo del espesor de la malla de simulación en la entrada y en la vista. El ajuste incluye el contacto con el cuerpo cuando está configurado. Pausa para comparar el mismo fotograma. Forzar pliegue añade presión artificial.')}</p>
+            </details>
+          </div>
+          <p id="contact-note"></p>
           <label class="check" id="stride" hidden><input id="step" type="checkbox">${t('Include short steps in test motion','Añadir pasos cortos al movimiento')}</label>
           <label class="check" id="isolate" hidden><input id="clear-hood" type="checkbox" checked>${t('Hide back hair in this view','Ocultar pelo trasero en esta vista')}</label>
           <h2>${t('Movement by region','Movimiento por zona')}</h2><div id="zones"></div><div id="rig"></div>
@@ -88,7 +113,7 @@ export function openLab(options: Options) {
             <input id="profile" type="file" accept=".json,application/json" hidden>
           </div>
           <p id="profile-status"></p>
-          <p>${t('Zero removes that region’s chains. Springs move skinned vertices. Surface self-collision requires a separate baked animation.','El valor cero quita las cadenas de esa zona. Los resortes mueven la malla. La autocolisión de superficies requiere una animación precalculada aparte.')}</p>
+          <p>${t('Zero removes the region’s springs. Live cloth corrections stay in the viewer. VRM downloads retain spring motion.','El valor cero quita los resortes de esa zona. La autocolisión en vivo se aplica en el visor. El VRM conserva los resortes.')}</p>
         </section>
         <section id="face" hidden>
           <h2>${t('Expressions','Expresiones')}</h2><div id="mood" class="choices"></div>
@@ -121,7 +146,7 @@ export function openLab(options: Options) {
   let view: ReturnType<typeof createPreview>, worker: Worker;
   try {
     worker = options.worker();
-    try { view = createPreview(canvas); }
+    try { view = createPreview(canvas, inspect); }
     catch (err) { worker.terminate(); throw err; }
   } catch (err) {
     host.remove();
@@ -265,6 +290,8 @@ export function openLab(options: Options) {
     active = index;
     view.step(false);
     input('step').checked = false;
+    if (forced) forceFold(false);
+    get('contacts').hidden = true;
     needsBase = true;
     focus = undefined; showIsolation();
     view.frame(full);
@@ -322,7 +349,7 @@ export function openLab(options: Options) {
   };
   function refreshRig(native: boolean) {
     const parts = rigs.get(active)?.parts ?? [];
-    get('stride').hidden = !parts.includes('skirt');
+    get('stride').hidden = movement !== 0 || !parts.includes('skirt');
     get('zones').hidden = get('profile-tools').hidden = native;
     const empty = native && !parts.length;
     for (const key of ['rig','tune','presets']) get(key).hidden = empty;
@@ -386,6 +413,64 @@ export function openLab(options: Options) {
     btn('play').textContent = enabled ? 'Ⅱ ' + t('Pause','Pausar') : '▷ ' + t('Test motion','Probar movimiento');
   };
   btn('play').onclick = () => play(btn('play').getAttribute('aria-pressed') !== 'true');
+  let movement = 0, solving = true, forced = false;
+  let lastContact: ContactFrame | null = null, tick = 0;
+  const zoneTitles: Record<Garment, string> = { hood: partNames.hood, cords: partNames.cord, skirt: partNames.skirt };
+  const decimal = new Intl.NumberFormat(es ? 'es-PE' : 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function inspect(frame: number, sample: ContactFrame | null, failed: boolean) {
+    tick = frame;
+    lastContact = sample;
+    get('clock').textContent = decimal.format(tick / 60) + ' s';
+    get('contacts').hidden = !sample;
+    const note = failed ? t('Could not fit the cloth. Springs remain available.', 'No se pudo ajustar la tela. Los resortes siguen disponibles.') :
+      sample ? '' : t('No matching cloth surface on this rig.', 'Este modelo no tiene una superficie de tela compatible.');
+    if (get('contact-note').textContent !== note) get('contact-note').textContent = note;
+    if (!sample) return;
+    const body = get('pairs');
+    if (body.childElementCount !== sample.stats.length) {
+      body.replaceChildren();
+      for (const _ of sample.stats) {
+        const row = document.createElement('tr');
+        for (const tag of ['th','td','td','td']) row.append(document.createElement(tag));
+        body.append(row);
+      }
+    }
+    for (const [i, s] of sample.stats.entries()) {
+      const cells = body.children[i].children;
+      const values = [zoneTitles[s.zone], String(s.before), String(solving ? s.after : s.before),
+        decimal.format(solving ? s.correctionMm : 0) + ' mm'];
+      for (const [j, value] of values.entries()) if (cells[j].textContent !== value) cells[j].textContent = value;
+    }
+    get('cost').textContent = decimal.format(sample.ms) + ' ms';
+  }
+  function switchContact(active: boolean) {
+    solving = active;
+    view.collision(active);
+    btn('collision').setAttribute('aria-checked', String(active));
+    btn('collision').textContent = active ? t('On','Activa') : t('Off','Inactiva');
+    if (lastContact) inspect(tick, lastContact, false);
+  }
+  function forceFold(on: boolean) {
+    forced = on;
+    btn('force').setAttribute('aria-pressed', String(on));
+    btn('force').textContent = on ? t('Release fold','Soltar pliegue') : t('Force fold','Forzar pliegue');
+    view.fold(on ? 1 : 0);
+  }
+  switchContact(true);
+  btn('collision').onclick = () => switchContact(!solving);
+  btn('force').onclick = () => forceFold(!forced);
+  choices('gaits', es ? ['Giro','Caminar','Correr','Extremas'] : ['Turn','Walk','Run','Extreme'], i => {
+    movement = i;
+    get('stride').hidden = i !== 0 || !rigs.get(active)?.parts.includes('skirt');
+    view.rewind(movements[i]);
+    play(true);
+  });
+  btn('next').onclick = () => { play(false); view.next(); };
+  btn('rest').onclick = () => {
+    play(false);
+    if (forced) forceFold(false);
+    view.rewind(movements[movement]);
+  };
   let mood = '', mouth = '';
   choices('mood', es ? ['Natural','Feliz','Enojo','Triste','Asombro','Guiño'] : ['Neutral','Happy','Angry','Sad','Surprise','Wink'], i => {
     mood = ['', 'happy','angry','sad','surprised','blinkRight'][i]; view.expression(mood, mouth);
@@ -403,6 +488,7 @@ export function openLab(options: Options) {
   async function start(camera: boolean) {
     stop();
     play(false);
+    view.rewind(movements[movement]);
     tracking = new AbortController();
     const { signal } = tracking;
     btn('camera').hidden = btn('socket').hidden = get('port-row').hidden = true;
