@@ -12,6 +12,10 @@
 4. Open **Face details**. Try **Eye size**, **Chin width** and **Mouth corners**. Change **Expression** or play an animation to inspect the eyelids and mouth.
 5. Choose **Human** to restore the original head. The illustrated hair and jewellery belong to Dawn and move with the head.
 
+## Try the rig in Avatar Lab
+
+Open the builder's **Export** panel and choose **Avatar Lab · VRM 1.0**. Under **Physics**, choose **Test motion**. Load [the sample motion profile](lantern.motion.json) or turn off individual regions. Under **Face**, test a wink and the five vowels. The VRM contains spring joints, while the GLB download contains the edited rig without secondary motion. [Setup and offline demo](../../docs/avatar-lab.md).
+
 ## Geometry and animation
 
 | Variant | Face | Hair and jewellery | Total triangles |

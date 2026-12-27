@@ -60,6 +60,23 @@ export function exportPanel(ctx: Ctx): { open: () => void; downloadGlb: () => Pr
     });
     kids.push(el('div', { className: 'xp-title' }, el('span', { textContent: 'Export' }), close));
 
+    if (!store.imported) {
+      const lab = el('button', { className: 'seg', id: 'avatar-lab', textContent: 'Avatar Lab · VRM 1.0' });
+      lab.onclick = async () => {
+        lab.disabled = true;
+        try {
+          const { openAvatarLab } = await import('../avatar/builder');
+          await openAvatarLab(ctx);
+        } catch (e) {
+          lab.textContent = 'Retry Avatar Lab';
+          lab.after(el('p', { className: 'hint', role: 'alert', textContent: String(e) }));
+        } finally {
+          lab.disabled = false;
+        }
+      };
+      kids.push(el('div', { className: 'xp-row' }, lab));
+    }
+
     // 1. Mode
     kids.push(h('1 · What to export'));
     const cards = el('div', { className: 'xp-cards' });

@@ -16,6 +16,7 @@ export type ToWorker =
   | { type: 'packs'; packs: { text: string; url?: string }[] }
   | { type: 'use'; id: number; assets: string; ch: Character; textures: [string, Uint8Array][]; equipment?: Equipment }
   | { type: 'build'; id: number; assets: string; params: HumanParams }
+  | { type: 'avatar'; id: number; assets: string; params: HumanParams }
   | { type: 'export'; id: number; assets: string; settings: ExportSettings; previewPng?: Uint8Array };
 
 export type FromWorker =
@@ -72,6 +73,18 @@ async function handle(m: ToWorker) {
       for (const [name, bytes] of m.textures) if (!L.hasTexture(name)) L.registerTexture(name, bytes);
       current = m.equipment ? (await import('../core/props/equip')).equipCharacter(m.ch, m.equipment, L) : m.ch;
       post({ type: 'built', id: m.id, ch: current, textures: unsent(L) });
+    } else if (m.type === 'avatar') {
+      await packsSynced;
+      const params: HumanParams = {
+        ...m.params, rig: 'game', restPose: 'T', expression: 'neutral',
+        faceShapes: true, speechShapes: true, animations: false, faceBones: true,
+      };
+      await L.loadTargets(neededTargets(L, params));
+      const avatar = await buildHuman(L, params);
+      if (params.headStyle && params.headStyle !== 'human' && params.headStyle !== 'anime' && !avatar.headSource)
+        throw new Error('This character needs a compatible head pack. Import it or select Human.');
+      const file = await (await import('../export')).exportCharacter(L, avatar, 'glb');
+      post({ type: 'exported', id: m.id, file }, [file.data.buffer]);
     } else if (m.type === 'build') {
       await L.loadTargets(neededTargets(L, m.params));
       if (packCharacterItems(m.params).length) await packsSynced;

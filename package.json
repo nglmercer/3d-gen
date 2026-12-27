@@ -37,6 +37,11 @@
     "media:fetch": "tsx scripts/media.ts",
     "media:publish": "tsx scripts/media.ts publish",
     "release-cli": "tsx scripts/release-cli.ts",
+    "avatar:camera": "node scripts/avatar-camera.mjs",
+    "avatar:demo": "node scripts/avatar-demo.mjs",
+    "test:avatar:browser": "node scripts/avatar-browser-check.mjs",
+    "test:avatar:camera": "node scripts/avatar-camera-check.mjs",
+    "test:avatar": "node --import tsx scripts/avatar-lab-check.ts && node --import tsx scripts/avatar-style-check.ts && node --import tsx scripts/avatar-vrm-check.mjs",
     "test:heads": "tsx scripts/head-pack-check.ts",
     "test:packs": "tsx scripts/packs-check.ts",
     "test:sewn": "tsx scripts/sewn-check.ts",
@@ -119,6 +124,7 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@mediapipe/tasks-vision": "0.10.32",
     "@pixiv/three-vrm": "3.7.0",
     "@types/node": "^26.6.5",
     "@types/three": "^0.186.0",

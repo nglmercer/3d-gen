@@ -4,6 +4,8 @@ node_modules
 dist
 out
 vendor
+# Optional generated, local-only MediaPipe tracker
+/public/avatar-camera.js
 public/assets
 # Site videos come from the "media" GitHub release (scripts/media.json)
 public/media/*.mp4
