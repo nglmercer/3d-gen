@@ -43,7 +43,17 @@ const {outputFiles}=await build({
 })
 const bundle='/*! '+license+'\n'+notice+' */\n'+outputFiles[0].text
 const css=await readFile(join(base,'estilo.css'),'utf8')
+// The registration has one uniform scale per view, with no adjustment by body region.
+const {boards:[study,render]}=JSON.parse(await readFile(join(root,'diagnostico/medidas.json'),'utf8'))
+const alignment=['frente','tresCuartos','perfil','espalda'].map((key,i)=>{
+  const source=study.views[key], target=render.views[key]
+  const panelCenter = (i+.5)*render.width/4
+  const axis = source.axis - (target.axis-panelCenter)*source.H/target.H
+  return {angle:[0,37,90,180][i],bounds:source.bounds,axis,crown:source.first,
+          height:1.79*target.H/render.height,top:.84+1.79*(.5-target.first/render.height),pixels:source.H}
+})
 const html=(await readFile(join(base,'plantilla.html'),'utf8'))
+  .replace('__ALIGNMENT__',JSON.stringify(alignment))
   .replace('__STYLE__',()=>css)
   .replace('__MORPHS__',info.meshes[0].extras.targetNames.length)
   .replace('__BONES__',info.skins[0].joints.length)

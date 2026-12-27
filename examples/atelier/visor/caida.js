@@ -34,7 +34,7 @@ export async function materialesDeAra(dress,materials) {
       player.dress(geometry,hang,[enhanced])
       adjusted.set(material,enhanced)
     }
-    return {geometry,adjusted}
+    return {geometry,adjusted,player}
   }
 
   const variants={}

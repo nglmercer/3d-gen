@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { hemGauge } from '../src/orilla.mjs'
 import { materialesDeAra } from './caida.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
@@ -105,6 +106,7 @@ async function main() {
   if(dress && typeof DecompressionStream!=='undefined') {
     try {
       variants=await materialesDeAra(dress,[dress.material,clay,mesh])
+      q('#inspection').hidden=false
       q('#drape-control').hidden=false
       q('#skin-control').hidden=!variants.original
     } catch(e) {console.warn('Solo GLB disponible',e)}
@@ -121,6 +123,7 @@ async function main() {
     }
     activate('mode',mode)
     render()
+    inspect()
   }
   function changeSkin(value) {
     skin=value
@@ -140,6 +143,73 @@ async function main() {
   })
   const mixer=new THREE.AnimationMixer(model.scene)
   let clip, action, seconds=0, playing=false, last=0, handle, frame='body', mood='base'
+  const aligned=JSON.parse(q('#alignment').textContent)
+  const trace=q('#trace'), plate=q('#template'), mix=q('#mix'), alpha=q('#opacity')
+  let align=null, portraits
+  function portraitViews(){
+    if(portraits) return portraits
+    // Crown, chin and nose from the actual skinned Reference pose. The drawing
+    // has two rows and irregular margins. Use one scale and translation per view.
+    const hair=[...painted.keys()].find(o=>o.material.name==='Camellia hair' || painted.get(o).name==='Camellia hair')
+    const bounds=(object)=>{
+      object.skeleton.update()
+      const point=new THREE.Vector3(),nose=new THREE.Vector3(0,0,-Infinity)
+      let top=-Infinity,base=Infinity
+      for(const i of new Set(object.geometry.index.array)){
+        object.getVertexPosition(i,point).applyMatrix4(object.matrixWorld)
+        top=Math.max(top,point.y)
+        base=Math.min(base,point.y)
+        if(point.z>nose.z)nose.copy(point)
+      }
+      return {nose,top,base}
+    }
+    model.scene.updateMatrixWorld(true)
+    const {top}=bounds(hair)
+    const {base,nose}=bounds(face)
+    const height=top-base
+    const anchors=[[8,424,375],[13,413,848],[582,996,164],[581,997,956]]
+    portraits=aligned.map(({angle},i)=>{
+      const [crown,chin,pin]=anchors[i], pixels=chin-crown
+      const radians=THREE.MathUtils.degToRad(angle)
+      // The fourth drawing has no visible nose. Register it on the back centreline.
+      const offset=i===3?0:nose.x*Math.cos(radians)-(nose.z-orbit.target.z)*Math.sin(radians)
+      return {angle,bounds:i%2?[656,1312]:[0,656],top,height,pixels,
+        axis:pin-offset*pixels/height,crown,rows:i<2?[0,565]:[565,1199],portrait:true}
+    })
+    return portraits
+  }
+  // The illustration is a separate, opt-in HTML layer. Snap the GLB to one of
+  // the four calibrated cameras, project crown and sole, then scale uniformly.
+  // Changing its opacity never affects any geometry, materials or the download.
+  function registration() {
+    if(!align)return
+    const {bounds:[left,right],axis,height,pixels,crown,top}=align
+    const px=stage.clientHeight*camera.zoom/(camera.top-camera.bottom)
+    const ratio=height*px/pixels
+    const a=plate.firstElementChild
+    plate.style.width=(right-left)*ratio+'px'
+    const [start,end]=align.rows || [0,a.naturalHeight]
+    plate.style.height=(end-start)*ratio+'px'
+    plate.style.left=(stage.clientWidth/2-(axis-left)*ratio)+'px'
+    plate.style.top=(stage.clientHeight/2-(top-orbit.target.y)*px-(crown-start)*ratio)+'px'
+    a.style.width=a.naturalWidth*ratio+'px'
+    a.style.left=-left*ratio+'px'
+    a.style.top=-start*ratio+'px'
+    plate.style.opacity=String(Number(alpha.value)/100)
+  }
+  function overlay(view) {
+    align=view
+    if(view) {
+      const src=view.portrait?'referencias/Rostro.png':'referencias/Aster.png'
+      if(plate.firstElementChild.getAttribute('src')!==src)plate.firstElementChild.src=src
+    }
+    plate.hidden=mix.hidden=!align
+    trace.setAttribute('aria-pressed',String(!!align))
+    registration()
+  }
+  alpha.oninput=registration
+  plate.firstElementChild.onload=registration
+  plate.firstElementChild.onerror=()=>{overlay(null); trace.disabled=true}
   const scale=q('#time')
   const stamp=q('#stamp')
   const control=q('#playback')
@@ -149,9 +219,49 @@ async function main() {
   const rest=weights.slice()
   function render() {
     if(page.hidden) return
+    registration()
     shadow.quaternion.copy(camera.quaternion)
     renderer.render(scene,camera)
   }
+  const inspection=q('#inspection'), result=q('#sample')
+  let gauge, pending
+  function inspect() {
+    clearTimeout(pending)
+    result.hidden=true
+    delete result.dataset.measurement
+    if(!variants || !inspection.open || !clip) return
+    for(const link of all('[data-step]')) {
+      const match=!playing && clip.name==='Run' && Math.abs(Number(link.dataset.step)-seconds)<.0002
+      link.setAttribute('aria-pressed',String(match))
+    }
+    const tip=q('#measure-tip')
+    tip.hidden=false
+    tip.textContent=playing?'Pausa el movimiento para medir la falda.':'Midiendo la falda…'
+    if(playing) return
+    // Measure only a paused frame. Do not add any CPU work to the animation loop.
+    pending=setTimeout(()=>{
+      if(!inspection.open || playing) return
+      gauge??=hemGauge(THREE,dress.geometry)
+      model.scene.updateMatrixWorld(true)
+      dress.skeleton.update()
+      const reading=gauge.compare(dress,variants[skin].player)
+      const visible=cloth==='glb'?reading.glb:reading.araCPU
+      const count=gauge.edges.size.toLocaleString('es-ES')
+      const number=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3})
+      q('#stretch').textContent=number(visible.stretch_max)+'×'
+      q('#push').textContent=number(reading.correction_max_mm)+' mm'
+      q('#hem-note').textContent='Se miden '+count+' aristas en los últimos 117 mm. Un valor de 1× conserva la longitud original. El desplazamiento compara el GLB con Ara en esta misma pose.'
+      result.dataset.measurement=JSON.stringify({time:seconds,clip:clip.name,skin,cloth,edges:gauge.edges.size,...reading})
+      result.hidden=false
+      tip.hidden=true
+    },90)
+  }
+  inspection.ontoggle=()=>{if(inspection.open)play(false);else inspect()}
+  each('step',v=>{
+    if(clip?.name!=='Run')switchClip('Run',false)
+    play(false)
+    pose(Number(v))
+  })
   function pose(time) {
     seconds=Math.max(0,Math.min(time,clip.duration-.0001))
     scale.value=seconds
@@ -161,6 +271,7 @@ async function main() {
     for(let i=0;i<rest.length;i++) rest[i]=weights[i]
     for(const [name,value] of Object.entries(expressions[mood])) weights[face.morphTargetDictionary[name]]=value
     render()
+    if(!playing)inspect()
   }
   function tick(now) {
     if (!playing) return
@@ -179,11 +290,13 @@ async function main() {
     control.querySelector('use').setAttribute('href',on?'#pause':'#play')
     control.title=on?'Pausar':'Reproducir'
     control.setAttribute('aria-label',control.title)
+    inspect()
   }
   stop=()=>play(false)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
   function switchClip(name,autoplay=true) {
     play(false)
+    if(name!=='Reference' && align)overlay(null)
     if(action) action.stop()
     clip=model.animations.find(c=>c.name===name)
     if(!clip)throw Error('Falta el movimiento '+name)
@@ -191,9 +304,11 @@ async function main() {
     action.reset().play()
     scale.max=clip.duration
     activate('clip',name)
-    if(name!=='Idle' && frame==='face') crop('body')
+    const still=name==='Reference'
+    q('.timebar').hidden=still
+    if(name!=='Idle' && !still && frame==='face') crop('body')
     pose(name==='Idle'?1/3:0)
-    play(autoplay)
+    play(autoplay && !still)
   }
   function aim(t) {
     camera.position.set(Math.sin(t)*4,0,Math.cos(t)*4).add(orbit.target)
@@ -223,13 +338,15 @@ async function main() {
   }
   fit=()=>resize(false)
   function crop(next) {
+    if(next!==frame && align)overlay(null)
     frame=next
     activate('frame',frame)
     resize(true)
   }
   function angleSync() {
     const a=THREE.MathUtils.radToDeg(orbit.getAzimuthalAngle())
-    const rounded=[0,40,90,180].find(n=>Math.abs(a-n)<2 || n===180&&a< -178)
+    const rounded=[0,37,90,180].find(n=>Math.abs(a-n)<2 || n===180&&a< -178)
+    if(align && (rounded!==align.angle || Math.abs(orbit.getPolarAngle()-Math.PI/2)>.0001))overlay(null)
     activate('angle',rounded)
     render()
   }
@@ -242,7 +359,28 @@ async function main() {
       aim(orbit.getAzimuthalAngle()+(ev.key==='ArrowLeft'?-1:1)*Math.PI/12)
     }
   })
-  each('angle',v=>aim(THREE.MathUtils.degToRad(Number(v))))
+  function showAligned(view) {
+    if(align)overlay(null)
+    mood='base'
+    activate('mood',mood)
+    switchClip('Reference',false)
+    crop(frame)
+    aim(THREE.MathUtils.degToRad(view.angle))
+    overlay(frame==='face'?portraitViews().find(v=>v.angle===view.angle):view)
+  }
+  each('angle',v=>{
+    if(align)showAligned(aligned.find(a=>a.angle===Number(v)))
+    else aim(THREE.MathUtils.degToRad(Number(v)))
+  })
+  trace.onclick=()=>{
+    if(align){ overlay(null); return }
+    const azimuth=orbit.getAzimuthalAngle()
+    const score=v=>Math.cos(azimuth-THREE.MathUtils.degToRad(v.angle))
+    showAligned(aligned.reduce((a,b)=>score(b)>score(a)?b:a))
+  }
+  // Prevent a pan from moving the camera target away from the registration axis.
+  canvas.addEventListener('pointerdown',ev=>{if(align && (ev.button===2 || ev.ctrlKey || ev.shiftKey || !ev.isPrimary))overlay(null)})
+  if(plate.firstElementChild.complete && !plate.firstElementChild.naturalWidth)trace.disabled=true
   each('frame',v=>crop(v))
   each('mode',surface)
   each('mood',v=>{
@@ -256,6 +394,8 @@ async function main() {
   })
   each('clip',name=>switchClip(name))
   q('#reset').onclick=()=>{
+    overlay(null)
+    alpha.value='50'
     changeSkin('shared')
     cloth='glb'
     activate('cloth',cloth)
@@ -264,13 +404,13 @@ async function main() {
     activate('mood',mood)
     crop('body')
     aim(0)
-    switchClip('Idle',false)
+    switchClip('Reference',false)
   }
   control.onclick=()=>play(!playing)
   scale.oninput=()=>{stop();pose(Number(scale.value))}
   resize(true)
   aim(0)
-  switchClip('Idle',false)
+  switchClip('Reference',false)
   poseDeCarrera=()=>{
     const tiempo = {'#carrera-040':.4,'#carrera-070':.7}[location.hash]
     if(tiempo===undefined) return

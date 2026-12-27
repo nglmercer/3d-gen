@@ -36,14 +36,44 @@ try{
   await shot('cuerpo')
   assert.equal(await page.locator('#stage').getAttribute('data-ready'),'true')
   const pressed=async selector=>{await page.click(selector);assert.equal(await page.getAttribute(selector,'aria-pressed'),'true')}
+  assert.equal(await page.getAttribute('[data-clip=Reference]','aria-pressed'),'true')
+  assert.equal(await page.isVisible('.timebar'),false)
+  await pressed('#trace')
+  for (const angle of [0,37,90,180]) {
+    await pressed('[data-angle="'+angle+'"]')
+    await page.waitForFunction(()=>document.querySelector('#template img').naturalWidth===1536)
+    assert.ok(await page.isVisible('#template'))
+    const bounds=await page.locator('#template').boundingBox()
+    const stage=await page.locator('#stage').boundingBox()
+    assert.ok(bounds.height>stage.height*.66 && bounds.height<stage.height)
+    assert.ok(bounds.x>stage.x && bounds.x+bounds.width<stage.x+stage.width)
+    if(angle===0)await shot('registro')
+  }
+  await page.locator('#opacity').evaluate(el=>{el.value=27; el.dispatchEvent(new Event('input'))})
+  assert.equal(await page.locator('#template').evaluate(el=>el.style.opacity),'0.27')
+  await pressed('[data-angle="0"]')
   await pressed('[data-frame=face]')
+  assert.equal(await page.isVisible('#template'),false)
   await shot('rostro')
+  await pressed('#trace')
+  for(const angle of [0,37,90,180]){
+    await pressed('[data-angle="'+angle+'"]')
+    await page.waitForFunction(()=>document.querySelector('#template img').naturalWidth===1312)
+    assert.ok(await page.isVisible('#template'))
+    const portrait=await page.locator('#template').boundingBox()
+    const stage=await page.locator('#stage').boundingBox()
+    assert.ok(portrait.height>stage.height*.54 && portrait.height<stage.height*1.05)
+    if(angle===0)await shot('registro-rostro')
+  }
+  await pressed('[data-angle="0"]')
+  await page.click('#trace')
+  assert.equal(await page.isVisible('#template'),false)
   await pressed('[data-mood=wink]')
   await shot('guino')
   await pressed('[data-mood=smile]')
   await pressed('[data-mood=aa]')
   await pressed('[data-mood=base]')
-  await pressed('[data-angle="40"]')
+  await pressed('[data-angle="37"]')
   await pressed('[data-mode=clay]')
   await shot('arcilla')
   await pressed('[data-mode=mesh]')
@@ -55,6 +85,8 @@ try{
   for (const name of ['Walk','Run','Wave','Idle']){
     const sel='[data-clip='+name+']'
     await pressed(sel)
+    assert.equal(await page.isVisible('.timebar'),true)
+    assert.equal(await page.isVisible('#template'),false)
     await page.waitForFunction(()=>Number(document.querySelector('#time').value)>.11)
     await page.click('#playback')
     assert.equal(await page.getAttribute('#playback','aria-label'),'Reproducir')
@@ -87,6 +119,29 @@ try{
     return n/(p.length/4)
   },[first.toString('base64'),second.toString('base64')])
   const compareWeights=await access(join(root,'comprobaciones/Control.glb')).then(()=>true,()=>false)
+  // Once the GLB clears the leg the shader can be a pixel-perfect no-op.
+  // Check geometry against the independent loader, and bound the *extra* change
+  // relative to the original weights instead of requiring visible deformation.
+  const inspect=async (skin,cloth,time)=>{
+    await page.waitForSelector('#sample[data-measurement]:visible')
+    const x=JSON.parse(await page.getAttribute('#sample','data-measurement'))
+    assert.deepEqual([x.skin,x.cloth,x.time,x.clip],[skin,cloth,time,'Run'])
+    assert.ok(x.edges>25000)
+    assert.ok(x.glb.stretch_max>=1 && x.araCPU.stretch_max>=1 && x.correction_max_mm>=0)
+    if(!quick){
+      const label=skin==='original'?'antes':'despues'
+      const saved=JSON.parse(await readFile(join(root,'comprobaciones','motores-'+label+'.json'),'utf8'))
+      const pose=saved.rows.find(r=>r.clip==='Run' && r.frame===Math.round(time*30))
+      assert.equal(x.edges,saved.edges)
+      assert.ok(Math.abs(x.correction_max_mm-pose.correction_max_mm)<.03)
+      for(const kind of ['glb','araCPU']) {
+        assert.ok(Math.abs(x[kind].stretch_max-pose[kind].stretch_max)<.004)
+        assert.ok(Math.abs(x[kind].extra_vertical_mm-pose[kind].extra_vertical_mm)<.04)
+      }
+    }
+    console.log('Medición',skin,cloth,time,x.glb.stretch_max,x.araCPU.stretch_max,x.correction_max_mm)
+    return x
+  }
   for (const [id,stamp] of [['040','0,40 s'],['070','0,70 s']]) {
     await page.click('nav a[href="#comparar"]')
     await page.click('a[href="#carrera-'+id+'"]')
@@ -95,16 +150,24 @@ try{
     assert.equal(await page.getAttribute('#playback','aria-label'),'Reproducir')
     await shot('carrera-'+id)
     const before=await sampleSkirt()
+    const time=Number(id)/100
+    await page.click('#inspection summary')
+    const fixed=await inspect('shared','glb',time)
+    let previousEffect
     if(compareWeights) {
       assert.equal(await page.getAttribute('[data-skin=shared]','aria-pressed'),'true')
       await pressed('[data-skin=original]')
       assert.equal(await page.innerText('#stamp'),stamp)
       const control=await sampleSkirt()
+      const original=await inspect('original','glb',time)
+      assert.ok(fixed.glb.stretch_max < original.glb.stretch_max)
+      assert.ok(fixed.correction_max_mm < original.correction_max_mm)
       await shot('inicial-'+id)
       assert.ok(await changedPixels(before,control)>.05,'los pesos originales deben cambiar el dobladillo')
       await pressed('[data-cloth=ara]')
       const full=await sampleSkirt()
-      assert.ok(await changedPixels(control,full)>.01,'la corrección también debe aplicarse al original')
+      previousEffect=await changedPixels(control,full)
+      assert.ok(previousEffect>.01,'la corrección también debe aplicarse al original')
       await shot('inicial-ara-'+id)
       await pressed('[data-skin=shared]')
       const revised=await sampleSkirt()
@@ -119,7 +182,10 @@ try{
     assert.equal(await page.innerText('#stamp'),stamp)
     const after=await sampleSkirt()
     const effect=await changedPixels(before,after)
-    assert.ok(effect>.01,'el ajuste de falda debe cambiar el modelo')
+    const corrected=await inspect('shared','ara',time)
+    assert.deepEqual(corrected.glb,fixed.glb)
+    assert.deepEqual(corrected.araCPU,fixed.araCPU)
+    if(compareWeights)assert.ok(effect<previousEffect,'el GLB nuevo necesita menos corrección')
     await shot('ara-'+id)
     if(id==='040') {
       await pressed('[data-mode=clay]')
@@ -131,6 +197,13 @@ try{
     const back=await changedPixels(before,await sampleSkirt())
     console.log(stamp,'cambio',effect,'al restaurar',back)
     assert.ok(back<.001,'volver al GLB debe restaurar la misma pose')
+    if(id==='040') {
+      await pressed('[data-step="0.7"]')
+      await inspect('shared','glb',.7)
+      await pressed('[data-step="0.4"]')
+      await inspect('shared','glb',.4)
+    }
+    await page.click('#inspection summary')
   }
   await page.click('#reset')
   if(compareWeights)await pressed('[data-skin=original]')
