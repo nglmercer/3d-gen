@@ -1,25 +1,27 @@
 import { addClips } from '../../../src/core/anim/clips';
 import type { Ch, Clip } from '../../../src/core/anim/clips/types';
-import { fingers, side } from '../../../src/core/anim/clips/helpers';
+import { side } from '../../../src/core/anim/clips/helpers';
 
 // Register only in the example process. Stock characters keep Ara's clip list.
 const bones: Record<string, Ch> = {};
 const both = (name: string, angles: Ch) => side(bones, name, angles, angles);
 both('Arm', [-4.2, -0.85, 8.15]);
 both('ForeArm', [-6.95, -5, 3.82]);
-both('Hand', [-2.25, 11, 7.2]);
+both('Hand', [1, 25, 8.5]);
 both('UpLeg', [-1, 0, -0.85]);
 both('Leg', [0, 0, 0]);
-// The glove already has a curve at rest. Relax its distal joints and
-// place the thumb alongside the index, leaving a sliver of negative space.
-fingers(bones, -2);
-both('HandThumb1', [1, 2, 48]);
-both('HandThumb2', [-8, 0, 0]);
-both('HandThumb3', [-10, 0, 0]);
-both('HandIndex1', [-1.9, 0, -8]);
-both('HandMiddle1', [-2.3, 0, 2]);
-both('HandRing1', [-2.5, 0, 4]);
-both('HandPinky1', [-2.7, 0, 4.1]);
+// The gloves already curl in bind pose. Open the thumb away from the palm,
+// bend the index and ease the outer fingertips to separate their silhouettes.
+function finger(name: string, knuckle: Ch, middle: number, tip: number) {
+  both('Hand' + name + '1', knuckle);
+  both('Hand' + name + '2', [middle, 0, 0]);
+  both('Hand' + name + '3', [tip, 0, 0]);
+}
+finger('Thumb', [-6, 8, 17], -12, -10);
+finger('Index', [-2, 0, -2], 12, 14);
+finger('Middle', [2, 0, -1], 1, -8);
+finger('Ring', [-3, 0, 7], -5, -12);
+finger('Pinky', [-3, 0, 14], -5, -4);
 export const reference: Clip = {
   id: 'reference', name: 'Reference', category: 'Idle & stance', duration: 1, loop: true,
   sample: () => ({ bones, root: { ground: true } }),
