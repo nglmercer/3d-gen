@@ -15,11 +15,12 @@ for (const file of files.length ? files : ['Atelier.glb'].map(key=>resolve(root,
   const data = await readFile(file)
   const model = JSON.parse(data.subarray(20,20+data.readUInt32LE(12)))
   const report = await validator.validateBytes(new Uint8Array(data.buffer,data.byteOffset,data.byteLength),
-    {uri:basename(file),maxIssues:160})
+    {uri:basename(file),maxIssues:512})
   const {numErrors,numWarnings}=report.issues
   console.log(basename(file),model.meshes[0].primitives.reduce((n,p)=>n+model.accessors[p.indices].count/3,0),'triángulos',
       model.skins?.[0].joints.length,'huesos', model.meshes[0].extras?.targetNames?.length,'formas',
       model.animations?.length,'clips',numErrors,'errores',numWarnings,'avisos')
   await writeFile(resolve(folder,basename(file)+'.validation.json'),JSON.stringify(report,null,2)+'\n')
-  if (numErrors) process.exitCode=1
+  if (report.issues.truncated) throw new Error('Informe incompleto en '+basename(file))
+  if (numErrors || report.issues.messages.some(m=>m.code==='ACCESSOR_JOINTS_USED_ZERO_WEIGHT')) process.exitCode=1
 }
