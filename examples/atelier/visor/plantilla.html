@@ -21,7 +21,7 @@
 <header>
 <a class="brand" href="#modelo"><svg aria-hidden="true"><use href="#flower"/></svg><span>Ara <i>3D Gen</i></span></a>
 <nav aria-label="Secciones"><a href="#modelo">Modelo 3D</a><a href="#comparar">Comparación</a><a href="#guia">Paso a paso</a></nav>
-<a class="download" id="save" href="modelo/Atelier.glb" download="Aster.glb"><svg aria-hidden="true"><use href="#down"/></svg><span>Guardar GLB</span></a>
+<a class="download" id="save" href="modelo/Aster-fisica.glb" download="Aster-fisica.glb"><svg aria-hidden="true"><use href="#down"/></svg><span>Guardar GLB</span></a>
 </header>
 <main>
 <section id="modelo" class="page lab" aria-label="Prueba del modelo en 3D">
@@ -43,12 +43,21 @@
 <aside>
 <div class="intro"><div class="overline">Uniforme Camelia</div>
 <h1>Aster<svg aria-hidden="true"><use href="#star"/></svg></h1>
-<p>Gira la figura o superpón el dibujo para revisar el corte de la capa, la cintura y los pliegues.</p></div>
+<p>Prueba la brisa y pausa el giro para comparar cómo se mueven los mechones, las cadenas y la capa.</p></div>
 <div class="stats"><span><b>__BONES__</b> huesos</span><span><b>__MORPHS__</b> formas faciales</span><span><b>__CLIPS__</b> clips</span></div>
 <div class="group" inert><h2>Movimiento</h2>
 <div class="options" role="group" aria-label="Movimiento">
 <button data-clip="Reference" aria-pressed="true">Pose</button><button data-clip="Idle" aria-pressed="false">Reposo</button><button data-clip="Walk" aria-pressed="false">Caminar</button><button data-clip="Run" aria-pressed="false">Correr</button><button data-clip="Wave" aria-pressed="false">Saludar</button>
 </div>
+<script type="application/json" id="motion-data">__MOTION__</script>
+<div id="sway">
+<button type="button" data-clip="Breeze" aria-pressed="false" title="Giro de cabeza y ráfagas de viento"><svg viewBox="0 0 24 24"><path d="M3 7h10a2.4 2.4 0 1 0-2.4-2.4M3 12h16a2.6 2.6 0 1 0-2.6-2.6M4 17h9a2.4 2.4 0 1 1-2.4 2.4"/></svg>Brisa</button>
+<button type="button" id="gust" title="Impulso de viento en esta misma pose" aria-label="Aplicar una ráfaga de viento">Ráfaga</button>
+<div class="options" role="group" aria-label="Física secundaria">
+<button data-motion="Hair" aria-pressed="true" title="Movimiento de las puntas y los mechones">Pelo</button>
+<button data-motion="Gem" aria-pressed="true" title="Movimiento de las cuentas, la gota y los pendientes">Joyas</button>
+<button data-motion="Cloth" aria-pressed="true" title="Movimiento de la capa y el lazo. La falda tiene controles propios.">Ropa</button>
+</div></div>
 <div class="timebar" hidden><button id="playback" aria-label="Reproducir" title="Reproducir"><svg><use href="#play"/></svg></button><input type="range" id="time" aria-label="Posición en la animación" min="0" max="4" step=".001" value=".333"><span id="stamp">0,33 s</span></div>
 <label id="play-budget" hidden title="Reduce la resolución mientras se mueve. Al pausar se recupera el detalle completo."><input id="economy" type="checkbox" checked> Ahorro al reproducir <span>Hasta 24 fps</span></label>
 <div class="drape-line" id="skin-control" hidden><span title="Cuánto mueve cada hueso los vértices de la prenda">Pesos</span><div class="options" role="group" aria-label="Pesos de la falda"><button data-skin="original" aria-pressed="false" title="Mismo patrón adaptado a la cadera, sin el soporte de los 16 huesos">Sin vuelo</button><button data-skin="shared" aria-pressed="true" title="Dieciséis articulaciones acompañan la falda completa">Con vuelo</button></div></div>

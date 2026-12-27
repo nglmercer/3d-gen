@@ -31,7 +31,7 @@ try{
     const file=await download
     const save=join(temp,name+'-'+file.suggestedFilename())
     await file.saveAs(save)
-    assert.ok((await readFile(save)).equals(await readFile(join(root,'modelo/Atelier.glb'))),'archivo de descarga diferente')
+    assert.ok((await readFile(save)).equals(await readFile(join(root,'modelo/Aster-fisica.glb'))),'archivo de descarga diferente')
   }
   // Abrir las dos secciones de lectura sin preparar el modelo ni sus mandos.
   await page.goto(pathToFileURL(join(root,'Ver.html')).href+'#guia',{waitUntil:'load'})
@@ -228,6 +228,53 @@ try{
       if(Math.abs(p[k]-q[k])+Math.abs(p[k+1]-q[k+1])+Math.abs(p[k+2]-q[k+2])>18) n++
     return n/(p.length/4)
   },[first.toString('base64'),second.toString('base64')])
+  // Compare just the rendered model, never a changing control or a focus ring.
+  await pressed('[data-frame=face]')
+  await pressed('[data-clip=Breeze]')
+  await page.locator('#time').evaluate(el=>{
+    el.value='.98'
+    el.dispatchEvent(new Event('input'))
+  })
+  assert.equal(await page.getAttribute('#playback','aria-label'),'Reproducir')
+  const sampleMotion=async()=>{
+    const {x,y,width:w,height:h}=await page.locator('#scene').boundingBox()
+    return page.screenshot({clip:{x:x+w*.17,y:y+h*.1,width:.66*w,height:h*.76},animations:'disabled'})
+  }
+  for(const category of ['Hair','Gem','Cloth']){
+    if(category==='Cloth')await pressed('[data-frame=body]')
+    const button='[data-motion='+category+']'
+    await page.mouse.move(2,2)
+    const active=await sampleMotion()
+    await page.click(button)
+    assert.equal(await page.getAttribute(button,'aria-pressed'),'false')
+    const difference=await changedPixels(active,await sampleMotion())
+    assert(difference>.00007,category+' sin efecto en la geometría '+difference)
+    await pressed(button)
+    assert(await changedPixels(active,await sampleMotion())<.00002,'Giro no reversible '+category)
+    assert.equal(await page.inputValue('#time'),'0.98')
+    console.log('Brisa',category,difference)
+  }
+  await page.click('#reset')
+  await pressed('[data-frame=face]')
+  // Trigger and step the live impulse on the paused Reference pose. Leave
+  // the clip clock at zero, including on software renderers slower than 24 Hz.
+  const restImage=await sampleMotion()
+  await page.evaluate(()=>{
+    const original=window.requestAnimationFrame
+    const queued=[]
+    window.requestAnimationFrame=callback=>queued.push(callback)
+    try{
+      const now=performance.now()
+      document.querySelector('#gust').click()
+      queued.shift()(now+235)
+      window.finishImpulse=()=>queued.shift()(now+2200)
+    }finally{window.requestAnimationFrame=original}
+  })
+  assert(await changedPixels(restImage,await sampleMotion())>.001,'El impulso no llega al pelo')
+  await page.evaluate(()=>{window.finishImpulse();delete window.finishImpulse})
+  assert(await changedPixels(restImage,await sampleMotion())<.00002,'El impulso no se detiene')
+  assert.equal(await page.inputValue('#time'),'0')
+  await page.click('#reset')
   const compareWeights=await access(join(root,'comprobaciones/Control.glb')).then(()=>true,()=>false)
   // Once the GLB clears the leg the shader can be a pixel-perfect no-op.
   // Check geometry against the independent loader, and bound the *extra* change

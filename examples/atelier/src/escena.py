@@ -4,6 +4,7 @@ Ejecutar con Blender 5.3 en segundo plano. Sin argumentos guarda modelo/Aster.bl
 Con -- --fotogramas <carpeta> [inicio] [fin] renderiza la prueba de movimiento a 24 fps.
 """
 import math
+import json
 import sys
 import os
 from pathlib import Path
@@ -16,6 +17,10 @@ from comprobar_malla import triangulos_glb
 BASE = Path(__file__).resolve().parents[1]
 ARGS = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 FOTOGRAMAS = '--fotogramas' in ARGS
+FISICA = '--fisica' in ARGS
+source = 'Aster-fisica' if FISICA else 'Atelier'
+target = 'Aster-fisica' if FISICA else 'Aster'
+joints = json.loads((BASE/'modelo'/'Aster-fisica.json').read_text())['joints'] if FISICA else 89
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene
 s.name = 'Aster · Camelia'
@@ -45,13 +50,15 @@ world.links.new(env.outputs[0], mix.inputs[1])
 world.links.new(bg.outputs[0], mix.inputs[2])
 world.links.new(mix.outputs[0], world.nodes.get('World Output').inputs[0])
 
-bpy.ops.import_scene.gltf(filepath=str(BASE / 'modelo' / 'Atelier.glb'))
+bpy.ops.import_scene.gltf(filepath=str(BASE / 'modelo' / (source+'.glb')))
 def visible_obj(tipo):
     return next(o for o in s.objects if o.type == tipo and not any(c.name == 'glTF_not_exported' for c in o.users_collection))
 
 body, rig = visible_obj('MESH'), visible_obj('ARMATURE')
 keys = body.data.shape_keys
-assert len(keys.key_blocks) == 35 and len(rig.data.bones) == 89
+assert len(keys.key_blocks) == 35 and len(rig.data.bones) == joints
+if FISICA:
+    assert 'Breeze' in bpy.data.actions
 assert all(action in bpy.data.actions for action in ('Idle','Walk','Run','Wave','Reference'))
 assert len(body.data.polygons) == triangulos_glb(), len(body.data.polygons)
 # El importador crea un pequeño objeto auxiliar para las formas de los huesos.
@@ -104,8 +111,8 @@ def sample(time):
     bpy.context.view_layer.update()
 
 def editable():
-    clip('Idle')
-    sample(10)
+    clip('Breeze' if FISICA else 'Idle')
+    sample(0 if FISICA else 10)
     for act in bpy.data.actions:
         act.use_fake_user = True
     bpy.ops.object.select_all(action='DESELECT')
@@ -134,10 +141,21 @@ Con la malla seleccionada, Datos > Claves de forma contiene los 34 controles.
 Los materiales de la cabeza y del paquete llevan el claro y oscuro en la textura.
 La ropa de autor está desglosada en pack/Patrones.blend.
 """)
+    if FISICA:
+        nota.clear()
+        nota.write("""Aster · Brisa
+Escena importada de Aster-fisica.glb. Espacio reproduce Breeze.
+Las acciones también incluyen Walk, Run, Wave, Idle y Reference.
+Los huesos Hair, Gem y Cloth llevan curvas de movimiento secundario.
+La flor queda fija. Las cadenas comparten el giro de la sujeción.
+La acción Reference permite comparar la pose sin movimiento.
+Las 34 formas faciales se conservan en la malla. Al cambiar de acción,
+elige su homónima en el editor de acciones de las claves de forma.
+""")
     bpy.ops.file.pack_all()
     s.render.filepath='//renders/aster-'
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(BASE/'modelo'/'Aster.blend'),compress=True,relative_remap=False)
+    bpy.ops.wm.save_as_mainfile(filepath=str(BASE/'modelo'/(target+'.blend')),compress=True,relative_remap=False)
     print('EDITABLE', len(body.data.vertices),len(body.data.polygons),len(rig.data.bones),len(keys.key_blocks)-1,len(bpy.data.actions))
 
 def movie():

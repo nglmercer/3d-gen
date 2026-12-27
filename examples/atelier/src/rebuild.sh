@@ -12,7 +12,7 @@ bash examples/atelier/src/rebuild.sh [--from-source] [--blend] [--check]
   By default, read the checked-in Camelia pack and rebuild both characters,
   their automatic-weight controls and the offline comparison viewer.
   --from-source   Rebuild the pack, Patrones.blend and paint-ready Pintura.blend.
-  --blend         Also build and reopen the textured Aster.blend scene.
+  --blend         Build and reopen both Aster.blend and Aster-fisica.blend.
   --check         Match the new bytes to the published validation and fit reports.
 This writes local example outputs. Back up any manual changes first.
 HELP
@@ -50,8 +50,11 @@ node --import tsx "$D/src/ara.mts" --lirio
 node --import tsx "$D/src/ara.mts" --lirio --control
 if ((verify)); then node "$D/src/resumen.mjs" --check; fi
 node "$D/visor/compilar.mjs"
+if ((verify)); then node "$D/src/comprobar_fisica.mjs"; fi
 if ((scene)); then
   "${blender_cmd[@]}" --python "$D/src/escena.py"
   "${blender_cmd[@]}" "$D/modelo/Aster.blend" --python "$D/src/comprobar_blend.py"
+  "${blender_cmd[@]}" --python "$D/src/escena.py" -- --fisica
+  "${blender_cmd[@]}" "$D/modelo/Aster-fisica.blend" --python "$D/src/comprobar_blend.py" -- --fisica
 fi
 echo "Open $D/Ver.html to inspect the GLB and its control offline."

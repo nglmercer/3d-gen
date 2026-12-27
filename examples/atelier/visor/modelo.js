@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { windImpulse } from './impulso.js'
 import { hemStudy } from './ensayo.js'
 import { hemGauge } from '../src/orilla.mjs'
 import { materialesDeAra } from './caida.js'
@@ -174,6 +175,48 @@ async function main() {
     play(false)
     retime(value)
   })
+  // Keep the evaluated rotation even when a spring is disabled. AnimationMixer
+  // skips unchanged keyframes on a seek to the same time, so the visible
+  // transform must never be mistaken for the imported unmuted rotation.
+  const enabled={Hair:true,Gem:true,Cloth:true}
+  const wind=windImpulse(THREE,face.skeleton,JSON.parse(q('#motion-data').textContent))
+  const secondary=()=>wind.show(enabled)
+  let gustHandle,gustDue=0
+  function settle(){
+    cancelAnimationFrame(gustHandle)
+    wind.reset()
+    secondary()
+    delete q('#sway').dataset.gust
+  }
+  function gustFrame(now){
+    if(page.hidden || document.hidden){settle();return}
+    if(now>=gustDue){
+      gustDue=now+1000/24
+      const active=wind.step(now)
+      secondary()
+      if(!playing)render()
+      if(!active){settle();return}
+    }
+    gustHandle=requestAnimationFrame(gustFrame)
+  }
+  q('#gust').onclick=()=>{
+    cancelAnimationFrame(gustHandle)
+    if(align)overlay(null)
+    q('#sway').dataset.gust='active'
+    wind.impulse(performance.now())
+    gustDue=0
+    gustHandle=requestAnimationFrame(gustFrame)
+  }
+  function refreshSwitches(){
+    for(const button of all('[data-motion]'))button.setAttribute('aria-pressed',String(enabled[button.dataset.motion]))
+  }
+  each('motion',group=>{
+    enabled[group]=!enabled[group]
+    refreshSwitches()
+    secondary()
+    if(clip.name==='Reference')switchClip('Breeze')
+    else render()
+  })
   const mixer=new THREE.AnimationMixer(model.scene)
   let clip, action, seconds=0, playing=false, last=0, handle, frame='body', mood='base'
   const aligned=JSON.parse(q('#alignment').textContent)
@@ -339,7 +382,10 @@ async function main() {
     scale.value=seconds
     stamp.textContent=seconds.toFixed(2).replace('.',',')+' s'
     for(let i=0;i<rest.length;i++) weights[i]=rest[i]
+    wind.restore()
     mixer.setTime(seconds)
+    wind.capture()
+    secondary()
     for(let i=0;i<rest.length;i++) rest[i]=weights[i]
     for(const [name,value] of Object.entries(expressions[mood])) weights[face.morphTargetDictionary[name]]=value
     render(fromTick)
@@ -358,6 +404,11 @@ async function main() {
     } else due=now
     const next=seconds+Math.max(0,now-last)*.001
     last=Math.max(last,now)
+    if(clip.name==='Breeze'&&next>=clip.duration){
+      play(false)
+      pose(0)
+      return
+    }
     pose(next%clip.duration,true)
     handle=requestAnimationFrame(tick)
   }
@@ -377,7 +428,7 @@ async function main() {
     control.setAttribute('aria-label',control.title)
     inspect()
   }
-  stop=()=>play(false)
+  stop=()=>{settle();play(false)}
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) stop()
     else if(!page.hidden) {
@@ -386,6 +437,7 @@ async function main() {
     }
   })
   function switchClip(name,autoplay=true) {
+    settle()
     if(name!=='Reference' && align)overlay(null)
     if(action) action.stop()
     changeResponse('baked')
@@ -398,7 +450,7 @@ async function main() {
     const still=name==='Reference'
     q('.timebar').hidden=still
     q('#play-budget').hidden=still
-    if(name!=='Idle' && !still && frame==='face') crop('body')
+    if(name!=='Idle' && name!=='Breeze' && !still && frame==='face') crop('body')
     play(autoplay && !still)
     pose(name==='Idle'?1/3:0)
   }
@@ -493,6 +545,9 @@ async function main() {
   q('#reset').onclick=()=>{
     overlay(null)
     alpha.value='50'
+    for(const name of Object.keys(enabled))enabled[name]=true
+    refreshSwitches()
+    secondary()
     changeSkin('shared')
     cloth='glb'
     activate('cloth',cloth)

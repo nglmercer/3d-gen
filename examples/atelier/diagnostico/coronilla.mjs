@@ -38,10 +38,16 @@ function parse(path) {
 }
 
 const old = parse(before), current = parse(after)
+const pin=process.argv.includes('--broche')
 const spec = structuredClone(current.doc)
 const position = current.attrs.POSITION
 for (const k of ['min', 'max']) spec.accessors[position][k] = old.doc.accessors[position][k]
-assert.deepEqual(spec, old.doc, 'Only the position bounds may change in the glTF document')
+if(pin) {
+  assert.deepEqual(current.doc.meshes,old.doc.meshes)
+  assert.deepEqual(current.doc.materials,old.doc.materials)
+  assert(current.atlas.equals(old.atlas))
+  assert(current.doc.skins[0].joints.length>old.doc.skins[0].joints.length)
+} else assert.deepEqual(spec, old.doc, 'Only the position bounds may change in the glTF document')
 const allowed = new Set(current.array(current.hair.indices))
 for (const p of current.primitives) {
   if (p !== current.hair) for (const i of current.array(p.indices)) allowed.delete(i)
@@ -59,12 +65,15 @@ for (const [key, stride] of [['POSITION', 3], ['NORMAL', 3], ['TEXCOORD_0', 2]])
     changed.add(vertex)
   }
 }
-for (const [i, view] of current.views.entries()) {
+if(pin)for(const id of [current.attrs.JOINTS_0,current.attrs.WEIGHTS_0,current.doc.skins[0].inverseBindMatrices]){
+  tested.add(current.doc.accessors[id].bufferView)
+}
+for (const [i, view] of current.views.slice(0,old.views.length).entries()) {
   if (!tested.has(i)) assert(view.equals(old.views[i]), 'Unexpected change in buffer view ' + i)
 }
 assert(changed.size > 0)
 console.log(JSON.stringify({ before: old.sha256, after: current.sha256, changedHairVertices: changed.size,
-  otherVerticesChanged: 0, unchangedViews: current.views.length - tested.size, cameras }, null, 2))
+  otherVerticesChanged: 0, unchangedViews: old.views.length - tested.size, cameras }, null, 2))
 
 // Orthographic projection with a depth buffer. All views use the same 34 cm frame.
 const { data: texels, info } = await sharp(current.atlas).removeAlpha().raw().toBuffer({ resolveWithObject: true })

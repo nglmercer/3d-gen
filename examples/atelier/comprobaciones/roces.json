@@ -1,0 +1,78 @@
+{
+  "sha256": "91a9a7622286a79ba3a99ab779e8403f887d41ef2c6501a25ba5648f3c1f1f31",
+  "vertices": {
+    "ClothCapeBack": 836,
+    "ClothCapeRight": 1622,
+    "ClothCapeLeft": 1622,
+    "ClothBowRight": 468,
+    "ClothBowLeft": 469
+  },
+  "clips": {
+    "Idle": {
+      "samples": 97,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.658,
+        "ClothCapeRight": 12.85,
+        "ClothCapeLeft": 12.841,
+        "ClothBowRight": 0.926,
+        "ClothBowLeft": 1.331
+      }
+    },
+    "Walk": {
+      "samples": 34,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.011,
+        "ClothCapeRight": 9.132,
+        "ClothCapeLeft": 6.545,
+        "ClothBowRight": 0.952,
+        "ClothBowLeft": 1.35
+      }
+    },
+    "Run": {
+      "samples": 23,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.461,
+        "ClothCapeRight": 7.853,
+        "ClothCapeLeft": 7.697,
+        "ClothBowRight": 0.951,
+        "ClothBowLeft": 1.35
+      }
+    },
+    "Wave": {
+      "samples": 49,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.735,
+        "ClothCapeRight": 13.133,
+        "ClothCapeLeft": 13.214,
+        "ClothBowRight": 0.872,
+        "ClothBowLeft": 1.302
+      }
+    },
+    "Reference": {
+      "samples": 1,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.781,
+        "ClothCapeRight": 11.546,
+        "ClothCapeLeft": 11.546,
+        "ClothBowRight": 0.926,
+        "ClothBowLeft": 1.331
+      }
+    },
+    "Breeze": {
+      "samples": 289,
+      "crossing_pairs": 0,
+      "vertex_gap_min_mm": {
+        "ClothCapeBack": 3.746,
+        "ClothCapeRight": 11.546,
+        "ClothCapeLeft": 11.546,
+        "ClothBowRight": 0.926,
+        "ClothBowLeft": 1.331
+      }
+    }
+  }
+}

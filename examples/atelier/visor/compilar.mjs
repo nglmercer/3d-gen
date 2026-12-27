@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {deflateSync} from 'node:zlib'
+import {buildMotion,openModel} from '../src/dinamica.mjs'
 import {controlSkin} from '../src/pareja.mjs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -14,18 +15,28 @@ const paths=[base]
 const {build}=require(require.resolve('esbuild',{paths}))
 const three=resolve(dirname(require.resolve('three',{paths})),'..')
 const license=await readFile(join(three,'LICENSE'),'utf8')
-const glb=await readFile(join(root,'modelo/Atelier.glb'))
+const original=await readFile(join(root,'modelo/Atelier.glb'))
 const ara=resolve(root,'../..')
 const notice=await readFile(join(ara,'LICENSE'),'utf8')
 const metadata=JSON.parse(await readFile(join(root,'modelo/Atelier.ara-cloth.json'),'utf8'))
-if(metadata.sha256!==createHash('sha256').update(glb).digest('hex')) throw Error('El GLB ha cambiado. Vuelve a generar el modelo con src/ara.mts.')
+if(metadata.sha256!==createHash('sha256').update(original).digest('hex')) throw Error('El GLB ha cambiado. Vuelve a generar el modelo con src/ara.mts.')
+const {glb,groups}=await buildMotion(original)
+for(const {name,pivot} of groups)metadata.rig.bones.push({name,head:pivot})
 // Only the control's two skin attributes travel alongside the corrected GLB.
 const reference=await readFile(join(root,'comprobaciones/Control.glb')).catch(e=>{
   if(e.code==='ENOENT')return null
   throw e
 })
 if(reference) {
-  const [joints,weights]=controlSkin(reference,glb)
+  const [joints,weights]=controlSkin(reference,original).map(b=>Buffer.from(b))
+  // Keep every new secondary joint identical on both sides of the skirt A/B.
+  const {data}=openModel(glb)
+  for(const {vertices} of groups)for(const [v] of vertices){
+    for(let k=4*v;k<4*v+4;k++){
+      joints.writeUInt16LE(data.skinIndex[k],2*k)
+      weights.writeFloatLE(data.skinWeight[k],4*k)
+    }
+  }
   const packed=b=>deflateSync(b,{level:9}).toString('base64')
   metadata.control={joints:packed(joints),weights:packed(weights)}
 }
@@ -55,6 +66,8 @@ const alignment=['frente','tresCuartos','perfil','espalda'].map((key,i)=>{
 const html=(await readFile(join(base,'plantilla.html'),'utf8'))
   .replace('__ALIGNMENT__',JSON.stringify(alignment))
   .replace('__STYLE__',()=>css)
+  .replace('__MOTION__',JSON.stringify(groups.map(g=>({name:g.name,axis:g.localAxis.toArray(),
+    lower:g.minAngle??-.12*g.maxAngle,upper:g.maxAngle}))))
   .replace('__MORPHS__',info.meshes[0].extras.targetNames.length)
   .replace('__BONES__',info.skins[0].joints.length)
   .replace('__CLIPS__',info.animations.length)

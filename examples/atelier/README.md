@@ -4,7 +4,7 @@ Build an adult anime character in Ara, inspect it in a standalone glTF player an
 
 ![Atelier GLB seen from the front, three-quarter, side and back](modelo/cuatro-vistas.png)
 
-[Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Portrait evidence](diagnostico/RASGOS.md) · [Run remotely](diagnostico/REPRODUCIR.md) · [Eight issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
+[Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Portrait evidence](diagnostico/RASGOS.md) · [Run remotely](diagnostico/REPRODUCIR.md) · [Nine issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
 
 ## Run it
 
@@ -36,16 +36,43 @@ Open `examples/atelier/Ver.html` directly in a WebGL 2 browser. The viewer inclu
 
 | Generated file in `examples/atelier` | What to inspect |
 | --- | --- |
-| `modelo/Atelier.glb` | Soft face, windswept hair, Camelia, 355,030 triangles, 19,240,812 bytes |
+| `modelo/Aster-fisica.glb` | Viewer download with 107 joints, 34 facial targets, six actions and 355,030 triangles |
+| `modelo/Aster-fisica.blend` | Editable motion, seven packed textures and Breeze selected, built with `--blend` |
+| `modelo/Atelier.glb` | Base model with soft face, windswept hair, Camelia, 355,030 triangles, 19,240,812 bytes |
 | `modelo/Lirio.glb` | Classic face, short crop, lighter hair, same pack on a different body, 304,942 triangles, 16,903,720 bytes |
 | `comprobaciones/Control.glb` and `Control-Lirio.glb` | Matched models with automatic dress weights for comparison |
 | `modelo/*.ara-cloth.json` | Optional data used by the example viewer to reproduce Ara's leg correction |
 | `modelo/Aster.blend` | Assembled character with seven packed textures, available with `--blend` |
 | `pack/Patrones.blend` and `pack/Pintura.blend` | Original garment construction and paint-ready UVs, available with `--from-source` |
 
-Both fitted GLBs have 89 joints, 34 facial targets, Idle, Walk, Run, Wave and a static **Reference** action. The example registers this last action in its own export process. Regular exports retain Ara's clip selection. Khronos validation found zero errors and two tangent-generation warnings per fitted model, on Briefs and Gloves. See the [Atelier](comprobaciones/Atelier.glb.validation.json) and [Lirio](comprobaciones/Lirio.glb.validation.json) reports.
+The base Atelier and Lirio GLBs each have 89 joints, 34 facial targets, Idle, Walk, Run, Wave and a static **Reference** action. The example registers this last action in its own export process. Regular exports retain Ara's clip selection. Khronos validation found zero errors and two tangent-generation warnings per fitted model, on Briefs and Gloves. See the [Atelier](comprobaciones/Atelier.glb.validation.json) and [Lirio](comprobaciones/Lirio.glb.validation.json) reports.
 
 The pack and recipes are versioned here. Large generated binary exports stay local. The optional `--check` compares the rebuilt files against [the published measurements](comprobaciones/resumen.json). Use the same dependencies and character assets for byte-level comparisons. Omit this flag when changing the design.
+
+## Try the hair, jewellery and cloth
+
+![Aster during Breeze from the front, three quarters and behind](vistas/brisa.png)
+
+In **Ver.html**, select **Rostro → Brisa**. Pause at 0.98 s, then switch **Pelo** and **Joyas** off and on. Rotate towards the pin to see the bead chains swing together as the head turns. Choose **Cuerpo → Espalda** and switch **Ropa** off and on to see the cape. The two bow tails are easiest to see from the front. The hem has separate controls under **Medir el bajo**. Use **Ráfaga** to apply a short wind impulse even while paused.
+
+The [pin comparison](diagnostico/broche.png) shows the previous attachment above and the seated flower below. The spring pass targets this full-detail Aster mesh and runs when building the viewer. It adds nine hair groups, two bead chains, two earrings, three cape panels and two bow tails. The [motion report](modelo/Aster-fisica.json) lists the pivot, angular limits and peak displacement for each group. In the original actions, attachment acceleration and gravity drive damped rotations. The new 4.8-second **Breeze** action also drives the head, torso and supported hem.
+
+**Guardar GLB** saves the complete animated model with all groups enabled. Standard glTF players replay the baked rotations. The live **Ráfaga** control, group switches and extra leg correction run in this viewer. For a different motion, bake a new response or drive the joints in the target engine. The [clearance test](comprobaciones/roces.json) checks 493 keyed poses of the moving cape and bow against surrounding surfaces. It excludes internal contacts within each piece and does not guarantee clearance between samples or for live impulses.
+
+After the build, run the following from the checkout root. The ornament sweep uses Python 3 with NumPy and SciPy. The clearance test uses Blender 5.3.1. The last two commands use Playwright Chromium and FFmpeg to record three camera angles.
+
+```sh
+D=examples/atelier
+node "$D/src/comprobar_fisica.mjs"
+python3 "$D/src/broche.py"
+blender -b --factory-startup --offline-mode --disable-autoexec -t 2 --python-exit-code 1 \
+  --python "$D/src/roces.py" -- "$D/modelo/Aster-fisica.glb" "$D/comprobaciones/roces.json"
+node "$D/diagnostico/coronilla.mjs" "$D/modelo/Atelier.glb" "$D/modelo/Aster-fisica.glb" \
+  "$D/diagnostico/broche.png" --broche > "$D/diagnostico/broche.json"
+node "$D/visor/brisa.mjs" "$D/renders/brisa"
+ffmpeg -framerate 24 -i "$D/renders/brisa/%04d.png" -frames:v 216 -pix_fmt yuv420p \
+  -c:v libx264 -preset fast -crf 15 -movflags +faststart "$D/modelo/Brisa.mp4"
+```
 
 ## Import by hand
 
@@ -89,7 +116,7 @@ From a checkout, [Comparar.html](diagnostico/Comparar.html), [Cortes.html](diagn
 | Mask overlap with the drawing | Front | Three-quarter | Profile | Back |
 | --- | ---: | ---: | ---: | ---: |
 | [First demo](https://github.com/nglmercer/3d-gen/blob/a7d6edf2c7ecfa340683d06983bd8c280ac10718/examples/atelier/modelo/cuatro-vistas.png) | 68.64% | 66.63% | 71.50% | 70.40% |
-| [Current GLB](modelo/cuatro-vistas.png) | 88.00% | 85.03% | 85.52% | 86.71% |
+| [Atelier base GLB](modelo/cuatro-vistas.png) | 88.00% | 85.03% | 85.52% | 86.71% |
 
 [Check the crown from above, diagonally behind, behind and in front](diagnostico/coronilla.png). The first row is the previous cut. The lower row distributes the roots along the part and brings the tips nearer the nape. Only the hair group changed. The back mask overlap decreased by 0.418 percentage points after this adjustment. The three-quarter head width error fell from 6.604% to 5.049%.
 
