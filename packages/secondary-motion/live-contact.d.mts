@@ -12,7 +12,12 @@ export interface ContactFrame {
     swept: number;
   }[];
 }
+export interface ClothProfile {
+  version: 1;
+  panels: { zone: Garment; bindings: number[][]; triangles: number[]; inverseMass: number[]; thickness: number }[];
+}
 export interface LiveContact {
+  profile(): ClothProfile;
   zones: Garment[];
   sample(): ContactFrame;
   show(active: boolean): void;
@@ -20,4 +25,4 @@ export interface LiveContact {
   restore(): void;
   reset(): void;
 }
-export function createLiveContact(scene: Object3D): LiveContact | null;
+export function createLiveContact(scene: Object3D, profile?: ClothProfile): LiveContact | null;
