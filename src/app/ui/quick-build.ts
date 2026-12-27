@@ -13,6 +13,8 @@
 import { clipById } from '../../core/anim/clips';
 import { DEFAULT_PARAMS, PRESETS, newFace, yearsToAge, type HumanParams, type OutfitPattern } from '../../core/params';
 import { animeControls, fitsAnime } from '../../core/looks/anime/options';
+import { onPacksChange } from '../../core/packs/registry';
+import { headHint, headKind, headOptions, selectedHead } from './head-style';
 import type { Ctx } from './context';
 import { $, el } from './dom';
 import type { History } from './history';
@@ -284,10 +286,13 @@ export function quickBuild(ctx: Ctx, hist: History): void {
   function hairStep(q: HumanParams) {
     const man = Q.genderOf(q) === 'man';
     const hc = Q.hairColourOf(q), anime = q.headStyle === 'anime';
+    const styles = headOptions(), selected = styles.some((o) => o.id === q.headStyle) ? q.headStyle : 'human';
+    const heads = row('headStyle', 'Head style', styles.map((o) => ({ ...o, on: o.id === selected })),
+      (id) => apply('headStyle', { headStyle: id, headShapes: id === p().headStyle ? p().headShapes : undefined }), 'pills', headHint(q));
+    const expression = row('expression', 'Expression', Q.EXPRESSION_OPTIONS.map((e) => ({ ...e, on: e.id === q.expression })), (id) => apply('expression', { expression: id as HumanParams['expression'] }));
+    if (selectedHead(q)) return [heads, expression];
     return [
-      row('headStyle', 'Head style', [
-        { id: 'human', label: 'Human', on: !anime }, { id: 'anime', label: 'Anime', on: anime },
-      ], (id) => apply('headStyle', { headStyle: id as HumanParams['headStyle'] })),
+      heads,
       ...(anime ? animeControls.map(({ key, label, values, labels }) =>
         row(key, label, values.map((id, i) => ({ id, label: labels[i], on: id === (q[key] ?? values[0]) })),
           (id) => apply(key, { [key]: id }), 'pills', key === 'animeHairDetail' ? 'Light uses fewer triangles for hair. Auto follows body detail.' : undefined)) : []),
@@ -313,18 +318,18 @@ export function quickBuild(ctx: Ctx, hist: History): void {
           : []),
       ...(!anime && man ? [row('beard', 'Facial hair', Q.BEARDS.map((b) => ({ ...b, on: b.id === q.facialHair })), (id) => apply('beard', { facialHair: id as HumanParams['facialHair'] }))] : []),
       row('eyes', 'Eyes', Q.EYES.map((e) => ({ ...e, on: e.id === q.eyes })), (id) => apply('eyes', { eyes: id }), 'swatches'),
-      row('expression', 'Expression', Q.EXPRESSION_OPTIONS.map((e) => ({ ...e, on: e.id === q.expression })), (id) => apply('expression', { expression: id as HumanParams['expression'] })),
+      expression,
     ];
   }
 
   function extrasStep(q: HumanParams) {
-    const headwear = Q.outfitHeadwear(q), hat = Q.hatOf(q);
+    const headwear = Q.outfitHeadwear(q), hat = Q.hatOf(q), custom = headKind(q) !== 'human';
     return [
-      ...(q.headStyle === 'anime' ? [] : [row('glasses', 'Glasses', Q.GLASSES.map((o) => ({ ...o, on: o.id === Q.glassesOf(q) })), (id) => apply('glasses', Q.applyGlasses(p(), id))),
+      ...(custom ? [] : [row('glasses', 'Glasses', Q.GLASSES.map((o) => ({ ...o, on: o.id === Q.glassesOf(q) })), (id) => apply('glasses', Q.applyGlasses(p(), id))),
       row('hat', 'Hat', Q.HATS.map((o) => ({ ...o, on: o.id === hat })), (id) => apply('hat', Q.applyHat(p(), id), headwear && id !== 'outfit' ? [`The outfit's ${headwear.toLowerCase()} was taken off.`] : []),
         'pills', headwear ? `Wearing the outfit's ${headwear.toLowerCase()}. Pick None to take it off.` : undefined)]),
-      row('jewellery', 'Jewellery & more', Q.JEWELLERY.filter((o) => q.headStyle !== 'anime' || fitsAnime(o.id)).map((o) => ({ ...o, on: q.accessories.includes(o.id) })), (id) => apply('jewellery', Q.toggleAccessory(p(), id)), 'pills', 'Tap to add or remove; pick as many as you like.'),
-      ...(q.headStyle === 'anime' ? [] : [row('earrings', 'Earrings', Q.EARRING_OPTIONS.map((o) => ({ ...o, on: o.id === q.earrings })), (id) => apply('earrings', { earrings: id as HumanParams['earrings'] })),
+      row('jewellery', 'Jewellery & more', Q.JEWELLERY.filter((o) => !custom || fitsAnime(o.id)).map((o) => ({ ...o, on: q.accessories.includes(o.id) })), (id) => apply('jewellery', Q.toggleAccessory(p(), id)), 'pills', 'Tap to add or remove; pick as many as you like.'),
+      ...(custom ? [] : [row('earrings', 'Earrings', Q.EARRING_OPTIONS.map((o) => ({ ...o, on: o.id === q.earrings })), (id) => apply('earrings', { earrings: id as HumanParams['earrings'] })),
       ...(q.earrings !== 'none' ? [row('earrings', 'Metal', Q.METALS.map((o) => ({ ...o, on: o.id === q.earringMetal })), (id) => apply('earrings', { earringMetal: id as HumanParams['earringMetal'] }), 'swatches')] : []),
       row('tattoos', 'Tattoos', Q.tattooOptions(q).map((o) => ({ ...o, on: q.tattoos.includes(o.id as HumanParams['tattoos'][number]) })), (id) => {
         const t = id as HumanParams['tattoos'][number], now = p().tattoos;
@@ -389,7 +394,7 @@ export function quickBuild(ctx: Ctx, hist: History): void {
     body: (q) => [Q.genderOf(q) === 'man' ? 'Man' : 'Woman', Q.AGES.find((a) => a.id === Q.ageOf(q))!.label, Q.BUILDS.find((b) => b.id === Q.buildOf(q))!.label].join(' · '),
     heritage: (q) => Q.HERITAGES.find((h) => h.id === Q.heritageOf(q))!.label,
     outfit: (q) => Q.styleById.get(Q.styleOf(q) ?? '')?.label ?? 'Their own',
-    hair: (q) => q.headStyle === 'anime' ? 'Anime' : Q.HAIRS.find((h) => h.id === q.hair)?.label ?? 'Their own',
+    hair: (q) => q.headStyle === 'anime' ? 'Anime' : selectedHead(q)?.name ?? Q.HAIRS.find((h) => h.id === q.hair)?.label ?? 'Their own',
     vehicle:(q)=>{const id=Q.vehicleOf(q,clip);return id?vehicleName(id,q.vehicleStyle):'On foot';},
     action: () => clipById.get(clip)?.name ?? 'Bind pose',
   };
@@ -509,6 +514,7 @@ export function quickBuild(ctx: Ctx, hist: History): void {
     surpriseBtn.addEventListener('click', surprise);
     const faceBtn = el('button', { className: 'qb-act', textContent: '☺ New face', title: 'A different face, keeping everything you chose' });
     faceBtn.addEventListener('click', freshFace);
+    faceBtn.hidden = !!selectedHead(q);
     const restart = el('button', { className: 'qb-act', textContent: 'Start over', title: 'Back to a plain starting character' });
     restart.addEventListener('click', () => replace({ ...DEFAULT_PARAMS, name: 'character', detail: q.detail }, 'Started over. Undo brings your character back.'));
     for (const [b, k] of [[undo, 'act:undo'], [redo, 'act:redo'], [surpriseBtn, 'act:surprise'], [faceBtn, 'act:new-face'], [restart, 'act:restart']] as const) b.dataset.k = k;
@@ -523,7 +529,9 @@ export function quickBuild(ctx: Ctx, hist: History): void {
       if (s.detailed) {
         const fine = el('button', { className: 'qb-fine', textContent: `Fine-tune ${s.title.toLowerCase()} in Detailed ›` });
         fine.dataset.k = `fine:${s.id}`;
-        fine.addEventListener('click', () => fineTune(s.detailed));
+        const pack = s.id === 'hair' && selectedHead(q);
+        const target = pack ? (pack.head.variants[q.gender >= 0.5 ? 'male' : 'female']?.shapes?.length ? 'Face details' : 'Skin & eyes') : s.detailed;
+        fine.addEventListener('click', () => fineTune(target));
         sec.append(fine);
       }
       return sec;
@@ -584,6 +592,7 @@ export function quickBuild(ctx: Ctx, hist: History): void {
       render();
     });
   };
+  onPacksChange(later);
   store.on('params', later);
   store.on('sync', later);
   store.on('clip', (id) => {

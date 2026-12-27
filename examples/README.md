@@ -4,6 +4,7 @@ Small projects to copy and build on. The web ones open and run in your browser o
 
 | Template | What it shows | Open |
 |---|---|---|
+| [head-packs](head-packs) | Import a data-only style with two body variants, ten sliders and facial animation. | [Lantern pack](head-packs/lantern.ara-pack.json?raw=1) |
 | [anime](anime) | Switch a character between human and anime heads, adjust the face and export an animated GLB with painted shading. | [Character settings](anime/aster.params.json) |
 | [atelier](atelier) | Fit Camelia to Aster, export the animated GLB and compare the same cloth in Ara, Three.js and Blender. | [Pack and checks](atelier/README.md) |
 | [secondary-motion](secondary-motion) | Compare VRM springs, test [cloth self-contact](secondary-motion/CLOTH.md) and bake the results to GLB. | [Local lab](secondary-motion/README.md) |

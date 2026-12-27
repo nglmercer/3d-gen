@@ -1,0 +1,70 @@
+/** Build imported heads through Ara's regular rig, recipe and export paths. Run with npm run test:heads. */
+import assert from 'node:assert/strict';
+import { decodeCharacter, encodeCharacter } from '../src/app/share';
+import { buildHuman } from '../src/core/human';
+import { DEFAULT_PARAMS, sanitizeParams, type HumanParams } from '../src/core/params';
+import { registerPack, syncPacks, unregisterPack, type HeadVariant, type Pack } from '../src/core/packs';
+import { exportCharacter } from '../src/export';
+import { nodeLibrary } from './node-assets';
+
+const lib = await nodeLibrary();
+const variant: HeadVariant = {
+  unlit: true, skinColor: '#fac9aa',
+  shapes: [{ id: 'width', name: 'Width', min: -1, max: 1, default: 0.25, deltas: [[0, -0.1, 0, 0]] }],
+  parts: [{ name: 'Mask', color: '#f55222',
+    positions: [-0.3, -0.7, 0.2, 0.3, -0.7, 0.2, 0, 0, 0, 0, -0.6, -0.35],
+    indices: [0, 1, 2, 0, 2, 3, 1, 3, 2, 0, 3, 1], morphs: { jawOpen: [0, 0, -0.05, 0] } }],
+};
+const pack: Pack = { kind: 'ara-pack', version: 1, id: 'faces', name: 'Faces', license: 'MIT',
+  heads: [{ id: 'mask', name: 'Mask', variants: { female: variant } }] };
+const params: HumanParams = { ...DEFAULT_PARAMS, animations: false, gender: 0, headStyle: 'faces/mask' };
+const roundTrip = (p: HumanParams) => decodeCharacter(encodeCharacter(p), p.detail)!;
+assert.equal(roundTrip(params).headStyle, 'faces/mask');
+assert.equal(sanitizeParams({ headStyle: '../x' }).headStyle, undefined);
+
+const loaded = registerPack(pack);
+const wide = roundTrip({ ...params, headShapes: { width: 1 } });
+assert.deepEqual(wide.headShapes, { width: 1 });
+assert.equal(sanitizeParams({ headShapes: { width: 1 } }).headShapes, undefined);
+assert.equal(sanitizeParams({ ...params, headShapes: { width: NaN } }).headShapes, undefined);
+const human = await buildHuman(lib, { ...params, headStyle: undefined, gender: 1 });
+const unsupported = await buildHuman(lib, { ...params, gender: 1 });
+assert.deepEqual(unsupported.mesh.positions, human.mesh.positions);
+assert.deepEqual(unsupported.mesh.materials, human.mesh.materials);
+assert.equal(unsupported.headSource, undefined);
+
+for (const [detail, rig] of [['low', 'game_lite'], ['medium', 'game'], ['high', 'full']] as const) {
+  const ch = await buildHuman(lib, { ...params, detail, rig, faceShapes: true });
+  const m = ch.mesh, group = m.groups.find((g) => m.materials[g.material].name === 'Head · Mask')!;
+  assert.equal(group.indices.length, 12);
+  assert.equal(ch.headSource?.license, 'MIT');
+  assert.ok(!m.materials.some((a) => ['Eyes', 'Hair', 'Eyelashes', 'Teeth'].includes(a.name)));
+  assert.ok(m.positions.every(Number.isFinite) && m.normals.every(Number.isFinite) && m.uvs.every(Number.isFinite));
+  for (const v of group.indices) {
+    assert.equal(m.weights![v * 4], 1);
+    assert.match(ch.rig!.bones[m.joints![v * 4]].name, /^head$/i);
+  }
+  assert.ok(m.morphs!.deltas[m.morphs!.names.indexOf('jawOpen')].some((x) => x < 0));
+  if (detail === 'medium') {
+    const vertex = group.indices[0];
+    const built = await buildHuman(lib, { ...wide, detail, rig });
+    const beyond = await buildHuman(lib, { ...wide, detail, rig, headShapes: { width: 99 } });
+    assert.ok(built.mesh.positions[3 * vertex] < m.positions[3 * vertex]);
+    assert.deepEqual(beyond.mesh.positions, built.mesh.positions, 'clamping is shared with the slider');
+    assert.deepEqual(built.mesh.morphs!.names, m.morphs!.names);
+    const { data } = await exportCharacter(lib, ch, 'glb');
+    const length = new DataView(data.buffer, data.byteOffset).getUint32(12, true);
+    const doc = JSON.parse(new TextDecoder().decode(data.subarray(20, 20 + length)));
+    assert.ok(doc.extensionsUsed.includes('KHR_materials_unlit'));
+    assert.ok(doc.materials.find((a: { name: string }) => a.name === 'Head · Mask').extensions.KHR_materials_unlit);
+  }
+  console.log('OK', detail, rig, 'head binding, facial morphs and finite geometry');
+}
+
+unregisterPack('faces');
+assert.equal((await buildHuman(lib, params)).headSource, undefined);
+syncPacks([{ text: loaded.text }]);
+const still = await buildHuman(lib, { ...params, faceShapes: false, rig: 'none' });
+assert.ok(still.headSource && !still.mesh.morphs && !still.rig);
+syncPacks([]);
+console.log('OK human fallback, recipe, GLB, static build and worker sync');

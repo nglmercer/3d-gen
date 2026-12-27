@@ -1,5 +1,6 @@
 /** Character-only LLM contract. IDs and ranges come from the installed builder catalogues. */
 import { packOutfits } from '../core/packs/garments';
+import { ITEM_ID, MAX_HEAD_SHAPES, PACK_ITEM_ID } from '../core/packs/format';
 import { EYE_MAKEUP, LIPSTICKS } from '../core/looks/makeup';
 import { animeFace, animeHair, animeHairDetail } from '../core/looks/anime/options';
 import { BROW_SHAVES } from '../core/looks/brows';
@@ -77,8 +78,9 @@ export function characterRules(cat:Catalog){
   const garments=(slot:string)=>GARMENTS.filter(g=>g.slot===slot).map(g=>g.id);
   // A loaded pack's garments, by the slot each is worn in.
   const packed=(...slots:string[])=>packOutfits().filter(o=>slots.includes(o.slot)).map(o=>o.id);
+  rules.headShapes = { type: 'object' };
   Object.assign(rules,{
-    headStyle:enumeration(['human','anime']),animeOrnaments:{type:'boolean'},
+    headStyle:{type:'string',pattern:`^(?:human|anime|${PACK_ITEM_ID.source.slice(1,-1)})$`},animeOrnaments:{type:'boolean'},
     animeHair:enumeration(animeHair),animeFace:enumeration(animeFace),animeHairDetail:enumeration(animeHairDetail),
     skin:enumeration(['auto',...items('skins')]),eyes:enumeration(items('eyes')),eyebrows:enumeration(['none',...items('eyebrows')]),eyelashes:enumeration(['none',...items('eyelashes')]),
     hair:enumeration(['none',...items('hair'),...HAIRSTYLES.map(h=>h.id)]),outfit:enumeration(['none',...cat.outfits.filter(o=>!o.slot).map(o=>o.id),...OUTFIT_SETS.map(s=>s.id),...packed('outfit')]),
@@ -129,6 +131,16 @@ export function parseCharacterInput(source:string,cat:Catalog,initial:HumanParam
   if(typeof patch.gender==='number'&&patch.gender<0.5&&!('facialHair'in patch)&&base.facialHair!=='none')base={...base,facialHair:'none'};
   const rules=characterRules(cat);
   for(const [key,value]of Object.entries(patch)){if(!Object.hasOwn(rules,key))throw Error(`Unknown character parameter: ${key}.`);check(value,rules[key],key);}
+  // A saved head can outlive its pack. Keep the recipe and let the active variant resolve its controls at build time.
+  if('headStyle'in patch&&patch.headStyle!==base.headStyle)delete base.headShapes;
+  if(object(patch.headShapes)){
+    if(!PACK_ITEM_ID.test(String(patch.headStyle ?? base.headStyle)))throw Error('headShapes requires a headStyle.');
+    if(Object.keys(patch.headShapes).length>MAX_HEAD_SHAPES)throw Error(`Use at most ${MAX_HEAD_SHAPES} head shapes.`);
+    for(const [id,value]of Object.entries(patch.headShapes)){
+      if(!ITEM_ID.test(id)||id==='constructor')throw Error(`Invalid head shape ID: ${id}.`);
+      check(value,numeric(-4,4),`headShapes.${id}`);
+    }
+  }
   if('age'in patch&&'ageYears'in patch)throw Error('Use either ageYears or age, not both.');
   for(const [key,allowed,max]of [['accessories',[...GARMENTS.filter(g=>g.slot==='acc').map(g=>g.id),...packOutfits().filter(o=>['glasses','belt','bag'].includes(o.slot)).map(o=>o.id)],40],['tattoos',TATTOOS,20]]as const)if(key in patch){const array=patch[key]as unknown[];if(array.length>max||new Set(array).size!==array.length||array.some(v=>typeof v!=='string'||!(allowed as readonly string[]).includes(v)))throw Error(`${key}: use available IDs from the guide.`);}
   if(object(patch.modifiers)){const ranges=modifierRanges(cat);if(Object.keys(patch.modifiers).length>400)throw Error('Use at most 400 detail sliders.');for(const [key,value]of Object.entries(patch.modifiers)){const range=ranges.get(key);if(!range)throw Error(`Unknown detail slider: ${key}.`);check(value,numeric(range.minimum,1),`modifiers.${key}`);}}
@@ -152,6 +164,10 @@ export function parseCharacterInput(source:string,cat:Catalog,initial:HumanParam
 export function characterExample(){return{kind:'ara-character',version:1,preset:'The Adventurer',params:{name:'Desert explorer',ageYears:34,hair:'cornrows',carry:'backpack',weapon:'none',expression:'determined',garmentStyles:{tank_top:{pattern:'solid',color:'#436b67'},cargo_shorts:{pattern:'khaki',color:'#9c875f'}}}};}
 export function characterSchema(cat:Catalog){
   const properties:Record<string,unknown>={...characterRules(cat)};
+  if (properties.headShapes) properties.headShapes = {
+    type: 'object', maxProperties: MAX_HEAD_SHAPES, propertyNames: { pattern: ITEM_ID.source, not: { const: 'constructor' } },
+    additionalProperties: numeric(-4, 4), description: 'Shape values from the selected head pack. Use its slider IDs and ranges.',
+  };
   properties.vehicleStyle={type:'object',additionalProperties:false,properties:vehicleStyleRules};
   properties.accessories={type:'array',maxItems:40,uniqueItems:true,items:enumeration([...GARMENTS.filter(g=>g.slot==='acc').map(g=>g.id),...packOutfits().filter(o=>['glasses','belt','bag'].includes(o.slot)).map(o=>o.id)])};
   properties.tattoos={type:'array',maxItems:20,uniqueItems:true,items:enumeration(TATTOOS)};

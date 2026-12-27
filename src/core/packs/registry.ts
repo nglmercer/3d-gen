@@ -5,8 +5,9 @@
  */
 import { BUILT_IN_CLIPS, CLIPS, removeClips, replaceClips, type Clip } from '../anim/clips';
 import { clipFromMocap, type MocapData } from '../anim/mocap';
-import { parsePack, splitItemId, type Pack } from './format';
+import { HEAD_BODIES, parsePack, splitItemId, type Pack } from './format';
 import { setPackGarments } from './garments';
+import { setPackHeads } from './heads';
 
 export interface LoadedPack {
   pack: Pack;
@@ -18,6 +19,8 @@ export interface LoadedPack {
   animations: string[];
   /** Full IDs of the garments it added (outfit IDs). */
   garments: string[];
+  /** Full IDs of the head styles it added. */
+  heads: string[];
   /** Counts up with every pack registered, so caches of a pack's files never outlive the version they came from. */
   serial: number;
   /** The pack's name as the apps list it: its own, or with "(import)" when an Ara group or another pack has that name. */
@@ -64,10 +67,24 @@ export function registerPack(source: string | Pack, options: { url?: string; rep
     names.add(shown.toLowerCase());
     return lazyClip(a.motion, { id: `${pack.id}/${a.id}`, name: shown, category: a.category }, info);
   });
-  const entry: LoadedPack = { pack, ...(options.url ? { url: options.url } : {}), text, animations: clips.map((c) => c.id), garments: (pack.garments ?? []).map((g) => `${pack.id}/${g.id}`), label, serial: ++serials };
+  const entry: LoadedPack = {
+    pack, ...(options.url ? { url: options.url } : {}), text, label, serial: ++serials,
+    animations: clips.map((c) => c.id),
+    garments: (pack.garments ?? []).map((g) => `${pack.id}/${g.id}`),
+    heads: (pack.heads ?? []).map((h) => `${pack.id}/${h.id}`),
+  };
   // Listed before its clips are added, so anything that redraws on the new clips sees the pack too.
   loaded.set(pack.id, entry);
-  try { replaceClips(replaced, clips); } catch (error) { loaded.delete(pack.id);if (before) loaded.set(pack.id, before);throw error; }
+  const previousHeads = setPackHeads(pack.id, (pack.heads ?? []).map((head, i) => ({
+    id: entry.heads[i], name: head.name, head, bodies: HEAD_BODIES.filter((body) => head.variants[body]),
+    pack: { ...info, serial: entry.serial, author: pack.author, license: pack.license },
+  })));
+  try { replaceClips(replaced, clips); } catch (error) {
+    loaded.delete(pack.id);
+    if (before) loaded.set(pack.id, before);
+    setPackHeads(pack.id, previousHeads);
+    throw error;
+  }
   setPackGarments(pack.id, (pack.garments ?? []).map((garment) => ({ id: `${pack.id}/${garment.id}`, garment, pack: { id: pack.id, name: label, serial: entry.serial } })));
   for (const fn of listeners) fn();
   return entry;
@@ -78,6 +95,7 @@ export function unregisterPack(id: string) {
   const entry = loaded.get(id);
   if (!entry) return;
   loaded.delete(id);
+  setPackHeads(id, []);
   removeClips(entry.animations);
   setPackGarments(id, []);
   for (const fn of listeners) fn();
@@ -117,6 +135,8 @@ export function packRefsFor(items: Iterable<string>): PackRef[] {
 /** An error message for an item from a pack that isn't loaded, or undefined for other IDs. */
 export function missingPackMessage(item: string): string | undefined {
   const s = splitItemId(item);
-  if (!s || loaded.get(s.pack)?.animations.includes(item) || loaded.get(s.pack)?.garments.includes(item)) return undefined;
-  return loaded.has(s.pack) ? `The ${loaded.get(s.pack)!.pack.name} pack has no "${s.item}".` : `"${item}" comes from the ${s.pack} pack, which isn't loaded. Add the pack, then try again.`;
+  if (!s) return undefined;
+  const entry = loaded.get(s.pack);
+  if (entry && (entry.animations.includes(item) || entry.garments.includes(item) || entry.heads.includes(item))) return undefined;
+  return entry ? `The ${entry.pack.name} pack has no "${s.item}".` : `"${item}" comes from the ${s.pack} pack, which isn't loaded. Add the pack, then try again.`;
 }

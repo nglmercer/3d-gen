@@ -4,6 +4,7 @@
  * link, edits in Detailed), so the Quick build always shows where the character stands.
  */
 import type { Catalog } from '../../core/assets';
+import { selectedHead } from './head-style';
 import { garmentById, setById, sharedPieces } from '../../core/garments';
 import { cutFor, EARRINGS, EARRING_LABELS, FACIAL_HAIR, FACIAL_HAIR_LABELS, HAIR_SIDE_LABELS, HAIRLINE_LABELS, HAIRLINES, isShortCut, TATTOOS, TATTOO_LABELS, isProceduralHair, type EarringId, type FacialHairId, type TattooId } from '../../core/looks';
 export { cutFor, isShortCut };
@@ -417,10 +418,10 @@ export function summary(p: HumanParams): { text: string; step?: string }[] {
   const heritage = HERITAGES.find((h) => h.id === heritageOf(p))!.adj;
   const noun = years < 18 ? (g === 'man' ? 'boy' : 'girl') : g;
   const style = styleById.get(styleOf(p) ?? '');
-  const anime = p.headStyle === 'anime';
-  const beard = !anime && g === 'man' ? beardPhrase[p.facialHair] : undefined;
+  const anime = p.headStyle === 'anime', head = selectedHead(p);
+  const beard = !head && !anime && g === 'man' ? beardPhrase[p.facialHair] : undefined;
   const cut = p.animeHair === 'crop' ? 'short crop' : p.animeHair === 'windswept' ? 'windswept bob' : 'layered bob';
-  const hair = anime ? `with an anime face and a ${cut}` : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
+  const hair = head ? `with the ${head.name} style from ${head.pack.name}` : anime ? `with an anime face and a ${cut}` : hairPhrase[p.hair] ?? 'with their own hairstyle', bald = hair === 'bald';
   // "An" before a vowel sound: "an athletic", "an 18-year-old", "an 80-year-old".
   const first = build || String(years);
   const parts: { text: string; step?: string }[] = [{ text: /^[aeiou]/i.test(first) || /^(8|11$|18$)/.test(first) ? 'An' : 'A' }];

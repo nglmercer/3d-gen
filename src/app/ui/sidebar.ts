@@ -9,6 +9,8 @@ import type { Ctx } from './context';
 import { color, macro, none, picker, section, selectRow, slider, thumb } from './controls';
 import { $, el } from './dom';
 import { openPacks } from '../packs/dialog';
+import { packHeadPanel } from './sidebar-head';
+import { headKind } from './head-style';
 import { accessoriesPanel, HAT_ENTRIES, hatStyle, shoeStyle, outfitSetEntries, outfitSetStyle, packAccessoriesPanel, packOutfitsPanel, packSlotPicker, piecesPanel } from './sidebar-clothing';
 import { carryPanel, earringPanel, hairPanel, tattooPanel, vehiclePanel, weaponPanel } from './sidebar-looks';
 
@@ -16,11 +18,16 @@ export function sidebar(ctx: Ctx): void {
   const { store, cat } = ctx;
   const p = () => store.params;
   const controls = $('#controls');
+  const head = packHeadPanel(ctx);
   const addClothing = el('button', { type: 'button', className: 'clothing-packs', textContent: 'Add clothing pack…' });
   addClothing.addEventListener('click', () => openPacks());
   // Keep the previous settings intact when changing heads. The illustrated head provides its own makeup and hair.
-  function forHead(style: 'human' | 'anime', ...items: HTMLElement[]) {
-    const show = () => { for (const item of items) item.style.display = (p().headStyle ?? 'human') === style ? '' : 'none'; };
+  function forHead(style: 'human' | 'anime' | 'builtin', ...items: HTMLElement[]) {
+    const show = () => {
+      const kind = headKind(p());
+      const visible = style === 'builtin' ? kind !== 'pack' : kind === style;
+      for (const item of items) item.style.display = visible ? '' : 'none';
+    };
     store.on('sync', show);
     show();
     return items;
@@ -39,24 +46,24 @@ export function sidebar(ctx: Ctx): void {
       macro(ctx, 'African', 'african'), macro(ctx, 'Asian', 'asian'), macro(ctx, 'Caucasian', 'caucasian'),
     ),
     section('Skin & eyes', true,
-      selectRow(ctx, 'Head style', [['human', 'Human'], ['anime', 'Anime']], () => p().headStyle ?? 'human', (v) => store.replaceAll({ ...p(), headStyle: v as HumanParams['headStyle'] })),
+      head.box,
       ...forHead('anime', el('div', { className: 'hint', textContent: 'Adjust features under Anime face. Choose a cut, colour and jewellery under Hair. Switch back to Human for your previous hairstyle.' })),
       ...human(picker(ctx, cat.skins, 'skin', [{ id: 'auto', name: 'Auto', src: thumb('picker-thumbs/skin-auto.png') }])), color(ctx, 'Skin tint', 'skinTint'),
       ...human(macro(ctx, 'Makeup', 'makeup'),
       selectRow(ctx, 'Lipstick', LIPSTICKS.map((l) => [l, LIPSTICK_LABELS[l]]), () => ctx.store.params.lipstick, (v) => ctx.store.set({ lipstick: v as Lipstick })),
       selectRow(ctx, 'Eye makeup', EYE_MAKEUP.map((l) => [l, EYE_MAKEUP_LABELS[l]]), () => ctx.store.params.eyeMakeup, (v) => ctx.store.set({ eyeMakeup: v as EyeMakeup }))),
-      el('div', { className: 'sub', textContent: 'Eyes' }), picker(ctx, cat.eyes, 'eyes'),
+      ...forHead('builtin', el('div', { className: 'sub', textContent: 'Eyes' }), picker(ctx, cat.eyes, 'eyes')),
       ...human(el('div', { className: 'sub', textContent: 'Eyebrows' }), picker(ctx, cat.eyebrows, 'eyebrows', none('picker-thumbs/eyebrows-none.png')),
       selectRow(ctx, 'Shaved', BROW_SHAVES.map((l) => [l, BROW_SHAVE_LABELS[l]]), () => ctx.store.params.browShave, (v) => ctx.store.set({ browShave: v as BrowShave })),
       el('div', { className: 'sub', textContent: 'Eyelashes' }), picker(ctx, cat.eyelashes, 'eyelashes', none('picker-thumbs/eyelashes-none.png'))),
     ),
-    section('Hair', true, ...human(hairPanel(ctx)),
+    ...forHead('builtin', section('Hair', true, ...human(hairPanel(ctx)),
       ...forHead('anime',
         ...animeControls.map(({ key, label, values, labels }) =>
           selectRow(ctx, label, values.map((v, i): [string, string] => [v, labels[i]]), () => p()[key] ?? values[0], (v) => store.set({ [key]: v }))),
         color(ctx, 'Hair colour', 'hairColor', false),
         selectRow(ctx, 'Jewellery', [['on', 'Camellia'], ['off', 'None']], () => p().animeOrnaments === false ? 'off' : 'on', (v) => store.set({ animeOrnaments: v === 'on' }))),
-    ),
+    )),
     section('Expression', true,
       selectRow(ctx, 'Expression', EXPRESSIONS.map((e) => [e, EXPRESSION_LABELS[e]]), () => p().expression, (v) => store.set({ expression: v as ExpressionId })),
       ...human(el('div', { className: 'hint', textContent: 'The resting face in the viewer and in every exported animation. Characters also blink and glance around.' }),
@@ -89,7 +96,7 @@ export function sidebar(ctx: Ctx): void {
   )));
 
   // Detail sliders, grouped like MakeHuman: one section per category.
-  const categories = new Map<string, Node[]>();
+  const categories = new Map<string, HTMLElement[]>();
   for (const g of cat.sliders) {
     const list = categories.get(g.category) ?? [];
     list.push(el('div', { className: 'sub', textContent: g.group }));
@@ -98,14 +105,18 @@ export function sidebar(ctx: Ctx): void {
     categories.set(g.category, list);
   }
   for (const [name, kids] of categories) {
-    const group = section(`${name} details`, false, ...kids);
-    if (name === 'Face') human(group);
+    const group = section(`${name} details`, false, ...(name === 'Face' ? [head.shapes, ...human(...kids)] : kids));
+    if (name === 'Face') {
+      const show = () => { group.hidden = headKind(p()) !== 'human' && !head.shapes.childElementCount; };
+      store.on('sync', show);
+      show();
+    }
     controls.append(group);
   }
 
   // Output: mesh detail level and resetting the detail sliders.
   const reset = el('button', { textContent: 'Reset detail sliders' });
-  reset.addEventListener('click', () => store.replaceAll({ ...p(), modifiers: {} }));
+  reset.addEventListener('click', () => store.replaceAll({ ...p(), modifiers: {}, headShapes: undefined }));
   const detail = el('select');
   for (const d of DETAILS) detail.append(new Option({ low: 'Low (game LOD, ~5k tris)', medium: 'Medium (~30k tris)', high: 'High / HD (~120k tris, subdivided)' }[d], d));
   detail.addEventListener('change', () => store.set({ detail: detail.value as HumanParams['detail'] }));

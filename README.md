@@ -33,6 +33,12 @@
 
 *Ara* is Yoruba for "body". No accounts, credits or limits, and what you export is yours.
 
+## Try the head-pack prototype in this fork
+
+[Run this checkout locally](#run-it-yourself) and import [Lantern · Dawn](examples/head-packs/README.md) in the Packs window. In **Detailed → Skin & eyes**, choose **Human**, the built-in **Anime** generator, or **Dawn**. Open **Face details** to adjust the imported head. The [file contract](docs/head-packs.md) covers both body variants and the neck fit.
+
+The [atelier](examples/atelier/README.md) and [secondary motion lab](examples/secondary-motion/README.md) are separate examples. The head pack supplies meshes and facial targets. Use a motion profile for springs or [cloth self-contact](examples/secondary-motion/CLOTH.md).
+
 ## Four apps, one cast
 
 ### The character builder

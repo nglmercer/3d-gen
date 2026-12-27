@@ -3,6 +3,7 @@ import { GARMENTS, garmentById, type GarmentDef, OUTFIT_SETS, PATTERNS, sewnStat
 import { ageToYears, type HumanParams } from '../../core/params';
 import { CARRY_STYLES } from '../../core/props/carry';
 import { fitsAnime } from '../../core/looks/anime/options';
+import { headKind } from './head-style';
 import type { Ctx } from './context';
 import { picker, selectRow, thumb, type PickerExtra } from './controls';
 import { packOutfits, packSlot, wearPackGarment } from '../../core/packs/garments';
@@ -182,7 +183,7 @@ export function accessoriesPanel(ctx: Ctx) {
     });
     store.on('sync', () => (box.checked = store.params.accessories.includes(g.id)));
     box.checked = store.params.accessories.includes(g.id);
-    const compatible = () => store.params.headStyle !== 'anime' || fitsAnime(g.id);
+    const compatible = () => headKind(store.params) === 'human' || fitsAnime(g.id);
     const label = el('label', { className: 'acc' }, box, g.label);
     const show = () => { label.style.display = compatible() ? '' : 'none'; };
     store.on('sync', show);
@@ -304,7 +305,7 @@ export function packAccessoriesPanel(ctx: Ctx) {
       const label = el('label', { className: 'acc' }, input, `${o.name} (${o.slot}, ${o.pack.name})`);
       const show = () => {
         input.checked = store.params.accessories.includes(o.id);
-        label.style.display = o.slot === 'glasses' && store.params.headStyle === 'anime' ? 'none' : '';
+        label.style.display = o.slot === 'glasses' && headKind(store.params) !== 'human' ? 'none' : '';
       };
       store.on('sync', show);
       show();

@@ -8,6 +8,7 @@ import { autoSkin, type Character } from '../../core/human';
 import { triangleCount } from '../../core/mesh';
 import { ageToYears } from '../../core/params';
 import type { Ctx } from './context';
+import { selectedHead } from './head-style';
 import { $ } from './dom';
 
 /**
@@ -84,7 +85,8 @@ export function generation(ctx: Omit<Ctx, 'whenIdle' | 'playClip'>): { regenerat
       usageReady();
       void loadMocap();
       const ms = performance.now() - t0;
-      const skin = p.headStyle === 'anime' ? ' · Anime' : p.skin === 'auto' ? ` · skin: ${autoSkin(p, cat.skins).name}` : '';
+      const head = selectedHead(p);
+      const skin = head ? ` · ${head.name} (${head.pack.name})` : p.headStyle === 'anime' ? ' · Anime' : p.skin === 'auto' ? ` · skin: ${autoSkin(p, cat.skins).name}` : '';
       $('#stats').textContent =
         `${(ch.height * 100).toFixed(0)} cm · ${ageToYears(p.age).toFixed(0)} yrs · ` +
         `${triangleCount(ch.mesh).toLocaleString()} tris · ${ch.mesh.materials.length} materials · ` +
