@@ -20,6 +20,8 @@ Open **Quick build → Hair & face** or **Detailed → Hair** with the Anime hea
 | Hair detail | `animeHairDetail` | `auto` follows body detail. `light` always uses the lower sampling rate while keeping the body, face, jewellery and rig at their selected detail. |
 | Face style | `animeFace` | `classic` (default) or `soft` with a shallower eye socket, wider eyes and a slight smile |
 
+The [Illustrated proportions](../../docs/illustrated-body.md) slider under **Detailed → Body** adjusts the waist, hips, legs and fitted layers on the same skeleton. Set `"animeProportions": 1` for the full effect, or choose any value from 0 to 1. Omission preserves the original fit. In a custom [clothing pack](../../docs/packs.md), a closed short skirt can use `flared` and `swingHem` to carry secondary motion in standard game-rig clips. Both settings belong to the garment. A character file only needs its pack item IDs.
+
 For the longer cut, merge these fields into a copy of the Aster recipe and open it as a character.
 
 ```json
