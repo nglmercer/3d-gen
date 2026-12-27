@@ -9,10 +9,14 @@ import bpy
 from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parent / 'diagnostico'))
+from cordon import self_crossings
+
 WORK = HERE / 'work/v2'
 SPEC = json.loads((WORK / 'cases.json').read_text())
 NAMES = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-FRAMES = [('Idle', 10), ('Wave', 15), ('Walk', 8), ('Walk', 24)]
+FRAMES = [('Idle', 10), ('Wave', 15), ('Walk', 0), ('Walk', 8), ('Walk', 24)]
 FRAMES.extend(('Run', f) for f in ([12, 21] if SPEC['draft'] else range(22)))
 FRAMES.append(('Reference', 0))
 OTHERS = ['Skin', 'Briefs', 'Shoes', 'Gloves']
@@ -66,7 +70,10 @@ def layer_check(glb, dress, panel):
         rays = [shell.ray_cast(centre, direction, 600)[3] for direction in radii]
         assert all(r is not None for r in rays)
         radial = np.asarray(rays) - np.linalg.norm(radii, axis=1)
+        precise = points.astype(np.float64)
         return dict(pairs=len(shell.overlap(lining_tree(points))), under02mm=int((gap < .2).sum()),
+                    shellSelfPairs=len(self_crossings(precise[panel])[0]),
+                    liningSelfPairs=len(self_crossings(precise[lining])[0]),
                     minMm=round(float(gap.min()), 5), medianMm=round(float(np.median(gap)), 5),
                     signedMinMm=round(float(radial.min()), 5))
     return spacing, dict(liningVertices=len(ids), liningTriangles=len(lining), upperRingVertices=int(ring.sum()))

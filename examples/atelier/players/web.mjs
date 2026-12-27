@@ -54,6 +54,8 @@ try {
       window.study = await import(base + 'playback.js');
       return window.study.prepare(player, v2, historical);
     }, { base, player, v2, historical: spec.historical });
+    if (player === 'builder' && info.packSHA256 !== (v2 ? spec.inventory.v2.packSHA256 : spec.packSHA256))
+      throw Error('Builder loaded a different garment pack than the fixture generator');
     console.log(player, info);
     if (player === 'cost') {
       const loads = await page.evaluate((files) => window.study.loadCosts(files), spec.files);

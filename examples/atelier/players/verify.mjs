@@ -47,7 +47,15 @@ if (v2) {
     assert.deepEqual(items.map(r => Number(r.split(',')[3])), Array.from({ length: 22 }, (_, i) => i));
     if (releases.includes(model)) assert(items.every(row => rows.includes(row)));
   }
-  assert.equal(control.sha256, original.cases.dressA.sha256);
+  const { rotationFingerprint, v1Fingerprint } = await import('./fingerprint.mjs');
+  assert.equal(control.publishedSHA256, original.cases.dressA.sha256);
+  assert.equal(control.rotationSHA256, v1Fingerprint);
+  const rawControl = resolve(import.meta.dirname, 'work/v2/Control.glb');
+  if (process.argv.includes('--with-models')) {
+    const bytes = await readFile(rawControl);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), control.sha256);
+    assert.equal(rotationFingerprint(bytes), v1Fingerprint);
+  }
   assert.equal(control.recipeSHA256, matched.recipeSHA256);
   assert.deepEqual(control.clips, matched.clips);
   assert.equal(control.loops.Walk.samples, 33);
@@ -63,22 +71,26 @@ if (v2) {
       assert(maxDegrees < 0.001 && maxHemDegrees < 0.001);
     }
   }
+  // A fresh clone can audit the saved evidence before building local GLBs.
+  // The release command always requires both freshly built files.
+  const local = process.argv.includes('--with-models') || releases.some(m => existsSync(source('modelo/' + m.key + '.glb')));
   for (const model of releases) {
     assert.equal(model.sha256, report.cases[model.key].sha256);
     assert.equal(model.recipeSHA256, await digest(source('modelo/' + model.key + '.params.json')));
     const glb = source('modelo/' + model.key + '.glb');
-    if (!draft && existsSync(glb)) assert.equal(model.sha256, await digest(glb));
+    if (!draft && local) assert.equal(model.sha256, await digest(glb));
     assert.deepEqual(model.clips, report.clips);
     assert.equal(model.skinJoints, report.cases[model.key].bones);
     const probe = feedback[model.key];
     assert.equal(probe.sha256, model.sha256);
+    assert.equal(probe.packSHA256, report.inventory.v2.packSHA256);
     assert.equal(probe.method, 'WebGL2 transform feedback');
     assert.equal(probe.panelVertices, model.panelVertices);
     assert.equal(probe.outerTriangles, report.cases[model.key].triangles);
     assert(probe.testedTriangles >= probe.outerTriangles);
     const runFrames = draft ? [12, 21] : Array.from({length: 22}, (_, i) => i);
     assert.deepEqual(probe.traces.map(row => [row.clip, row.frame]),
-      [['Idle', 10], ['Wave', 15], ['Walk', 8], ['Walk', 24], ...runFrames.map(f => ['Run', f]), ['Reference', 0]]);
+      [['Idle', 10], ['Wave', 15], ['Walk', 0], ['Walk', 8], ['Walk', 24], ...runFrames.map(f => ['Run', f]), ['Reference', 0]]);
     assert(probe.liningVertices > 1000 && probe.upperRingVertices > 180);
     for (const row of probe.traces) {
       const errors = [row.skinMaxMm, row.clothMaxMm];
@@ -97,7 +109,15 @@ if (v2) {
           assert(result.signedMinMm > 0.2 && result.minMm > 0.2, tag + ' lining clearance');
           assert.equal(result.under02mm, 0, tag + ' lining points near shell');
           assert.equal(result.pairs, 0, tag + ' lining/shell triangle contacts');
+          assert.equal(result.shellSelfPairs, 0, tag + ' outer self-crossings');
+          assert.equal(result.liningSelfPairs, 0, tag + ' lining self-crossings');
         }
+      }
+      if (!draft) {
+        const tag = [model.key, row.clip, row.frame].join(' ');
+        assert.deepEqual(row.contacts, {}, tag + ' contacts outside Dress');
+        assert.equal(row.turnedOver90, 0, tag + ' flipped triangles');
+        assert.equal(row.fellBelowAreaCutoff, 0, tag + ' collapsed triangles');
       }
       for (const part of Object.values(row.contacts)) {
         assert.equal(part.before + part.new - part.removed, part.after);

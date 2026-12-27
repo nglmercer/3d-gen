@@ -15,7 +15,8 @@ export async function feedback({ run, viewer, scene, camera, renderer, spec, sub
   const shaderTargets = new Map();
   const saved = [];
   const frames = spec.frames.filter(([name, frame]) => {
-    if (name === 'Walk') return frame === 8 || frame === 24;
+    // Walk 0 catches the return of the fold when the forward foot lands.
+    if (name === 'Walk') return frame === 0 || frame === 8 || frame === 24;
     if (name === 'Run' && spec.draft) return frame === 12 || frame === 21;
     return true;
   });

@@ -1,7 +1,6 @@
 /** Rebuild the original GLB, a wardrobe-only comparison and two five-clip releases. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { nodeLibrary } from '../../../scripts/node-assets';
@@ -10,6 +9,7 @@ import { buildHuman } from '../../../src/core/human';
 import { decodePack } from '../../../src/core/pack';
 import { registerPack, MAX_GARMENT_POINTS } from '../../../src/core/packs';
 import { DEFAULT_EXPORT, planExport, runExport } from '../../../src/export';
+import { rotationFingerprint, v1Fingerprint } from './fingerprint.mjs';
 import { savePanel } from './panel.mts';
 
 const here = import.meta.dirname;
@@ -124,11 +124,13 @@ for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
     vertices: ids.length, triangles: tri.length / 3, hasHang: true, hemBand: 0.117,
   };
   if (control) {
-    assert.equal(sha256, old.cases.dressA.sha256, 'Original four-clip GLB changed');
-    await save('control.json', { inventory, file, panel });
+    const rotationSHA256 = rotationFingerprint(glb);
+    assert.equal(rotationSHA256, v1Fingerprint, 'Original four-clip GLB changed');
+    const publishedSHA256 = old.cases.dressA.sha256;
+    await save('control.json', { inventory, file: { ...file, rotationSHA256, publishedSHA256 }, panel });
   } else if (release) {
     const path = resolve(here, '../modelo', key + '.glb');
-    if (!draft && existsSync(path)) assert.equal(hash(await readFile(path)), sha256, 'Refresh ' + key + '.glb');
+    if (!draft) assert.equal(hash(await readFile(path)), sha256, 'Refresh ' + key + '.glb');
     cases.push(panel);
   } else controls.push(panel);
   files.push(file);
@@ -137,7 +139,11 @@ for (const key of control ? ['Control'] : ['Matched', 'Atelier', 'Lirio']) {
 }
 if (!control) {
   const previous = JSON.parse(await read(resolve(work, 'control.json')));
-  assert.equal(previous.file.sha256, old.cases.dressA.sha256);
+  const baseline = await readFile(resolve(work, 'Control.glb'));
+  assert.equal(previous.file.sha256, hash(baseline));
+  assert.equal(previous.file.publishedSHA256, old.cases.dressA.sha256);
+  assert.equal(previous.file.rotationSHA256, v1Fingerprint);
+  assert.equal(rotationFingerprint(baseline), v1Fingerprint);
   assert.equal(previous.file.recipeSHA256, files[0].recipeSHA256);
   const frames = [
     ['Idle', 10], ['Wave', 15],

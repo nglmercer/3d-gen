@@ -23,4 +23,4 @@ node "$dir/web.mjs" --v2 --feedback Lirio
 blender "${blenderArgs[@]}" "$dir/blender.py" -- --v2
 blender "${blenderArgs[@]}" "$dir/feedback.py" --
 python3 -B "$dir/report.py" --v2
-node "$dir/verify.mjs" --v2 "${draft[@]}"
+node "$dir/verify.mjs" --v2 --with-models "${draft[@]}"

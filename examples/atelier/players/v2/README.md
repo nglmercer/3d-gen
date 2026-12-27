@@ -6,16 +6,16 @@ This study compares Ara's live editor, an independent Three.js GLTFLoader and Bl
 
 ## Measured versions
 
-The checks used the core from `dbf278d` and the two recipes, pack and Reference pose from `e385ab1`. Regenerating both releases reproduced their GLBs byte for byte. The [machine-readable report](report.json) records the full SHA-256 digests. Each file contains 34 named facial targets, 89 joints and five clips.
+The checks used the generator at [ffc3a4b](https://github.com/nglmercer/3d-gen/commit/ffc3a4b017725e0ca5d3ce485cdfd69a574165fb) and the two recipes, pack and Reference pose from [6e21467](https://github.com/nglmercer/3d-gen/commit/6e21467). Regenerating both releases reproduced their GLBs byte for byte. The [machine-readable report](report.json) records the full SHA-256 digests. Each file contains 34 named facial targets, 89 joints and five clips.
 
 | Name | SHA-256 prefix | Panel vertices | Ara vs Three | Blender vs Three |
 | --- | --- | ---: | ---: | ---: |
-| Atelier | `5d5601c2d41c` | 25,978 | 0.000135 mm | 0.000499 mm |
-| Lirio | `4e29b309bf5e` | 25,978 | 0.000128 mm | 0.000597 mm |
+| Atelier | `791094dedbf8` | 25,978 | 0.000239 mm | 0.000481 mm |
+| Lirio | `2966bf128659` | 25,978 | 0.000128 mm | 0.000498 mm |
 
-The distances are the maximum position differences over 57 poses using ordinary skinning. The live cloth correction is measured separately below. Load times come from a shared host, with one CPU each for Chromium and Blender. The timing ranges for Control and Matched overlap in both players, so these trials cannot establish a speed improvement.
+The distances are the maximum panel position differences over 57 poses using ordinary skinning. Across all checked joint positions the largest difference was 0.000804 mm. The live cloth correction is measured separately below. Load times come from a shared Linux VM during a batch render. The job ran on two logical CPUs, with one Blender thread and software graphics. The Control includes a 4.85 s outlier in Three.js. These timings do not predict interactive GPU performance on a desktop. The timing ranges for Control and Matched overlap in both players, so these trials cannot establish a speed improvement.
 
-Across 27 shader readbacks per body, none of the 2,376 lining vertices came within 0.2 mm of the exterior. The closest measured gaps after correction were 2.837 mm on Atelier and 2.753 mm on Lirio. The surface tests found zero intersecting lining/exterior pairs. [Distances and contacts by clip](comparison.md#lining-and-exterior-pleats).
+Across 28 shader readbacks per body, none of the 2,376 lining vertices came within 0.2 mm of the exterior. The closest measured gaps after correction were 6.085 mm on Atelier and 5.747 mm on Lirio. The surface tests found zero intersecting lining/exterior pairs. The maximum CPU versus shader displacement error was 0.002143 mm. [Distances and contacts by clip](comparison.md#lining-and-exterior-pleats).
 
 ## Same poses, three players
 
@@ -34,10 +34,12 @@ The [fixture generator](../v2.mts) exports four complete characters using the sa
 
 | Fixture | Garment pack | Body, hair and face | Clips | Purpose |
 | --- | --- | --- | --- | --- |
-| Control | v1 | Original Atelier | 4 | Reproduce the entire original GLB, verified by SHA-256 |
+| Control | v1 | Original Atelier | 4 | Check the original four-clip character, including the rotation comparison below |
 | Matched | v2 | Original Atelier | 4 | Change only the pack, including its geometry, atlas and rig options |
 | Atelier | v2 | Current Atelier | 5 | Measure the current full example |
 | Lirio | v2 | Current Lirio | 5 | Test another body, face and haircut |
+
+The historical control exported on the Linux runner differed from the first v1 file in one float32 component of an Idle rotation on `HeadTop_End`, of order 10⁻¹⁸. Both raw SHA-256 digests are recorded in the control entry. [The secondary fingerprint](../fingerprint.mjs) copies the file, writes positive zero for rotation components smaller than 10⁻¹² in absolute value and hashes the entire copy. It does not change the player input or the exact hash checks for the two releases.
 
 Only **Control → Matched** isolates the pack change. The difference includes all garment changes. The PNG and total file sizes are measured separately. The garment point limit applies before UV seam splitting. The GLB stores split vertices, and its total also includes the rest of the character.
 
@@ -57,13 +59,13 @@ Three.js and Blender each warm all four assets once. Four timed passes follow in
 
 The separate [WebGL2 probe](../feedback.js) runs outside the timing study. It instruments the builder's material after Three and Ara have prepared the shader. Two extra outputs record the skinned position and the final position after `SkirtLegs`. Indexed drawing cannot be used during transform feedback, so the probe replays the same vertex IDs as points with rasterisation disabled, then allows the original indexed draw to proceed. Both draws use Three's program, attributes, bone textures and uniforms. The probe reads the resulting float32 buffer. Chromium uses ANGLE with **SwiftShader**, a software implementation of the graphics pipeline. Hardware-specific GPU performance and driver differences remain untested.
 
-For every sampled Run frame, Walk frames 8 and 24, Idle 10, Wave 15 and Reference 0, the [geometry check](../feedback.py) compares the exterior panel against three independent traces. These are the builder's plain skinning, the CPU cloth calculation and the external GLB player. `threeTraceMaxMm` compares the GLB against the uncorrected shader output. `threeFinalTraceMaxMm` includes Ara's correction. The latter displacement is expected, including when the baked loop is seamless.
+For every sampled Run frame, Walk frames 0, 8 and 24, Idle 10, Wave 15 and Reference 0, the [geometry check](../feedback.py) compares the exterior panel against three independent traces. These are the builder's plain skinning, the CPU cloth calculation and the external GLB player. `threeTraceMaxMm` compares the GLB against the uncorrected shader output. `threeFinalTraceMaxMm` includes Ara's correction. The latter displacement is expected, including when the baked loop is seamless.
 
 The Blender BVH checks all exterior panel triangles plus every other Dress triangle with a vertex above the shader's `hang > 0.001` threshold. It tests against all actual Skin, Shoes, Briefs and Gloves triangles, before and after correction. `contacts` contains intersecting triangle-pair counts by material, with separate tallies for the exterior panel. An empty object means zero detected pairs. Changes in face direction above 90° are also counted for triangles larger than 0.01 mm², with a separate count for triangles shrinking past that cutoff.
 
 The second check extracts the lining (tile 105) and exterior pleats (panel 82) via the GLB UVs. For each layer it uses the actual feedback vertices before and after correction. `layers` records triangle-pair intersections, distance from each lining point to the outer surface and signed radial separation. The latter follows the [layer study](../../src/capas.py). Select the top 44 mm of lining once at rest. In each pose cast rays from the current ring's centroid through its vertices. Subtract the radius of the lining from the distance to the first shell hit. A positive result puts the outer surface beyond that lining vertex.
 
-For both versions of the shader output the verifier requires both gaps to exceed 0.2 mm and zero intersecting shell/lining pairs. These checks include triangles hidden from the camera. They cover the sampled instants and named pairs only. They do not establish absence of contact within a panel, against other trims, at intermediate times or by complete containment.
+For both versions of the shader output the verifier requires both gaps to exceed 0.2 mm, zero intersecting shell/lining pairs and zero strict triangle crossings within either panel. Walk frame 0 specifically covers the returning pleat on Lirio. These checks include triangles hidden from the camera. They cover the sampled instants and named pairs only. Coplanar contact, complete containment, other trims and intermediate times remain outside this test.
 
 ## Reproduce
 
@@ -85,6 +87,6 @@ node examples/atelier/players/verify.mjs --v2
 
 The [control script](../control.sh) uses `git show` for the old recipe and pack. It needs no archived GLB. Each release export must match its corresponding example file when that file exists. Rebuild outdated local exports using the parent example instructions. The four GLBs and raw traces stay under the ignored `players/work/v2/` directory.
 
-For the saved measurements, a SIGTERM interrupted Chromium during the first independent Three.js run. The builder traces and six captures had finished. The Three.js stage restarted in a fresh Chromium process, including both controls and all timed imports. The two readbacks and Blender ran in sequence. The script now gives each of those browser stages its own process. The offline verifier checks the release hashes and evidence files without launching a browser.
+The script uses a separate Chromium process for each of the browser stages. The offline verifier checks the release hashes and evidence files without launching a browser. Add `--with-models` to check the locally rebuilt historical control as well.
 
 For a development check, append `--draft` to the generator and the verifier. This mode allows an outdated local example GLB, keeps the same three-player pose traces, reduces the Run shader samples to frames 12 and 21, shortens browser frame timing and reduces Blender render quality. The report then stays under `work/v2/`. The full run writes only the v2 evidence here.

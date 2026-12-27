@@ -18,7 +18,7 @@ let player, renderer, scene, viewer;
 export async function prepare(mode, v2, historical) {
   if (v2) directory = 'work/v2/';
   player = mode;
-  let packMs;
+  let packMs, packSHA256;
   if (mode === 'builder') {
     viewer = window.ara.viewer;
     // Let the pending editor frame finish. The test advances the real Viewer from now on.
@@ -32,9 +32,14 @@ export async function prepare(mode, v2, historical) {
     if (v2) await import(/* @vite-ignore */ ['..', 'src', 'referencia.mts'].join('/'));
     const t = now();
     const file = historical ? 'work/v2/control.ara-pack.json' : '../pack/Aster.ara-pack.json';
-    const pack = await fetch(new URL(file, import.meta.url));
-    registerPack(await pack.text());
+    const pack = await fetch(new URL(file, import.meta.url), { cache: 'no-store' });
+    check(pack.ok, file);
+    const bytes = await pack.arrayBuffer();
+    registerPack(new TextDecoder().decode(bytes));
     packMs = ms(t);
+    // Keep checksum time out of the measured pack import.
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    packSHA256 = [...digest].map(x => x.toString(16).padStart(2, '0')).join('');
     ({ renderer, scene } = viewer);
     viewer.rootMotion = false;
     viewer.stageProps = false;
@@ -58,14 +63,15 @@ export async function prepare(mode, v2, historical) {
   renderer.domElement.style.objectFit = 'contain';
   const gl = renderer.getContext();
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
-  return { three: THREE.REVISION, graphics: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), packMs };
+  return { three: THREE.REVISION, graphics: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), packMs, packSHA256 };
 }
 
 async function openBuilder(item) {
   const { store, play } = window.ara;
   const t = now();
+  const previous = store.current;
   store.replaceAll(item.params);
-  while (store.current?.params === undefined || store.current.params.bottom !== item.params.bottom ||
+  while (store.current === previous || store.current?.params === undefined || store.current.params.bottom !== item.params.bottom ||
       Math.abs(store.current.height - item.height) > 1e-6 || store.current.params.top !== item.params.top) {
     check(now() - t < 100000, 'Builder timeout ' + item.key);
     await delay(10);
