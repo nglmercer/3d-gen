@@ -1,10 +1,10 @@
 {
-  "input": "0bf7f3b4c7418a1450b5d775ec47b1e5f1da0a26ce507dff3dad53d83b6393dc",
-  "marked": "c6196273ec263e84fa5060114807d949a540e480d181822c4f4a528b31512b7f",
+  "input": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
+  "marked": "ba157339f29be579085adc13181d037eb2c8255d77daa01ac43ca93fe260919d",
   "settings": {
     "angles": [
       0,
-      40,
+      37,
       90,
       180
     ],
@@ -86,9 +86,9 @@
         168
       ],
       "before": [
-        80,
+        81,
         76,
-        103
+        104
       ],
       "texels": 503,
       "surface": {
@@ -98,20 +98,20 @@
         "triangles": 150,
         "vertices": 96,
         "centreMm": [
-          -11.93,
-          1098.04,
-          115.5
+          -12.08,
+          1098.25,
+          131.16
         ],
-        "maxRadiusMm": 26.68,
+        "maxRadiusMm": 26.93,
         "deltaUMm": [
-          20.98,
-          0.27,
-          0.09
+          20.92,
+          0.09,
+          0.13
         ],
         "deltaVMm": [
-          -1.26,
-          -15.41,
-          4.42
+          -1.13,
+          -15.38,
+          2.56
         ],
         "pleat": 22,
         "columns": [
@@ -145,20 +145,20 @@
         "triangles": 384,
         "vertices": 221,
         "centreMm": [
-          216.86,
-          1259.77,
-          64.66
+          197.2,
+          1233.91,
+          50.39
         ],
-        "maxRadiusMm": 39,
+        "maxRadiusMm": 44.17,
         "deltaUMm": [
-          13.16,
-          11.52,
-          -7.54
+          8.5,
+          7.53,
+          -8.92
         ],
         "deltaVMm": [
-          18.4,
-          -16.82,
-          -2.18
+          21.66,
+          -9.39,
+          -1.82
         ]
       }
     }
@@ -172,125 +172,125 @@
         [
           {
             "centre": [
-              197.34,
-              354.65
+              197.25,
+              354.77
             ],
             "box": [
-              188.32,
-              344.86,
-              206.54,
-              366.35
+              188.36,
+              345.08,
+              206.53,
+              366.46
             ]
           },
           {
             "centre": [
-              300.82,
-              283.46
+              285.67,
+              294.81
             ],
             "box": [
-              283.95,
-              263.43,
-              316.94,
-              304.46
+              272.56,
+              277.88,
+              303.44,
+              310.78
             ]
           }
         ],
         [
           {
             "centre": [
-              565.42,
-              354.65
+              562.51,
+              354.77
             ],
             "box": [
-              556.83,
-              344.86,
-              574.17,
-              366.35
+              553.75,
+              345.08,
+              570.45,
+              366.46
             ]
           },
           {
             "centre": [
-              663.58,
-              283.46
+              663.68,
+              294.81
             ],
             "box": [
-              649.84,
-              263.43,
-              680.09,
-              304.46
+              651.2,
+              277.88,
+              679.83,
+              310.78
             ]
           }
         ],
         [
           {
             "centre": [
-              955.48,
-              354.65
+              946.73,
+              354.77
             ],
             "box": [
-              952.56,
-              344.86,
-              959.43,
-              366.35
+              943.65,
+              345.08,
+              949.26,
+              366.46
             ]
           },
           {
             "centre": [
-              984.87,
-              283.46
+              997.49,
+              294.81
             ],
             "box": [
-              980.95,
-              263.43,
-              993.96,
-              304.46
+              992.66,
+              277.88,
+              1003.26,
+              310.78
             ]
           }
         ],
         [
           {
             "centre": [
-              1434.66,
-              354.65
+              1434.75,
+              354.77
             ],
             "box": [
-              1425.46,
-              344.86,
-              1443.68,
-              366.35
+              1425.47,
+              345.08,
+              1443.64,
+              366.46
             ]
           },
           {
             "centre": [
-              1331.18,
-              283.46
+              1346.33,
+              294.81
             ],
             "box": [
-              1315.06,
-              263.43,
-              1348.05,
-              304.46
+              1328.56,
+              277.88,
+              1359.44,
+              310.78
             ]
           }
         ]
       ],
       "lights": {
         "maxDressDelta": 0,
-        "highlights": 23604,
+        "highlights": 20296,
         "maxHighlightDelta": 0,
-        "pixelsChangingOutsideDress": 15878
+        "pixelsChangingOutsideDress": 16315
       },
       "views": [
         {
           "angle": 0,
           "outside": 0,
-          "maxOutsideDelta": 3,
+          "maxOutsideDelta": 2,
           "marks": [
             {
               "name": "falda",
-              "pixels": 250,
+              "pixels": 246,
               "before": [
-                81,
+                82,
                 77,
                 104
               ],
@@ -304,11 +304,11 @@
             },
             {
               "name": "manga",
-              "pixels": 379,
+              "pixels": 212,
               "before": [
-                181,
-                163,
-                162
+                179,
+                161,
+                160
               ],
               "after": [
                 227,
@@ -321,15 +321,15 @@
           ]
         },
         {
-          "angle": 40,
+          "angle": 37,
           "outside": 0,
-          "maxOutsideDelta": 5,
+          "maxOutsideDelta": 1,
           "marks": [
             {
               "name": "falda",
-              "pixels": 193,
+              "pixels": 192,
               "before": [
-                81,
+                82,
                 77,
                 104
               ],
@@ -343,11 +343,11 @@
             },
             {
               "name": "manga",
-              "pixels": 385,
+              "pixels": 239,
               "before": [
-                181,
-                163,
-                162
+                179,
+                161,
+                160
               ],
               "after": [
                 227,
@@ -362,7 +362,7 @@
         {
           "angle": 90,
           "outside": 0,
-          "maxOutsideDelta": 1,
+          "maxOutsideDelta": 3,
           "marks": [
             {
               "name": "falda",
@@ -370,18 +370,18 @@
             },
             {
               "name": "manga",
-              "pixels": 167,
+              "pixels": 118,
               "before": [
-                184,
-                166,
-                165
+                179,
+                162,
+                161
               ],
               "after": [
                 227,
                 33,
                 123
               ],
-              "atlasBeforeDelta": 4,
+              "atlasBeforeDelta": 1,
               "atlasAfterDelta": 0
             }
           ]
@@ -389,7 +389,7 @@
         {
           "angle": 180,
           "outside": 0,
-          "maxOutsideDelta": 0,
+          "maxOutsideDelta": 1,
           "marks": [
             {
               "name": "falda",
@@ -417,9 +417,9 @@
       "samples": 8,
       "lights": {
         "maxDressDelta": 0,
-        "highlights": 23201,
+        "highlights": 19906,
         "maxHighlightDelta": 0,
-        "pixelsChangingOutsideDress": 15453
+        "pixelsChangingOutsideDress": 15732
       },
       "views": [
         {
@@ -429,11 +429,11 @@
           "marks": [
             {
               "name": "falda",
-              "pixels": 222,
+              "pixels": 223,
               "before": [
                 81,
-                76,
-                103
+                77,
+                104
               ],
               "after": [
                 0,
@@ -445,9 +445,9 @@
             },
             {
               "name": "manga",
-              "pixels": 405,
+              "pixels": 231,
               "before": [
-                181,
+                180,
                 163,
                 162
               ],
@@ -462,40 +462,40 @@
           ]
         },
         {
-          "angle": 40,
+          "angle": 37,
           "outside": 0,
           "maxOutsideDelta": 0,
           "marks": [
             {
               "name": "falda",
-              "pixels": 174,
+              "pixels": 179,
               "before": [
-                81,
-                76,
-                103
+                82,
+                77,
+                105
               ],
               "after": [
-                0,
-                221,
-                168
+                1,
+                222,
+                169
               ],
               "atlasBeforeDelta": 1,
-              "atlasAfterDelta": 0
+              "atlasAfterDelta": 1
             },
             {
               "name": "manga",
-              "pixels": 413,
+              "pixels": 259,
               "before": [
-                180,
+                179,
                 162,
-                161
+                160
               ],
               "after": [
                 227,
                 33,
                 123
               ],
-              "atlasBeforeDelta": 0,
+              "atlasBeforeDelta": 1,
               "atlasAfterDelta": 0
             }
           ]
@@ -511,19 +511,19 @@
             },
             {
               "name": "manga",
-              "pixels": 185,
+              "pixels": 135,
               "before": [
-                183,
-                165,
-                164
+                179,
+                161,
+                160
               ],
               "after": [
-                227,
-                33,
-                123
+                226,
+                32,
+                122
               ],
-              "atlasBeforeDelta": 3,
-              "atlasAfterDelta": 0
+              "atlasBeforeDelta": 1,
+              "atlasAfterDelta": 1
             }
           ]
         },
@@ -545,16 +545,16 @@
       ]
     }
   },
-  "interiorPixels": 235171,
+  "interiorPixels": 222932,
   "threshold": 12,
   "baseColorDelta": {
     "median": 1,
-    "p95": 21,
+    "p95": 22,
     "p99": 46,
-    "max": 157
+    "max": 161
   },
   "flatDelta": {
-    "pixels": 123473,
+    "pixels": 113175,
     "p95": 2
   }
 }

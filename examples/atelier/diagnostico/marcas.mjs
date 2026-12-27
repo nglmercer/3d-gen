@@ -17,7 +17,7 @@ const visor = createRequire(resolve(base, 'visor/package.json'));
 const { chromium } = visor('playwright');
 const { build } = visor('esbuild');
 const input = resolve(process.argv[2] || resolve(base, 'modelo/Atelier.glb'));
-const settings = { angles: [0, 40, 90, 180], clip: 'Reference', frame: 0, height: 1000, panel: 408, span: 1.79, z: 0.84 };
+const settings = { angles: [0, 37, 90, 180], clip: 'Reference', frame: 0, height: 1000, panel: 408, span: 1.79, z: 0.84 };
 const stamps = [
   { name: 'falda', panel: 82, x: 911, y: 1624, rx: 12, ry: 20, rgb: [0, 221, 168] },
   { name: 'manga', panel: 163, x: 433, y: 1324, rx: 5, ry: 7, rgb: [227, 33, 123] },

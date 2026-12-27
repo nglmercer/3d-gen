@@ -1,20 +1,20 @@
 {
-  "sha256": "16f009dc2115a89fc445f91422c56c562508e717e36a2b0e72d3b65a1fad0b3c",
+  "sha256": "5d5601c2d41ce1d80d0cc1acf18bb4389bfd031870c836d167cc39a7a4aa5965",
   "materials": [
     {
       "name": "Skin",
       "unlit": true,
-      "triangles": 3282
+      "triangles": 3212
     },
     {
       "name": "Camellia face",
       "unlit": true,
-      "triangles": 22004
+      "triangles": 23048
     },
     {
       "name": "Camellia hair",
       "unlit": true,
-      "triangles": 55552
+      "triangles": 60082
     },
     {
       "name": "Shoes",
@@ -24,7 +24,7 @@
     {
       "name": "Dress",
       "unlit": true,
-      "triangles": 193492
+      "triangles": 194860
     },
     {
       "name": "Briefs",
@@ -37,11 +37,11 @@
       "triangles": 6792
     }
   ],
-  "triangles": 348094,
-  "unlitTriangles": 340698,
+  "triangles": 354966,
+  "unlitTriangles": 347570,
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 2048,
+    "height": 2048,
     "columns": 16,
     "rows": 16
   },
@@ -49,62 +49,86 @@
     "capeRight": {
       "cell": 34,
       "points": 2400,
-      "uniqueUV": 574,
-      "exactUVSpanningOver100mm": 21,
-      "maxVerticalRangeAtSameUVMm": 155.88,
+      "uniqueUV": 2400,
+      "exactUVSpanningOver100mm": 0,
+      "maxVerticalRangeAtSameUVMm": 0,
       "triangles": 4560,
-      "zeroUVArea": 720,
-      "binsAtVertices": 320,
-      "binsSpanningOver100mm": 52,
-      "maxVerticalRangeWithinBinMm": 203.26
+      "zeroUVArea": 0,
+      "binsAtVertices": 2400,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 0
     },
     "skirt": {
       "cell": 82,
-      "points": 25916,
-      "uniqueUV": 4204,
-      "exactUVSpanningOver100mm": 373,
-      "maxVerticalRangeAtSameUVMm": 377.4,
+      "points": 25978,
+      "uniqueUV": 25978,
+      "exactUVSpanningOver100mm": 0,
+      "maxVerticalRangeAtSameUVMm": 0,
       "triangles": 50996,
-      "zeroUVArea": 6926,
-      "binsAtVertices": 207,
-      "binsSpanningOver100mm": 43,
-      "maxVerticalRangeWithinBinMm": 391.54
+      "zeroUVArea": 0,
+      "binsAtVertices": 25978,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 0
     },
     "lining": {
       "cell": 105,
       "points": 2376,
       "uniqueUV": 356,
       "exactUVSpanningOver100mm": 0,
-      "maxVerticalRangeAtSameUVMm": 88.04,
+      "maxVerticalRangeAtSameUVMm": 82.49,
       "triangles": 4356,
       "zeroUVArea": 326,
-      "binsAtVertices": 166,
-      "binsSpanningOver100mm": 4,
-      "maxVerticalRangeWithinBinMm": 114.73
+      "binsAtVertices": 297,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 92.92
     },
     "belt": {
       "cell": 133,
       "points": 1476,
       "uniqueUV": 635,
       "exactUVSpanningOver100mm": 0,
-      "maxVerticalRangeAtSameUVMm": 6.94,
+      "maxVerticalRangeAtSameUVMm": 5.33,
       "triangles": 2788,
       "zeroUVArea": 349,
-      "binsAtVertices": 114,
+      "binsAtVertices": 255,
       "binsSpanningOver100mm": 0,
-      "maxVerticalRangeWithinBinMm": 45.19
+      "maxVerticalRangeWithinBinMm": 33.09
     },
     "sleeveRight": {
       "cell": 157,
-      "points": 8025,
-      "uniqueUV": 7007,
-      "exactUVSpanningOver100mm": 40,
-      "maxVerticalRangeAtSameUVMm": 152.29,
+      "points": 7811,
+      "uniqueUV": 7811,
+      "exactUVSpanningOver100mm": 0,
+      "maxVerticalRangeAtSameUVMm": 0,
       "triangles": 15264,
-      "zeroUVArea": 1934,
-      "binsAtVertices": 219,
-      "binsSpanningOver100mm": 142,
-      "maxVerticalRangeWithinBinMm": 361.16
+      "zeroUVArea": 0,
+      "binsAtVertices": 7811,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 0
+    },
+    "sleeveLeft": {
+      "cell": 163,
+      "points": 7811,
+      "uniqueUV": 7811,
+      "exactUVSpanningOver100mm": 0,
+      "maxVerticalRangeAtSameUVMm": 0,
+      "triangles": 15264,
+      "zeroUVArea": 0,
+      "binsAtVertices": 7811,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 0
+    },
+    "capeLeft": {
+      "cell": 42,
+      "points": 2400,
+      "uniqueUV": 2400,
+      "exactUVSpanningOver100mm": 0,
+      "maxVerticalRangeAtSameUVMm": 0,
+      "triangles": 4560,
+      "zeroUVArea": 0,
+      "binsAtVertices": 2400,
+      "binsSpanningOver100mm": 0,
+      "maxVerticalRangeWithinBinMm": 0
     }
   },
   "method": "Top-left glTF TEXCOORD_0. Bins at vertices use floor(U * width), floor(V * height). Counts exclude triangle interiors and filtering. A zero UV area does not mean a degenerate 3D face."

@@ -1,0 +1,51 @@
+{
+  "source": "7b458bef9a85b18a786ccb127a9b7cc9203402081238c1ed640f28a12556bc04",
+  "mark": {
+    "x": 911,
+    "y": 1624,
+    "rgb": [
+      0,
+      221,
+      168
+    ],
+    "pixels": 221
+  },
+  "models": {
+    "Atelier": {
+      "cut": "windswept",
+      "triangles": 354966,
+      "joints": 89,
+      "shapes": 34,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave",
+        "Reference"
+      ],
+      "unchangedViews": 547,
+      "rgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046"
+    },
+    "Lirio": {
+      "cut": "crop",
+      "triangles": 304878,
+      "joints": 89,
+      "shapes": 34,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Wave",
+        "Reference"
+      ],
+      "unchangedViews": 547,
+      "rgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046"
+    }
+  },
+  "unchangedPixels": 4194304,
+  "originalRgb": "f9768327d6cbb695544365bd98a75a99902e0447ce78eccaf194ff808f691f56",
+  "editedRgb": "bc98133bc983461dec7398735b30501ce8ff8941ed1edfb349cf84438c417046",
+  "id": "aster-pintura-241a80cbe59bf1e3",
+  "pngBytes": 1852757,
+  "packBytes": 8169645
+}

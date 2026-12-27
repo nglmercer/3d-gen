@@ -1,4 +1,5 @@
 // Inspect the packed UVs of the example. Counts refer to vertex samples, not fragments.
+import { panelAt } from '../src/panel.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -44,14 +45,14 @@ assert.equal(image.mimeType, 'image/png');
 const bytes = view(image.bufferView);
 const width = bytes.readUInt32BE(16),
   height = bytes.readUInt32BE(20);
-assert.equal(width, 1024);
+assert.equal(width, 2048);
 assert.equal(height, width);
 const uv = stream(dress.attributes.TEXCOORD_0, 5126);
 const xyz = stream(dress.attributes.POSITION, 5126);
 const indices = stream(dress.indices, 5125);
 const vertices = new Set(indices);
 function cell(i) {
-  return Math.floor(16 * uv[2 * i]) + 16 * Math.floor(16 * uv[2 * i + 1]);
+  return panelAt(uv[2*i],uv[2*i+1]);
 }
 function panel(id) {
   // Use floor(uv * texture size) only as a sampling bin. Bilinear interpolation
@@ -116,10 +117,18 @@ const result = {
     lining: panel(105),
     belt: panel(133),
     sleeveRight: panel(157),
+    sleeveLeft: panel(163),
+    capeLeft: panel(42),
   },
   method:
     'Top-left glTF TEXCOORD_0. Bins at vertices use floor(U * width), floor(V * height). Counts exclude triangle interiors and filtering. A zero UV area does not mean a degenerate 3D face.',
 };
+for (const key of ['capeRight','capeLeft','skirt','sleeveRight','sleeveLeft']) {
+  const p=result.panels[key];
+  assert.equal(p.zeroUVArea,0,key);
+  assert.equal(p.maxVerticalRangeAtSameUVMm,0,key);
+  assert.equal(p.maxVerticalRangeWithinBinMm,0,key);
+}
 console.table(materials);
 console.table(result.panels);
 const report = JSON.stringify(result, null, 2) + '\n';

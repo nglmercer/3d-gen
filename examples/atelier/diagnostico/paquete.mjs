@@ -1,5 +1,6 @@
 // Run from the Ara repository root with node --import tsx. Inspect the packed
 // topology before the runtime splits vertices at UV seams.
+import { panelAt } from '../src/panel.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -34,7 +35,7 @@ function topology(item) {
   for (const size of a.faceSizes) {
     const start = a.faceVerts[cursor];
     const index = a.faceUVs[cursor];
-    const cell = Math.floor(16 * a.uvs[index * 2]) + 16 * Math.floor(16 * (1 - a.uvs[index * 2 + 1]));
+    const cell = panelAt(a.uvs[index * 2],1 - a.uvs[index * 2 + 1]);
     for (let j = 0; j < size; j++) {
       const v = a.faceVerts[cursor + j],
         w = a.faceVerts[cursor + ((j + 1) % size)];
