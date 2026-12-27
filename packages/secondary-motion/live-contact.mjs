@@ -4,12 +4,39 @@ import { createClothMotion } from './cloth-skin.mjs';
 import { skirtPatches } from './live-skirt.mjs';
 import { hoodiePatches } from './live-hoodie.mjs';
 
-export function createLiveContact(scene) {
+// The host supplies animation. The portable profile contains plain data only.
+// Rebuild the skin bindings from the matched pattern, never from arbitrary
+// indices supplied by an untrusted file.
+function describe(patch, zone) {
+  const { triangles, inverseMass, thickness } = patch;
+  const bindings = patch.bindings.map(b => [b.mesh.geometry.attributes.position.count, b.indices.length]);
+  return { zone, bindings, triangles, inverseMass, thickness };
+}
+
+function check(profile, patches, zones) {
+  const equal = (a, b) => Array.isArray(a) && a.length === b.length &&
+    b.every((x, i) => Array.isArray(x) ? equal(a[i], x) : a[i] === x);
+  if (profile?.version !== 1 || !Array.isArray(profile.panels) || profile.panels.length !== patches.length)
+    throw Error('Unknown cloth profile or missing garment');
+  for (const [i, patch] of patches.entries()) {
+    const p = profile.panels[i], ref = describe(patch, zones[i]);
+    if (p?.zone !== ref.zone || !equal(p.bindings, ref.bindings) ||
+        !equal(p.triangles, ref.triangles) || !equal(p.inverseMass, ref.inverseMass) ||
+        !Number.isFinite(p.thickness) || p.thickness < .5 * ref.thickness || p.thickness > 1.25 * ref.thickness)
+      throw Error('Cloth profile does not match garment: ' + ref.zone);
+    patch.thickness = p.thickness;
+    patch.triangles = p.triangles.slice();
+    patch.inverseMass = p.inverseMass.slice();
+  }
+}
+
+export function createLiveContact(scene, profile = undefined) {
   const skirt = skirtPatches(scene);
   const patches = [...skirt, ...hoodiePatches(scene)];
   if (!patches.length) return null;
-  const solver = createClothMotion({ patches }, { compact: true, extraProjections: 48 });
   const zones = patches.map(patch => skirt.includes(patch) ? 'skirt' : patch.name);
+  if (profile !== undefined) check(profile, patches, zones);
+  const solver = createClothMotion({ patches }, { compact: true, extraProjections: 48 });
   const fitted = patches.some(patch => patch.prepare);
   let frame, original;
   let enabled = true, strength = 0;
@@ -64,6 +91,9 @@ export function createLiveContact(scene) {
   }
   return {
     zones, sample, reset, restore,
+    profile() {
+      return structuredClone({ version: 1, panels: patches.map((p, i) => describe(p, zones[i])) });
+    },
     show(active) {
       enabled = active;
       if (!frame) return;

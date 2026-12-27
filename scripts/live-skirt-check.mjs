@@ -6,12 +6,13 @@ import { createHash } from 'node:crypto';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin } from '@pixiv/three-vrm';
 import { readGLB, writeGLB } from '../packages/secondary-motion/binary.mjs';
+import { attachCloth } from '../packages/secondary-motion/vrm-player.mjs';
 import { createLiveContact } from '../packages/secondary-motion/live-contact.mjs';
 import { poseAvatar } from '../packages/secondary-motion/gesture.mjs';
 import { skirtSurface } from './live-skirt-surface.mjs';
 import { skirtLegProbe } from './atelier-avatar-contact.mjs';
 
-const { values, positionals } = parseArgs({ options: { 'every-frame': { type: 'boolean' } }, allowPositionals: true });
+const { values, positionals } = parseArgs({ options: { attached: { type: 'boolean' }, 'every-frame': { type: 'boolean' } }, allowPositionals: true });
 const [input = 'out/avatars/Aster.vrm', output] = positionals;
 const interval = values['every-frame'] ? 1 : 6;
 const source = await readFile(input);
@@ -21,7 +22,8 @@ doc.materials = doc.materials.map(({ name }) => ({ name }));
 delete doc.textures;
 delete doc.images;
 const loader = new GLTFLoader().register(parser => new VRMLoaderPlugin(parser));
-const { userData: { vrm } } = await loader.parseAsync(writeGLB(doc, data).buffer, '');
+const gltf = await loader.parseAsync(writeGLB(doc, data).buffer, '');
+const { vrm } = gltf.userData;
 const { humanoid, scene, springBoneManager } = vrm;
 const meshes = [];
 scene.traverse(m => { if (m.isSkinnedMesh) meshes.push(m); });
@@ -30,14 +32,14 @@ assert(dress);
 const attr = dress.geometry.attributes.position;
 const original = attr.array.slice();
 const { skinWeight, skinIndex } = dress.geometry.attributes;
-const cloth = createLiveContact(scene);
+const cloth = values.attached ? attachCloth(gltf) : createLiveContact(scene);
 assert.deepEqual(cloth?.zones, ['skirt']);
 const skirt = skirtSurface(dress);
 const legHits = skirtLegProbe(meshes);
 const hz = 60;
 const report = {
   sha256: createHash('sha256').update(source).digest('hex'),
-  hz, interval, triangles: { skirt: skirt.totals[0], lining: skirt.totals[1] }, trials: [],
+  hz, interval, attached: !!values.attached, triangles: { skirt: skirt.totals[0], lining: skirt.totals[1] }, trials: [],
 };
 const drive = (mode, frame, dt = 1 / hz) => {
   poseAvatar(humanoid, frame / hz, 0, undefined, mode);
@@ -47,9 +49,10 @@ const drive = (mode, frame, dt = 1 / hz) => {
 
 function trial(mode, forced = false) {
   cloth.reset();
-  cloth.pressure(forced ? 1 : 0);
+  cloth.pressure(forced ? 1 : 0, { defer: true });
   humanoid.resetNormalizedPose();
   drive(mode, 0, 0);
+  cloth.reset();
   springBoneManager.reset();
   for (let i = 0; i < hz; i++) drive(mode, 0);
   const frames = mode === 'extreme' ? 240 : 120;
@@ -59,9 +62,9 @@ function trial(mode, forced = false) {
   }));
   const times = [];
   for (let i = 1; i <= frames; i++) {
-    cloth.restore();
+    if (!values.attached) cloth.restore();
     drive(mode, i);
-    times.push(cloth.sample().ms);
+    times.push((values.attached ? cloth.last : cloth.sample()).ms);
     if (i % interval && !(mode === 'extreme' && [39,93,135,192].includes(i))) continue;
     for (const result of results) {
       cloth.show(result.enabled);
@@ -87,6 +90,7 @@ function trial(mode, forced = false) {
 }
 for (const mode of ['walk','run','extreme']) trial(mode);
 trial('run', true);
+if (values.attached) cloth.dispose();
 if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 assert(report.trials.at(-2).maxLayers.every(n => n > 0), 'Expected a crossing in and between both layers under compression');
 assert(report.trials.filter(t => t.enabled).every(t => !t.legFrames), 'Unresolved stocking crossings');

@@ -1,6 +1,7 @@
 import { readMotionProfile } from '../../../packages/secondary-motion/avatar.mjs';
 import type { AvatarMetadata } from '../../export/vrm';
 import type { AvatarStyleProfile, AvatarStyle } from '../../export/avatar-style';
+import { exportGarmentVRM } from '../../../packages/secondary-motion/vrm-garment.mjs';
 import { describeRig } from './native';
 import type { Job } from './convert';
 import { fresh, lengths, readRecipe, strengths, tints, type Part, type Recipe } from './recipe';
@@ -113,7 +114,7 @@ export function openLab(options: Options) {
             <input id="profile" type="file" accept=".json,application/json" hidden>
           </div>
           <p id="profile-status"></p>
-          <p>${t('Zero removes the region’s springs. Live cloth corrections stay in the viewer. VRM downloads retain spring motion.','El valor cero quita los resortes de esa zona. La autocolisión en vivo se aplica en el visor. El VRM conserva los resortes.')}</p>
+          <p>${t('Zero removes the region’s springs. Use Export for the optional cloth profile. The regular VRM retains spring motion.','El valor cero quita los resortes de esa zona. En Exportar puedes incluir el perfil de tela. El VRM normal conserva los resortes.')}</p>
         </section>
         <section id="face" hidden>
           <h2>${t('Expressions','Expresiones')}</h2><div id="mood" class="choices"></div>
@@ -129,6 +130,11 @@ export function openLab(options: Options) {
           <label class="field">${t('Name','Nombre')}<input maxlength="80" id="title" required></label>
           <label class="field">${t('Author','Autor')}<input maxlength="80" id="author" required></label>
           <p id="credits">${t('Use your own author credit. The rigged GLB keeps the style. Download the VRM for spring physics and expression presets. Both use a neutral T-pose.','Revisa la autoría antes de exportar. El GLB conserva el diseño. El VRM añade resortes y expresiones. Los dos usan una pose T neutra.')}</p>
+          <div id="cloth-export" hidden>
+            <h2>${t('Cloth contact','Contacto de tela')}</h2>
+            <button id="cloth-vrm" class="primary" disabled>${t('Download VRM with cloth profile','Descargar VRM con perfil de tela')} ↓</button>
+            <p>${t('Includes springs for VRM 1.0 players. Garment self-contact requires the Ara Cloth integration. Test poses and forced folds are excluded.', 'Incluye resortes para visores VRM 1.0. La autocolisión de ropa requiere el complemento Ara Cloth. Las poses de prueba y la presión artificial quedan fuera del archivo.')}</p>
+          </div>
           <h2>${t('Style settings','Ajustes de estilo')}</h2>
           <div class="track"><button id="save">${t('Save JSON','Guardar JSON')}</button><button id="load">${t('Open JSON','Abrir JSON')}</button><input hidden id="json" type="file" accept="application/json,.json"></div>
           <p>${t('Settings contain only hair, colour and physics values. Use the same base character when reloading.','El archivo guarda cabello, colores y física. Cárgalo sobre el mismo personaje base.')}</p>
@@ -173,6 +179,8 @@ export function openLab(options: Options) {
     if (failed || closed) return;
     version++;
     files = undefined;
+    btn('cloth-vrm').disabled = true;
+    get('cloth-export').hidden = true;
     error.textContent = '';
     btn('vrm').disabled = btn('glb').disabled = true;
     loading.hidden = !showBusy;
@@ -226,6 +234,7 @@ export function openLab(options: Options) {
       }
       get('stats').textContent = count + t(' spring chains', ' cadenas de resortes');
       files = { glb, vrm };
+      get('cloth-export').hidden = btn('cloth-vrm').disabled = !view.clothProfile();
       loading.hidden = true;
       btn('vrm').disabled = btn('glb').disabled = false;
     } catch (e) { if (!closed && id === version) fail(String(e)); }
@@ -515,6 +524,12 @@ export function openLab(options: Options) {
     change(false);
   };
   const name = () => metadata[active].name.replace(/[^\p{L}\p{N} _-]/gu,'').trim() || 'Avatar';
+  btn('cloth-vrm').onclick = () => {
+    const profile = view.clothProfile();
+    if (!files || !profile) return;
+    try { save(exportGarmentVRM(files.vrm, profile), name() + '.cloth.vrm', 'model/gltf-binary'); }
+    catch (e) { fail(String(e)); }
+  };
   for (const key of ['glb','vrm'] as const) btn(key).onclick = () => {
     if (files) save(files[key], name() + '.' + key, 'model/gltf-binary');
   };

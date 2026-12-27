@@ -216,7 +216,7 @@ export function createPreview(canvas: HTMLCanvasElement,
       cameraPose();
       failed = false;
       try {
-        contact = createLiveContact(vrm.scene);
+        contact = createLiveContact(vrm.scene, gltf.parser.json.extras?.araCloth);
         contact?.show(solve);
         contact?.pressure(pressure);
       } catch (e) { disableContact(e); }
@@ -224,6 +224,7 @@ export function createPreview(canvas: HTMLCanvasElement,
       request(800);
       return gltf.parser.json.extensions.VRMC_springBone?.springs?.length ?? 0;
     },
+    clothProfile() { return contact?.profile(); },
     canClearHood() { return backHair.size > 0; },
     clearHood(value: boolean) { clearHood = value; showLayers(); },
     angle(a: number, p = 0) { yaw = a; pitch = p; cameraPose(); request(); },
