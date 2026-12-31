@@ -13,7 +13,7 @@ import { clipById, type Clip } from '../core/anim/clips';
 import { localTransform, quatOf } from '../core/rig/rig';
 import type { ActorTrack, StudioProject, Beat } from './project';
 import {Vehicle} from '../three/props/vehicle';
-import {vehicleFor,VEHICLE_FOR_CLIP,type VehicleChoice} from '../core/props/vehicles';
+import { importedModel, vehicleFor, vehicleLift, VEHICLE_FOR_CLIP, type VehicleChoice } from '../core/props/vehicles';
 import { boneFor } from '../core/rig/poses';
 import { beatTurns, timelineAt } from './project';
 import { EXPRESSION_WEIGHTS, weightsArray } from '../core/face';
@@ -63,9 +63,34 @@ export class StudioActor {
   /** The headlamp level for the scene's time of day; unset, it follows the scene's time (see headlightLevel). */
   headlights?:number;
   private hipCache=new Map<string,[number,number,number]>();
-  get vehicleBody():VehicleBody{return {scale:this.scale,boardingScale:boardingScale(this.character.rig!),weapon:this.character.params.weapon,hip:(clip,model)=>{
-    const style=this.character.params.vehicleStyle,key=`${clip}/${model??''}/${style?.model??''}`;let hip=this.hipCache.get(key);if(!hip){const action=clipById.get(clip)!,id=model??VEHICLE_FOR_CLIP[clip],frame=this.animator.frame(action,0,{vehicleLift:id?this.animator.riderLift(action,id,this.scale,style):0,weaponPose:'hidden',vehicleMotion:false}),index=this.character.rig!.bones.findIndex(b=>b.name===boneFor(this.character.rig!.type,'Hips'));hip=this.animator.positions(frame)[index];this.hipCache.set(key,hip);}return hip;
-  }};}
+  get vehicleBody(): VehicleBody {
+    const style = this.character.params.vehicleStyle;
+    return {
+      scale: this.scale, boardingScale: boardingScale(this.character.rig!), weapon: this.character.params.weapon,
+      frontSeatOffset: model => {
+        const seats = importedModel(model, style)?.seats;
+        if (!seats?.passenger) return;
+        const { driver, passenger } = seats;
+        return [(passenger.x - driver.x) * this.scale, (passenger.y - driver.y) * this.scale,
+          (passenger.z - driver.z) * this.scale];
+      },
+      hip: (clip, guestModel) => {
+        const action = clipById.get(clip)!, id = VEHICLE_FOR_CLIP[clip];
+        // The guest's own prop is absent in a shared ride. Match passengerFrame before adding seatShift.
+        const lift = guestModel ? vehicleLift(guestModel, this.scale)
+          : id ? this.animator.riderLift(action, id, this.scale, style) : 0;
+        const key = clip + '/' + lift;
+        let hip = this.hipCache.get(key);
+        if (!hip) {
+          const frame = this.animator.frame(action, 0, { vehicleLift: lift, weaponPose: 'hidden', vehicleMotion: false });
+          const rig = this.character.rig!, index = rig.bones.findIndex(b => b.name === boneFor(rig.type, 'Hips'));
+          hip = this.animator.positions(frame)[index];
+          this.hipCache.set(key, hip);
+        }
+        return hip;
+      },
+    };
+  }
   private stage(project:StudioProject,time:number,track=project.actors[0]){return this.vehiclePlan?.project===project&&this.vehiclePlan.time===time?this.vehiclePlan:new VehicleStage(project,time,this.vehiclePlan?.bodies??new Map([[track.id,this.vehicleBody]]));}
   private textures: THREE.Texture[] = [];
   /** Keeps a skirt off the legs. */

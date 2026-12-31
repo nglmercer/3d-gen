@@ -10,7 +10,14 @@ import {HELICOPTER} from '../core/props/helicopter-layout';
 import {helicopterHeight} from './helicopter-flight';
 import {studioTravel} from './motion';
 import {manoeuvre,vehicleExit} from '../core/props/vehicle-motion';
-export interface VehicleBody {scale:number;boardingScale:number;weapon?:string;hip(clip:string,model?:VehicleId):Vec3}
+export interface VehicleBody {
+  scale: number;
+  boardingScale: number;
+  weapon?: string;
+  hip(clip: string, guestModel?: VehicleId): Vec3;
+  /** Driver-to-passenger vector in the scaled vehicle frame when both markers are available. */
+  frontSeatOffset?(model: VehicleId): Vec3 | undefined;
+}
 export interface StagePoint {x:number;y:number;z:number;yaw:number}
 /** `offset` is in the actor's own frame (as travel is), fixed for the row, so turning along a route doesn't swing it. */
 interface Row {actor:ActorTrack;beat:Beat;index:number;start:number;end:number;offset:Vec3;vehicle?:string}
@@ -66,7 +73,9 @@ export class VehicleStage {
   const seat=row.beat.vehicleSeat??'operator';if(seat==='operator')return{shift:[0,0,0]};
   const owner=this.bodies.get(vehicle.owner.id)??fallback,guest=this.bodies.get(row.actor.id)??fallback,s=owner.scale,hip=owner.hip(VEHICLE_CLIP[vehicle.model]);
   let target:Vec3;
-  if(vehicle.model==='helicopter')target=[hip[0]+(seat==='front-passenger'||seat==='rear-left'?HELICOPTER.seatWidth*s:0),hip[1],hip[2]+(seat.startsWith('rear')?-HELICOPTER.seatPitch*s:0)];
+  const offset = seat === 'front-passenger' ? owner.frontSeatOffset?.(vehicle.model) : undefined;
+  if (offset) target = [hip[0] + offset[0], hip[1] + offset[1], hip[2] + offset[2]];
+  else if(vehicle.model==='helicopter')target=[hip[0]+(seat==='front-passenger'||seat==='rear-left'?HELICOPTER.seatWidth*s:0),hip[1],hip[2]+(seat.startsWith('rear')?-HELICOPTER.seatPitch*s:0)];
   else if(vehicle.model==='motorboat')target=[(seat==='passenger-left'?.52:-.52)*s,.81*s,hip[2]-1.30*s];
   else if(vehicle.model==='motorcycle')target=[hip[0],hip[1]+.04*s,hip[2]-.65*s];
   else if(vehicle.model==='canoe'||vehicle.model==='rowboat')target=[hip[0],hip[1],hip[2]-.8*s];

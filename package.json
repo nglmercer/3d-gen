@@ -128,7 +128,7 @@
     "test:pbr": "tsx scripts/pbr-check.ts",
     "test:loft": "tsx scripts/profile-loft-check.ts && tsx scripts/profile-loft-gltf-check.ts",
     "test:scene": "tsx scripts/scene-check.ts",
-    "test:scene:actor": "tsx scripts/scene-actor-check.ts",
+    "test:scene:actor": "tsx scripts/scene-actor-check.ts && tsx scripts/scene-passenger-check.ts",
     "test:scene:browser": "tsx scripts/scene-browser-check.ts",
     "bench:scene": "tsx scripts/scene-benchmark.ts",
     "bench:baseline": "tsx scripts/scene-baseline.ts"
