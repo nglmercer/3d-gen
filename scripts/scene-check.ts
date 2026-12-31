@@ -61,6 +61,17 @@ for (const input of recipes) {
     const { map } = await checkSetFile(data.buffer);
     const set = await buildSet(data.buffer, { textures: false });
     assert.ok(!set.baked && map.obstacles.length && map.seats.length && map.starts.length && map.routes.length);
+    set.group.updateMatrixWorld(true);
+    // Verify the exported surfaces independently of the seat metadata and navigation grid.
+    const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));
+    function height(x: number, z: number, y: number) {
+      ray.ray.origin.set(x, y, z);
+      return ray.intersectObject(set.group)[0]?.point.y ?? NaN;
+    }
+    assert.equal(set.seats.length, 11);
+    for (const seat of set.seats) assert.ok(Math.abs(height(seat.x, seat.z, 1.72) - seat.y) < .002, 'seat mismatch');
+    for (const x of [-.69, 0, .69]) for (let z = -2.11; z < 3.43; z += .22)
+      assert.ok(Math.abs(height(x, z, 2.08)) < .01, 'obstructed centre aisle');
     set.group.traverse(o => { if (o instanceof T.Mesh) assert.equal(o.layers.mask, 1); });
   } else {
     const { template, seats, paint } = await loadPropModel(data.buffer, { textures: false });

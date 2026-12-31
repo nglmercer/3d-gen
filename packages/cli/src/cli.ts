@@ -67,6 +67,7 @@ const HELP = `ara3d ${PACKAGE.version}: realistic, rigged and animated 3D charac
 
 Usage
   ara3d export [options]          Build characters and write GLB, FBX, OBJ or ZIP files
+  ara3d scene <kind|recipe.json>  Generate a standalone GLB for Ara or Stage (ara3d scene --help)
   ara3d presets                   List the preset characters
   ara3d animations                List the animation clips and their groups
   ara3d props                     List the weapons, carried items and vehicles
@@ -140,6 +141,7 @@ Export options
 
 Examples
   npx ara3d export --preset "The Soldier"
+  npx ara3d scene coupe --paint '#176467' --stage --out touring.glb
   npx ara3d export --random 1-50 --formats glb --detail low --out characters
   npx ara3d export --preset "The Soldier" --animations locomotion,pistol_fire --root-motion
   npx ara3d export --preset "The Soldier" --weapon rifle --vehicle motorcycle --animations locomotion,vehicles
@@ -513,6 +515,12 @@ async function main(argv: string[]) {
   if (!command || command === '--help' || command === '-h' || command === 'help') return console.log(HELP);
   if (command === '--version' || command === '-v') return console.log(PACKAGE.version);
   if (command === 'export') return exportCommand(rest);
+  if (command === 'scene') {
+    const { sceneCommand } = await import('./scene');
+    return sceneCommand(rest, {
+      mode: 'package', library: loadLibrary, kernel: new URL('./scene-kernel.wasm', import.meta.url),
+    }).finally(finish);
+  }
   if (command === 'presets') return console.log(Object.keys(PRESETS).join('\n'));
   if (command === 'animations') return animationsCommand(rest);
   if (command === 'retarget') return retargetCommand(rest);
@@ -533,7 +541,7 @@ async function main(argv: string[]) {
 const DEBUG = process.argv.includes('--debug') || !!process.env.ARA3D_DEBUG;
 function debug(error: unknown) { if (DEBUG) console.error((error as Error)?.stack ?? error); }
 
-const COMMANDS = ['export', 'presets', 'animations', 'retarget', 'convert', 'rig', 'speak', 'pack', 'set', 'props', 'new', 'schema', 'clip', 'mcp', 'help', 'version'];
+const COMMANDS = ['export', 'scene', 'presets', 'animations', 'retarget', 'convert', 'rig', 'speak', 'pack', 'set', 'props', 'new', 'schema', 'clip', 'mcp', 'help', 'version'];
 const argv = process.argv.slice(2).filter((a) => a !== '--debug');
 /** The command, for the usage count: a known name only (the MCP server counts its own tools). */
 const counted = (() => {
