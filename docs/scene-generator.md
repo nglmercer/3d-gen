@@ -98,7 +98,7 @@ Recipes use version 1, metres, right-handed coordinates, +Y up and +Z forward. T
 
 The villa includes an `ara_set` manifest, a ground-floor staging area and eleven seat markers. Its `lighting` is `dynamic` and its lightmap table is empty. Existing baked sets retain their lighting. Studio generates its walkable map from the model. The upper suite is a visual set. Upstairs navigation and automated stair traversal are outside this example. The coupé's `ara_prop` manifest targets `sports_car`.
 
-To make an editable walkthrough, follow the [six-shot Stage tour](../examples/scene-generator/tour.md). It combines the villa, the car and a local empty project exported by Stage.
+To make an editable walkthrough, follow the [six-shot Stage tour](../examples/scene-generator/tour.md). It combines the villa, the car and a local empty project exported by Stage. The optional `npm run render:tour` command records this project as a silent 720p MP4.
 
 In Stage 3D use **Añadir objeto → Importar GLB**. Raise the villa or cutaway to Y = 1.5 m to expose the lower pool shell above Stage's ground. The actor imports as a model at its bind pose. The animation and morph checks use Ara and Three.js. This workflow does not turn an imported Stage object into an editable Stage actor.
 
@@ -117,6 +117,8 @@ npm run test:loft
 npm run test:pbr
 npm run test:scene
 npm run test:scene:actor
+npm run test:studio:vehicles
+npm run test:vehicles
 npm run test:props
 npx vite build --config packages/cli/vite.config.ts
 npm run test:sets

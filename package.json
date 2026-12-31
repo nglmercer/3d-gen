@@ -120,6 +120,7 @@
     "physics": "node packages/secondary-motion/cli.mjs",
     "test:physics": "node --test packages/secondary-motion/test.mjs packages/secondary-motion/cloth-test.mjs packages/secondary-motion/cloth-live-test.mjs",
     "generate:scene": "tsx scripts/scene-cli.ts",
+    "render:tour": "tsx scripts/scene-tour-render.ts",
     "build:scene": "vite build --config scripts/scene-vite.ts",
     "test:scene:cli": "tsx scripts/scene-cli-check.ts",
     "build:scene-kernel": "node scripts/build-scene-kernel.mjs",
