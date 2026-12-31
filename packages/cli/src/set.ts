@@ -80,7 +80,8 @@ async function check(args: string[]) {
   console.log(`  ${m.category} · ${m.family} · ${m.mood}`);
   console.log(`  Cost: ${describeCost(set.cost)}`);
   console.log(`  Room: ${(x1 - x0).toFixed(1)} × ${(z1 - z0).toFixed(1)} m, ${m.seats.length} seat${m.seats.length === 1 ? '' : 's'}; staging map with ${set.map.obstacles.length} obstacle${set.map.obstacles.length === 1 ? '' : 's'}`);
-  console.log(`  Lightmaps: ${Object.keys(m.lightmaps).join(', ')}; ${set.preview ? 'a preview picture' : 'no preview picture'}; ${m.staging ? 'a staging note' : 'no staging note'}`);
+  const lighting = m.lighting === 'dynamic' ? 'Dynamic lighting' : 'Lightmaps ' + Object.keys(m.lightmaps).join(', ');
+  console.log(`  ${lighting} · ${set.preview ? 'a preview picture' : 'no preview picture'} · ${m.staging ? 'a staging note' : 'no staging note'}`);
 }
 
 export async function setCommand(args: string[]) {

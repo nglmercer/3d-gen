@@ -1,8 +1,8 @@
 /** Bundles the CLI and the generator code it shares with the website into one dependency-free file for Node. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 const require = createRequire(import.meta.url), root = resolve(import.meta.dirname, '../..');
 /**
@@ -23,9 +23,20 @@ const speechFiles = {
   },
 };
 
+// Rust is optional for building the package. The TS backend ships inside cli.js in both cases.
+const sceneFiles: Plugin = {
+  name: 'scene-files',
+  generateBundle() {
+    const kernel = resolve(root, 'public/scene-kernel.wasm');
+    if (!existsSync(kernel)) return;
+    this.emitFile({ type: 'asset', fileName: 'scene-kernel.wasm', source: readFileSync(kernel) });
+    this.emitFile({ type: 'asset', fileName: 'third-party/SCENE-KERNEL-MIT.txt', source: readFileSync(resolve(root, 'LICENSE')) });
+  },
+};
+
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [speechFiles],
+  plugins: [speechFiles, sceneFiles],
   publicDir: false,
   ssr: { noExternal: true, target: 'node' },
   build: {

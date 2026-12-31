@@ -2,6 +2,7 @@
  * Binary glTF 2.0 (.glb) writer with embedded textures. One primitive per material; cloth with an inside carries it as
  * its faces again facing in, in a darker material (glTF draws a two-sided material's back faces as its front).
  */
+import { glbBuffer } from './glb-buffer';
 import { MORPH_EPSILON, withInsides, type MeshData } from '../core/mesh';
 import { localTransform, quatOf, transpose, mulMV, type Rig } from '../core/rig/rig';
 import type { BakedClip } from '../core/anim/evaluate';
@@ -17,26 +18,13 @@ export const mimeOf = (file: string) => (file.toLowerCase().endsWith('.png') ? '
 
 /** `meshless`: skeleton + animations only (per-clip animation files). */
 export function exportGLB(
-  mesh: MeshData, name: string, textures: Map<string, Uint8Array>, rig?: Rig, clips: BakedClip[] = [], opts: { meshless?: boolean } = {},
+  mesh: MeshData, name: string, textures: Map<string, Uint8Array>, rig?: Rig, clips: BakedClip[] = [],
+  opts: { meshless?: boolean; tangents?: Float32Array; assetExtras?: Record<string, unknown> } = {},
 ): Uint8Array {
   const meshless = !!opts.meshless && !!rig;
   if (!meshless) mesh = withInsides(mesh);
-  const chunks: Uint8Array[] = [];
-  const bufferViews: object[] = [];
+  const buffer = glbBuffer(), { addView, bufferViews } = buffer;
   const accessors: object[] = [];
-  let offset = 0;
-
-  const addView = (data: Uint8Array, target?: number) => {
-    const pad = (4 - (offset % 4)) % 4;
-    if (pad) {
-      chunks.push(new Uint8Array(pad));
-      offset += pad;
-    }
-    bufferViews.push({ buffer: 0, byteOffset: offset, byteLength: data.byteLength, ...(target ? { target } : {}) });
-    chunks.push(data);
-    offset += data.byteLength;
-    return bufferViews.length - 1;
-  };
   const bytes = (a: ArrayBufferView) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
   const vcount = mesh.positions.length / 3;
@@ -67,6 +55,9 @@ export function exportGLB(
     const NORMAL = addAttr(mesh.normals, 'VEC3');
     const TEXCOORD_0 = addAttr(uvs, 'VEC2');
     const attributes: Record<string, number> = { POSITION, NORMAL, TEXCOORD_0 };
+    // Optional explicit tangent frame, computed in the original V-up UVs for +Y normal maps.
+    if (opts.tangents && opts.tangents.length !== 4 * vcount) throw Error('Expected a tangent per exported vertex');
+    const tangent = opts.tangents && addAttr(opts.tangents, 'VEC4');
     if (skinned) {
       accessors.push({ bufferView: addView(bytes(mesh.joints!), ARRAY_BUFFER), componentType: UNSIGNED_SHORT, count: vcount, type: 'VEC4' });
       attributes.JOINTS_0 = accessors.length - 1;
@@ -107,7 +98,12 @@ export function exportGLB(
         count: g.indices.length,
         type: 'SCALAR',
       });
-      return { attributes, indices: accessors.length - 1, material: g.material, mode: 4, ...(targets ? { targets } : {}) };
+      const m = mesh.materials[g.material], attrs = tangent === undefined ? attributes : { ...attributes };
+      if (tangent !== undefined) {
+        if (m.normalMap) attrs.TANGENT = tangent;
+        else if (!(m.map || m.roughnessMap || m.occlusionMap)) delete attrs.TEXCOORD_0;
+      }
+      return { attributes: attrs, indices: accessors.length - 1, material: g.material, mode: 4, ...(targets ? { targets } : {}) };
     });
 
     // Images / textures
@@ -129,6 +125,7 @@ export function exportGLB(
       const base = tex(m.map);
       const normal = tex(m.normalMap);
       const rough = tex(m.roughnessMap);
+      const occlusion = tex(m.occlusionMap);
       return {
         name: m.name,
         ...(m.unlit ? { extensions: { KHR_materials_unlit: {} } } : {}),
@@ -140,6 +137,7 @@ export function exportGLB(
           ...(rough ? { metallicRoughnessTexture: rough } : {}),
         },
         ...(normal ? { normalTexture: normal } : {}),
+        ...(occlusion ? { occlusionTexture: occlusion } : {}),
         ...(m.emissive ? { emissiveFactor: hexToRgb(m.emissive).map(srgbToLinear) } : {}),
         ...(m.alpha === 'mask' ? { alphaMode: 'MASK', alphaCutoff: 0.5 } : m.alpha === 'blend' ? { alphaMode: 'BLEND' } : {}),
         ...(m.doubleSided ? { doubleSided: true } : {}),
@@ -223,7 +221,7 @@ export function exportGLB(
     }
   }
   const json = {
-    asset: { version: '2.0', generator: 'Ara 3D Gen character generator' },
+    asset: { version: '2.0', generator: 'Ara 3D Gen character generator', ...(opts.assetExtras ? { extras: opts.assetExtras } : {}) },
     ...(!meshless && mesh.materials.some((m) => m.unlit) ? { extensionsUsed: ['KHR_materials_unlit'] } : {}),
     scene: 0,
     scenes: [{ name: 'Scene', nodes: sceneNodes }],
@@ -248,36 +246,8 @@ export function exportGLB(
       : {}),
     accessors,
     bufferViews,
-    buffers: [{ byteLength: offset }],
+    buffers: [{ byteLength: buffer.byteLength }],
   };
 
-  const binPad = (4 - (offset % 4)) % 4;
-  const bin = new Uint8Array(offset + binPad);
-  let o = 0;
-  for (const c of chunks) {
-    bin.set(c, o);
-    o += c.byteLength;
-  }
-  let jsonBytes = new TextEncoder().encode(JSON.stringify(json));
-  const jsonPad = (4 - (jsonBytes.length % 4)) % 4;
-  if (jsonPad) {
-    const padded = new Uint8Array(jsonBytes.length + jsonPad).fill(0x20);
-    padded.set(jsonBytes);
-    jsonBytes = padded;
-  }
-
-  const total = 12 + 8 + jsonBytes.length + 8 + bin.length;
-  const out = new Uint8Array(total);
-  const dv = new DataView(out.buffer);
-  dv.setUint32(0, 0x46546c67, true); // "glTF"
-  dv.setUint32(4, 2, true);
-  dv.setUint32(8, total, true);
-  dv.setUint32(12, jsonBytes.length, true);
-  dv.setUint32(16, 0x4e4f534a, true); // "JSON"
-  out.set(jsonBytes, 20);
-  const b = 20 + jsonBytes.length;
-  dv.setUint32(b, bin.length, true);
-  dv.setUint32(b + 4, 0x004e4942, true); // "BIN\0"
-  out.set(bin, b + 8);
-  return out;
+  return buffer.finish(json);
 }

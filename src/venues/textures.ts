@@ -3,7 +3,7 @@
  * grass, tiles, fabric and the rest. Each is a colour map and, where the surface has relief, a normal map made from
  * its height, both seamless so they repeat across a floor or a wall. Nothing is downloaded.
  *
- * Painting needs a canvas: where there's none (Node, measuring a set's floor plan), surfaces come without maps.
+ * Only CanvasTexture needs a canvas. The scene generator encodes the same painted pixels directly in Node.
  */
 import * as THREE from 'three';
 
@@ -52,7 +52,7 @@ const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 
 interface Painted { color: Float32Array; height: Float32Array }
 /** Paints one surface: an RGB colour (0..255) and a height (0..1) for every pixel of an n×n tile. */
-function paint(kind: Surface, n: number): Painted {
+export function paint(kind: Surface, n: number): Painted {
   const color = new Float32Array(n * n * 3), height = new Float32Array(n * n).fill(.5);
   const rand = seeded(kind.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
   const set = (i: number, rgb: number[], h = .5) => { color[i * 3] = rgb[0];color[i * 3 + 1] = rgb[1];color[i * 3 + 2] = rgb[2];height[i] = h; };

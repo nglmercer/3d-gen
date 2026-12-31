@@ -1,8 +1,6 @@
 /**
- * Set files: sets modelled, textured and lit in Blender (see studio-sets/), their lighting baked into lightmaps, packed
- * into one GLB. The GLB's extras hold the set's details (`ara_set`: name, category, room, seats, the light on the
- * cast) and point at its lightmaps and preview, which are images inside the file. Studio imports set files (see
- * set-store.ts), draws a set in its baked light and lights the cast to match (see StudioScene).
+ * A Studio set is one GLB. extras.ara_set describes its room, seats, lighting and optional preview.
+ * The Blender add-on embeds baked lighting. Procedural sets can opt into dynamic Studio lighting.
  */
 import * as THREE from 'three';
 import { imageBytes, modelCost, readGlb, withoutImages, type Glb, type ModelCost } from '../core/glb';
@@ -27,6 +25,8 @@ export interface SetManifest {
   staging?: string;
   /** Lightmaps by name (meshes name theirs in ara_lightmap): the image in the file, and the scale its values were divided by. */
   lightmaps: Record<string, { image: number; scale: number }>;
+  /** Procedural sets can use Studio's lights directly. Existing baked sets omit this. */
+  lighting?: 'dynamic';
   /** A still of the set, an image in the file. */
   preview?: number;
   /** The room's floor, [minX, minZ, maxX, maxZ] in metres, for staging. */
@@ -77,7 +77,8 @@ function manifestOf({ json }: Parsed): SetManifest {
   if (!CATEGORIES.includes(m.category!) || !FAMILIES.includes(m.family!) || !MOODS.includes(m.mood!)) return fail('its category, family or mood isn\'t one Studio knows');
   if (m.staging !== undefined && !text(m.staging, 2000)) return fail('its staging note is too long');
   const images = json.images ?? [], image = (i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < images.length;
-  if (!m.lightmaps || typeof m.lightmaps !== 'object' || !Object.values(m.lightmaps).every((l) => l && image(l.image) && number(l.scale) && l.scale > 0)) return fail('its lightmaps are missing');
+  if (!m.lightmaps || typeof m.lightmaps !== 'object' || Array.isArray(m.lightmaps) || !Object.values(m.lightmaps).every((l) => l && image(l.image) && number(l.scale) && l.scale > 0)) return fail('its lightmaps are missing');
+  if (m.lighting !== undefined && (m.lighting !== 'dynamic' || Object.keys(m.lightmaps).length)) return fail('dynamic lighting needs an empty lightmap table');
   if (m.preview !== undefined && !image(m.preview)) return fail('its preview is missing');
   if (!Array.isArray(m.room) || m.room.length !== 4 || !m.room.every(number) || m.room[0] >= m.room[2] || m.room[1] >= m.room[3]) return fail('its room isn\'t [minX, minZ, maxX, maxZ]');
   if (!Array.isArray(m.seats) || m.seats.length > 64 || !m.seats.every((s) => s && number(s.x) && number(s.y) && number(s.z) && number(s.yaw))) return fail('its seats aren\'t right');
@@ -134,7 +135,7 @@ export async function buildSet(bytes: ArrayBuffer, options: { textures?: boolean
     if ((o as THREE.Light).isLight) { lights.push(o);return; }
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.layers.set(BAKED_LAYER);
+    if (manifest.lighting !== 'dynamic') mesh.layers.set(BAKED_LAYER);
     const name = mesh.userData.ara_lightmap ?? mesh.parent?.userData.ara_lightmap, map = name && lightmaps.get(name);
     for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshStandardMaterial[]) {
       // Light comes from the bake (three adds a lightmap as irradiance, which it divides by pi), with a sheen from the
@@ -145,6 +146,10 @@ export async function buildSet(bytes: ArrayBuffer, options: { textures?: boolean
       // Neon and lamps are made far brighter than white for Blender's renders; a little over white glows here.
       if (m.emissiveIntensity > 4) m.emissiveIntensity = 4;
     }
+    if (manifest.lighting === 'dynamic') {
+      mesh.castShadow = ![mesh.material].flat().some(m => m.transparent);
+      mesh.receiveShadow = true;
+    }
   });
   for (const light of lights) light.removeFromParent();
   group.add(gltf.scene);
@@ -153,5 +158,6 @@ export async function buildSet(bytes: ArrayBuffer, options: { textures?: boolean
   group.userData.roomBounds = { minX: x0 + 0.05, minZ: z0 + 0.05, maxX: x1 - 0.05, maxZ: z1 - 0.05 };
   const seats: Seat[] = manifest.seats.map((s) => ({ x: s.x, y: s.y, z: s.z, yaw: (s.yaw * Math.PI) / 180 }));
   const { light } = manifest;
-  return { group, seats, background: light.background, floor: '#000000', key: light.sun.color, fill: light.fill.color, exposure: light.exposure, baked: { manifest } };
+  return { group, seats, background: light.background, floor: '#000000', key: light.sun.color, fill: light.fill.color, exposure: light.exposure,
+    ...(manifest.lighting === 'dynamic' ? {} : { baked: { manifest } }) };
 }

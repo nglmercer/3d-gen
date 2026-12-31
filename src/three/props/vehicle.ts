@@ -129,7 +129,16 @@ export class Vehicle{
  /** Rigid components become separate joints, keeping steering, paddles and wheels editable. */
  asset():{mesh:MeshData;rig:Rig;bake:(clip?:Clip)=>BakedClip}{
   this.update(0);const rootInverse=this.group.matrixWorld.clone().invert(),parts:T.Object3D[]=[];
-  this.group.traverse(o=>{if(o.userData.component)parts.push(o);});
+  const meshes:T.Mesh[]=[];
+  const collect=(o:T.Object3D)=>{
+   // Only the replaced steering subtree is permanently hidden. Lamps and other
+   // animated components may be invisible at the start of a clip.
+   if(o.userData.ara_role==='steering'&&!o.visible)return;
+   if(o.userData.component)parts.push(o);
+   if(o instanceof T.Mesh)meshes.push(o);
+   o.children.forEach(collect);
+  };
+  collect(this.group);
   const relative=(o:T.Object3D)=>new T.Matrix4().multiplyMatrices(rootInverse,o.matrixWorld);
   const rest=parts.map(o=>{const p=v(),q=new T.Quaternion(),s=v();relative(o).decompose(p,q,s);return{p,q,s};});
   const rig:Rig={type:'game',restPose:'A',bones:parts.map((o,i)=>({name:`Vehicle_${i}_${o.name||'part'}`,parent:-1,head:rest[i].p.toArray()as Vec3,tail:rest[i].p.clone().add(v(0,.05*this.fit.scale,0)).toArray()as Vec3,rot:new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(rest[i].q)).toArray()as [number,number,number,number,number,number,number,number,number]}))};
@@ -137,8 +146,7 @@ export class Vehicle{
   // splitting into triangles would make the exported hulls, tyres and coat faceted.
   const positions:number[]=[],normals:number[]=[],uvs:number[]=[],joints:number[]=[],weights:number[]=[],materials:Material[]=[];
   const groups=new Map<T.Material,{material:number;indices:number[]}>();
-  this.group.traverse(o=>{
-   if(!(o instanceof T.Mesh))return;
+  for(const o of meshes){
    let anchor:T.Object3D|null=o;while(anchor&&!anchor.userData.component)anchor=anchor.parent;
    const joint=parts.indexOf(anchor!);if(joint<0)throw Error('Vehicle part has no rigid component.');
    const geo=o.geometry.clone();geo.applyMatrix4(relative(o));if(!geo.getAttribute('normal'))geo.computeVertexNormals();
@@ -154,12 +162,14 @@ export class Vehicle{
    }
    for(let i=0;i<(geo.index?.count??P.count);i++)group.indices.push(offset+(geo.index?.getX(i)??i));
    geo.dispose();
-  });
+  }
   const mesh:MeshData={positions:Float32Array.from(positions),normals:Float32Array.from(normals),uvs:Float32Array.from(uvs),joints:Uint16Array.from(joints),weights:Float32Array.from(weights),materials,groups:[...groups.values()].map(g=>({material:g.material,indices:Uint32Array.from(g.indices),polyIndices:Uint32Array.from(g.indices),polySizes:new Uint8Array(g.indices.length/3).fill(3)}))};
   return {mesh,rig,bake:(action:Clip=this.clip)=>{
+   // An imported car can share this rig across clips with different seated hip heights.
+   const vehicleLift=this.fit.animator.riderLift(action,this.id,this.fit.scale,this.kit?.style);
    const n=Math.ceil(action.duration*30),times:number[]=[],frames:Frame[]=[];
    for(let i=0;i<=n;i++){
-    const time=Math.min(action.duration,i/30);this.update(time,this.fit.animator.frame(action,time,{vehicleLift:this.lift}),undefined,action);const inv=this.group.matrixWorld.clone().invert(),rot:Q[]=[],rootPos=new Map<number,Vec3>(),scale=new Map<number,Vec3>();
+    const time=Math.min(action.duration,i/30);this.update(time,this.fit.animator.frame(action,time,{vehicleLift}),undefined,action);const inv=this.group.matrixWorld.clone().invert(),rot:Q[]=[],rootPos=new Map<number,Vec3>(),scale=new Map<number,Vec3>();
     for(const [j,o]of parts.entries()){const p=v(),q=new T.Quaternion(),s=v();new T.Matrix4().multiplyMatrices(inv,o.matrixWorld).decompose(p,q,s);let a=q.toArray()as Q;const previous=frames.at(-1)?.rot[j];if(previous&&a.reduce((sum,x,d)=>sum+x*previous[d],0)<0)a=a.map(x=>-x)as Q;rot.push(a);rootPos.set(j,p.toArray()as Vec3);scale.set(j,s.divide(rest[j].s).toArray()as Vec3);}
     times.push(time);frames.push({rot,rootPos,scale});
    }

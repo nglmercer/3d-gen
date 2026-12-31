@@ -1,0 +1,58 @@
+* { box-sizing: border-box }
+:root { font: 15px/1.45 system-ui,sans-serif; color: #162928; background: #fff; --accent: #134c42; --divider: #dce2de; --muted: #56706c }
+body, h1, p, dl, dd, fieldset { margin: 0 }
+body { display: flex; flex-direction: column; min-height: 100dvh }
+header, .brand, .row, .files, #save, dl > div { display: flex; align-items: center; justify-content: space-between }
+header { height: 68px; padding: 0 26px; border-bottom: 1px solid var(--divider); gap: 22px }
+.brand { gap: 10px; font-weight: 750; font-size: 18px; letter-spacing: -.6px; color: var(--accent); text-decoration: none }
+.title { border-left: 1px solid var(--divider); padding-left: 22px; color: var(--muted) }
+#engine { margin-left: auto; font-size: 13px; color: var(--muted) }
+#engine::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 100%; background: #65ab73 }
+main { display: grid; grid-template-columns: minmax(0,1fr) 324px; flex: 1 }
+.viewport { position: relative; background: linear-gradient(165deg,#d2e1e2,#faf4e9 70%); min-height: 460px; isolation: isolate }
+canvas { position: absolute; width: 100%; height: 100%; cursor: grab; outline-offset: -4px }
+canvas:active { cursor: grabbing }
+button, select, input { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+button:disabled { cursor: wait; opacity: .55 }
+button:hover:not(:disabled), .files label:hover { color: #0f775d }
+button:focus-visible, input:focus-visible, select:focus-visible, label:has(input:focus-visible) { outline: 2px solid #337f77; outline-offset: 3px }
+.toolbar { display: flex; gap: 8px; position: absolute; left: 20px; top: 20px }
+.toolbar button, .toolbar select { padding: 9px 14px; background: #ffffffed; border: 1px solid #182e281a; border-radius: 8px; font-size: 13px; font-weight: 550 }
+#status { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border-radius: 10px; padding: 12px 16px; background: #fff; box-shadow: 0 6px 26px #15272515 }
+#status:empty { display: none }
+.caption { position: absolute; bottom: 18px; left: 22px; color: #34433f; font-size: 12px; pointer-events: none }
+aside { display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--divider); padding: 26px; gap: 30px }
+.switch { display: flex; background: #f0f3f0; border-radius: 10px; padding: 4px }
+.switch label { flex: 1; position: relative; cursor: pointer }
+.switch input, .files input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+.switch span { display: block; padding: 8px; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted) }
+.switch input:checked + span { background: white; box-shadow: 0 1px 4px #263d371e; color: var(--accent); border-radius: 7px }
+h1 { margin: 28px 0 14px; font-weight: 620; font-size: 26px; letter-spacing: -.95px }
+fieldset { border: 0; padding: 0; min-width: 0 }
+.row { min-height: 54px; gap: 8px; font-size: 14px; font-weight: 500 }
+.row input:not([type=checkbox]), select { width: 112px; padding: 7px 9px; height: 37px; border: 1px solid #cbd6d1; border-radius: 7px; background: #fff; font-variant-numeric: tabular-nums }
+input[type=number] { cursor: text }
+input[type=checkbox] { accent-color: var(--accent); width: 20px; height: 20px; margin: 0 }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
+input[type=color]::-webkit-color-swatch { border: 0; border-radius: 3px }
+dl { border-top: 1px solid var(--divider); padding-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums }
+dt, #compatibility { color: var(--muted) }
+dd { font-weight: 550 }
+dl > div { line-height: 1.9 }
+#compatibility { margin: 12px 0 18px; font-size: 13px }
+#save { background: var(--accent); color: white; width: 100%; padding: 14px 18px; border-radius: 9px; font-size: 15px; font-weight: 600 }
+#save:hover:not(:disabled) { background: #196654; color: white }
+.files { margin-top: 15px; font-size: 13px; color: var(--muted); font-weight: 550 }
+.files button, .files label { padding: 5px 0; cursor: pointer }
+@media (max-width: 760px) {
+  header { padding: 0 16px; height: 54px }
+  .title { display: none }
+  main { display: block }
+  .viewport { min-height: 325px; height: 45dvh }
+  .caption { display: none }
+  .toolbar { top: 11px; left: 11px; flex-wrap: wrap; gap: 4px }
+  .toolbar button, .toolbar select { padding: 8px 9px; font-size: 12px }
+  aside { padding: 18px 22px; border: 0; gap: 20px }
+  h1 { margin: 16px 0 8px }
+  .row { min-height: 48px }
+}

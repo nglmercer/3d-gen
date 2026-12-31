@@ -65,6 +65,7 @@ export default defineConfig({
         textToSpeech: resolve(import.meta.dirname, 'tools/text-to-speech/index.html'),
         animateYourCharacter: resolve(import.meta.dirname, 'tools/animate-your-character/index.html'),
         rigACharacter: resolve(import.meta.dirname, 'tools/rig-a-character/index.html'),
+        sceneGenerator: resolve(import.meta.dirname, 'tools/scene-generator/index.html'),
         convertGlbFbx: resolve(import.meta.dirname, 'tools/convert-glb-fbx/index.html'),
         codeAnimations: resolve(import.meta.dirname, 'tools/code-animations/index.html'),
         // Engine-side GLB check page: only built for `npm run test:gltf`, not for the public site.

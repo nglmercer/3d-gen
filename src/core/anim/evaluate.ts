@@ -23,7 +23,8 @@ import { carriesParcel, parcelHold } from './clips/interaction';
 import { qaxis, qconj, qfromTo, QI, qmul, qrot, type Q, qslerp } from './quat';
 import {boardingFrame} from './boarding';
 import {mountedWeaponSample,directedWeaponSample,supportsWeaponAim,PADDLING_CLIPS,ENCLOSED_CLIPS,type WeaponPose} from './riding-weapons';
-import {RIDING_VEHICLES} from '../props/vehicles';
+import { ridingClip } from '../props/vehicle-actions';
+import { RIDING_VEHICLES, importedModel, isPassengerClip, vehicleLift, type VehicleId, type VehicleStyle } from '../props/vehicles';
 
 export interface Frame {
   /** Unarmed controls for fitted props: an aiming hand must not drag the wheel or bars away. */
@@ -129,6 +130,24 @@ export interface BakedClip {
 }
 
 export class Animator {
+  private seatHeight = new Map<string, number>();
+
+  /** Measure a prop rider in the actual pose. The low sports seat and the upright seats use different leg angles. */
+  riderLift(clip: Clip, id: VehicleId, scale: number, style?: Pick<VehicleStyle, 'model'>) {
+    const prop = importedModel(id, style);
+    if (!prop) return vehicleLift(id, scale);
+    const ride = ridingClip(clip.id);
+    const seat = isPassengerClip(ride) && prop.seats.passenger ? prop.seats.passenger : prop.seats.driver;
+    let y = this.seatHeight.get(ride);
+    if (y === undefined) {
+      const hip = this.rig.bones.findIndex(b => b.name === boneFor(this.rig.type, 'Hips'));
+      const frame = this.frame(clipById.get(ride) ?? clip, 0, { vehicleMotion: false, weaponPose: 'hidden' });
+      y = this.positions(frame)[hip][1];
+      this.seatHeight.set(ride, y);
+    }
+    return seat.y * scale - y;
+  }
+
   readonly restLocal: Q[];
   private restOffset: Vec3[];
   /** Per finger bone: curl axis (toward the palm) in the bone's animation-rest frame. */

@@ -6,6 +6,10 @@ Build an adult anime character in Ara, inspect it in a standalone glTF player an
 
 [Measurements and limits in Spanish](diagnostico/LIMITES.md) · [Portrait evidence](diagnostico/RASGOS.md) · [Run remotely](diagnostico/REPRODUCIR.md) · [Nine issues and evidence](BACKLOG.md) · [Aster and Ren in stock outfits](estilos/README.md) · [Generator controls](../anime/README.md)
 
+## Rebuild the stockings in JavaScript
+
+On this revision, run `npm ci` once at the repository root, then `node --import tsx examples/atelier/src/stocking-pack.mjs`. This separate command generates the stocking geometry, UVs and colour tile, reuses Camelia's boots and dress, and writes `out/atelier/Aster.ara-pack.json`. It fetches its own pinned CC0 data. See [the migration guide](CHARACTER-MIGRATION.md) for tinting, offline use, byte checks and remaining Blender workflows.
+
 ## Run it
 
 Use the `demo/aster` branch for this example. The smaller [feat/anime-style branch](https://github.com/nglmercer/3d-gen/tree/feat/anime-style) contains the reusable generator, rig, UI and tests. The first setup needs network access for the packages and character data. We used Node.js 26.15.0 on Linux. Run commands at the checkout root.

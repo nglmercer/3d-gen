@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { shadeInside } from '../three/cloth-inside';
 import { SkirtLegs } from '../three/skirt-legs';
 import {Vehicle} from '../three/props/vehicle';
-import {DEFAULT_VEHICLE_STYLE,vehicleFor,vehicleLift,type VehicleChoice,type VehicleStyle} from '../core/props/vehicles';
+import {DEFAULT_VEHICLE_STYLE,vehicleFor,type VehicleChoice,type VehicleStyle} from '../core/props/vehicles';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { Character } from '../core/human';
@@ -308,7 +308,7 @@ export class Viewer {
     if (this.clip) {
       el = (now - this.clipStart) * this.speed;
       t = this.clip.loop ? el % this.clip.duration : Math.min(el, this.clip.duration);
-      frame = this.animator.frame(this.clip, t, { rootMotion: this.rootMotion, mirror: this.leftFooted && this.clip.category === 'Sports', faceTime: now,vehicleLift:vehicleFor(this.vehicle,this.clip.id)?vehicleLift(vehicleFor(this.vehicle,this.clip.id)!,this.riderScale,this.vehicleStyle):0 });
+      frame = this.animator.frame(this.clip, t, { rootMotion: this.rootMotion, mirror: this.leftFooted && this.clip.category === 'Sports', faceTime: now,vehicleLift:vehicleFor(this.vehicle,this.clip.id)?this.animator.riderLift(this.clip,vehicleFor(this.vehicle,this.clip.id)!,this.riderScale,this.vehicleStyle):0 });
     } else frame = { ...this.animator.bind(), morph: this.animator.restFace(now) };
     // Crossfade from the previous clip over 0.25 s.
     if (this.blendFrom) {

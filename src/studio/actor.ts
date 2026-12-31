@@ -13,7 +13,7 @@ import { clipById, type Clip } from '../core/anim/clips';
 import { localTransform, quatOf } from '../core/rig/rig';
 import type { ActorTrack, StudioProject, Beat } from './project';
 import {Vehicle} from '../three/props/vehicle';
-import {vehicleFor,vehicleLift,VEHICLE_FOR_CLIP,type VehicleChoice} from '../core/props/vehicles';
+import { importedModel, vehicleFor, vehicleLift, VEHICLE_FOR_CLIP, type VehicleChoice } from '../core/props/vehicles';
 import { boneFor } from '../core/rig/poses';
 import { beatTurns, timelineAt } from './project';
 import { EXPRESSION_WEIGHTS, weightsArray } from '../core/face';
@@ -63,9 +63,34 @@ export class StudioActor {
   /** The headlamp level for the scene's time of day; unset, it follows the scene's time (see headlightLevel). */
   headlights?:number;
   private hipCache=new Map<string,[number,number,number]>();
-  get vehicleBody():VehicleBody{return {scale:this.scale,boardingScale:boardingScale(this.character.rig!),weapon:this.character.params.weapon,hip:(clip,model)=>{
-    const style=this.character.params.vehicleStyle,key=`${clip}/${model??''}/${style?.model??''}`;let hip=this.hipCache.get(key);if(!hip){const action=clipById.get(clip)!,id=model??VEHICLE_FOR_CLIP[clip],frame=this.animator.frame(action,0,{vehicleLift:id?vehicleLift(id,this.scale,style):0,weaponPose:'hidden',vehicleMotion:false}),index=this.character.rig!.bones.findIndex(b=>b.name===boneFor(this.character.rig!.type,'Hips'));hip=this.animator.positions(frame)[index];this.hipCache.set(key,hip);}return hip;
-  }};}
+  get vehicleBody(): VehicleBody {
+    const style = this.character.params.vehicleStyle;
+    return {
+      scale: this.scale, boardingScale: boardingScale(this.character.rig!), weapon: this.character.params.weapon,
+      frontSeatOffset: model => {
+        const seats = importedModel(model, style)?.seats;
+        if (!seats?.passenger) return;
+        const { driver, passenger } = seats;
+        return [(passenger.x - driver.x) * this.scale, (passenger.y - driver.y) * this.scale,
+          (passenger.z - driver.z) * this.scale];
+      },
+      hip: (clip, guestModel) => {
+        const action = clipById.get(clip)!, id = VEHICLE_FOR_CLIP[clip];
+        // The guest's own prop is absent in a shared ride. Match passengerFrame before adding seatShift.
+        const lift = guestModel ? vehicleLift(guestModel, this.scale)
+          : id ? this.animator.riderLift(action, id, this.scale, style) : 0;
+        const key = clip + '/' + lift;
+        let hip = this.hipCache.get(key);
+        if (!hip) {
+          const frame = this.animator.frame(action, 0, { vehicleLift: lift, weaponPose: 'hidden', vehicleMotion: false });
+          const rig = this.character.rig!, index = rig.bones.findIndex(b => b.name === boneFor(rig.type, 'Hips'));
+          hip = this.animator.positions(frame)[index];
+          this.hipCache.set(key, hip);
+        }
+        return hip;
+      },
+    };
+  }
   private stage(project:StudioProject,time:number,track=project.actors[0]){return this.vehiclePlan?.project===project&&this.vehiclePlan.time===time?this.vehiclePlan:new VehicleStage(project,time,this.vehiclePlan?.bodies??new Map([[track.id,this.vehicleBody]]));}
   private textures: THREE.Texture[] = [];
   /** Keeps a skirt off the legs. */
@@ -262,7 +287,7 @@ export class StudioActor {
     // An exact walk covers its metres at any size: a smaller body steps faster.
     const pace = (b.exact && b.move ? 1 / this.scale : 1) * (b.rate ?? 1), local = clip.loop ? (at.phase * pace) % clip.duration : Math.min(at.phase * pace, clip.duration);
     const parcel=parcelStateAt(track,at.time),id=vehicleFor(this.vehicleChoice(track,b),clip.id);
-    const lift=id?vehicleLift(id,this.scale,this.character.params.vehicleStyle):0;
+    const lift=id?this.animator.riderLift(clip,id,this.scale,this.character.params.vehicleStyle):0;
     const stage=this.stage(project,time,track),state=stage.actor(track);
     const reach=BOARD_CLIPS.has(clip.id)?this.boardReach(project,time,b,state):undefined;
     // Pointing is done with the hand on the board's side: the left hand (the clip mirrored) when the board is on the left.
@@ -279,7 +304,7 @@ export class StudioActor {
       const priorPhase = (prior.phase + 0.000001) * (previous.exact && previous.move ? 1 / this.scale : 1);
       const fromTime = fromClip.loop ? priorPhase % fromClip.duration : Math.min(priorPhase, fromClip.duration);
       const priorState=this.stage(project,prior.time,track).actor(track);
-      const from = this.withExpression(priorState.passenger?passengerFrame(this.animator,previous,fromTime,priorState,this.scale,faceTime):this.animator.frame(fromClip, fromTime, { vehicleMotion:false,faceTime,parcelGrounded:parcelStateAt(track,prior.time).grounded,weaponPose:previous.weaponPose,weaponPitch:previous.weaponPitch,weaponYaw:previous.weaponYaw,vehicleLift:vehicleFor(this.vehicleChoice(track,previous),fromClip.id)?vehicleLift(vehicleFor(this.vehicleChoice(track,previous),fromClip.id)!,this.scale):0 }),track,at.index-1);
+      const from = this.withExpression(priorState.passenger?passengerFrame(this.animator,previous,fromTime,priorState,this.scale,faceTime):this.animator.frame(fromClip, fromTime, { vehicleMotion:false,faceTime,parcelGrounded:parcelStateAt(track,prior.time).grounded,weaponPose:previous.weaponPose,weaponPitch:previous.weaponPitch,weaponYaw:previous.weaponYaw,vehicleLift:vehicleFor(this.vehicleChoice(track,previous),fromClip.id)?this.animator.riderLift(fromClip,vehicleFor(this.vehicleChoice(track,previous),fromClip.id)!,this.scale,this.character.params.vehicleStyle):0 }),track,at.index-1);
       // Blend in the current group's coordinates, so a door/seat offset cannot slide a foot at a join.
       const inv=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-state.yaw*Math.PI/180),turn=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),priorState.yaw*Math.PI/180).premultiply(inv),delta=new THREE.Vector3(priorState.x-state.x,priorState.y-state.y,priorState.z-state.z).applyQuaternion(inv);
       for(const [i,p]of from.rootPos)from.rootPos.set(i,new THREE.Vector3(...p).applyQuaternion(turn).add(delta).toArray());

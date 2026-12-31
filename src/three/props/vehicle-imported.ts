@@ -1,7 +1,7 @@
 /**
  * A car built from an imported prop (see prop-loader.ts) in place of Ara's own body for its base vehicle: the rider,
  * animations and boarding stay the base car's. The prop is placed so its seat is under the rider's hips (its lift,
- * from vehicleLift, brings the hips down or up to it) with its wheels on the ground; its wheels turn as it travels,
+ * from Animator.riderLift, brings the hips down or up to it) with its wheels on the ground; its wheels turn as it travels,
  * its lamps join the vehicle's lights and its paint takes the style's colour.
  */
 import * as T from 'three';
@@ -42,7 +42,17 @@ export function buildImportedCar(k: VehicleKit, prop: PropModel, passenger: bool
   k.group.updateMatrixWorld(true);
   // Wheels turn about the car's own axle (X) through their centres, by the distance travelled (Vehicle.update).
   const wheels: T.Object3D[] = [], steering: T.Object3D[] = [];
-  model.traverse((o) => { if (o.userData.ara_role === 'wheel') wheels.push(o);else if (o.userData.ara_role === 'steering') steering.push(o); });
+  model.traverse((o) => {
+    const { ara_role: role, ara_side: side } = o.userData;
+    if (role === 'wheel') wheels.push(o);
+    else if (role === 'steering') { o.userData.component = true;steering.push(o); }
+    else if (role === 'door' && (side === 'left' || side === 'right')) {
+      // A door group's origin is its hinge. Keep it separate when static bodywork is batched.
+      o.userData.component = true;
+      o.userData.doorSide = side === 'left' ? 1 : -1;
+      o.userData.occupantDoor = (side === 'left') !== passenger;
+    }
+  });
   const inverse = k.group.matrixWorld.clone().invert();
   for (const wheel of wheels) {
     const box = new T.Box3().setFromObject(wheel).applyMatrix4(inverse), centre = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3());

@@ -77,8 +77,6 @@ export function unregisterPropModel(id: string) { if (models.delete(id)) for (co
 /** Calls `fn` when props are added or removed; returns a function that stops. */
 export function onPropModelsChange(fn: () => void) { listeners.add(fn);return () => listeners.delete(fn); }
 
-/**
- * How high a rider sits in this prop compared with Ara's car of the same base: Ara's car riders sit with their
- * hips 0.563 rig heights (scale) above the floor before lift.
- */
+/** Nominal driver hip height, in units of rig scale. Animator.riderLift measures the active pose. */
 export const SEATED_HIP = 0.563;
+export const SPORTS_SEATED_HIP = 0.313;
