@@ -5,6 +5,7 @@
  * Generate villa, coupe and actor with npm run generate:scene -- <kind> --stage.
  * Run node --import tsx scripts/scene-stage-check.ts [GLB directory] with optional STAGE_URL, CHROME and SHOTS.
  * Set STAGE_EXAMPLES=1 to also check interior, touring, entrance and wheel GLBs.
+ * Set STAGE_EXAMPLES=atelier to check only the dedicated Atelier/Lirio previews.
  */
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -18,7 +19,10 @@ const shots = process.env.SHOTS;
 if (shots) await mkdir(shots, { recursive: true });
 
 // Imported objects start at [0, 0, 4] in the empty Stage scene.
-const views = [
+const views = process.env.STAGE_EXAMPLES === 'atelier' ? [
+  { kind: 'atelier', from: [.65, 1.2, 6.75], to: [0, .9, 4] },
+  { kind: 'lirio', from: [.65, 1.2, 6.75], to: [0, .9, 4] },
+] : [
   { kind: 'villa', from: [11, 13, 29], to: [0, 2.15, 6] },
   { kind: 'coupe', from: [-3.6, 1.8, 7.6], to: [0, .7, 4.3] },
   { kind: 'actor', from: [.65, 1.2, 6.75], to: [0, .9, 4] },
