@@ -42,7 +42,17 @@ export function buildImportedCar(k: VehicleKit, prop: PropModel, passenger: bool
   k.group.updateMatrixWorld(true);
   // Wheels turn about the car's own axle (X) through their centres, by the distance travelled (Vehicle.update).
   const wheels: T.Object3D[] = [], steering: T.Object3D[] = [];
-  model.traverse((o) => { if (o.userData.ara_role === 'wheel') wheels.push(o);else if (o.userData.ara_role === 'steering') steering.push(o); });
+  model.traverse((o) => {
+    const { ara_role: role, ara_side: side } = o.userData;
+    if (role === 'wheel') wheels.push(o);
+    else if (role === 'steering') { o.userData.component = true;steering.push(o); }
+    else if (role === 'door' && (side === 'left' || side === 'right')) {
+      // A door group's origin is its hinge. Keep it separate when static bodywork is batched.
+      o.userData.component = true;
+      o.userData.doorSide = side === 'left' ? 1 : -1;
+      o.userData.occupantDoor = (side === 'left') !== passenger;
+    }
+  });
   const inverse = k.group.matrixWorld.clone().invert();
   for (const wheel of wheels) {
     const box = new T.Box3().setFromObject(wheel).applyMatrix4(inverse), centre = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3());

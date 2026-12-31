@@ -6,7 +6,7 @@ export type VehicleChoice=typeof VEHICLE_CHOICES[number];
 export const VEHICLE_LABELS:Record<VehicleChoice,string>={none:'None',auto:'Match animation',bicycle:'Bicycle',car:'Classic convertible',sports_car:'Modern sports car',suv:'SUV',motorcycle:'Motorcycle',horse:'Horse',canoe:'Canoe',kayak:'Kayak',rowboat:'Rowing boat',motorboat:'Motorboat',helicopter:'Helicopter / chopper',pickup:'Pickup truck',tank:'Military tank',jet:'Jet aircraft'};
 import {TRANSITION_BY_CLIP,STUNT_BY_CLIP,ridingClip} from './vehicle-actions';
 import {VEHICLE_MANOEUVRES} from './vehicle-motion';
-import {PROP_ID,SEATED_HIP,propModel,propModelsFor} from './prop-models';
+import {PROP_ID,SEATED_HIP,SPORTS_SEATED_HIP,propModel,propModelsFor} from './prop-models';
 export const RIDING_VEHICLES:Readonly<Record<string,VehicleId>>={ride_bicycle:'bicycle',drive_car:'car',sit_passenger:'car',drive_sports_car:'sports_car',sit_sports_car_passenger:'sports_car',drive_suv:'suv',sit_suv_passenger:'suv',ride_motorcycle:'motorcycle',ride_horse:'horse',paddle_canoe:'canoe',paddle_kayak:'kayak',row_boat:'rowboat',drive_boat:'motorboat',fly_helicopter:'helicopter',drive_pickup:'pickup',sit_pickup_passenger:'pickup',drive_tank:'tank',fly_jet:'jet'};
 export const VEHICLE_FOR_CLIP:Readonly<Record<string,VehicleId>>={...RIDING_VEHICLES,...Object.fromEntries(Object.entries(STUNT_BY_CLIP).map(([id,t])=>[id,RIDING_VEHICLES[t.ride]])),...Object.fromEntries(Object.entries(TRANSITION_BY_CLIP).map(([id,t])=>[id,RIDING_VEHICLES[t.ride]])),...Object.fromEntries(Object.entries(VEHICLE_MANOEUVRES).map(([id,m])=>[id,RIDING_VEHICLES[m.ride]]))};
 export const VEHICLE_CLIP:Record<VehicleId,string>={bicycle:'ride_bicycle',car:'drive_car',sports_car:'drive_sports_car',suv:'drive_suv',motorcycle:'ride_motorcycle',horse:'ride_horse',canoe:'paddle_canoe',kayak:'paddle_kayak',rowboat:'row_boat',motorboat:'drive_boat',helicopter:'fly_helicopter',pickup:'drive_pickup',tank:'drive_tank',jet:'fly_jet'};
@@ -78,11 +78,11 @@ export function vehicleFor(choice:VehicleChoice,clip:string):VehicleId|undefined
  const id=VEHICLE_FOR_CLIP[clip];return choice==='auto'?id:choice===id?id:isCar(choice)&&id==='car'?choice:undefined;
 }
 /** Raised cabin/deck floors. Bicycle, motorcycle and horse already have their authored saddle height. */
-/**
- * How far the rider is raised for this vehicle. An imported car seats its driver at its own seat (its seat anchor
- * against the seated hip height of Ara's cars).
- */
-export function vehicleLift(id:VehicleId,scale:number,style?:Pick<VehicleStyle,'model'>){const prop=importedModel(id,style);if(prop)return (prop.seats.driver.y-SEATED_HIP)*scale;return ({car:.32,sports_car:.12,suv:.50,canoe:.15,kayak:.15,rowboat:.15,motorboat:.32,helicopter:.52,bicycle:0,motorcycle:0,horse:0,pickup:.55,tank:.25,jet:.55}[id])*scale;}
+/** Built-in lift, or a nominal imported driver estimate for callers without an Animator. */
+export function vehicleLift(id:VehicleId,scale:number,style?:Pick<VehicleStyle,'model'>){
+  const prop=importedModel(id,style);
+  if(prop)return (prop.seats.driver.y-(id==='sports_car'?SPORTS_SEATED_HIP:SEATED_HIP))*scale;
+  return ({car:.32,sports_car:.12,suv:.50,canoe:.15,kayak:.15,rowboat:.15,motorboat:.32,helicopter:.52,bicycle:0,motorcycle:0,horse:0,pickup:.55,tank:.25,jet:.55}[id])*scale;}
 /** The models offered for a vehicle: Ara's own, its other bodies, and imported props standing in for it (value prop:<id>). */
 export function vehicleModelChoices(id:VehicleId):{value:string;label:string}[]{
  return [{value:'',label:VEHICLE_LABELS[id]},...bodiesFor(id).map(b=>({value:b as string,label:VEHICLE_BODY_LABELS[b]})),...propModelsFor(id).map(m=>({value:`prop:${m.manifest.id}`,label:`${m.manifest.name} (${m.manifest.author})`}))];
