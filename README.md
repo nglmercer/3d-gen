@@ -29,6 +29,8 @@
   <a href="https://github.com/olatunde85/3d-gen/discussions">Discussions</a>
 </p>
 
+[**Experimental scene generator**](docs/scene-generator.md) · Build a furnished villa or a touring coupé, inspect the GLB locally and export to Stage 3D. The worker uses TypeScript with an optional Rust/WASM mesh kernel.
+
 ![Presets: Female Executive, Miami Dealer, Gangster, Priest, Corporate High-Flier, Prison Escapee, Arabian Oil Tycoon, Adventurer](docs/media/presets.jpg)
 
 *Ara* is Yoruba for "body". No accounts, credits or limits, and what you export is yours.
