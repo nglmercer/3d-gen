@@ -42,3 +42,7 @@ studio-sets/out/
 studio-sets/**/__pycache__/
 studio-sets/**/*.zip
 studio-props/out/
+
+# Optional local scene generator build
+/rust/scene-kernel/target/
+/public/scene-kernel.wasm
