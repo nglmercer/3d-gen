@@ -64,6 +64,30 @@ function checkLights(car: Vehicle) {
   assert.ok(intensity('indicator right') > intensity('indicator left'));
 }
 
+function checkSteeringExport(car: Vehicle, steering: T.Object3D, passenger: boolean) {
+  const { mesh, rig, bake } = car.asset();
+  const wheel = passenger ? steering : car.group.getObjectByName('Steering_rim')!.parent!;
+  const joints = rig.bones.filter(b => b.name.endsWith('_' + wheel.name));
+  assert.equal(joints.length, 1, 'exactly one steering wheel in the exported rig');
+  const joint = rig.bones.indexOf(joints[0]);
+  let vertices = 0;
+  wheel.traverse(o => { if (o instanceof T.Mesh) vertices += o.geometry.attributes.position.count; });
+  assert.equal(mesh.joints!.filter((j, i) => i % 4 === 0 && j === joint).length, vertices);
+  if (passenger) return;
+
+  // A sports car can be exported with both upright and reclined driving clips.
+  const seat = car.fit.average('hip').y;
+  for (const id of ['drive_sports_car', 'drive_car']) {
+    const clip = clipById.get(id)!, animation = bake(clip);
+    for (const tick of [0, 18, 57]) {
+      const pose = car.fit.fromFrame(car.fit.animator.frame(clip, animation.times[tick]));
+      const hands = (pose.left.y + pose.right.y) / 2 + seat - pose.hip.y;
+      const hub = animation.frames[tick].rootPos.get(joint)![1];
+      assert.ok(Math.abs(hub - hands) < 1e-5, `${id} steering misses the hands by ${hub - hands} m`);
+    }
+  }
+}
+
 const shorter = await buildHuman(lib, { ...character.params, rig: 'game', height: .27, gender: 0, proportions: .82 });
 assert.ok(shorter.rig && shorter.height < character.height);
 const scene = generateScene({ kind: 'coupe' }, await createKernel());
@@ -87,6 +111,7 @@ try {
       const steering = car.group.getObjectByProperty("name", prop.template.children.find(o => o.userData.ara_role === "steering")!.name)!;
       assert.ok(steering.children.length > 0);
       assert.equal(steering.visible, passenger);
+      if (rig === character.rig) checkSteeringExport(car, steering, passenger);
       car.update(0, undefined, 1);
       for (const wheel of wheels) {
         assert.ok(Math.abs(wheel.rotation.x * wheel.userData.wheelRadius - 1) < 1e-5);

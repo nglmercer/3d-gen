@@ -1,7 +1,7 @@
 /**
  * A car built from an imported prop (see prop-loader.ts) in place of Ara's own body for its base vehicle: the rider,
  * animations and boarding stay the base car's. The prop is placed so its seat is under the rider's hips (its lift,
- * from vehicleLift, brings the hips down or up to it) with its wheels on the ground; its wheels turn as it travels,
+ * from Animator.riderLift, brings the hips down or up to it) with its wheels on the ground; its wheels turn as it travels,
  * its lamps join the vehicle's lights and its paint takes the style's colour.
  */
 import * as T from 'three';
